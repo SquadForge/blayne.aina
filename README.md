@@ -154,6 +154,20 @@ python3 proof/verify_refusal_proof.py
 
 On Windows, use `python` if `python3` is not available. No packages, network connection, candidate binary, or `squad.exe` installation is required.
 
+To independently verify the checked-out publication without rebuilding it, run
+`python3 tests/verify_published_corpus.py` (or `python tests/verify_published_corpus.py` on Windows).
+This checks the manifest's chunk and raw-Markdown digests, byte budgets, route aliases,
+and lossless reassembly. It checks local release files; it does not test the live site.
+
+To reproduce dated build metadata across days, set `SOURCE_DATE_EPOCH` to the release
+date in Unix seconds before running `node build.js`. For example, the 2026-12-02 UTC
+release date is `1796169600`: use `SOURCE_DATE_EPOCH=1796169600 node build.js` in a
+POSIX shell, or `$env:SOURCE_DATE_EPOCH='1796169600'; node build.js` in PowerShell.
+When set, the manifests and sitemap use that UTC date rather than the build clock;
+it identifies the release date, not the time verification was run. Omit it for a
+new build dated with the current UTC day. The build regenerates `dist/` and synchronizes
+this README, so use a clean checkout when comparing an existing release.
+
 Expected output includes:
 
 ```text

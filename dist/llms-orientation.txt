@@ -9,4 +9,4 @@ Bounded UTF-8 Reading Tiers (all verified in /publication-conformance.json):
 - Tier 2 (10k-15k chars): /01/brief.txt .. /09/brief.txt (per-article technical briefs)
 - Tier 3 (<=12 KiB payload / <=13.5 KB file): 53 SHA-256-verifiable lossless article chunks (/01/part-1.txt ..) + 3 assurance chunks (/research-assurance/part-1.txt ..)
 - Machine Registries: /corpus-manifest.json (chunk digests) | /claims.json & /claims/ (Claim-to-Evidence Registry) | /act-lab/ (Interactive Validator)
-- Tier 4 (Unbounded): /01.md .. /09.md (35k-77k chars) | /llms-full.txt (~580 KB)
+- Tier 4 (Unbounded): /01.md .. /09.md (complete articles) | /llms-full.txt (complete corpus)

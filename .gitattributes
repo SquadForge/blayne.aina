@@ -1,4 +1,9 @@
 proof/** -text
+# The build rewrites this file with LF; keep fresh Windows checkouts consistent.
+README.md text eol=lf
+# Published files are SHA-256-attested bytes. Preserve them across Windows and
+# Unix checkouts instead of applying Git's platform-specific newline conversion.
+dist/** -text
 dist/proof/** -text
 *.db binary
 *.zip binary

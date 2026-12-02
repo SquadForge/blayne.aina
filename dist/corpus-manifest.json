@@ -14,7 +14,7 @@
     {
       "tier": 1,
       "name": "Master Brief & Index",
-      "max_utf8_bytes": 18432,
+      "max_utf8_bytes": 16384,
       "routes": [
         "/ai-brief.txt",
         "/llms.txt"
@@ -40,7 +40,7 @@
       "tier": 3,
       "name": "Verifiable Lossless Chunks",
       "max_payload_utf8_bytes": 12288,
-      "max_file_utf8_bytes": 14000,
+      "max_file_utf8_bytes": 13500,
       "total_article_chunks": 53,
       "total_assurance_chunks": 3
     },

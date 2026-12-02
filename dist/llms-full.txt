@@ -7,7 +7,7 @@
 AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals that cannot authorize their own execution. It validates server-cut evidence, authorization, execution identity, and permitted state transitions at the commit boundary, emitting offline-verifiable refusal receipts when an attempted operation is rejected.
 
 ## 2. Mechanically Enforced UTF-8 Reading Tiers & Verifiable Ingestion
-> **Measured Fetch Budgets (enforced by `PUB-03` in `/publication-conformance.json`):** Full canonical articles (`/01-.../`–`/09-.../`, 47k–86k chars), raw full markdown (`/01.md`–`/09.md`, 35k–77k chars), and `/llms-full.txt` (~580 KB) exceed bounded web-fetch caps. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against `https://blayneaina.com/corpus-manifest.json`:
+> **Measured Fetch Budgets (enforced by `PUB-03` in `/publication-conformance.json`):** Full canonical articles (`/01-.../`–`/09-.../`), raw full markdown (`/01.md`–`/09.md`), and `/llms-full.txt` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against `https://blayneaina.com/corpus-manifest.json`:
 0. **Tier 0 — Orientation (<=2,048 UTF-8 bytes):** https://blayneaina.com/llms-orientation.txt
 1. **Tier 1 — Complete Master Brief (<=16,384 UTF-8 bytes, <=48 lines):**
    - Plain Text: https://blayneaina.com/ai-brief.txt | HTML: https://blayneaina.com/ai-brief/

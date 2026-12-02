@@ -19,6 +19,16 @@ marked.setOptions({
 
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const TIER_ONE_MAX_BYTES = 16384;
+const CHUNK_FILE_MAX_BYTES = 13500;
+// Pin release metadata for reproducible rebuilds when SOURCE_DATE_EPOCH is set.
+const sourceDateEpoch = process.env.SOURCE_DATE_EPOCH;
+if (sourceDateEpoch !== undefined && !/^\d+$/.test(sourceDateEpoch)) {
+  throw new Error('SOURCE_DATE_EPOCH must be a non-negative integer number of seconds');
+}
+const buildTimestamp = sourceDateEpoch === undefined ? new Date() : new Date(Number(sourceDateEpoch) * 1000);
+if (Number.isNaN(buildTimestamp.getTime())) throw new Error('SOURCE_DATE_EPOCH is outside the supported date range');
+const BUILD_DATE = buildTimestamp.toISOString().slice(0, 10);
 
 // Deterministic clean output directory on every build (eliminates stale part artifacts)
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
@@ -404,7 +414,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
     "08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate",
     "09-bring-one-real-boundary-work-with-blayne"
   ].includes(currentSlug)) ? `
-    <div class="subpage-purpose">Bounded AI &amp; Direct Reading Tiers: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/${currentSlug.slice(0, 2)}/part-1.txt">Lossless Verifiable Chunks (<code>/${currentSlug.slice(0, 2)}/part-1.txt</code>.., all &le;12 KiB payload / &le;13.5 KB file)</a> · <a href="/${currentSlug.slice(0, 2)}/brief.txt">1-Call §${currentSlug.slice(0, 2)} Brief (<code>/${currentSlug.slice(0, 2)}/brief.txt</code>, 10k–15k chars)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/${currentSlug.slice(0, 2)}.md">Full Raw .md (35k–77k chars)</a></div>
+    <div class="subpage-purpose">Bounded AI &amp; Direct Reading Tiers: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/${currentSlug.slice(0, 2)}/part-1.txt">Lossless Verifiable Chunks (<code>/${currentSlug.slice(0, 2)}/part-1.txt</code>.., all &le;12 KiB payload / &le;13.5 KB file)</a> · <a href="/${currentSlug.slice(0, 2)}/brief.txt">1-Call §${currentSlug.slice(0, 2)} Brief (<code>/${currentSlug.slice(0, 2)}/brief.txt</code>, 10k–15k chars)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/${currentSlug.slice(0, 2)}.md">Full Raw .md (unabridged)</a></div>
   ` : '';
 
   const headerChromeHtml = compactChrome
@@ -5418,19 +5428,19 @@ const llmsOrientationTxt = [
   '- Tier 2 (10k-15k chars): /01/brief.txt .. /09/brief.txt (per-article technical briefs)',
   `- Tier 3 (<=12 KiB payload / <=13.5 KB file): ${totalArticleChunks} SHA-256-verifiable lossless article chunks (/01/part-1.txt ..) + ${raChunksMeta.length} assurance chunks (/research-assurance/part-1.txt ..)`,
   '- Machine Registries: /corpus-manifest.json (chunk digests) | /claims.json & /claims/ (Claim-to-Evidence Registry) | /act-lab/ (Interactive Validator)',
-  '- Tier 4 (Unbounded): /01.md .. /09.md (35k-77k chars) | /llms-full.txt (~580 KB)'
+  '- Tier 4 (Unbounded): /01.md .. /09.md (complete articles) | /llms-full.txt (complete corpus)'
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(DIST_DIR, 'llms-orientation.txt'), llmsOrientationTxt, 'utf8');
 
 const corpusManifest = {
   schema: 'aina.corpus.manifest.v1',
-  generated_on: new Date().toISOString().slice(0, 10),
+  generated_on: BUILD_DATE,
   chunk_envelope_format: 'AINA CORPUS v1.1 (--- BEGIN PAYLOAD --- / --- END PAYLOAD ---)',
   reading_tiers: [
     { tier: 0, name: 'Orientation', max_utf8_bytes: 2048, routes: ['/llms-orientation.txt'] },
-    { tier: 1, name: 'Master Brief & Index', max_utf8_bytes: 18432, routes: ['/ai-brief.txt', '/llms.txt'] },
+    { tier: 1, name: 'Master Brief & Index', max_utf8_bytes: TIER_ONE_MAX_BYTES, routes: ['/ai-brief.txt', '/llms.txt'] },
     { tier: 2, name: 'Per-Article Technical Briefs', max_utf8_bytes: 16384, routes: ARTICLES.map(a => `/${a.num}/brief.txt`) },
-    { tier: 3, name: 'Verifiable Lossless Chunks', max_payload_utf8_bytes: 12288, max_file_utf8_bytes: 14000, total_article_chunks: totalArticleChunks, total_assurance_chunks: raChunksMeta.length },
+    { tier: 3, name: 'Verifiable Lossless Chunks', max_payload_utf8_bytes: 12288, max_file_utf8_bytes: CHUNK_FILE_MAX_BYTES, total_article_chunks: totalArticleChunks, total_assurance_chunks: raChunksMeta.length },
     { tier: 4, name: 'Unbounded Full Corpus', max_utf8_bytes: null, routes: [...ARTICLES.map(a => `/${a.num}.md`), '/llms-full.txt'] }
   ],
   articles: ARTICLES.map(art => ({
@@ -5597,7 +5607,7 @@ const CLAIM_REGISTRY = [
 
 const claimsJsonPayload = {
   schema: 'aina.claims.registry.v1',
-  generated_on: new Date().toISOString().slice(0, 10),
+  generated_on: BUILD_DATE,
   total_claims: CLAIM_REGISTRY.length,
   status_definitions: {
     Specified: 'Defined in the public §01–§09 specification.',
@@ -6045,7 +6055,7 @@ const llmsTxtContent = `# Blayne Aina — AINA Transition-Governance Architectur
 AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals that cannot authorize their own execution. It validates server-cut evidence, authorization, execution identity, and permitted state transitions at the commit boundary, emitting offline-verifiable refusal receipts when an attempted operation is rejected.
 
 ## 2. Mechanically Enforced UTF-8 Reading Tiers & Verifiable Ingestion
-> **Measured Fetch Budgets (enforced by \`PUB-03\` in \`/publication-conformance.json\`):** Full canonical articles (\`/01-.../\`–\`/09-.../\`, 47k–86k chars), raw full markdown (\`/01.md\`–\`/09.md\`, 35k–77k chars), and \`/llms-full.txt\` (~580 KB) exceed bounded web-fetch caps. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against \`https://blayneaina.com/corpus-manifest.json\`:
+> **Measured Fetch Budgets (enforced by \`PUB-03\` in \`/publication-conformance.json\`):** Full canonical articles (\`/01-.../\`–\`/09-.../\`), raw full markdown (\`/01.md\`–\`/09.md\`), and \`/llms-full.txt\` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against \`https://blayneaina.com/corpus-manifest.json\`:
 0. **Tier 0 — Orientation (<=2,048 UTF-8 bytes):** https://blayneaina.com/llms-orientation.txt
 1. **Tier 1 — Complete Master Brief (<=16,384 UTF-8 bytes, <=48 lines):**
    - Plain Text: https://blayneaina.com/ai-brief.txt | HTML: https://blayneaina.com/ai-brief/
@@ -6089,7 +6099,7 @@ fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 // Submit ONLY unique, canonical human-facing pages to Google Search Console via sitemap.xml.
 // Auxiliary AI slices (/part-N/, /NN/brief/, /articles/digest-N/, /sitemap/) remain live HTTP 200
 // with noindex, follow so Google never flags them as "Crawled - currently not indexed" duplicates.
-const BUILD_LASTMOD = new Date().toISOString().slice(0, 10);
+const BUILD_LASTMOD = BUILD_DATE;
 const xmlUrls = [
   'https://blayneaina.com/',
   'https://blayneaina.com/articles/',
@@ -6274,7 +6284,7 @@ const redirectsContent = [
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8');
 
-// 8. Deterministic README.md Synchronization & 12-Gate Publication Conformance Gate (PUB-01..PUB-12)
+// 8. Deterministic README.md Synchronization & Publication Conformance Gate (PUB-01..PUB-13)
 function syncReadmeFromCanonicalCorpus() {
   const readmePath = path.join(ROOT_DIR, 'README.md');
   if (!fs.existsSync(readmePath)) return;
@@ -6372,7 +6382,7 @@ for (const dg of DIGEST_GROUPS) {
   if (dHtml > 140) throw new Error(`${dg.slug} rendered lines ${dHtml} > 140`);
 }
 
-// Execute 12-Gate Deterministic Publication Conformance Suite (PUB-01 .. PUB-12)
+// Execute Deterministic Publication Conformance Suite (PUB-01 .. PUB-13)
 const pubGates = [];
 function runGate(id, name, fn) {
   const detail = fn();
@@ -6503,25 +6513,32 @@ runGate('PUB-03', 'Plain-text delivery tiers obey hard UTF-8 byte ceilings', () 
   const aiBriefBytes = utf8Bytes(fs.readFileSync(path.join(DIST_DIR, 'ai-brief.txt'), 'utf8'));
   const llmsBytes = utf8Bytes(fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8'));
   if (orientBytes > 2048) throw new Error(`PUB-03 /llms-orientation.txt ${orientBytes}B > 2048B`);
-  if (aiBriefBytes > 16384) throw new Error(`PUB-03 /ai-brief.txt ${aiBriefBytes}B > 16384B`);
-  if (llmsBytes > 18432) throw new Error(`PUB-03 /llms.txt ${llmsBytes}B > 18432B`);
+  if (aiBriefBytes > TIER_ONE_MAX_BYTES) throw new Error(`PUB-03 /ai-brief.txt ${aiBriefBytes}B > ${TIER_ONE_MAX_BYTES}B`);
+  if (llmsBytes > TIER_ONE_MAX_BYTES) throw new Error(`PUB-03 /llms.txt ${llmsBytes}B > ${TIER_ONE_MAX_BYTES}B`);
   let maxBriefBytes = 0;
+  let minBriefChars = Infinity;
+  let maxBriefChars = 0;
   let maxChunkPayloadBytes = 0;
   let maxChunkFileBytes = 0;
   for (const art of ARTICLES) {
-    const bBytes = utf8Bytes(fs.readFileSync(path.join(DIST_DIR, art.num, 'brief.txt'), 'utf8'));
+    const briefText = fs.readFileSync(path.join(DIST_DIR, art.num, 'brief.txt'), 'utf8');
+    const bBytes = utf8Bytes(briefText);
+    const bChars = Array.from(briefText).length;
     if (bBytes > 16384 || bBytes < 8000) throw new Error(`PUB-03 /${art.num}/brief.txt ${bBytes}B outside 8000..16384B`);
+    if (bChars < 10300 || bChars > 15000) throw new Error(`PUB-03 /${art.num}/brief.txt ${bChars} Unicode characters outside 10300..15000`);
     if (bBytes > maxBriefBytes) maxBriefBytes = bBytes;
+    minBriefChars = Math.min(minBriefChars, bChars);
+    maxBriefChars = Math.max(maxBriefChars, bChars);
     for (const pt of art.parts) {
       if (pt.bytes > 12288) throw new Error(`PUB-03 /${art.num}/part-${pt.partNum}.txt payload ${pt.bytes}B > 12288B`);
-      if (pt.fileBytes > 14000) throw new Error(`PUB-03 /${art.num}/part-${pt.partNum}.txt file ${pt.fileBytes}B > 14000B`);
+      if (pt.fileBytes > CHUNK_FILE_MAX_BYTES) throw new Error(`PUB-03 /${art.num}/part-${pt.partNum}.txt file ${pt.fileBytes}B > ${CHUNK_FILE_MAX_BYTES}B`);
       if (pt.bytes > maxChunkPayloadBytes) maxChunkPayloadBytes = pt.bytes;
       if (pt.fileBytes > maxChunkFileBytes) maxChunkFileBytes = pt.fileBytes;
     }
   }
   for (const c of raChunksMeta) {
     if (c.payloadBytes > 12288) throw new Error(`PUB-03 ${c.relUrl} payload ${c.payloadBytes}B > 12288B`);
-    if (c.fileBytes > 14000) throw new Error(`PUB-03 ${c.relUrl} file ${c.fileBytes}B > 14000B`);
+    if (c.fileBytes > CHUNK_FILE_MAX_BYTES) throw new Error(`PUB-03 ${c.relUrl} file ${c.fileBytes}B > ${CHUNK_FILE_MAX_BYTES}B`);
     if (c.payloadBytes > maxChunkPayloadBytes) maxChunkPayloadBytes = c.payloadBytes;
     if (c.fileBytes > maxChunkFileBytes) maxChunkFileBytes = c.fileBytes;
   }
@@ -6530,6 +6547,8 @@ runGate('PUB-03', 'Plain-text delivery tiers obey hard UTF-8 byte ceilings', () 
     ai_brief_txt_bytes: aiBriefBytes,
     llms_txt_bytes: llmsBytes,
     max_article_brief_bytes: maxBriefBytes,
+    min_article_brief_unicode_chars: minBriefChars,
+    max_article_brief_unicode_chars: maxBriefChars,
     max_chunk_payload_bytes: maxChunkPayloadBytes,
     max_chunk_file_bytes: maxChunkFileBytes
   };
@@ -6760,7 +6779,7 @@ runGate('PUB-13', 'Clickable feedback links, 20-subset-of-45 manifest proof, and
 
 const pubConformanceReport = {
   schema: 'aina.publication.conformance.v1',
-  generated_on: new Date().toISOString().slice(0, 10),
+  generated_on: BUILD_DATE,
   overall_status: 'PASS',
   gates_passed: `${pubGates.length}/${pubGates.length}`,
   gates: pubGates

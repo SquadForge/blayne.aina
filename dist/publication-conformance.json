@@ -27,10 +27,12 @@
       "name": "Plain-text delivery tiers obey hard UTF-8 byte ceilings",
       "status": "PASS",
       "detail": {
-        "llms_orientation_bytes": 1578,
+        "llms_orientation_bytes": 1590,
         "ai_brief_txt_bytes": 12955,
-        "llms_txt_bytes": 13205,
+        "llms_txt_bytes": 13177,
         "max_article_brief_bytes": 14840,
+        "min_article_brief_unicode_chars": 10641,
+        "max_article_brief_unicode_chars": 14733,
         "max_chunk_payload_bytes": 12211,
         "max_chunk_file_bytes": 12754
       }
