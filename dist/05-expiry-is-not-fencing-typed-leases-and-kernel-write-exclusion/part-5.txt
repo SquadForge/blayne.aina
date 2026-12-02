@@ -1,0 +1,66 @@
+AINA CORPUS v1.1
+Document: Article §05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion
+Canonical URL: https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/
+Chunk: 5 of 5
+Document Source SHA-256: 1f528246b2151bf8edcf17dfe11762457781d1a84716055003b77f58342c80ec
+Payload SHA-256: 64d10fef19da3b077a56e2b33216fbb1f5df725940bc982a7b9305b43c47f636
+Payload UTF-8 bytes: 4152
+Payload Unicode chars: 4137
+Previous: /05/part-4.txt
+Next: /06/part-1.txt
+
+--- BEGIN PAYLOAD ---
+## Frequently Asked Questions
+
+### Why is lease expiry not fencing?
+
+Expiry allows ownership to move after a holder stops responding, but it does not erase a stale worker's process, cached authority, delayed request, or physical ability to write. The resource must reject the stale generation at execution.
+
+### Is FNV-1a part of the security proof?
+
+No. FNV-1a is only a deterministic routing key for lease filenames. Authority decisions compare the complete canonical namespace and resource identity, current generation, task, control epoch, and execution handle.
+
+### Why are five handle roles necessary?
+
+The long-term guard denies delete, but Windows requires delete sharing for rename-over. `G`, `W`, `T`, `H`, and `G'` hand off exclusion in overlapping stages so no interval permits a write open, while `P` pins the parent and verification proves the published object.
+
+### Does the kernel gate revoke handles or mappings opened earlier?
+
+No. Share modes govern later incompatible opens. They do not retroactively revoke pre-existing handles, memory-mapped sections, or privileged host-admin behavior. Those routes require separate inventory and controls.
+
+### What does preimage displacement detection prove?
+
+It proves that the original object kept all links, was not deleted, and now resolves to a different ordinary path. That means it moved before the rename and an uncaptured object was replaced. Delete-and-recreate can remain indistinguishable, so the article does not claim universal recovery.
+
+### Does this guarantee exactly-once external effects?
+
+No. It proves current ownership and verified replacement on the governed Windows file route, plus version-fenced SQLite mutations. External services and non-idempotent APIs need their own conditional-write, observation, and reconciliation guarantees.
+
+## Continue the Series
+
+- **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](https://blayneaina.com/)
+- **Previous:** [Article 04 — The Room: Why Git and Chat Are Not Coordination Planes](https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/)
+- **Next:** [Article 06 — Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine](https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/)
+- **Deployment and independent review:** [Article 09 — Bring One Real Boundary](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)
+
+---
+
+## Primary 2026 Sources
+
+- [Shu — *Boundary-State Control for Tool-Using Language-Model Agents: Commit-Time Consistency under State Drift*, `arXiv:2609.37475`](https://arxiv.org/abs/2609.37475)
+- [Lyu et al. — *CoAgent: Concurrency Control for Multi-Agent Systems*, `arXiv:2606.15376`](https://arxiv.org/abs/2606.15376)
+- [Redisson FencedLock Documentation](https://redisson.org/glossary/java-fencedlock.html)
+- [Microsoft `CreateFileW` and File-Sharing Documentation](https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-files)
+- [Microsoft `FILE_RENAME_INFORMATION_EX`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information)
+- [Microsoft `GetFinalPathNameByHandleW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew)
+
+---
+
+## Publication Metadata
+
+**Title tag:** Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion  
+**Meta description:** Why wall-clock lease expiry cannot stop stale AI writes: typed scopes, monotonic generations, five-role Win32 handle exchange, preimage forensics, and release quarantine.  
+**Series navigation:** [Series index](https://blayneaina.com/) · Article 05 of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Previous installment:** [Article 04 — The Room: Why Git and Chat Are Not Coordination Planes](https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/).  
+**Next installment:** [Article 06 — Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine](https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/).
+--- END PAYLOAD ---

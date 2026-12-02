@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aina-eisa-verifier"
+version = "1.0.0"
+description = "Zero-dependency Layer-1/Layer-2 EISA transition-envelope, RequestedAct, and Proof-Carrying Non-Action (PCNA) verifier for AINA."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Blayne Manuia Aina", email = "me@blayneaina.com" }
+]
+keywords = ["ai-safety", "reference-monitor", "eisa", "pcna", "deterministic-verification", "json-schema"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://blayneaina.com/"
+Repository = "https://github.com/SquadForge/blayne.aina"
+Documentation = "https://blayneaina.com/research-assurance/"
+
+[project.scripts]
+eisa-verifier = "eisa_verifier:main"
+
+[tool.setuptools]
+py-modules = ["eisa_verifier"]

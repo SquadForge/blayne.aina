@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§02 Part 2/7: Zero-Trust Document Ingestion (2. Content Decides the Format—Inside the Jail) | Blayne Aina</title>
+  <meta name="description" content="Sections: 2. Content Decides the Format—Inside the Jail">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-2/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§02 Part 2/7: Zero-Trust Document Ingestion (2. Content Decides the Format—Inside the Jail)">
+  <meta property="og:description" content="Sections: 2. Content Decides the Format—Inside the Jail">
+  <meta property="og:url" content="https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-2/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§02 Part 2/7: Zero-Trust Document Ingestion (2. Content Decides the Format—Inside the Jail)">
+  <meta name="twitter:description" content="Sections: 2. Content Decides the Format—Inside the Jail">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§02 Part 2/7: Zero-Trust Document Ingestion (2. Content Decides the Format—Inside the Jail)</h1><p class="article-subtitle">Sections: 2. Content Decides the Format—Inside the Jail</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§02 PART 2/7</strong> (10,406 chars · Sections: 2. Content Decides the Format—Inside the Jail) — <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-1/">← Part 1</a> · <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/">Part 3 →</a> · <a href="/02/brief/">1-Call Brief</a> · <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">Full §02</a> · <a href="/02/part-2.txt">Raw .txt</a> · All: <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-1/">P1</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-2/">P2</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/">P3</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-4/">P4</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/">P5</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-6/">P6</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-7/">P7</a></p>
+    
+<h2>2. Content Decides the Format—Inside the Jail</h2>
+<p>Format identification is itself parsing. A ZIP central directory must be inspected before the system can know whether a package is a DOCX, an XLSX, or an ordinary archive. That means identification cannot safely occur in the controller while only the resulting parser is confined.</p>
+<p>AINA performs identification and extraction in the restricted worker. Byte signatures and container structure take priority; extensions break defined ties. The current <code>Kind</code> enum has <strong>22 variants</strong>, but that is not a claim of universal file support: <code>Unknown</code> is deliberately unsupported, <code>Image(format)</code> is a parameterized family, and <code>EncryptedOffice</code> has a typed refusal rather than a text reader.</p>
+<table>
+<thead>
+<tr>
+<th><code>Kind</code> variant</th>
+<th>Content or structural identity</th>
+<th>Extraction or typed outcome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Pdf</code></td>
+<td><code>%PDF-</code> signature</td>
+<td>Structural PDF extraction, layout, annotations, and admitted local OCR paths</td>
+</tr>
+<tr>
+<td><code>Json</code></td>
+<td><code>.json</code> or <code>.jsonld</code> tie-break after higher-priority signatures</td>
+<td>UTF-8 JSON document with bounded RFC 6901 source locators</td>
+</tr>
+<tr>
+<td><code>Doc</code></td>
+<td>OLE2 plus <code>WordDocument</code> and a valid binary Word probe</td>
+<td>Binary Word FIB and piece-table reconstruction</td>
+</tr>
+<tr>
+<td><code>Docx</code></td>
+<td>ZIP package with Word document structure or an allowed OOXML extension tie-break</td>
+<td>Body, tables, headers, footers, notes, comments, and revision accounting</td>
+</tr>
+<tr>
+<td><code>Ppt</code></td>
+<td>OLE2 plus <code>PowerPoint Document</code> and a valid binary PowerPoint probe</td>
+<td>Binary presentation record-tree text</td>
+</tr>
+<tr>
+<td><code>Pptx</code></td>
+<td>ZIP package with PowerPoint presentation structure or an allowed extension tie-break</td>
+<td>Slides, notes, comments, and relationships</td>
+</tr>
+<tr>
+<td><code>Rtf</code></td>
+<td><code>{\rtf</code> signature or <code>.rtf</code></td>
+<td>Bounded RTF control-word and encoding state machine</td>
+</tr>
+<tr>
+<td><code>Xlsx</code></td>
+<td>ZIP package with <code>xl/workbook.xml</code> or an allowed extension tie-break</td>
+<td>Workbook, cell, cached-value, formula, and comment extraction</td>
+</tr>
+<tr>
+<td><code>Xlsb</code></td>
+<td>ZIP package with <code>xl/workbook.bin</code></td>
+<td>Binary workbook extraction</td>
+</tr>
+<tr>
+<td><code>Xls</code></td>
+<td>OLE2 <code>Workbook</code>/<code>Book</code> probe, or <code>.xls</code>/<code>.xla</code>/<code>.xlt</code> fallback</td>
+<td>BIFF workbook extraction</td>
+</tr>
+<tr>
+<td><code>Ods</code></td>
+<td>ODF <code>mimetype</code> for a spreadsheet</td>
+<td>OpenDocument spreadsheet extraction</td>
+</tr>
+<tr>
+<td><code>Odt</code></td>
+<td>ODF <code>mimetype</code> for text</td>
+<td>OpenDocument text extraction</td>
+</tr>
+<tr>
+<td><code>Odp</code></td>
+<td>ODF <code>mimetype</code> for a presentation</td>
+<td>OpenDocument presentation extraction</td>
+</tr>
+<tr>
+<td><code>Eml</code></td>
+<td><code>.eml</code> or bounded RFC 5322-style header recognition</td>
+<td>MIME tree, headers, body, and recursive child sources</td>
+</tr>
+<tr>
+<td><code>Msg</code></td>
+<td>OLE2 property streams plus root-property probe</td>
+<td>MAPI properties, body, and attachments</td>
+</tr>
+<tr>
+<td><code>Zip</code></td>
+<td>ZIP signature without a more specific package identity</td>
+<td>Bounded archive inventory and child extraction</td>
+</tr>
+<tr>
+<td><code>Html</code></td>
+<td>Decodable HTML, an HTML extension tie-break, or declared legacy HTML bytes</td>
+<td>DOM-derived reading text plus preserved markup story</td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>Successful strict text decoding without HTML identity</td>
+<td>Normalized text stories and line elements</td>
+</tr>
+<tr>
+<td><code>EncryptedOffice</code></td>
+<td>OLE2 <code>EncryptedPackage</code></td>
+<td><code>encrypted</code> / <code>doc_source_extraction_failed</code>, never fake empty text</td>
+</tr>
+<tr>
+<td><code>Ole2</code></td>
+<td>Other OLE2 compound storage</td>
+<td>Embedded-object extraction or a named refusal</td>
+</tr>
+<tr>
+<td><code>Image(format)</code></td>
+<td>Valid image signature and header</td>
+<td>Header inventory and admitted OCR behavior under the selected profile</td>
+</tr>
+<tr>
+<td><code>Unknown</code></td>
+<td>No supported identity</td>
+<td><code>unsupported_format</code>, never an empty successful document</td>
+</tr>
+</tbody></table>
+<p>This is allowlisted recognition, not extension trust and not a promise to parse every file on earth.</p>
+<h3>Fourteen budgets govern expansion</h3>
+<p>The outer operating-system jail is the backstop. Inside it, a 14-field <code>Limits</code> object admits expensive work before expansion and charges actual output. Callers may ratchet limits downward; zero and values above the ceiling are rejected. The exact limits are serialized with RFC 8785 JCS and hashed into <code>limits_sha256</code>, so changing a budget changes extraction identity.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th align="right">Default ceiling</th>
+<th>Failure it bounds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>max_child_bytes</code></td>
+<td align="right">32 MiB</td>
+<td>Oversized attachment, archive member, or embedded child</td>
+</tr>
+<tr>
+<td><code>max_item_decompressed</code></td>
+<td align="right">64 MiB</td>
+<td>Single-stream or single-member expansion</td>
+</tr>
+<tr>
+<td><code>max_total_decompressed</code></td>
+<td align="right">256 MiB</td>
+<td>Cumulative decompression across the document and children</td>
+</tr>
+<tr>
+<td><code>max_parts</code></td>
+<td align="right">20,000</td>
+<td>Container-entry, mail-part, and page floods</td>
+</tr>
+<tr>
+<td><code>max_nesting</code></td>
+<td align="right">3</td>
+<td>Recursive child-source descent</td>
+</tr>
+<tr>
+<td><code>max_xml_depth</code></td>
+<td align="right">256</td>
+<td>Deep or amplifying XML structure</td>
+</tr>
+<tr>
+<td><code>max_pdf_objects</code></td>
+<td align="right">500,000</td>
+<td>PDF object-graph amplification</td>
+</tr>
+<tr>
+<td><code>max_form_depth</code></td>
+<td align="right">8</td>
+<td>Recursive PDF Form XObjects</td>
+</tr>
+<tr>
+<td><code>max_cells</code></td>
+<td align="right">2,000,000</td>
+<td>Spreadsheet cell explosion</td>
+</tr>
+<tr>
+<td><code>max_elements</code></td>
+<td align="right">250,000</td>
+<td>Addressable-element flood; later text may still be extracted without receiving nodes</td>
+</tr>
+<tr>
+<td><code>max_output_chars</code></td>
+<td align="right">32 MiB</td>
+<td>Extracted character-volume exhaustion</td>
+</tr>
+<tr>
+<td><code>max_wall_ms</code></td>
+<td align="right">60,000 ms</td>
+<td>Parser CPU/time overrun, with a 15-second outer kill allowance</td>
+</tr>
+<tr>
+<td><code>max_image_pixels</code></td>
+<td align="right">16,000,000</td>
+<td>Single-image pixel expansion, admitted before decode</td>
+</tr>
+<tr>
+<td><code>max_total_pixels</code></td>
+<td align="right">64,000,000</td>
+<td>Aggregate pixel expansion across pages and children</td>
+</tr>
+</tbody></table>
+<p>Budget refusal is evidence. It becomes a typed <code>budget_exceeded</code> condition rather than a partial answer with the exhaustion removed from the story.</p>
+<h3>Inside the confined extractors: build-pinned digest, audited forks, tri-split formulas, and EISA layout geometry</h3>
+<p>Because <code>doc_source</code> feeds <code>srv_</code>/<code>ev_</code> citations and EISA&#39;s deterministic Four-Gate Verdict Machine (<code>§03</code>), general-purpose best-effort document wrappers are insufficient. The parser (<code>squad-connector/src/doc_source/</code> and <code>third_party/</code>) is engineered as a coverage-accounting forensic subsystem that goes hand-in-hand with EISA:</p>
+<ul>
+<li><strong>Compile-time cryptographic parser &amp; neural OCR model pinning (<code>build.rs</code> → <code>SQUAD_PARSER_DIGEST</code>):</strong> At build time, <code>compute_parser_digest()</code> computes a domain-separated SHA-256 over <code>Cargo.toml</code>, <code>Cargo.lock</code>, <code>build.rs</code>, every file in <code>src/doc_source/**</code>, and every file in <code>third_party/**</code>, while <code>verify_ocr_models()</code> verifies the exact byte lengths and SHA-256 digests of the two embedded <code>ocrs</code>/<code>rten</code> CPU OCR models (<code>text-detection.rten</code> = <code>2,520,668</code> bytes; <code>text-rec-checkpoint-s52qdbqt.rten</code> = <code>13,801,340</code> bytes). That digest is bound directly into <code>ViewManifest</code> (<code>source_sha256 + parser_digest + config_limits_sha256</code>), so any change to parser code, third-party forks, or OCR weights forks a new view lineage automatically.</li>
+<li><strong>Audited <code>lopdf-0.45.0</code> and <code>calamine-0.36.1</code> forks (<code>third_party/</code>):</strong> The local <code>lopdf-0.45.0</code> fork strips out five silent corrupt-recovery paths (damaged xref tables, truncated object streams, and failed stream filters) so corrupted PDF objects surface as lossy omissions rather than disappearing silently. The local <code>calamine-0.36.1</code> fork removes forged <code>Vec::with_capacity</code> pre-allocations (where a hostile <code>&lt;sst count=&quot;4000000000&quot;&gt;</code> or BIFF8 <code>Dimensions</code> record could trigger a multi-gigabyte allocation panic before reading a single cell), caps pre-allocations to <code>4,096</code>, and surfaces BIFF8 <code>FilePass</code> (<code>0x002F</code>) encryption and cell error tokens (<code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, <code>#NAME?</code>).</li>
+<li><strong>Tri-split spreadsheet provenance &amp; detached formula reading proof (<code>extract/sheet.rs</code> + <code>evidence/receipts.rs</code>):</strong> A spreadsheet formula and the value cached when the file was last saved are never conflated. Literal cells emit <code>ElementKind::CellValue</code>, formula-backed cells emit <code>ElementKind::CellCachedValue</code> (<code>value_origin: &quot;formula_cached&quot;</code>), and formulas emit detached <code>ElementKind::CellFormula</code> (<code>!&lt;cell&gt;#formula</code>). Before a task governed by <code>complete_text_v1</code> can complete, <code>require_source_reading_between</code> verifies interval-union <code>srv_</code> receipt coverage across every primary story <strong>and</strong> every detached <code>CellFormula</code> element (<code>element_covered</code>)—preventing an agent from grounding a conclusion on a stale cached number without reading the formula behind it. Custom state machines also extract XLSB BIFF12 comments (<code>BrtBeginComment</code> <code>0x027B</code> / <code>BrtCommentText</code> <code>0x027D</code>), XLS BIFF8 comments (<code>Note</code> <code>0x001C</code> / <code>Obj</code> <code>0x005D</code> / <code>TxO</code> <code>0x01B6</code> / <code>Continue</code> <code>0x003C</code> with per-chunk encoding flags), and ODS <code>&lt;office:annotation&gt;</code> notes.</li>
+<li><strong>Hand-built binary, compound-file, raster-header, and source-span parsers (<code>extract/</code>):</strong><ul>
+<li><em>Legacy Binary Word (<code>[MS-DOC]</code>, <code>extract/doc.rs</code>):</em> Walks the Word File Information Block (<code>FIB</code>), <code>0Table</code>/<code>1Table</code> <code>Clx</code>/<code>PlcPcd</code> piece table (decoding both bit-30 <code>0x40000000</code> compressed <code>cp1252</code> pieces and UTF-16LE pieces), <code>PlcfBtePapx</code>/<code>PapxFkp</code> 512-byte formatted disk pages, and <code>sprm</code> table/cell modifiers across all seven subdocument stories (<code>ccpText..ccpHdrTxbx</code>).</li>
+<li><em>Legacy Binary PowerPoint (<code>[MS-PPT]</code>, <code>extract/ppt.rs</code>):</em> Walks <code>Current User</code> → <code>UserEditAtom</code> (<code>0x0FF5</code>) → <code>PersistDirectoryAtom</code> (<code>0x1772</code>) live-generation offset tables so dead/overwritten fast-save edits are never extracted as current slide text, detects <code>CryptSession10Container</code> (<code>0x2F14</code>), and decompresses <code>ExOleObjStg</code> (<code>0x1011</code>) embedded OLE containers.</li>
+<li><em>Outlook MAPI &amp; Compressed RTF (<code>[MS-OXMSG]</code> / <code>[MS-OXRTFCP]</code>, <code>extract/msg.rs</code>):</em> Parses <code>__properties_version1.0</code> and <code>__substg1.0_XXXXYYYY</code> streams, maps MAPI codepages via Win32 <code>MultiByteToWideChar(MB_ERR_INVALID_CHARS)</code> (refusing silent <code>U+FFFD</code> replacement), and decompresses <code>LZFu</code> streams pre-seeded with the 207-byte Microsoft RTF dictionary.</li>
+<li><em>Embedded CFB subtree re-materializer (<code>extract/ole.rs</code>), manual ZIP/ZIP64 central-directory scanner (<code>extract/archive.rs</code>), pre-decode byte-level raster header walkers (<code>extract/image.rs</code> for PNG/APNG, JPEG, GIF, TIFF/BigTIFF, BMP, WebP, and JP2/J2K), and recursive source-span JSON lexer (<code>JsonSpans</code> in <code>extract/text.rs</code>, preserving exact character offsets for RFC 6901 JSON Pointers while rejecting duplicate keys).</em></li>
+</ul>
+</li>
+<li><strong>Integer centi-point PDF vector geometry feeding EISA Gate 4 (<code>extract/pdf/layout.rs</code> → <code>src/eisa/recognize.rs</code>):</strong> To let EISA (<code>eisa.forge.document_layout/1</code>) verify diagram and flowchart topology without vision-model guesswork or IEEE-754 floating-point drift, <code>pdf/layout.rs</code> evaluates the PDF graphics state machine (<code>cm</code>, <code>q</code>, <code>Q</code>, analytic cubic Bezier extrema, Liang-Barsky segment-box intersection, filled/open arrowheads, double-border frames, and branch label ownership) and quantizes every coordinate into <strong>integer centi-points (<code>pt * 100.0</code>)</strong> in <code>LayoutFact</code>, directly matching EISA Gate 4&#39;s <code>LAYOUT_TOUCH = 150</code>, <code>LAYOUT_NEAR_TOUCH = 200</code>, and <code>LAYOUT_FRAME_GAP = 600</code> centi-point proofs (<code>§03.6</code>).</li>
+</ul>
+
+
+      <p class="part-compact-nav"><strong>END OF §02 PART 2/7</strong> — Next: <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/"><code>https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/</code></a> · <a href="/02/brief/">§02 1-Call Brief</a> · <a href="/02.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

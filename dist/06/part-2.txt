@@ -1,0 +1,200 @@
+AINA CORPUS v1.1
+Document: Article §06 — Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine
+Canonical URL: https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/
+Chunk: 2 of 4
+Document Source SHA-256: ebf2429c453dfc1d5b5d0b2becc8a8929537bda0a6162ffcb311822061ef740b
+Payload SHA-256: 8adaf47d778a0156e868b2692836f93527edde1fe72abb7ec627b83623346f60
+Payload UTF-8 bytes: 9552
+Payload Unicode chars: 9411
+Previous: /06/part-1.txt
+Next: /06/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 5. Fail-Closed Checkout Capture
+
+Checkout is a state machine, not a best-effort backup call.
+
+### Exhibit 6.2 — Fail-closed checkout capture state machine
+
+```text
+LockRequested
+→ manager lease + kernel OS handle acquired
+→ Primary create_new + sidecar + full readback
+→ Amber raw-byte archive + exact readback
+→ append vault_checkout_saved to vault.jsonl
+→ version_binding full replay
+     ├─ SUCCESS → tenancy granted with certified baseline
+     └─ FAILURE → manager::release(&lease)
+                → oshandle::release(&scope)
+                → return capture failure; no tenancy
+```
+
+The lease and kernel handle are acquired first so the source cannot be casually changed during capture. Any failure in storage, sidecar verification, Amber persistence, ledger append, or binding replay releases both. Tenancy is never granted without a certified recovery baseline.
+
+### Exhibit 6.5 — Checkout failure revokes tenancy
+
+```json
+{
+  "error": "vault_capture_receipt_unconfirmed: the persisted capture receipt does not read back as this exact version",
+  "baseline_certified": false,
+  "manager_lease_released": true,
+  "os_handle_released": true,
+  "tenancy_granted": false
+}
+```
+
+The retained bytes can aid diagnosis, but they do not certify recovery or permit execution.
+
+## 6. Per-Mutation Amber Accumulation
+
+`snapshot_edit_state` captures the current bytes before a governed mutation and archives them only to Amber with `kind: "edit_snapshot"`. Primary remains the state-0 undo baseline.
+
+```text
+Primary: state 0 ───────────────────────────────► remains certified
+Amber:   state 0 → state 1 → state 2 → … → state N
+                  every edit adds a content-addressed object
+```
+
+If ten edits occur under one checkout, Amber holds ten recoverable states while Primary retains the original anchor. A restoration to state 0 does not erase the other ten; a later investigation can still inspect them.
+
+### Exhibit 6.6 — Amber edit snapshot
+
+```json
+{
+  "event": "amber_archived",
+  "at": "2026-10-31T17:12:04.112000Z",
+  "kind": "edit_snapshot",
+  "scope": "project:/services/renewal.rs",
+  "abs": "project:/services/renewal.rs",
+  "owner": "reviewer-beta",
+  "intent": "pre-edit snapshot before mutation 3",
+  "sha256": "9a1f28b76e4c3d21a08456b9c832104e7651a2b3c4d5e6f7a8b9c0d1e2f3a4b5",
+  "bytes": 35890,
+  "deduped": false
+}
+```
+
+## 7. The Active Bypass Sentinel
+
+A guarded file can still be changed by a process outside the tool path whenever §05's long-lived server `FILE_SHARE_READ` exclusion does not cover the writer—specifically under advisory short-lived CLI leases, pre-existing handles or memory mappings opened before checkout, or privileged out-of-band host processes. The active bypass sentinel scans active File leases and cross-indexes three observations:
+
+- the lease's `started_at` timestamp;
+- the latest gated write found in `snapshot.jsonl` and `file_edits.jsonl`;
+- the file's current filesystem modification time.
+
+The bypass condition is:
+
+```text
+mtime_ms > lock_started_ms
+AND
+mtime_ms > last_gated_write_ms
+```
+
+Path spellings are normalized so a junction, case variant, or slash variant cannot make a legitimate gated write look foreign. When the condition holds, the scanner returns the lease, owner, approximate mtime, last gated time, and a next action—and emits `bypass_detected` into the Room transaction graph.
+
+### Exhibit 6.7 — `bypass_detected`
+
+```json
+{
+  "path": "project:/services/renewal.rs",
+  "resolved_path": "project:/services/renewal.rs",
+  "owner": "reviewer-beta",
+  "lock_started_at": "2026-10-31T17:00:00Z",
+  "mtime_approx_ms": 1730300012000,
+  "last_gated_write_ms": 1730300005000,
+  "ts": "2026-10-31T17:15:00Z"
+}
+```
+
+This is an **active heuristic**, not total kernel containment or proof of complete observation. A process can falsify timestamps, use pre-existing handles or mappings, or mutate through a route not represented in the index. Article 05's kernel exclusion governs later incompatible opens; the sentinel supplies additional forensic visibility rather than claiming omniscience.
+
+## 8. Release Verification and Ungated Quarantine
+
+Release checks live on-disk bytes against the last authorized state. If a gated write occurred under the lease, the expected value is its `post_sha256`; otherwise the expected value is the checkout's pre-write FNV-1a hash and byte count. The no-gated-write comparison is a **non-cryptographic drift check**, not an integrity guarantee against a malicious writer deliberately engineering an FNV collision. Gated writes and guarded publication use SHA-256 instead.
+
+### Exhibit 6.3 — Release verification and quarantine flow
+
+```text
+Read live bytes and compute SHA-256
+→ compare with last authorized gated state
+     ├─ MATCH → archive post_edit → release tenancy + OS handle
+     └─ MISMATCH
+          → archive divergent bytes as quarantine_ungated
+          → emit released_with_ungated_content
+          → return content_mismatch: true
+          → release tenancy + OS handle
+          → preserve divergent bytes for inspection
+```
+
+The mismatch path does not silently restore the baseline. It does not delete the divergent bytes. It quarantines them, signals the Room, and makes their disposition explicit.
+
+### Exhibit 6.8 — Release quarantine receipt
+
+```json
+{
+  "released": "project:/services/renewal.rs",
+  "owner": "reviewer-beta",
+  "was_held": true,
+  "amber_kind": "quarantine_ungated",
+  "content_mismatch": true,
+  "content_check": {
+    "status": "mismatch",
+    "baseline_source": "gated_write_post_sha256",
+    "expected_sha256": "4b92ec173d8f8a12b4e8035a92cfb912384a71b2d3080e7d56a89403d1685bb3",
+    "actual_sha256": "9a1f28b76e4c3d21a08456b9c832104e7651a2b3c4d5e6f7a8b9c0d1e2f3a4b5"
+  },
+  "warning": "Divergent bytes preserved in Amber and released_with_ungated_content recorded; baseline was not silently restored"
+}
+```
+
+This is the non-laundering rule in executable form: unauthorized bytes become evidence, not a legitimate post-edit artifact.
+
+## 9. Restoration Is Another Governed Mutation
+
+A restore does not travel backward through history and delete the unauthorized act. It creates a new, evidence-bound transition from current state to a verified prior state.
+
+### Governed restore
+
+The ordinary restore path verifies the selected Primary bytes against the sidecar and full capture binding, optionally against an exact caller pin. It then dispatches through the normal protected-write pipeline with the current task and lease, generation and control epoch, expected pre-state, and displaced-state preservation.
+
+A caller cannot substitute a same-shaped file from another source, replace both version and sidecar to force agreement, or skip the task's execution checks. The restore itself becomes a governed write with recovery evidence.
+
+### Console-exclusive operator rescue
+
+Operator rescue exists for the case where the ordinary protected-write gate itself cannot run. It is available only through the local interactive owner console with `--by operator`; it is denied to MCP sessions, scheduled jobs, and scripts.
+
+Rescue takes one exclusive handle with `ShareMode::None`. Any other open handle causes refusal before writing. It verifies the target object and expected failed image, preserves the failed image in Amber before the first byte changes, journals preparation, writes through the same handle, and requires an exact readback.
+
+`live_images` exposes live Squad server PIDs and compares each running image hash with the binary on disk, so a repaired file is not mistaken for a recovered fleet. It is not a universal enumeration of every process holding every handle.
+
+The rescue's crash ceiling is explicit: the write is in place, not a rename, and **not crash-atomic**. A crash between truncate and flush can leave partial bytes. `rescue_prepared` records the planned restore and preserved failed image before mutation, allowing later inspection and recovery rather than pretending the partial write never occurred.
+
+Governed restore is therefore the default; console rescue is the bounded exception with its own forensic and crash disclosures.
+
+## 10. The Local-History and Non-Erasure Ceilings
+
+Recovery has three distinct assurance properties that must not be collapsed.
+
+### Artifact integrity
+
+SHA-256 and capture binding prove that stored bytes still match the evidence recorded for them. This detects substitution, corruption, and misleading provenance.
+
+### Artifact survival
+
+Hashes cannot stop a privileged administrator or hostile process from unlinking the vault. `rm -rf .squad` is not a threat a checksum can prevent. Durable survival requires separate custody, replication, and appropriately isolated write-once storage.
+
+### Downstream irreversibility
+
+Restoring local bits cannot recall what other systems already did with them:
+
+- an external API or webhook already dispatched;
+- a database query or third-party sync already committed;
+- confidential content already read or disclosed by another process;
+- another agent's reasoning, notifications, or subsequent state transitions already caused by the modified state.
+
+Local rollback restores the file. It does not erase the causal residue. External systems must receive the quarantine signal and perform their own governed reconciliation.
+
+> **Integrity verifies the object. Custody determines whether it survives. Reconciliation determines what the rest of the world must do next.**
+
+
+--- END PAYLOAD ---

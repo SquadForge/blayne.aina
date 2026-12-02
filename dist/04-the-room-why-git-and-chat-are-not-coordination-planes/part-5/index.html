@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§04 Part 5/6: The Room Coordination Plane (11. The 2026 Coordination Evidence Landscape) | Blayne Aina</title>
+  <meta name="description" content="Sections: 11. The 2026 Coordination Evidence Landscape, Bring One Assignment With an Uncertain Outcome, The Twelve Coordination Claims">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§04 Part 5/6: The Room Coordination Plane (11. The 2026 Coordination Evidence Landscape)">
+  <meta property="og:description" content="Sections: 11. The 2026 Coordination Evidence Landscape, Bring One Assignment With an Uncertain Outcome, The Twelve Coordination Claims">
+  <meta property="og:url" content="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§04 Part 5/6: The Room Coordination Plane (11. The 2026 Coordination Evidence Landscape)">
+  <meta name="twitter:description" content="Sections: 11. The 2026 Coordination Evidence Landscape, Bring One Assignment With an Uncertain Outcome, The Twelve Coordination Claims">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§04 Part 5/6: The Room Coordination Plane (11. The 2026 Coordination Evidence Landscape)</h1><p class="article-subtitle">Sections: 11. The 2026 Coordination Evidence Landscape, Bring One Assignment With an Uncertain Outcome, The Twelve Coordination Claims</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§04 PART 5/6</strong> (9,139 chars · Sections: 11. The 2026 Coordination Evidence Landscape; Bring One Assignment With an Uncertain Outcome; The Twelve Coordination Claims) — <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">← Part 4</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">Part 6 →</a> · <a href="/04/brief/">1-Call Brief</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Full §04</a> · <a href="/04/part-5.txt">Raw .txt</a> · All: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">P1</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">P2</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">P3</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">P4</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">P5</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">P6</a></p>
+    
+<h2>11. The 2026 Coordination Evidence Landscape</h2>
+<p>The 2026 literature and protocol specifications reinforce the same architectural distinction: state management, native session identity, revalidation, and measured completion are separate control surfaces. Each source has a bounded claim.</p>
+<table>
+<thead>
+<tr>
+<th>2026 primary source</th>
+<th>What it actually establishes</th>
+<th>How the Room composes with it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Liu et al., <a href="https://arxiv.org/abs/2605.20563"><em>Multi-agent Collaboration with State Management (STORM)</em></a>, May 2026 preprint</td>
+<td>Worktree isolation defers conflicts to post-hoc merge; STORM mediates shared-workspace state at write time and outperforms the baseline by 18.7 points on Commit0-Lite and 1.4 on PaperBench, with comparable or better cost efficiency.</td>
+<td>Strong evidence for live state mediation. Git remains the source-history plane; the Room handles current observation, admission, and ownership.</td>
+</tr>
+<tr>
+<td>Sarkar, <a href="https://arxiv.org/abs/2606.19616"><em>Before the Pull Request: Mining Multi-Agent Coordination</em></a>, June 2026 preprint</td>
+<td>A shared coordination substrate reduced redundant work from 78% to 0% while useful throughput more than tripled, converged without silently dropped writes, and exposed lock starvation, rediscovery, and race-to-close hidden from PR history.</td>
+<td>Coordination artifacts must preserve claims and collisions before the PR. The Room additionally gates their authority and acceptance rather than merely mining them afterward.</td>
+</tr>
+<tr>
+<td>Nechepurenko and Shuvalov, <a href="https://arxiv.org/abs/2605.03310"><em>Coordination as an Architectural Layer for LLM-Based Multi-Agent Systems</em></a>, May 2026 preprint</td>
+<td>An information-controlled prediction-market study reports distinguishable coordination signatures and a cost-quality Pareto frontier. The authors call it a methodology-validating first instantiation, not a general cross-model claim; pairwise tests do not survive correction.</td>
+<td>Coordination belongs in architecture, not only prompts. The Room does not borrow a universal failure-rate claim from this bounded study.</td>
+</tr>
+<tr>
+<td><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol <code>2026-07-28</code></a></td>
+<td>Defines stateless, self-contained requests and per-request capability negotiation, with optional tasks and context features.</td>
+<td>Stateless transport does not supply native conversational standing. The Room binds actor, registration, native conversation, and current view explicitly.</td>
+</tr>
+<tr>
+<td><a href="https://agentclientprotocol.com">Agent Client Protocol documentation</a>, 2026</td>
+<td>Standardizes editor–agent communication and native session lifecycle across local JSON-RPC/stdio and remote transports.</td>
+<td>Native sessions are the delivery boundary. The Room&#39;s Session Factory and proof ladder distinguish dispatch, body visibility, wrong body, reply, and process exit.</td>
+</tr>
+<tr>
+<td>Wang, Wang, and Wu, <a href="https://arxiv.org/abs/2609.08589"><em>The Unreliable Progress Bar</em></a>, September 2026 preprint</td>
+<td>Reporting reliability varies by task stage: most tested models lose accuracy mid-task and recover at completion, while newer models become conservative at the finish line. The authors advise against controlling flow from state reports alone.</td>
+<td><code>done</code> requires privileged artifact and destination acceptance, not a model&#39;s progress bar.</td>
+</tr>
+<tr>
+<td>Lyu et al., <a href="https://arxiv.org/abs/2609.08015"><em>From Version Conflicts to Decision Conflicts</em></a>, September 2026 preprint</td>
+<td>ATR rechecks only decision-affecting conditions, matched every specified outcome across 210,000 controlled executions, evaluated 0.6 versus 6.0 conditions per change, and reports a large latency reduction. The authors limit this to controlled feasibility.</td>
+<td>The Room rechecks current authority at turn entry, dispatch, worker claim, completion, and destination—not merely whether bytes changed.</td>
+</tr>
+<tr>
+<td>Khan, <a href="https://arxiv.org/abs/2605.17076"><em>S-Bus: Automatic Read-Set Reconstruction for Multi-Agent LLM State Coordination</em></a>, May 2026 preprint, revised v2</td>
+<td>Observable-Read Isolation reconstructs read sets from observed GET traffic, with formal checks and zero Type-I corruptions across 884,110 commit attempts. It also documents topology-dependent limits and agent over-reporting.</td>
+<td>The Room measures confirmed read coverage and causal ancestry rather than assuming an agent observed the state it cites.</td>
+</tr>
+<tr>
+<td><a href="https://www.sqlite.org/wal.html">SQLite WAL documentation</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/">Microsoft Win32 documentation</a>, current 2026 references</td>
+<td>WAL durability modes govern when transactions reach stable storage; <code>GetFileInformationByHandleEx</code>, Job Object termination, and accounting provide kernel object identity and process-count observations.</td>
+<td>These are implementation primitives, not complete coordination semantics. The Room composes them into object pinning, journal reconciliation, and durable stop proof.</td>
+</tr>
+</tbody></table>
+<p>A final concession matters: a conventional deployment can implement the same invariants with different names. The Room&#39;s claim is not exclusive ownership of coordination theory. Its claim is a concrete, inspectable composition of the required predicates in one continuous machine.</p>
+<p><strong>Evidence availability and performance boundary:</strong> the implementation and acceptance artifacts are <code>CONTROLLED</code> for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. The architecture does not claim a universal latency or throughput envelope: recursive causal queries, journal folds, live revalidation, recipient evidence checks, native-session proof, and stop confirmation must be measured against the actual Room topology, adapters, and workload.</p>
+<h2>Bring One Assignment With an Uncertain Outcome</h2>
+<p>The <strong>Multi-Agent Coordination &amp; Acceptance Audit Challenge</strong> evaluates one assignment whose delivery, ownership, or completion is currently hard to prove. The demonstration maps causal readiness, replays sealed-wake acceptance and refusal, and measures the resulting artifact and destination rather than trusting completion prose.</p>
+<p>The challenge excludes universal adapter or native-session attestation, production write authority, and exactly-once external effects. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through <a href="https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/">Article 09</a>.</p>
+<h2>The Twelve Coordination Claims</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bounded claim</th>
+<th>Evidence and ceiling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>04-C01</code></td>
+<td>Split-brain state trees are refused, and project grants revalidate canonical path plus 192-bit combined kernel object identity</td>
+<td>Implemented and author-verified on local NTFS/ReFS territory; not a remote-share or host-admin guarantee</td>
+</tr>
+<tr>
+<td><code>04-C02</code></td>
+<td>Enrollment, thread-local sessions, native conversation binding, tier clamping, and multiplexer verb probing bind every connector call to a principal and route</td>
+<td>Implemented and author-verified on declared MCP/CLI paths and host contracts</td>
+</tr>
+<tr>
+<td><code>04-C03</code></td>
+<td>Room shards carry immutable scope bindings and parent-withholding closure</td>
+<td>Implemented and author-verified for graph queries, compositions, and exports; hash artifacts do not prove non-deletion</td>
+</tr>
+<tr>
+<td><code>04-C04</code></td>
+<td>The sync index reconciles handle-pinned journals across hash/HLC chains and binds checkpoints to conversation and view</td>
+<td>Implemented and author-verified for rotation, fork, and delivery-policy refusal paths</td>
+</tr>
+<tr>
+<td><code>04-C05</code></td>
+<td>The Work Gate requires live frontier and recursive causal-parent confirmation before all nine participant verbs</td>
+<td>Implemented and author-verified; blind writes receive a sync page, not authority</td>
+</tr>
+<tr>
+<td><code>04-C06</code></td>
+<td>Contribution verbs separate status, response, assignment, ownership transfer, and completion</td>
+<td>Implemented and author-verified for ambiguity, cross-Room evidence, successor, and no-wake paths</td>
+</tr>
+<tr>
+<td><code>04-C07</code></td>
+<td>Every wake is an 18-field permit revalidated at dispatch and worker claim</td>
+<td>Implemented and author-verified for binding, roster, registration, task, epoch, path, PID, and original-deadline changes</td>
+</tr>
+<tr>
+<td><code>04-C08</code></td>
+<td>Wake-time evidence is recipient-specific and governing-source coverage is continuous over <code>[0, length)</code></td>
+<td>Implemented and author-verified through <code>wake_delivery</code> receipts and bounded time windows</td>
+</tr>
+<tr>
+<td><code>04-C09</code></td>
+<td>Native delivery and reply are distinct proof states; process exit alone never resolves an obligation</td>
+<td>Implemented and author-verified for declared adapters; not a universal UI or remote-session attestation</td>
+</tr>
+<tr>
+<td><code>04-C10</code></td>
+<td>Cancellation holds in-flight work and confirms owned-Job termination only at zero active processes</td>
+<td>Implemented and author-verified through the two-phase durable stop outbox; accepted destination effects remain for reconciliation</td>
+</tr>
+<tr>
+<td><code>04-C11</code></td>
+<td>Delegation and completion use 16-level ancestry, 7 acceptance kinds, and 14-key final authority revalidation</td>
+<td>Implemented and author-verified; acceptance is bounded by configured predicates and protected observation paths</td>
+</tr>
+<tr>
+<td><code>04-C12</code></td>
+<td>Five runtime invariants constrain event law and emit dedicated violation evidence</td>
+<td>Implemented and author-verified; exactly-once event handling does not prove exactly-once external effect</td>
+</tr>
+</tbody></table>
+
+
+      <p class="part-compact-nav"><strong>END OF §04 PART 5/6</strong> — Next: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/"><code>https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/</code></a> · <a href="/04/brief/">§04 1-Call Brief</a> · <a href="/04.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

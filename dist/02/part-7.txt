@@ -1,0 +1,35 @@
+AINA CORPUS v1.1
+Document: Article §02 — Zero-Trust Document Ingestion and Server-Cut Evidence
+Canonical URL: https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/
+Chunk: 7 of 7
+Document Source SHA-256: 1a651e9dba6354618bd394af599c03e56aac19ad65c67774282bc8b742832d0e
+Payload SHA-256: cc781c73428730cf516e9b75ef6619207a87ad6a54d0eb930bf30fc4a218300c
+Payload UTF-8 bytes: 2105
+Payload Unicode chars: 2078
+Previous: /02/part-6.txt
+Next: /03/part-1.txt
+
+--- BEGIN PAYLOAD ---
+## Primary 2026 Sources
+
+- [Zhao, Pandey, and Misra — *What the Author Wrote, What the Agent Reads: Silent Cue Loss in Enterprise Document Ingestion*, `arXiv:2610.30026`](https://arxiv.org/abs/2610.30026)
+- [Wang et al. — *From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents*, `arXiv:2606.04990`](https://arxiv.org/abs/2606.04990)
+- [Meng et al. — *Social Circuits behind Multi-agent Echo Chambers*, `arXiv:2609.34444`](https://arxiv.org/abs/2609.34444)
+- [Setiawan — *Prompt-Based Abstention Fails Under Misleading Context*, `arXiv:2608.22228`](https://arxiv.org/abs/2608.22228)
+- [Khajavi et al. — *CiteCheck*, `arXiv:2605.27700`](https://arxiv.org/abs/2605.27700)
+- [Pai — *PARSE: Provenance-Aware Retrieval Sanitization for Professional Domain LLM Agents*, `arXiv:2606.17467`](https://arxiv.org/abs/2606.17467)
+- [NVD — `CVE-2026-27026`, `pypdf` long-runtime denial of service](https://nvd.nist.gov/vuln/detail/CVE-2026-27026)
+- [NVD — `CVE-2026-104120`, MCP fetch-server SSRF](https://nvd.nist.gov/vuln/detail/CVE-2026-104120)
+- [NVD — `CVE-2026-51994`, `mcp-remote` resource-metadata SSRF](https://nvd.nist.gov/vuln/detail/CVE-2026-51994)
+- [IETF `RFC 9943` — SCITT Architecture, June 2026](https://www.rfc-editor.org/rfc/rfc9943.html)
+
+---
+
+## Publication Metadata
+
+**Title tag:** Zero-Trust Document Ingestion & Server-Cut Evidence (`srv_` → `ev_`)  
+**Meta description:** Why RAG chunks, file paths, and agent-written citations are not evidence: inside AINA's LPAC-confined parser, omission ledger, canonical views, and server-cut `srv_` and `ev_` handles.  
+**Series navigation:** [Series index](https://blayneaina.com/) · Article 02 of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Previous installment:** [Article 01 — An AI Output Is Not an Act](https://blayneaina.com/01-an-ai-output-is-not-an-act/).  
+**Next installment:** [Article 03 — Semantic Switch and EISA: Protected Computation and Entity Resolution](https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/).
+--- END PAYLOAD ---

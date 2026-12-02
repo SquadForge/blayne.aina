@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§04 Part 3/6: The Room Coordination Plane (5. Subsystem 4: Contribution Verbs Have Different Authority Effects) | Blayne Aina</title>
+  <meta name="description" content="Sections: 5. Subsystem 4: Contribution Verbs Have Different Authority Effects, 6. Subsystem 5: A Wake Is a Sealed Authority Transition, 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§04 Part 3/6: The Room Coordination Plane (5. Subsystem 4: Contribution Verbs Have Different Authority Effects)">
+  <meta property="og:description" content="Sections: 5. Subsystem 4: Contribution Verbs Have Different Authority Effects, 6. Subsystem 5: A Wake Is a Sealed Authority Transition, 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs">
+  <meta property="og:url" content="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§04 Part 3/6: The Room Coordination Plane (5. Subsystem 4: Contribution Verbs Have Different Authority Effects)">
+  <meta name="twitter:description" content="Sections: 5. Subsystem 4: Contribution Verbs Have Different Authority Effects, 6. Subsystem 5: A Wake Is a Sealed Authority Transition, 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§04 Part 3/6: The Room Coordination Plane (5. Subsystem 4: Contribution Verbs Have Different Authority Effects)</h1><p class="article-subtitle">Sections: 5. Subsystem 4: Contribution Verbs Have Different Authority Effects, 6. Subsystem 5: A Wake Is a Sealed Authority Transition, 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§04 PART 3/6</strong> (10,736 chars · Sections: 5. Subsystem 4: Contribution Verbs Have Different Authority Effects; 6. Subsystem 5: A Wake Is a Sealed Authority Transition; 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs) — <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">← Part 2</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">Part 4 →</a> · <a href="/04/brief/">1-Call Brief</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Full §04</a> · <a href="/04/part-3.txt">Raw .txt</a> · All: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">P1</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">P2</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">P3</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">P4</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">P5</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">P6</a></p>
+    
+<h2>5. Subsystem 4: Contribution Verbs Have Different Authority Effects</h2>
+<p>The Room is not freeform chat with locks added later. Its verbs deliberately separate status, answer, assignment, transfer, and completion.</p>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>Wake and task rule</th>
+<th>Constitutional effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>note</code></td>
+<td>Never wakes; visible <code>@mentions</code> refused</td>
+<td>Status or identity telemetry without mentions, obligations, or dispatch</td>
+</tr>
+<tr>
+<td><code>reply</code></td>
+<td>Never wakes; explicit <code>reply_to</code> required</td>
+<td>Resolves an addressed mention or obligation after validating that it belongs to the caller</td>
+</tr>
+<tr>
+<td><code>say</code></td>
+<td>Coordination-only wake behavior; rejects <code>--task</code>; project wake delivery requires <code>send</code></td>
+<td>Conversational turn with strict targeting and ambiguity handling</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td>Task required in project Rooms; creates sealed wake jobs</td>
+<td>Two-phase message/obligation commit and authorized worker delivery</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>Bounded invitation; project no-wake inbox or coordination delivery</td>
+<td>Transfers task ownership without transferring a lease</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Task required</td>
+<td>Runs privileged acceptance and resolves only proven addressed items or verified successors</td>
+</tr>
+</tbody></table>
+<p>An untargeted <code>say</code> reply cannot resolve a mixed set of pending obligations. If open items trace to more than one source event, the Room refuses with <code>say_reply_target_ambiguous</code> before writing anything.</p>
+<p><code>send</code> prevalidates the task and every evidence handle before its first event. A citation belonging to another Room produces <code>cross_room_evidence_refused</code>. Flush 1 commits the <code>room_message</code>; Flush 2 commits the mention and obligation records. A cooldown-deferred wake is still a sealed permit, and the 2,000 ms damper clock starts at dispatch completion rather than at initial gate passage.</p>
+<p><code>handoff</code> records <code>lease_transferred: false</code> and <code>fresh_claim_required: true</code>. Ownership can move; the old kernel and lease authority cannot be inherited as a side effect. <code>done</code> can resolve items from a superseded task only when <code>verified_successor</code> proves a non-weaker replacement: same owner, source, project, requirements, and non-empty acceptance, with no wider scope.</p>
+<h2>6. Subsystem 5: A Wake Is a Sealed Authority Transition</h2>
+<p>A queued prompt is not execution authority. It is a proposal to deliver work later, under conditions that may have changed.</p>
+<h3>The 18-field <code>room-wake-job-v3</code> binding</h3>
+<p><code>binding_sha256</code> covers these exact queue fields:</p>
+<pre><code class="language-text">schema, room, agent, from, source_event, path, prompt,
+task (explicit null when untasked), evidence_refs (when present),
+mention_ids, obligation_ids, pulse_message, deadline_ms,
+created_at, not_after, control_epoch, room_authority,
+registration_sha256
+</code></pre>
+<p>The explicit <code>task: null</code> matters: adding or stripping a task binding changes the digest. <code>not_after</code> is computed from the original creation time and deadline—60 seconds for untasked delivery and 20 minutes for task-bound work—so queue wait consumes the same budget as execution. Registration and Room authority are sealed for comparison, not treated as evergreen.</p>
+<p>Prompt and pulse text pass the egress redactor before the job is stored. The queue path itself must resolve to the canonical regular, non-reparse object.</p>
+<p><code>binding_sha256</code> is an <strong>integrity comparison, not a digital signature or standalone authentication mechanism</strong>. Authenticity comes from the controller-governed queue object and write protocol plus the live revalidation below. A party that rewrites both the job and its digest still does not inherit the sealed recipient, registration, Room authority, task, project, or control epoch; those must independently match now. This is not a claim to contain a privileged host administrator outside the governed boundary.</p>
+<h3>Five live dispatch checks</h3>
+<p><code>authority::validate</code> re-derives five independent authority centers before launch:</p>
+<ol>
+<li><strong>Sealed integrity and replay eligibility.</strong> Schema, binding digest, canonical queue object, and <code>retry_allowed</code> must hold. Tampering records <code>wake_job_binding_changed</code> as an integrity signal.</li>
+<li><strong>Current Room and recipient authority.</strong> The Room must be open and uncancelled; recipient and sender rosters, owner grant, reset/session state, graph-reader admission, and registration digest must match the sealed values. Replacement authority produces <code>wake_room_authority_changed</code> or <code>wake_recipient_registration_changed</code>.</li>
+<li><strong>Active task and governing-source authority.</strong> The task must be open or claimed, have valid ancestry, remain owned by the sealed sender or an eligible operator/delegator, and pass <code>pin_task_source</code>. Project Rooms require a task from the exact project; project tasks cannot hide in coordination Rooms.</li>
+<li><strong>Current admission and control epoch.</strong> Project closure, control admission, break-glass subject, and sealed <code>control_epoch</code> must still permit a new effect.</li>
+<li><strong>Original deadline and running-process binding.</strong> <code>not_after</code> must still have budget. Once claimed, <code>RequestPermit</code> binds the canonical path, digest, <code>running</code> status, and worker PID; later effects revalidate that exact claim.</li>
+</ol>
+<h3>Single flight, capacity, and split-lock claim</h3>
+<p>Dispatch enforces one active worker per recipient with <code>recipient_busy</code> and defers excess model-route load through <code>worker_route_capacity</code>, preserving the obligation instead of dropping it. The launcher uses the verified installed engine, strips caller credentials and tier overrides, and isolates standard handles.</p>
+<p>The worker claim uses a split-lock protocol:</p>
+<pre><code class="language-text">validated_context outside with_transition
+→ file, ancestry, task, and source checks without starving sender lease locks
+→ enter with_transition
+→ re-read job and require unchanged binding_sha256
+→ require remaining deadline
+→ mark running with worker_pid and attempts + 1
+</code></pre>
+<p>A change between those phases becomes <code>wake_job_changed_during_validation</code>, not a replay.</p>
+<h3>Evidence is delivered to the recipient, not inherited from the sender</h3>
+<p><code>attach_evidence</code> rechecks every <code>ev_</code> handle for the specific recipient at wake time. Admitted passages ride inline in the wake prompt, while served and withheld dispositions are recorded. Each delivery receives a fresh <code>squad.evidence.receipt/1</code> with <code>tool: &quot;wake_delivery&quot;</code> and an <code>srv_&lt;32hex&gt;</code> identifier.</p>
+<p>For governing-source tasks, <code>require_source_reading_between</code> proves that the native actor/session&#39;s receipts cover the continuous <code>[0, length)</code> interval across every primary story and detached element of one complete current parser view, inside the <code>[not_before, not_after]</code> connection/checkpoint window. Registration, summaries, or a few impressive chunks do not satisfy <code>complete_text_v1</code>.</p>
+<h3>Exhibit 1 — A sealed wake binding excerpt</h3>
+<p>Synthetic values show the current binding shape. The digest covers all 18 fields, not only this display excerpt.</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;room-wake-job-v3&quot;,
+  &quot;room&quot;: &quot;architecture-demo&quot;,
+  &quot;agent&quot;: &quot;reviewer-beta&quot;,
+  &quot;from&quot;: &quot;coordinator-alpha&quot;,
+  &quot;source_event&quot;: &quot;evt_0123456789abcdef_a1b2c3d4&quot;,
+  &quot;path&quot;: &quot;room_wake_jobs/architecture-demo/reviewer-beta/evt_0123456789abcdef_a1b2c3d4.json&quot;,
+  &quot;prompt&quot;: &quot;Review the sealed renewal evidence and answer the assigned obligation.&quot;,
+  &quot;task&quot;: &quot;TSK-2026-ROOM-004&quot;,
+  &quot;evidence_refs&quot;: [&quot;ev_8f31c09a4b2e11d08a7c65e41902b3a1&quot;],
+  &quot;mention_ids&quot;: [&quot;mention_synthetic_01&quot;],
+  &quot;obligation_ids&quot;: [&quot;obligation_synthetic_01&quot;],
+  &quot;pulse_message&quot;: &quot;Review the sealed renewal evidence.&quot;,
+  &quot;deadline_ms&quot;: 1200000,
+  &quot;created_at&quot;: &quot;2026-10-31T16:00:00Z&quot;,
+  &quot;not_after&quot;: &quot;2026-10-31T16:20:00Z&quot;,
+  &quot;control_epoch&quot;: 7,
+  &quot;room_authority&quot;: {
+    &quot;owner_grant&quot;: &quot;synthetic-owner-grant&quot;,
+    &quot;revision&quot;: 12,
+    &quot;reset_at&quot;: null,
+    &quot;session&quot;: &quot;room-session-synthetic&quot;
+  },
+  &quot;registration_sha256&quot;: &quot;4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567&quot;,
+  &quot;binding_sha256&quot;: &quot;e01928374655647382910abcdef1234567890abcdef1234567890abcdef12345&quot;
+}
+</code></pre>
+<h3>Exhibit 2 — Registration changed after sealing</h3>
+<pre><code class="language-json">&quot;wake_recipient_registration_changed&quot;
+</code></pre>
+<p>The old prompt may still be intact. Its recipient authority is not.</p>
+<h3>Exhibit 3 — Deadline consumed before dispatch</h3>
+<pre><code class="language-json">&quot;wake_job_expired: queue time counts against the original deadline&quot;
+</code></pre>
+<p>A prompt that became stale in the queue cannot acquire fresh execution time merely because a worker became available.</p>
+<h2>7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs</h2>
+<p>A tool transport can deliver a request to a process. It cannot prove that the intended native conversation received it or that the resulting obligation was answered.</p>
+<h3>Session Factory v1</h3>
+<p><code>session_factory_v1</code> gives each native session a global ID of the form <code>sf_&lt;ide&gt;_&lt;native&gt;</code>, with lane, native session ID, working directory, transport, model profile, proof cursor, parent, lease, tags, and per-adapter operation coverage. The current contract covers 15 IDE/CLI adapter families and eleven operations: <code>list</code>, <code>create</code>, <code>bind</code>, <code>resume</code>, <code>focus</code>, <code>send</code>, <code>prove</code>, <code>summarize</code>, <code>fork</code>, <code>archive</code>, and <code>restore</code>.</p>
+<p>For stateful IDE wakes, <code>spawn_policy: &quot;never&quot;</code> requires delivery into the bound native session rather than launching an untracked sibling. Adapter capability remains explicit; a shared session schema does not invent identical native features everywhere. Each adapter&#39;s <code>operation_coverage</code> determines which lifecycle operations and proof states it can actually supply. <code>dispatched</code> may be available where body-visible or correlated-reply evidence is not; an unsupported proof is reported as unsupported, never inferred from transport success.</p>
+<h3>The five delivery/reply proof states</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What is proven</th>
+<th>Obligation status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dispatched</code></td>
+<td>A delivery attempt exists, not body delivery</td>
+<td><code>delivery_unproven</code>; unresolved</td>
+</tr>
+<tr>
+<td><code>delivered_to_body</code> / <code>ide_delivered</code></td>
+<td>The prompt reached the native session body</td>
+<td><code>pending_reply</code>; unresolved</td>
+</tr>
+<tr>
+<td><code>body_visible_pending_reply</code></td>
+<td>The target thread UI or store shows the prompt</td>
+<td><code>pending_reply</code>; unresolved</td>
+</tr>
+<tr>
+<td><code>wrong_body_rejected</code></td>
+<td>A nonmatching open thread was refused</td>
+<td>Unresolved; no cross-thread credit</td>
+</tr>
+<tr>
+<td><code>replied</code></td>
+<td>A correlated native reply exists</td>
+<td>Resolved mentions and obligations</td>
+</tr>
+</tbody></table>
+<p>These are not fungible green statuses. Body delivery does not prove a reply. A reply does not prove destination acceptance. A wrong-body result never counts as delivery.</p>
+<p>For ACP/CLI execution, <code>exited_ok</code> without a correlated Room reply produces <code>proof_kind: &quot;process_exit_only&quot;</code> and leaves the job in <code>pending_reply</code>. Exit code zero is not an answered obligation.</p>
+<p><code>WakeObligationFold</code> promotes obligations that remain unproven beyond the declared age threshold to <code>dead_obligation</code>, and cycle detection walks up to 20 links to surface circular waits. Unfinished work remains visible instead of disappearing behind a process status.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §04 PART 3/6</strong> — Next: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/"><code>https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/</code></a> · <a href="/04/brief/">§04 1-Call Brief</a> · <a href="/04.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

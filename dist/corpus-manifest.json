@@ -1,0 +1,1156 @@
+{
+  "schema": "aina.corpus.manifest.v1",
+  "generated_on": "2026-12-02",
+  "chunk_envelope_format": "AINA CORPUS v1.1 (--- BEGIN PAYLOAD --- / --- END PAYLOAD ---)",
+  "reading_tiers": [
+    {
+      "tier": 0,
+      "name": "Orientation",
+      "max_utf8_bytes": 2048,
+      "routes": [
+        "/llms-orientation.txt"
+      ]
+    },
+    {
+      "tier": 1,
+      "name": "Master Brief & Index",
+      "max_utf8_bytes": 18432,
+      "routes": [
+        "/ai-brief.txt",
+        "/llms.txt"
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "Per-Article Technical Briefs",
+      "max_utf8_bytes": 16384,
+      "routes": [
+        "/01/brief.txt",
+        "/02/brief.txt",
+        "/03/brief.txt",
+        "/04/brief.txt",
+        "/05/brief.txt",
+        "/06/brief.txt",
+        "/07/brief.txt",
+        "/08/brief.txt",
+        "/09/brief.txt"
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "Verifiable Lossless Chunks",
+      "max_payload_utf8_bytes": 12288,
+      "max_file_utf8_bytes": 14000,
+      "total_article_chunks": 53,
+      "total_assurance_chunks": 3
+    },
+    {
+      "tier": 4,
+      "name": "Unbounded Full Corpus",
+      "max_utf8_bytes": null,
+      "routes": [
+        "/01.md",
+        "/02.md",
+        "/03.md",
+        "/04.md",
+        "/05.md",
+        "/06.md",
+        "/07.md",
+        "/08.md",
+        "/09.md",
+        "/llms-full.txt"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "num": "01",
+      "slug": "01-an-ai-output-is-not-an-act",
+      "title": "An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing",
+      "canonical_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/",
+      "raw_md_url": "https://blayneaina.com/01.md",
+      "raw_md_utf8_bytes": 62143,
+      "raw_md_sha256": "feff655c1c90f470c898b48622d44aeb033c420a628bc5666caa93c8c0b44641",
+      "brief_txt_url": "https://blayneaina.com/01/brief.txt",
+      "brief_utf8_bytes": 13194,
+      "source_utf8_bytes": 61935,
+      "source_unicode_chars": 61653,
+      "source_sha256": "a11cc0b701e87a0736386897590b452dc512fd6ac48b1df55fda0c476dc1b69e",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 6,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-1.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "The Green Check Mark That Proved the Wrong Thing",
+            "A 60-Second Map of the Argument",
+            "The Complete Path in One View",
+            "Two 2026 Failure Classes: Forged Origin and Approval Laundering"
+          ],
+          "payload_utf8_bytes": 10669,
+          "payload_unicode_chars": 10613,
+          "payload_sha256": "07ad8c87536a14ba548298920da57253487b0acfcb7c4c2a154c6f1992c8d843",
+          "file_utf8_bytes": 11175,
+          "file_sha256": "fb44d6dc5ae533e21d64feb4197d254cf3bfe544a53bddb0b81c1b4a6b44ff57"
+        },
+        {
+          "chunk": 2,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-2.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-2/",
+          "sections": [
+            "The Unified Trust Machine"
+          ],
+          "payload_utf8_bytes": 7380,
+          "payload_unicode_chars": 7322,
+          "payload_sha256": "e35d65a6c806a0b6345c40367c25820bb93f40366f39c826e8426f48b321984f",
+          "file_utf8_bytes": 7894,
+          "file_sha256": "31c46ef0a97f512702c61c5e6b8bba3f5a9a6ae9049b7ccb40245f18462fe052"
+        },
+        {
+          "chunk": 3,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-3.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-3/",
+          "sections": [
+            "The 2026 Action-Boundary Landscape: Composition, Not Erasure",
+            "Standards: What They Prove, and What They Cannot Carry for Us"
+          ],
+          "payload_utf8_bytes": 12046,
+          "payload_unicode_chars": 12026,
+          "payload_sha256": "39f0cfaa4dfd2fa1cd27490fdf7687137014963a4951320a717ffbaaf31f38d3",
+          "file_utf8_bytes": 12562,
+          "file_sha256": "fd70e6a59475a15bce4e94d057feb2f04053c5f78e4929dc61de30e24e30d016"
+        },
+        {
+          "chunk": 4,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-4.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-4/",
+          "sections": [
+            "The Evidentiary Constitution: What Counts as Proof",
+            "The NIST `R1`–`R3` Continuity Contract and `P01`–`P10` Evaluation Catalog"
+          ],
+          "payload_utf8_bytes": 12026,
+          "payload_unicode_chars": 11974,
+          "payload_sha256": "7ff1e72b1825d183c6b956a76ffe1131d74dbff33b58a8c91a14e39f0cf25745",
+          "file_utf8_bytes": 12542,
+          "file_sha256": "6edae86e6604ba387c347491393e119e5ae6ddeb588f78bb0c3c12b719a57449"
+        },
+        {
+          "chunk": 5,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-5.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-5/",
+          "sections": [
+            "The Evidence Register: `AINA-E01`–`E09`",
+            "Bring One Real Boundary",
+            "The Article 01 Claim Card"
+          ],
+          "payload_utf8_bytes": 9784,
+          "payload_unicode_chars": 9717,
+          "payload_sha256": "7a92064c94bb8d3a446fb15568f66270e488329d2dd7dbc037706cc92c2333ef",
+          "file_utf8_bytes": 10298,
+          "file_sha256": "62c5f3b7d83ab068e18a2ec62ee65f19261536b6c89de9a85a961be49b4390ba"
+        },
+        {
+          "chunk": 6,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/01/part-6.txt",
+          "html_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/part-6/",
+          "sections": [
+            "Before the Green Check Mark",
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 10030,
+          "payload_unicode_chars": 10001,
+          "payload_sha256": "3b918d9eb5b9eb2ffea6556b2ed191361fa6886f41d9cbf4be6385153cbd9da9",
+          "file_utf8_bytes": 10546,
+          "file_sha256": "79d745c0b6b9e7f1ae5f5e8d291e2d485041d6403be4c92fa776d5bbb20e1911"
+        }
+      ]
+    },
+    {
+      "num": "02",
+      "slug": "02-zero-trust-document-ingestion-and-server-cut-evidence",
+      "title": "Zero-Trust Document Ingestion and Server-Cut Evidence",
+      "canonical_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/",
+      "raw_md_url": "https://blayneaina.com/02.md",
+      "raw_md_utf8_bytes": 62957,
+      "raw_md_sha256": "c8bc2276909d8d48abc51721935a575f74cb9f231c187d49c92713fde3d19922",
+      "brief_txt_url": "https://blayneaina.com/02/brief.txt",
+      "brief_utf8_bytes": 14331,
+      "source_utf8_bytes": 62739,
+      "source_unicode_chars": 62455,
+      "source_sha256": "1a651e9dba6354618bd394af599c03e56aac19ad65c67774282bc8b742832d0e",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 7,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-1.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "The Evidence World Is a Governed Artifact",
+            "1. Registration: Bind Identity to the Bytes Actually Read"
+          ],
+          "payload_utf8_bytes": 7980,
+          "payload_unicode_chars": 7908,
+          "payload_sha256": "016bfdac6c8d1148aa21c7b0dc8858157565596a7978173fcf2f7d09998985bf",
+          "file_utf8_bytes": 8504,
+          "file_sha256": "670ed527b43c6e736b99ae56ec747ef3450046b1868976db22b8638ec59f6c40"
+        },
+        {
+          "chunk": 2,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-2.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-2/",
+          "sections": [
+            "2. Content Decides the Format—Inside the Jail"
+          ],
+          "payload_utf8_bytes": 10420,
+          "payload_unicode_chars": 10406,
+          "payload_sha256": "10a263c66b3b93654bca48b377942d856673156a77f8cae5db23401d8091dc6e",
+          "file_utf8_bytes": 10946,
+          "file_sha256": "2e1e4c841ee884234cf0ef4d09f6e867fcb1150f64fe0e211c6de4fea4f7af73"
+        },
+        {
+          "chunk": 3,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-3.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/",
+          "sections": [
+            "3. The Parser Jail: Prove Confinement Before Resume",
+            "4. Extraction Is Not Complete If the Gaps Disappear"
+          ],
+          "payload_utf8_bytes": 10432,
+          "payload_unicode_chars": 10402,
+          "payload_sha256": "dfcded5d9beb93bf7cb4933cf9487d39c3884b45c9dbae9733c0682a65f6f2c2",
+          "file_utf8_bytes": 10958,
+          "file_sha256": "129610d7ba4965e353826a16066bd3f8d5147bcb9f3a8d516ba78e0064421aed"
+        },
+        {
+          "chunk": 4,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-4.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-4/",
+          "sections": [
+            "5. Immutable Views: Identity Includes the Reader",
+            "6. Server-Cut Evidence: `srv_` Before `ev_`",
+            "7. Network Capture: Authorize Every Hop, Not Just the First URL",
+            "8. Findings: Claims the Server Can Re-Evaluate"
+          ],
+          "payload_utf8_bytes": 11690,
+          "payload_unicode_chars": 11644,
+          "payload_sha256": "aa76598c5713a37ec32442208096e8781a86bb00a42c50302f436a01d15e1245",
+          "file_utf8_bytes": 12216,
+          "file_sha256": "98739f0fce97423034e8b0bdb9a237a4ce87996f473678ce7627436ab2491639"
+        },
+        {
+          "chunk": 5,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-5.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/",
+          "sections": [
+            "9. Revision, Reassessment, and Correspondence Without Retargeting",
+            "10. Echo Collapse: Count First-Hand Origins, Not Repetitions",
+            "11. The 2026 Evidence Landscape: What External Work Establishes"
+          ],
+          "payload_utf8_bytes": 8917,
+          "payload_unicode_chars": 8851,
+          "payload_sha256": "50c4b914e60f21fe4262622eb296f9aed64b95321d8bef39fb57ce334b8808ea",
+          "file_utf8_bytes": 9441,
+          "file_sha256": "a949937578cdabeb3d3f84408b673f0c97e42fc1a1226624523bcffe65d65055"
+        },
+        {
+          "chunk": 6,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-6.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-6/",
+          "sections": [
+            "12. The Twenty-Case Evidence Conformance Gate",
+            "Bring One Document Boundary",
+            "The Article 02 Claim Card",
+            "Before EISA Judges the Act",
+            "Frequently Asked Questions",
+            "Continue the Series"
+          ],
+          "payload_utf8_bytes": 11195,
+          "payload_unicode_chars": 11166,
+          "payload_sha256": "157dd403b66e93640634836b1b87c950810188e44ea024fd2fea1637a8e67016",
+          "file_utf8_bytes": 11721,
+          "file_sha256": "b2e4c345680aa0de9a58189d1340b6b9e418ee8e519795d2b571e6aa8089ee6c"
+        },
+        {
+          "chunk": 7,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/02/part-7.txt",
+          "html_url": "https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-7/",
+          "sections": [
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 2105,
+          "payload_unicode_chars": 2078,
+          "payload_sha256": "cc781c73428730cf516e9b75ef6619207a87ad6a54d0eb930bf30fc4a218300c",
+          "file_utf8_bytes": 2629,
+          "file_sha256": "af2500f3d6e7ca5e2ff5e3029f2f410cc33a8da61df1d0c38f09534b130f765e"
+        }
+      ]
+    },
+    {
+      "num": "03",
+      "slug": "03-eisa-four-gate-verdict-machine-and-entity-resolution",
+      "title": "EISA Four-Gate Verdict Machine & Strict AST Parser",
+      "canonical_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/",
+      "raw_md_url": "https://blayneaina.com/03.md",
+      "raw_md_utf8_bytes": 70761,
+      "raw_md_sha256": "d1cc89457fe1bca6b89dafae9f8223329142f243308f53624f676961a4ffbf2a",
+      "brief_txt_url": "https://blayneaina.com/03/brief.txt",
+      "brief_utf8_bytes": 14725,
+      "source_utf8_bytes": 70547,
+      "source_unicode_chars": 70208,
+      "source_sha256": "22413f22c2240f1db10402b06c12c730b884aa596d9257143d0394c17be69adf",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 7,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-1.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "One Constitution, Two Proof Lanes",
+            "1. Strict Representation Before Judgment"
+          ],
+          "payload_utf8_bytes": 10308,
+          "payload_unicode_chars": 10169,
+          "payload_sha256": "b4a5d4859c22e846f32cf26b3e025966af88720896f71b45df0e0b241f319a9b",
+          "file_utf8_bytes": 10830,
+          "file_sha256": "f54aee11ed483760edc0e3335f7a9c30135670a0696e5b891aa9801669349bff"
+        },
+        {
+          "chunk": 2,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-2.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-2/",
+          "sections": [
+            "2. The Closed Grammar: Seven Opcodes, Four Layers",
+            "3. The Evidence Alphabet: 17 Tags and 12 Comparators",
+            "4. Sealed Cases: Two Substrates, One Artifact Identity"
+          ],
+          "payload_utf8_bytes": 9226,
+          "payload_unicode_chars": 9224,
+          "payload_sha256": "53ab05f8eeba500791b4cf7b0740b0d6ba5791d6cf2c3d88b278e691234d194f",
+          "file_utf8_bytes": 9746,
+          "file_sha256": "828364319e830aaec12c120bfe4356c1f9cf570634b4cfaa2c44c2a60204a4ee"
+        },
+        {
+          "chunk": 3,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-3.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-3/",
+          "sections": [
+            "5. The Four-Gate Verdict Machine",
+            "Exhibit A — A Valid Contact Submission",
+            "Exhibit B — `counterevidence_suppressed`"
+          ],
+          "payload_utf8_bytes": 9851,
+          "payload_unicode_chars": 9837,
+          "payload_sha256": "835e2e97c3e512a564a0ccddaa6fac985173519c3c43b70ff275a7f2d33e0e1a",
+          "file_utf8_bytes": 10371,
+          "file_sha256": "4374cb4d21a8cb274f6aba2b1e5096c65ac4bc6124daf158c49e52010663e2fa"
+        },
+        {
+          "chunk": 4,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-4.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-4/",
+          "sections": [
+            "6. Proof Lane A: Spatial Relations Without Visual Guesswork",
+            "Exhibit C — An Operative Layout Relation",
+            "Exhibit D — Two Distinct Partition Failures"
+          ],
+          "payload_utf8_bytes": 8119,
+          "payload_unicode_chars": 8091,
+          "payload_sha256": "202c352b94cf3f521f47afde2af30a33964e87a1b9cf149afe8fc058bd637bc1",
+          "file_utf8_bytes": 8639,
+          "file_sha256": "1032b3077e1da62a1f6e12d380567ffba9edc234f4351bd7ad339e07696570f7"
+        },
+        {
+          "chunk": 5,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-5.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-5/",
+          "sections": [
+            "7. Proof Lane B: Semantic Switch First, Then the Entity-Resolution Stack",
+            "8. From Duplicate Records to Evidence-Linked Relationship Graphs"
+          ],
+          "payload_utf8_bytes": 11846,
+          "payload_unicode_chars": 11778,
+          "payload_sha256": "46061e156c25f6f3f6ea1ed66ea1b16e4354645df626cfdc3ce18c89da5bfe8b",
+          "file_utf8_bytes": 12368,
+          "file_sha256": "5ee7419cc6d60deaddc241f6f729009d28de9a720fc7355d25adf96414cb63f5"
+        },
+        {
+          "chunk": 6,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-6.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-6/",
+          "sections": [
+            "9. The 2026 Research Landscape: Proposal Quality Is Not Transition Standing",
+            "10. The Continuous Wire into the Room",
+            "Exhibit E — The Current Room Ledger Envelope",
+            "Bring One Bounded Protected-Computation Problem"
+          ],
+          "payload_utf8_bytes": 10714,
+          "payload_unicode_chars": 10675,
+          "payload_sha256": "9c0c92b1463314695d46d41ba0167894c9c007d782cf780dca3f043cf4a38c6b",
+          "file_utf8_bytes": 11236,
+          "file_sha256": "909c7a964b6914ffeb074ee992ba83aa574d453c61376f49104b4b55ff71a9f3"
+        },
+        {
+          "chunk": 7,
+          "of": 7,
+          "txt_url": "https://blayneaina.com/03/part-7.txt",
+          "html_url": "https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/part-7/",
+          "sections": [
+            "The Article 03 Claim Card",
+            "Before the Room Can Govern, the Act Must Mean One Thing",
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 10483,
+          "payload_unicode_chars": 10434,
+          "payload_sha256": "9cf57a61db5b21b71c61b2b28d3a5039ff20a96dd8c7955e7becaacb5907da74",
+          "file_utf8_bytes": 11005,
+          "file_sha256": "c1e87ed7b83363a2082b808afdb1cb6280d0673e54a8be40d63cf63276774064"
+        }
+      ]
+    },
+    {
+      "num": "04",
+      "slug": "04-the-room-why-git-and-chat-are-not-coordination-planes",
+      "title": "The Room: Why Git and Chat Are Not Coordination Planes",
+      "canonical_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/",
+      "raw_md_url": "https://blayneaina.com/04.md",
+      "raw_md_utf8_bytes": 62122,
+      "raw_md_sha256": "c11afdd883524661ba5a186d80f7f0eeda88cf6c32c9855d2ccb2a2d4d53101f",
+      "brief_txt_url": "https://blayneaina.com/04/brief.txt",
+      "brief_utf8_bytes": 14840,
+      "source_utf8_bytes": 61903,
+      "source_unicode_chars": 61753,
+      "source_sha256": "6961d5e72b554979029bdc715119aaa2e5ed9e6418b9554542b7d4283213aeae",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 6,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-1.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "The Whole Machine, Not a Wake Queue",
+            "One Assignment Through the Machine",
+            "1. Git and Chat Are Necessary—and Insufficient"
+          ],
+          "payload_utf8_bytes": 9311,
+          "payload_unicode_chars": 9257,
+          "payload_sha256": "c26b5434367b738e5381987fab7f624d91af965788bf591c4375ecd84a3adf06",
+          "file_utf8_bytes": 9836,
+          "file_sha256": "8c21a2f85d779d2a4539435ae95ec13ac2a5cba454192f8f5e623e33f31ecc2e"
+        },
+        {
+          "chunk": 2,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-2.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/",
+          "sections": [
+            "2. Subsystem 1: Territory and Principal Identity",
+            "3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary",
+            "4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate"
+          ],
+          "payload_utf8_bytes": 11278,
+          "payload_unicode_chars": 11272,
+          "payload_sha256": "071ff2dd809c5d185da395e0eefcde6d8b72f54b73abbe7141e18ccb10646853",
+          "file_utf8_bytes": 11805,
+          "file_sha256": "697e744b089e4641dccf4f4571698557da607d2e174f860887dd67e2ff097c4e"
+        },
+        {
+          "chunk": 3,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-3.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/",
+          "sections": [
+            "5. Subsystem 4: Contribution Verbs Have Different Authority Effects",
+            "6. Subsystem 5: A Wake Is a Sealed Authority Transition",
+            "7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs"
+          ],
+          "payload_utf8_bytes": 10756,
+          "payload_unicode_chars": 10736,
+          "payload_sha256": "e239b0671529b858f3fb7cf8614b9076a044cef37d3bf84cd2d93b34954bfa2d",
+          "file_utf8_bytes": 11283,
+          "file_sha256": "edad1425ae6b422b14d2fd528d7ec7f4b39dfa0ec3a1370810eae49384414b62"
+        },
+        {
+          "chunk": 4,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-4.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/",
+          "sections": [
+            "8. Subsystem 7: Active Cancellation and Worker Authority",
+            "9. Subsystem 8: Task Lineage and Privileged Acceptance",
+            "10. Subsystem 9: Five Runtime Invariants Constrain Event Law"
+          ],
+          "payload_utf8_bytes": 12025,
+          "payload_unicode_chars": 12003,
+          "payload_sha256": "594245b2060d10789e8c26858736eed38d28486ea1deaab64072d7c58c61c738",
+          "file_utf8_bytes": 12552,
+          "file_sha256": "1ed4ee923f3fa4f6893220c718bb6786a6186f0b9e6e741b57ead5c2b7ba3b62"
+        },
+        {
+          "chunk": 5,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-5.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/",
+          "sections": [
+            "11. The 2026 Coordination Evidence Landscape",
+            "Bring One Assignment With an Uncertain Outcome",
+            "The Twelve Coordination Claims"
+          ],
+          "payload_utf8_bytes": 9143,
+          "payload_unicode_chars": 9139,
+          "payload_sha256": "082b2a21a6c3d6d7ef9256e32c1b8eab3ff3bb25f5b0b16734ca5e36b75608b9",
+          "file_utf8_bytes": 9668,
+          "file_sha256": "f0ca89ae8a91d499c0f685dc8e582b75e5dcf58ca8e7095fb84e8b3608b62338"
+        },
+        {
+          "chunk": 6,
+          "of": 6,
+          "txt_url": "https://blayneaina.com/04/part-6.txt",
+          "html_url": "https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/",
+          "sections": [
+            "The Article 04 Claim Card",
+            "The Room Is Where Authority Becomes Current",
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 9390,
+          "payload_unicode_chars": 9346,
+          "payload_sha256": "910199803941e473bb3a457a419e8b62d774e81aaf68bbe92dffca0b7a8d5752",
+          "file_utf8_bytes": 9915,
+          "file_sha256": "2635cb9e201c12b873af7fff343e49021ceab74d7c6b8c1c6a6e5c4a34035be8"
+        }
+      ]
+    },
+    {
+      "num": "05",
+      "slug": "05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion",
+      "title": "Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion",
+      "canonical_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/",
+      "raw_md_url": "https://blayneaina.com/05.md",
+      "raw_md_utf8_bytes": 46086,
+      "raw_md_sha256": "b79f463a8ff152d04239fb17689a1ea8f5f975912e99b90936ea7f971e2a1001",
+      "brief_txt_url": "https://blayneaina.com/05/brief.txt",
+      "brief_utf8_bytes": 13300,
+      "source_utf8_bytes": 45851,
+      "source_unicode_chars": 45695,
+      "source_sha256": "1f528246b2151bf8edcf17dfe11762457781d1a84716055003b77f58342c80ec",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/05/part-1.txt",
+          "html_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "The Two Hazards the Architecture Must Defeat",
+            "1. Six Typed Namespaces and Real Target Identity",
+            "2. Workspace-Wide Monotonic Generations",
+            "3. A 30-Second Cross-Process Transition Mutex",
+            "4. Acquisition, Re-Grant, and Conditional Lifecycle"
+          ],
+          "payload_utf8_bytes": 10320,
+          "payload_unicode_chars": 10288,
+          "payload_sha256": "3a0f09a8bffe34caba477126e251a828907547d37550e525a27b185c171c3593",
+          "file_utf8_bytes": 10863,
+          "file_sha256": "df87b72412b1c1528cef29d7e18e8e158de54fdbbda7c1f7af45ff04d64d2c39"
+        },
+        {
+          "chunk": 2,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/05/part-2.txt",
+          "html_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/part-2/",
+          "sections": [
+            "5. The Five-Role Overlapping Handle Exchange",
+            "6. Two Residual Intervals—and the Evidence They Produce"
+          ],
+          "payload_utf8_bytes": 10907,
+          "payload_unicode_chars": 10817,
+          "payload_sha256": "c11ebe889c7b9be4aa6a81fb1846ab70e59dd1f63fa41c48afb2fca2389df8ea",
+          "file_utf8_bytes": 11450,
+          "file_sha256": "2780398a24fbaccb30ecf7bdc1ec3ac8e993048a669781c92bbdb6e7aa635c5d"
+        },
+        {
+          "chunk": 3,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/05/part-3.txt",
+          "html_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/part-3/",
+          "sections": [
+            "7. Server Liveness and Zero-Downtime Image Handoff",
+            "8. Fencing Continues Into Every Execution Surface",
+            "9. Release Verification and Quarantine",
+            "Platform and Route Matrix"
+          ],
+          "payload_utf8_bytes": 8261,
+          "payload_unicode_chars": 8259,
+          "payload_sha256": "bb9ac7d6aa210d711544556c08016f7a6ccdbd716506b5de8fb1c3f45aa813ea",
+          "file_utf8_bytes": 8802,
+          "file_sha256": "33e4986f5ac806c1034e0e2554e8c5038c8a7f1ac6ab3e9cdde5f37349ce11f4"
+        },
+        {
+          "chunk": 4,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/05/part-4.txt",
+          "html_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/part-4/",
+          "sections": [
+            "10. The 2026 Fencing Evidence Landscape",
+            "The Adversarial Stale-Writer Challenge",
+            "The Twelve Execution Claims",
+            "The Article 05 Claim Card",
+            "The Clock Is Not the Fence"
+          ],
+          "payload_utf8_bytes": 12211,
+          "payload_unicode_chars": 12194,
+          "payload_sha256": "ecdd7b7dea8f87c3b28f78c0d9c728c79509e6b9c60f160cc05d164e42e2cf60",
+          "file_utf8_bytes": 12754,
+          "file_sha256": "02b3d753c2e397290c431209e9ff6acc5881a6f4f27c5216e7f4e943042ac221"
+        },
+        {
+          "chunk": 5,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/05/part-5.txt",
+          "html_url": "https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/part-5/",
+          "sections": [
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 4152,
+          "payload_unicode_chars": 4137,
+          "payload_sha256": "64d10fef19da3b077a56e2b33216fbb1f5df725940bc982a7b9305b43c47f636",
+          "file_utf8_bytes": 4693,
+          "file_sha256": "b0370ae6453c19319acb882982aa816e9426fe03f7f6d7ffbd3c83df7bf28fe2"
+        }
+      ]
+    },
+    {
+      "num": "06",
+      "slug": "06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine",
+      "title": "Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine",
+      "canonical_url": "https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/",
+      "raw_md_url": "https://blayneaina.com/06.md",
+      "raw_md_utf8_bytes": 36592,
+      "raw_md_sha256": "24e2ff8df176a1f0c4add469c2fa65fe0e5a317374e4cf7dfbd2f62b8140df2d",
+      "brief_txt_url": "https://blayneaina.com/06/brief.txt",
+      "brief_utf8_bytes": 11142,
+      "source_utf8_bytes": 36353,
+      "source_unicode_chars": 35993,
+      "source_sha256": "ebf2429c453dfc1d5b5d0b2becc8a8929537bda0a6162ffcb311822061ef740b",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 4,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/06/part-1.txt",
+          "html_url": "https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "1. Why Single-Tier Undo Fails",
+            "2. The Dual-Tier Separation",
+            "One Checkout, Six Mutations, Two Truths",
+            "3. Primary: A Certified Operational Baseline",
+            "4. Amber: Content-Addressed Forensic Objects"
+          ],
+          "payload_utf8_bytes": 11454,
+          "payload_unicode_chars": 11279,
+          "payload_sha256": "3a6019865654823d52eeb54b5b9cc4781587ab7eb1e67867298ed067e98625c7",
+          "file_utf8_bytes": 12001,
+          "file_sha256": "d7f2c80a416c6a4aca888f19f3b5edb85eb2383278550e58f44a80122b4e91d8"
+        },
+        {
+          "chunk": 2,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/06/part-2.txt",
+          "html_url": "https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-2/",
+          "sections": [
+            "5. Fail-Closed Checkout Capture",
+            "6. Per-Mutation Amber Accumulation",
+            "7. The Active Bypass Sentinel",
+            "8. Release Verification and Ungated Quarantine",
+            "9. Restoration Is Another Governed Mutation",
+            "10. The Local-History and Non-Erasure Ceilings"
+          ],
+          "payload_utf8_bytes": 9552,
+          "payload_unicode_chars": 9411,
+          "payload_sha256": "8adaf47d778a0156e868b2692836f93527edde1fe72abb7ec627b83623346f60",
+          "file_utf8_bytes": 10097,
+          "file_sha256": "f76633d5aa83a443d3c12d561fd41c3edf127c192e72abd4de5f3a4d3cd57a19"
+        },
+        {
+          "chunk": 3,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/06/part-3.txt",
+          "html_url": "https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-3/",
+          "sections": [
+            "11. The 2026 Recovery Evidence Landscape",
+            "The Forensic Baseline & Quarantine Challenge",
+            "The Twelve Recovery Claims",
+            "The Article 06 Claim Card",
+            "The Baseline Is Only Half the Recovery Story"
+          ],
+          "payload_utf8_bytes": 11210,
+          "payload_unicode_chars": 11187,
+          "payload_sha256": "b0de0402a7c2d43bc281a7238af5a3b9684ece5b1cb6f8fededd59d86365dfee",
+          "file_utf8_bytes": 11757,
+          "file_sha256": "99909cd28acd2662670393e860e0ccf921112ff1408edc42f3de9f18e69b7fbf"
+        },
+        {
+          "chunk": 4,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/06/part-4.txt",
+          "html_url": "https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/",
+          "sections": [
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary 2026 Sources",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 4137,
+          "payload_unicode_chars": 4116,
+          "payload_sha256": "5fadc706ca4aa740b87ed67c7938754c3763a8dca04be86ac57bd14a1e844e9b",
+          "file_utf8_bytes": 4682,
+          "file_sha256": "e0b7223fc5b28521c37d692675373372622f8e22867ceaaa991582d4728d83d9"
+        }
+      ]
+    },
+    {
+      "num": "07",
+      "slug": "07-defeating-approval-laundering-act-pinning-and-successor-grants",
+      "title": "Defeating Approval Laundering: Act Pinning and Successor Grants",
+      "canonical_url": "https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/",
+      "raw_md_url": "https://blayneaina.com/07.md",
+      "raw_md_utf8_bytes": 37238,
+      "raw_md_sha256": "b345b379824aeda174af7f61b26526359c7941095175cdac73437bb120abf7ae",
+      "brief_txt_url": "https://blayneaina.com/07/brief.txt",
+      "brief_utf8_bytes": 10712,
+      "source_utf8_bytes": 37001,
+      "source_unicode_chars": 36883,
+      "source_sha256": "d592cb47ea852f964f6d237ed78feca4c346638ca459e65a27b6b63428ef720f",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 4,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/07/part-1.txt",
+          "html_url": "https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "One Approved Mutation, Three Places to Fail",
+            "1. Pre-Resume Kernel Verification",
+            "2. Controller-Brokered Model Egress"
+          ],
+          "payload_utf8_bytes": 9651,
+          "payload_unicode_chars": 9623,
+          "payload_sha256": "2786efacbf16bbd2dd2ea711adb77210c59217323dd0ee972879c9b8b9f06847",
+          "file_utf8_bytes": 10194,
+          "file_sha256": "423f9825b319bb41d08f905c46f6f75462a2aa4b96964e74b5f41465943ed410"
+        },
+        {
+          "chunk": 2,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/07/part-2.txt",
+          "html_url": "https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/part-2/",
+          "sections": [
+            "3. Controller-Fixed `RequestedAct`",
+            "4. The Fenced SQLite Execution Window",
+            "5. Multi-Destination Capability Plans"
+          ],
+          "payload_utf8_bytes": 8846,
+          "payload_unicode_chars": 8792,
+          "payload_sha256": "945a844f1b2b18b5f5b949144189386703356759b0cc2276cfeb89c80c12a8a4",
+          "file_utf8_bytes": 9389,
+          "file_sha256": "de74994dcd05ea32df6704d26ac998bc945a105a2e7eb748988de91d67deb372"
+        },
+        {
+          "chunk": 3,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/07/part-3.txt",
+          "html_url": "https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/part-3/",
+          "sections": [
+            "6. Non-Fabricating Successor Grants",
+            "7. Official Platform and Standards Crosswalk",
+            "The Confinement, Act-Pinning & Crash-Straddling Continuity Challenge",
+            "The Fourteen Execution Claims"
+          ],
+          "payload_utf8_bytes": 10332,
+          "payload_unicode_chars": 10330,
+          "payload_sha256": "7a8ca38e75caa39daba626e84a87b060acc9046dfa13ea7addd9e3c62734b57d",
+          "file_utf8_bytes": 10877,
+          "file_sha256": "f93765208e6c71b082754318ec251cb72683528289cdf28cff1a13d1ba96ef05"
+        },
+        {
+          "chunk": 4,
+          "of": 4,
+          "txt_url": "https://blayneaina.com/07/part-4.txt",
+          "html_url": "https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/part-4/",
+          "sections": [
+            "The Article 07 Claim Card",
+            "Approval Ends at the Destination, Not at the Prompt",
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary Platform References",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 8172,
+          "payload_unicode_chars": 8138,
+          "payload_sha256": "b0dfc7a19927e4fea51d8e922f64b4a16a4c06c3ed310d323377cf2de4b0eab7",
+          "file_utf8_bytes": 8715,
+          "file_sha256": "c27f5249dd0395957f68a11d08e982b12cf7db7488efbb9b920af3059f1a093f"
+        }
+      ]
+    },
+    {
+      "num": "08",
+      "slug": "08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate",
+      "title": "The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate",
+      "canonical_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/",
+      "raw_md_url": "https://blayneaina.com/08.md",
+      "raw_md_utf8_bytes": 42826,
+      "raw_md_sha256": "d8f8c6f1b68e81b692fadf3b390768cded2e6e320fff2eebdaae8e800ee8650d",
+      "brief_txt_url": "https://blayneaina.com/08/brief.txt",
+      "brief_utf8_bytes": 10751,
+      "source_utf8_bytes": 42583,
+      "source_unicode_chars": 42408,
+      "source_sha256": "c47d4b76611eb2b47264957cd5c115b93df9a50828e524fa66666b3a0392e420",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 5,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/08/part-1.txt",
+          "html_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "One Stop, Three Races, No Invented All-Clear",
+            "1. Asymmetric Containment",
+            "2. Latch-First Containment"
+          ],
+          "payload_utf8_bytes": 10960,
+          "payload_unicode_chars": 10874,
+          "payload_sha256": "bb8ce1db114eae60fce82dbd7e3ca704ae109a9e3e67c0f2d8bd5f8edb61d624",
+          "file_utf8_bytes": 11511,
+          "file_sha256": "130fa164937a117c57ecb6bfa9c63b25b5a980706d04d639d0a42b90b980d5d4"
+        },
+        {
+          "chunk": 2,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/08/part-2.txt",
+          "html_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/part-2/",
+          "sections": [
+            "3. Control Epochs Revoke Authority, Not Just Processes",
+            "4. Managed Drain and In-Doubt Recovery"
+          ],
+          "payload_utf8_bytes": 7047,
+          "payload_unicode_chars": 7023,
+          "payload_sha256": "3fa2e32d317d85f85550644510297bfa37ea51ec2154726cb6479804209e8350",
+          "file_utf8_bytes": 7596,
+          "file_sha256": "5f873a86411b00b9ddd0adb62c8df9d3c7e79023b50b0d77a7424421e077295e"
+        },
+        {
+          "chunk": 3,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/08/part-3.txt",
+          "html_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/part-3/",
+          "sections": [
+            "5. The Candidate-Binary Publication Gate"
+          ],
+          "payload_utf8_bytes": 9141,
+          "payload_unicode_chars": 9121,
+          "payload_sha256": "a8fe88dfe64405712673c291e592b7a93ccdb1d95a136ef04fe13009f3c708aa",
+          "file_utf8_bytes": 9690,
+          "file_sha256": "eaea820ef6081cccd4fe9c40cf78ec700354e4cccdae551da49a8c5bbcfc11ad"
+        },
+        {
+          "chunk": 4,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/08/part-4.txt",
+          "html_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/part-4/",
+          "sections": [
+            "6. What the Gate Proves—and What It Cannot",
+            "The Break-Glass & Conformance Qualification Challenge",
+            "The Fourteen Containment and Assurance Claims",
+            "The Article 08 Claim Card",
+            "A Stop Is a Transition, Not a Button"
+          ],
+          "payload_utf8_bytes": 11463,
+          "payload_unicode_chars": 11437,
+          "payload_sha256": "920b91b402826b5991fb9c620c96eb55d09331c8c9c3c0e893877d3f2ade195e",
+          "file_utf8_bytes": 12014,
+          "file_sha256": "29738f1f90b9f7a1c7dac7346785da3e915d817d342001ea381ef244ed4877a1"
+        },
+        {
+          "chunk": 5,
+          "of": 5,
+          "txt_url": "https://blayneaina.com/08/part-5.txt",
+          "html_url": "https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/part-5/",
+          "sections": [
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary Platform References",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 3972,
+          "payload_unicode_chars": 3953,
+          "payload_sha256": "c5923792c6f5cdbed110dab6fc095b25df4a7e3c3fdae7babac296d34adb88d7",
+          "file_utf8_bytes": 4521,
+          "file_sha256": "3c80f417d30e4ce43375116ebbd3b05b504538df4fc737edc0593bc5e0946f2a"
+        }
+      ]
+    },
+    {
+      "num": "09",
+      "slug": "09-bring-one-real-boundary-work-with-blayne",
+      "title": "Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation",
+      "canonical_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/",
+      "raw_md_url": "https://blayneaina.com/09.md",
+      "raw_md_utf8_bytes": 78567,
+      "raw_md_sha256": "b718c4a5d6b9737b56f6fb2384585d80661437d7f0432e890751897249c4e619",
+      "brief_txt_url": "https://blayneaina.com/09/brief.txt",
+      "brief_utf8_bytes": 13765,
+      "source_utf8_bytes": 78334,
+      "source_unicode_chars": 77968,
+      "source_sha256": "9cc0c9fce65e849af2ecd514770d357476756b4921eb641a0a27d3eb4d90aa75",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 9,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-1.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "How to Peer-Review & Evaluate AINA: The 5-Step Architecture & Runtime Verification Protocol",
+            "Why AINA Is Grounded in 11+ Years of Production Systems Engineering"
+          ],
+          "payload_utf8_bytes": 5880,
+          "payload_unicode_chars": 5861,
+          "payload_sha256": "39ccd32e49cf69f0494eb27207f5258ddba06f870d1a52f40c354176b4985719",
+          "file_utf8_bytes": 6419,
+          "file_sha256": "c9d07c64e97044c5596d3f3a1a4a10dfc7996eeb38e86e7e2ea6ffabc2b2b13f"
+        },
+        {
+          "chunk": 2,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-2.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-2/",
+          "sections": [
+            "1. Choose the Boundary, Not the Buzzword: Three Technical Evaluation Tracks"
+          ],
+          "payload_utf8_bytes": 8808,
+          "payload_unicode_chars": 8720,
+          "payload_sha256": "25d6a6bc6e501b907195ad0e6dc38e4cf1deb05665840b9dae50ecf03506550c",
+          "file_utf8_bytes": 9347,
+          "file_sha256": "e0dd09e7aad2cbec20f67e12e97a300d7edbc5294d362ddf9e05ba0901fd6ec2"
+        },
+        {
+          "chunk": 3,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-3.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-3/",
+          "sections": [
+            "2. Acceptance Is a Contract, Not a Demo Video",
+            "3. What the First Challenge Does Not Buy"
+          ],
+          "payload_utf8_bytes": 8684,
+          "payload_unicode_chars": 8666,
+          "payload_sha256": "53762428ccfd0a4556967ee0daf06065b2be8e6684d3ac8074a5249e33bf090e",
+          "file_utf8_bytes": 9223,
+          "file_sha256": "e9f00c95e8e213ff70c490da534fb12e8895bff5f9d742c157fa8a8705aa5094"
+        },
+        {
+          "chunk": 4,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-4.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-4/",
+          "sections": [
+            "4. Deployment: Small-Sufficient and Client-Controlled",
+            "5. Operating Reality: Maintenance Is Part of the System",
+            "6. The Commercial Wedge: Duplicates to Defensible Relationships",
+            "Why an Enterprise Integrator Built AINA: 11+ Years in the Data Trenches Before AI"
+          ],
+          "payload_utf8_bytes": 10086,
+          "payload_unicode_chars": 10036,
+          "payload_sha256": "b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885",
+          "file_utf8_bytes": 10627,
+          "file_sha256": "ec6da378e3bb93093d6971940b7c4450226748158670870a7c36883e4ff2be8f"
+        },
+        {
+          "chunk": 5,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-5.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-5/",
+          "sections": [
+            "7. Operator Credibility: Delivery Is the Commercial Proof Point"
+          ],
+          "payload_utf8_bytes": 6845,
+          "payload_unicode_chars": 6836,
+          "payload_sha256": "c99e90af6e3afd750444143e456b2c9dcdbde5dd29658ce3a90f2b240ec7f39e",
+          "file_utf8_bytes": 7384,
+          "file_sha256": "831029199cfc70fd162af1748a725e5357755708e563499cf777dbe9a8fb0986"
+        },
+        {
+          "chunk": 6,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-6.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-6/",
+          "sections": [
+            "8. Regulatory and Standards Crosswalk—Not Certification",
+            "9. Engagement Routes—and a Firewall Around Independent Review"
+          ],
+          "payload_utf8_bytes": 8705,
+          "payload_unicode_chars": 8637,
+          "payload_sha256": "8208a1dfdfd5811a07ce7e7b2c1cff9668616500e1cdabca6eef509d9c572ee6",
+          "file_utf8_bytes": 9244,
+          "file_sha256": "f049b67f0d28776c80329af529c7c7b4bd35c2f16305c4a4753eb228fc012f87"
+        },
+        {
+          "chunk": 7,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-7.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-7/",
+          "sections": [
+            "10. The Complete Machine, Now With an Address",
+            "Bring the Boundary"
+          ],
+          "payload_utf8_bytes": 7567,
+          "payload_unicode_chars": 7539,
+          "payload_sha256": "9bbe21fbd547b76d6772914216c09698f03c6508969315240bf2f81a3e9d3985",
+          "file_utf8_bytes": 8106,
+          "file_sha256": "b9aad2bbd495486e3ccefb146a7fa2a2406470b2ecd9ec76d374a9f7b5e9b081"
+        },
+        {
+          "chunk": 8,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-8.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-8/",
+          "sections": [
+            "Technical & Security Due Diligence FAQ"
+          ],
+          "payload_utf8_bytes": 11078,
+          "payload_unicode_chars": 11044,
+          "payload_sha256": "4942c6ed06877b2c989c0f82b321678518504d9b91782c03dc1df9b3d3579c53",
+          "file_utf8_bytes": 11619,
+          "file_sha256": "27d363303d3ff47706b2c0e078ac7fca4c4fe77ea4df2060f766239d81a09064"
+        },
+        {
+          "chunk": 9,
+          "of": 9,
+          "txt_url": "https://blayneaina.com/09/part-9.txt",
+          "html_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/part-9/",
+          "sections": [
+            "Technical & Security Due Diligence FAQ (cont. 2)",
+            "Frequently Asked Questions",
+            "Continue the Series",
+            "Primary Framework and Regulatory References",
+            "Publication Metadata"
+          ],
+          "payload_utf8_bytes": 10681,
+          "payload_unicode_chars": 10629,
+          "payload_sha256": "93f67e444d2f603c57e13c9e2adb6b5f39bfac370b89aae5134ce0475f974bc3",
+          "file_utf8_bytes": 11212,
+          "file_sha256": "b9e107a91eec2a296c3f08fdc7046d50a7f02deca3b4d6b303cc636ee3300413"
+        }
+      ]
+    }
+  ],
+  "research_assurance": {
+    "canonical_url": "https://blayneaina.com/research-assurance/",
+    "source_utf8_bytes": 31246,
+    "source_sha256": "4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b",
+    "chunk_count": 3,
+    "chunks": [
+      {
+        "chunk": 1,
+        "of": 3,
+        "txt_url": "https://blayneaina.com/research-assurance/part-1.txt",
+        "sections": [
+          "Introduction & Overview",
+          "0a. Authoritative System Map & Evaluator Pathways (60s · 5m · 30m · Full Diligence)",
+          "0. Executive Briefs, Defense Quad Chart, Principal Architect CV & MIT CLI Quickstart",
+          "1. The Specific Security Problem: Why Probabilistic Guardrails Cannot Govern Consequence",
+          "2. The Authority-to-Effect (A2E) Architecture & Three Enforcement Layers"
+        ],
+        "payload_utf8_bytes": 10558,
+        "payload_unicode_chars": 10461,
+        "payload_sha256": "e7498698db66d3a1ee98d40fafc4626cb282aaa1e9d7388b3bc600343fb45b89",
+        "file_utf8_bytes": 11049,
+        "file_sha256": "0a547c0cef6d04db2d8c925380be4094c3987a4065bcf22a725396d9920108d1"
+      },
+      {
+        "chunk": 2,
+        "of": 3,
+        "txt_url": "https://blayneaina.com/research-assurance/part-2.txt",
+        "sections": [
+          "3. Existing Baseline vs. Proposed Research & Engineering Capabilities",
+          "3b. Canonical Contract, Public Schema & Rust Runtime Symbol Binding Matrix (v1.0)",
+          "4. Publicly Reproducible Evidence, MIT CLI (aina-eisa-verifier) & Exact Claim Ceiling",
+          "4b. Independent Third-Party Integration & Interface Quick-Reference (Public Bundle vs. Scoped Runtime)"
+        ],
+        "payload_utf8_bytes": 11928,
+        "payload_unicode_chars": 11892,
+        "payload_sha256": "a296521cb0eecefd9c4c63416911a4f1af00d7f66d68a0d84783990f51a8b911",
+        "file_utf8_bytes": 12445,
+        "file_sha256": "42ee559e5cebc6a2cd21df665bf16ff1d5c574595b5761c826c77bb37ebb7905"
+      },
+      {
+        "chunk": 3,
+        "of": 3,
+        "txt_url": "https://blayneaina.com/research-assurance/part-3.txt",
+        "sections": [
+          "5. The Independent Research & Assurance Programme (Non-Overlapping Work Packages)",
+          "5b. Open Research Questions, Testable Hypotheses & Falsification Criteria",
+          "6. Live & Planned Open-Source Deliverables (MIT / Apache-2.0)",
+          "7. Background IP, Verbatim USPTO Provisional Schedule & Licensing Distinction"
+        ],
+        "payload_utf8_bytes": 8760,
+        "payload_unicode_chars": 8730,
+        "payload_sha256": "bafd6df10e17397534b119a04bb5d0342ac5b8d6972cb36834e2ba0f2853c404",
+        "file_utf8_bytes": 9249,
+        "file_sha256": "92267e96856a7f7b56a624a90cc16fea27f37f7c5b541cbd096c3a3051bc35a5"
+      }
+    ]
+  }
+}

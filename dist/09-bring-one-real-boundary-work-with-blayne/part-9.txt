@@ -1,0 +1,110 @@
+AINA CORPUS v1.1
+Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
+Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
+Chunk: 9 of 9
+Document Source SHA-256: 9cc0c9fce65e849af2ecd514770d357476756b4921eb641a0a27d3eb4d90aa75
+Payload SHA-256: 93f67e444d2f603c57e13c9e2adb6b5f39bfac370b89aae5134ce0475f974bc3
+Payload UTF-8 bytes: 10681
+Payload Unicode chars: 10629
+Previous: /09/part-8.txt
+Next: none
+
+--- BEGIN PAYLOAD ---
+<details class="faq-item" id="faq-q11">
+  <summary><strong>11. What are the hard v1 expressiveness and operational ceilings?</strong></summary>
+  <p>AINA v1 intentionally prioritizes provable finiteness and fail-closed containment over open-ended expressiveness. The hard operational bounds enforced in the current reference baseline include:</p>
+  <ul>
+    <li><strong>Fenced destination acts (§07):</strong> single-row SQLite mutations bounded to <code>&lt;= 64</code> fields and <code>&lt;= 16 KiB</code> serialized payload per pinned <code>RequestedAct</code> (<code>65,536 B</code> outer envelope cap).</li>
+    <li><strong>EISA grammar &amp; case bounds (§03):</strong> <code>7</code> closed opcodes, <code>MAX_ACTS = 256</code>, <code>MAX_SUBMISSION_BYTES = 1 MiB</code>, <code>MAX_CASE_RECORDS = 1,000</code>, <code>MAX_POINTER_DEPTH = 8</code>, and integer-only confidence basis points (<code>0..10000</code>, ignored by all Four-Gate admission predicates).</li>
+    <li><strong>Lease &amp; platform ceilings (§05/§08):</strong> <code>15</code>-minute maximum heartbeat TTL clamp, single-workstation Windows NT reference runtime (<code>squad.exe</code>), and no standalone per-gate latency envelope published yet.</li>
+  </ul>
+  <p><strong>Proof:</strong> <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">§03 EISA bounds</a> · <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">§05 lease ceilings</a> · <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">§07 fenced SQLite bounds</a></p>
+</details>
+
+<details class="faq-item" id="faq-q12">
+  <summary><strong>12. How do §05 kernel write exclusion, §06 ungated-write quarantine, and §08 interactive-console recovery depend on each other structurally?</strong></summary>
+  <p>The nine articles describe layered boundaries with explicit cross-article dependencies rather than independent silver bullets:</p>
+  <ul>
+    <li><strong>§05 exclusion vs. §06 ungated writes:</strong> On Windows, §05 <code>FILE_SHARE_READ</code> prevents <em>later</em> incompatible opens while a long-lived server holds the lease. Out-of-band writes can still occur on advisory short-lived CLI leases (where process exit drops handles), through pre-existing handles/mappings opened before checkout, between leases, or by privileged host processes. §06 layers SHA-256 release verification and Amber Quarantine behind §05 specifically to preserve evidence when those uncovered routes fire.</li>
+    <li><strong>§08 sovereign stop vs. §07 confinement:</strong> Rust's <code>IsTerminal</code> / Win32 <code>GetConsoleMode</code> stops redirected scripts and MCP sessions from invoking recovery, but a same-user process can allocate a ConPTY/pseudo-console. Kill-switch sovereignty against a hostile worker therefore <strong>structurally depends on §07 AppContainer/LPAC worker confinement</strong> preventing workers from spawning same-user consoles.</li>
+  </ul>
+  <p><strong>Proof:</strong> <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">§05 exclusion ceilings</a> · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">§06 Amber Quarantine</a> · <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">§08 08-C05 structural dependency</a></p>
+</details>
+
+<details class="faq-item" id="faq-q13">
+  <summary><strong>13. Which components come from real customer production environments vs. independent R&amp;D?</strong></summary>
+  <p>AINA keeps enterprise delivery history separate from the unified reference runtime:</p>
+  <ul>
+    <li><strong>Enterprise production delivery (11+ years):</strong> managing rate and operational data for 800+ intermodal carriers at DrayMaster (acquired by Envase); facilitating deterministic workflow and scenario whiteboarding for Photector's patent-pending photographic-evidence application (integrated with Hirschbach TMS); building deduplication workflows across HubSpot, Salesforce, APIs, and SFTP at Agile Education Marketing; and migrating 15,000+ SKUs across six retail locations at Jacuzzi Colorado.</li>
+    <li><strong>Independent R&amp;D reference runtime:</strong> the 56.2 MB <code>squad.exe</code> Windows NT supervisor, the 45-case conformance battery, and the refusal receipts were engineered during 14 months of independent work on a single workstation. They are not represented as a unified external customer production deployment.</li>
+  </ul>
+  <p><strong>Proof:</strong> <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">this production boundary</a> · <a href="/refusal-proof/">offline verification bundle</a></p>
+</details>
+
+<details class="faq-item" id="faq-q14">
+  <summary><strong>14. How can a security researcher, peer reviewer, or R&amp;D funding evaluator verify the runtime beyond the static proof pack?</strong></summary>
+  <p>Verification has two tiers:</p>
+  <ol>
+    <li><strong>Offline cryptographic verification (immediate):</strong> Download <a href="/proof/aina-refusal-proof-pack-v1.zip"><code>aina-refusal-proof-pack-v1.zip</code></a> and run <code>python verify_refusal_proof.py</code> locally without internet access to audit all four refusal records, 12 schemas, and the 45-case manifest against published SHA-256 digests.</li>
+    <li><strong>Live interactive walkthrough (peer-review &amp; diligence session):</strong> In a 45-minute technical screen share, the reviewer or evaluator chooses an ad-hoc destination target, unauthorized parameter substitution, or simulated lease collision and observes the running worker refuse the mutation while the destination remains unchanged.</li>
+  </ol>
+  <p><strong>Proof:</strong> <a href="/refusal-proof/">Refusal proof pack</a> · <a href="mailto:me@blayneaina.com?subject=Technical%20Walkthrough%20Request">Schedule a live boundary walkthrough (me@blayneaina.com)</a></p>
+</details>
+
+## Frequently Asked Questions
+
+### What should I bring to an initial challenge?
+
+Bring one bounded transition, its decision owner, an authorized synthetic/redacted/existing sample, handling constraints, and the positive and negative outcomes you need to evaluate. Do not send confidential production data or credentials with the first inquiry.
+
+### Does a challenge include production integration or CRM write-back?
+
+No. It covers the accepted existing implementation path and its evidence. Custom schemas, connectors, production ingestion, deployment, graph construction, and write-back require separately scoped paid work.
+
+### Does a client-controlled node mean the whole system is offline?
+
+Not automatically. There is no mandatory vendor-hosted AINA cloud, and local state can remain under client custody. External models, APIs, and destinations still require their declared network routes, credentials, terms, and evidence boundaries.
+
+### Why is entity resolution the commercial wedge?
+
+Duplicate contacts, companies, and products create a concrete, costly, evidence-rich problem. Semantic Switch lets external computation operate on structure-preserving fictional records while native values remain local; qBlock, Fracture, Forge, exact restoration, and Shield then create a defensible identity substrate. The pipeline does not guarantee matching accuracy or authorize graph-driven outreach and mutation.
+
+### Does a paid pilot buy independent validation?
+
+No. Commercial work is paid and privately scoped, but payment cannot buy praise, certification, an evidence-status upgrade, or outcome control. Independent evaluation uses a separate method-scoped research route and permits adverse findings.
+
+### Do the regulatory mappings establish compliance?
+
+No. They identify technical evidence that may support an organization's obligations. Use-case classification, jurisdiction, management systems, legal duties, DPIAs, SOC examinations, and conformity assessments remain separate organizational and professional work.
+
+## Continue the Series
+
+- **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](/)
+- **Previous:** [Article 08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate](/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/)
+- **Start at the doctrine:** [Article 01 — An AI Output Is Not an Act](/01-an-ai-output-is-not-an-act/)
+- **Independent evaluation:** [Email me@blayneaina.com](mailto:me@blayneaina.com?subject=%5BRESEARCH%5D%20Independent%20Technical%20Evaluation) (`[RESEARCH]` Independent Technical Evaluation); adverse findings remain publishable and payment is never required.
+
+---
+
+## Primary Framework and Regulatory References
+
+- [NIST AI Risk Management Framework Core — GOVERN, MAP, MEASURE, MANAGE](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+- [NIST NCCoE — Software and AI Agent Identity and Authorization](https://pages.nist.gov/nccoe-ai-identity/)
+- [ISO/IEC 42001:2023 — AI management systems](https://www.iso.org/standard/42001)
+- [EU AI Act — consolidated Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng)
+- [UK Data (Use and Access) Act 2025, Section 80 — automated decision-making](https://www.legislation.gov.uk/ukpga/2025/18/section/80)
+- [Federal Reserve SR 26-2 — Revised Guidance on Model Risk Management](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm)
+- [Federal Reserve — Supervisory Guidance on Model Risk Management, including scope note 3](https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm)
+- [AICPA & CIMA — System and Organization Controls suite](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services)
+- [European Data Protection Board — Data protection impact assessment](https://www.edpb.europa.eu/topics/accountability-and-compliance-tools/data-protection-impact-assessment_en)
+
+---
+
+## Publication Metadata
+
+**Title tag:** Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation | Blayne Aina
+**Meta description:** Evaluate the AINA architecture and reference runtime through three bounded technical challenge tracks, explicit acceptance contracts, independent peer review, and R&D grant due diligence.
+**Series navigation:** [Series index](/) · Evaluation, peer-review, and deployment doorway of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Previous installment:** [Article 08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate](/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/).  
+**Series index:** [From Proposal to Consequence](/).
+--- END PAYLOAD ---

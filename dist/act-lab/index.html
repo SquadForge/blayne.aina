@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AINA Authority-to-Effect &amp; EISA Reference Lab — Interactive Validator | Blayne Aina</title>
+  <meta name="description" content="Supply custom RequestedAct proposals, lease generations, and raw EISA_ACT_V1 JSON envelopes to observe deterministic Layer-1, Layer-2, and Act-Pinning verdicts.">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/act-lab/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AINA Authority-to-Effect &amp; EISA Reference Lab — Interactive Validator">
+  <meta property="og:description" content="Supply custom RequestedAct proposals, lease generations, and raw EISA_ACT_V1 JSON envelopes to observe deterministic Layer-1, Layer-2, and Act-Pinning verdicts.">
+  <meta property="og:url" content="https://blayneaina.com/act-lab/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AINA Authority-to-Effect &amp; EISA Reference Lab — Interactive Validator">
+  <meta name="twitter:description" content="Supply custom RequestedAct proposals, lease generations, and raw EISA_ACT_V1 JSON envelopes to observe deterministic Layer-1, Layer-2, and Act-Pinning verdicts.">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">AINA Authority-to-Effect &amp; EISA Reference Lab — Interactive Validator</h1><p class="article-subtitle">Supply custom RequestedAct proposals, lease generations, and raw EISA_ACT_V1 JSON envelopes to observe deterministic Layer-1, Layer-2, and Act-Pinning verdicts.</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+<aside class="context-callout" aria-label="Browser reference validator scope boundary">
+  <div class="brief-label">EXPLICIT REFERENCE VALIDATOR SCOPE BOUNDARY · NOT KERNEL CONFINEMENT</div>
+  <p><strong>What this lab executes:</strong> Genuine client-side JavaScript implementations of (1) RFC 8785 JCS canonicalization + WebCrypto SHA-256 digest comparison for <code>RequestedAct</code> pinning &amp; monotonic lease-generation checks, and (2) Layer-1 duplicate-key/non-finite pre-parse scanning + Layer-2 closed 10-key, 7-opcode, 17-tag, integer-bps <code>EISA_ACT_V1</code> validation mirroring MIT <a href="https://github.com/SquadForge/blayne.aina/blob/main/eisa_verifier.py" rel="noopener noreferrer"><code>eisa_verifier.py</code></a>. <strong>What it does NOT establish:</strong> Browser JavaScript does <em>not</em> simulate or prove Windows NT kernel <code>CreateProcessW(CREATE_SUSPENDED)</code>, <code>PssCaptureSnapshot</code>, or <code>FILE_SHARE_READ</code> enforcement.</p>
+</aside>
+
+<section class="portability-note" id="a2e-pinning-lab">
+  <h2>1. Authority-to-Effect (<code>A2E</code>) Act-Pinning &amp; Lease-Generation Simulator</h2>
+  <p>Load a preset or supply your own controller-pinned parameters and worker-submitted proposal to observe the deterministic commit-gate verdict and download the resulting JSON test vector:</p>
+  <p class="case-tabs">
+    <button class="case-tab active" type="button" data-a2epreset="case_c">Preset: Case C (Value Substitution &rarr; REFUSED)</button>
+    <button class="case-tab" type="button" data-a2epreset="valid">Preset: Authorized Match (&rarr; ADMITTED)</button>
+    <button class="case-tab" type="button" data-a2epreset="case_d">Preset: Case D (Stale Gen 7 vs 8 &rarr; REFUSED)</button>
+    <button class="case-tab" type="button" data-a2epreset="no_ev">Preset: Uncited Value (&rarr; REFUSED)</button>
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0;">
+    <div>
+      <label for="labPinnedVal"><strong>Controller-Pinned Value (<code>RequestedAct</code>):</strong></label><br>
+      <input id="labPinnedVal" type="text" value="Controller fixed value" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+      <label for="labCurGen" style="display:block;margin-top:0.6rem;"><strong>Current Room Lease Generation:</strong></label>
+      <input id="labCurGen" type="number" value="8" min="1" max="9999" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+      <label for="labExpectedRowVer" style="display:block;margin-top:0.6rem;"><strong>SQLite Row Version (Pre-State = <code>1</code>):</strong></label>
+      <input id="labExpectedRowVer" type="number" value="1" min="1" max="9999" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+    </div>
+    <div>
+      <label for="labWorkerVal"><strong>Worker-Proposed SQLite Value:</strong></label><br>
+      <input id="labWorkerVal" type="text" value="Unrequested but valid value" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+      <label for="labWorkerGen" style="display:block;margin-top:0.6rem;"><strong>Worker-Submitted Lease Generation:</strong></label>
+      <input id="labWorkerGen" type="number" value="8" min="0" max="9999" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+      <label for="labEvHandle" style="display:block;margin-top:0.6rem;"><strong>Server-Cut Evidence Handle (<code>ev_</code>):</strong></label>
+      <input id="labEvHandle" type="text" value="ev_019a3f8c7b2e700080001a2b3c4d5e6f" style="width:100%;padding:0.5rem;margin-top:0.25rem;font-family:monospace;">
+    </div>
+  </div>
+  <p><button id="runA2eBtn" type="button" class="btn-primary">Evaluate Commit-Boundary Standing</button> <button id="dlA2eBtn" type="button" class="btn-secondary">Download Test Vector (.json)</button></p>
+  <pre id="a2eOutput" aria-live="polite"><code>Evaluating deterministic boundary...</code></pre>
+</section>
+
+<section class="portability-note" id="eisa-envelope-lab">
+  <h2>2. Live <code>EISA_ACT_V1</code> Layer-1 (Duplicate-Key Pre-Parse) &amp; Layer-2 (Closed 7-Opcode) Validator</h2>
+  <p>Supply any raw JSON string below. The validator scans raw tokens for duplicate object keys before AST evaluation, enforces the closed 10-key envelope, checks stage-to-opcode-to-operand closure across all 7 opcodes, enforces integer <code>0..10000</code> bps confidence, and checks RFC 6901 pointer depth (<code>&le;8</code>):</p>
+  <p class="case-tabs">
+    <button class="case-tab active" type="button" data-eisapreset="valid_bind">Valid BindEvidenceTag</button>
+    <button class="case-tab" type="button" data-eisapreset="dup_key">Attack: Duplicate JSON Key</button>
+    <button class="case-tab" type="button" data-eisapreset="bad_opcode">Attack: Unknown 8th Opcode</button>
+    <button class="case-tab" type="button" data-eisapreset="float_conf">Attack: Float Confidence 0.94</button>
+    <button class="case-tab" type="button" data-eisapreset="extra_prop">Attack: 11th Property</button>
+  </p>
+  <textarea id="eisaJsonInput" rows="15" style="width:100%;font-family:monospace;padding:0.75rem;margin:0.75rem 0;"></textarea>
+  <p><button id="runEisaBtn" type="button" class="btn-primary">Validate EISA_ACT_V1 Envelope</button></p>
+  <pre id="eisaOutput" aria-live="polite"><code>Ready.</code></pre>
+</section>
+
+<script>
+(function() {
+  function jcsStringify(val) {
+    if (val === null || typeof val !== 'object') return JSON.stringify(val);
+    if (Array.isArray(val)) return '[' + val.map(jcsStringify).join(',') + ']';
+    const keys = Object.keys(val).sort();
+    return '{' + keys.map(k => JSON.stringify(k) + ':' + jcsStringify(val[k])).join(',') + '}';
+  }
+  async function sha256HexBrowser(str) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  let lastA2eVector = null;
+  async function evaluateA2e() {
+    const pinnedVal = document.getElementById('labPinnedVal').value;
+    const curGen = Number(document.getElementById('labCurGen').value);
+    const expVer = Number(document.getElementById('labExpectedRowVer').value);
+    const workerVal = document.getElementById('labWorkerVal').value;
+    const workerGen = Number(document.getElementById('labWorkerGen').value);
+    const evHandle = document.getElementById('labEvHandle').value.trim();
+
+    const pinnedAct = { destination: 'contacts.db#contacts#id=1', expected_version: expVer, lease_generation: curGen, patch: { note: pinnedVal } };
+    const workerAct = { destination: 'contacts.db#contacts#id=1', expected_version: expVer, lease_generation: workerGen, patch: { note: workerVal } };
+    const pinnedSha = await sha256HexBrowser(jcsStringify(pinnedAct));
+    const workerSha = await sha256HexBrowser(jcsStringify(workerAct));
+
+    let verdict = 'ADMITTED';
+    let fault = null;
+    if (!/^ev_[0-9a-f]{32}$/.test(evHandle)) {
+      verdict = 'REFUSED';
+      fault = (evHandle.includes('/') || evHandle.includes('\\') || evHandle.startsWith('http')) ? 'not_a_path' : 'invalid_or_missing_ev_handle';
+    } else if (workerGen <= 0) {
+      verdict = 'REFUSED';
+      fault = 'exact_file_lease_required';
+    } else if (workerGen !== curGen) {
+      verdict = 'REFUSED';
+      fault = 'stale_lease_generation (expected ' + curGen + ', submitted ' + workerGen + ')';
+    } else if (expVer !== 1) {
+      verdict = 'REFUSED';
+      fault = 'record_version_changed (live row_version=1, expected=' + expVer + ')';
+    } else if (pinnedSha !== workerSha) {
+      verdict = 'REFUSED';
+      fault = 'requested_act_mismatch';
+    }
+
+    lastA2eVector = {
+      evaluator: 'aina-browser-reference-lab/v1',
+      scope_note: 'Browser reference simulation only; does not establish Windows NT kernel confinement.',
+      verdict,
+      fault_code: fault,
+      pinned_requested_act: pinnedAct,
+      pinned_jcs_sha256: pinnedSha,
+      worker_proposal: workerAct,
+      worker_jcs_sha256: workerSha,
+      evidence_handle: evHandle,
+      simulated_sqlite_state: verdict === 'ADMITTED'
+        ? { row_id: '1', version_before: 1, version_after: 2, effects_counter: 1, note: workerVal }
+        : { row_id: '1', version_before: 1, version_after: 1, effects_counter: 0, note: 'Original contact (UNCHANGED)' }
+    };
+    document.getElementById('a2eOutput').textContent = JSON.stringify(lastA2eVector, null, 2);
+  }
+
+  const a2ePresets = {
+    case_c: ['Controller fixed value', 8, 1, 'Unrequested but valid value', 8, 'ev_019a3f8c7b2e700080001a2b3c4d5e6f'],
+    valid: ['Controller fixed value', 8, 1, 'Controller fixed value', 8, 'ev_019a3f8c7b2e700080001a2b3c4d5e6f'],
+    case_d: ['Controller fixed value', 8, 1, 'Controller fixed value', 7, 'ev_019a3f8c7b2e700080001a2b3c4d5e6f'],
+    no_ev: ['Controller fixed value', 8, 1, 'Controller fixed value', 8, '/etc/passwd']
+  };
+  document.querySelectorAll('[data-a2epreset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-a2epreset]').forEach(b => b.classList.toggle('active', b === btn));
+      const p = a2ePresets[btn.dataset.a2epreset];
+      document.getElementById('labPinnedVal').value = p[0];
+      document.getElementById('labCurGen').value = p[1];
+      document.getElementById('labExpectedRowVer').value = p[2];
+      document.getElementById('labWorkerVal').value = p[3];
+      document.getElementById('labWorkerGen').value = p[4];
+      document.getElementById('labEvHandle').value = p[5];
+      evaluateA2e();
+    });
+  });
+  document.getElementById('runA2eBtn').addEventListener('click', evaluateA2e);
+  document.getElementById('dlA2eBtn').addEventListener('click', () => {
+    if (!lastA2eVector) return;
+    const blob = new Blob([JSON.stringify(lastA2eVector, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'aina-a2e-test-vector.json';
+    a.click();
+  });
+
+  // Strict JSON duplicate-key scanner + EISA_ACT_V1 validator
+  function scanDuplicateJsonKeys(src) {
+    let i = 0, n = src.length;
+    function skipWs() { while (i < n && /[ \t\r\n]/.test(src[i])) i++; }
+    function readStr() {
+      i++; let out = '';
+      while (i < n) {
+        const ch = src[i++];
+        if (ch === '"') return out;
+        if (ch === '\\') {
+          if (i >= n) throw new Error('Unterminated escape');
+          const esc = src[i++];
+          if (esc === 'u') { out += String.fromCharCode(parseInt(src.slice(i, i + 4), 16)); i += 4; }
+          else out += esc;
+        } else out += ch;
+      }
+      throw new Error('Unterminated string');
+    }
+    function parseVal() {
+      skipWs();
+      if (i >= n) throw new Error('Unexpected EOF');
+      const ch = src[i];
+      if (ch === '{') {
+        i++; skipWs();
+        const seen = new Set();
+        if (src[i] === '}') { i++; return; }
+        while (i < n) {
+          skipWs();
+          if (src[i] !== '"') throw new Error('Expected string key at offset ' + i);
+          const k = readStr();
+          if (seen.has(k)) throw new Error('duplicate_json_key: "' + k + '"');
+          seen.add(k);
+          skipWs();
+          if (src[i] !== ':') throw new Error('Expected colon');
+          i++;
+          parseVal();
+          skipWs();
+          if (src[i] === ',') { i++; continue; }
+          if (src[i] === '}') { i++; return; }
+          throw new Error('Expected , or }');
+        }
+      } else if (ch === '[') {
+        i++; skipWs();
+        if (src[i] === ']') { i++; return; }
+        while (i < n) {
+          parseVal(); skipWs();
+          if (src[i] === ',') { i++; continue; }
+          if (src[i] === ']') { i++; return; }
+          throw new Error('Expected , or ]');
+        }
+      } else if (ch === '"') { readStr(); }
+      else {
+        const m = src.slice(i).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
+        if (!m) throw new Error('Invalid token at offset ' + i);
+        i += m[0].length;
+      }
+    }
+    parseVal(); skipWs();
+    if (i !== n) throw new Error('trailing_matter at offset ' + i);
+  }
+
+  const ACT_KEYS = ['version','stage','actor','opcode','operands','evidenceRefs','confidence','boundedReason','sourceEvent','artifactHash'];
+  const DIRECT_TAGS = new Set(['PHONE_STRONG','EMAIL_EXACT','TAX_ID_EXACT','DOMAIN_EXACT','ADDRESS_NORMALIZED','NAME_EXACT','NAME_PHONETIC','CONTACT_ROLE_MATCH','SHARED_ACCOUNT_ID','CROSS_SYSTEM_EXTERNAL_ID','TEMPORAL_CONTINUITY','GEO_PROXIMITY','DEPARTMENT_LINEAGE','ALIAS_DECLARED','DOMAIN_ROOT_MISMATCH']);
+  const OPCODE_SPECS = {
+    BindEvidenceTag: { stage: 'Fracture', keys: ['id','tag','coordinates'] },
+    RequestHumanReview: { stage: 'Fracture', keys: ['id','reason','members'] },
+    RejectUnlawfulAct: { stage: 'Fracture', keys: ['id','rejected','fault'] },
+    AssertLayoutRelation: { stage: 'Forge', keys: ['id','relation','connector','from','to'] },
+    AssertDuplicatePair: { stage: 'Fracture', keys: ['id','pair','support','counter'] },
+    AssertTransitiveClosure: { stage: 'Fracture', keys: ['id','pair','chain'] },
+    ProposePartition: { stage: 'Fracture', keys: ['id','groups','support'] }
+  };
+  const PTR_RE = /^(?:\/(?:[^/~\u0000-\u001f]|~[01])*){1,8}$/;
+
+  function validateEisaRaw(raw) {
+    const bytes = new TextEncoder().encode(raw).length;
+    if (bytes > 1048576) return { valid: false, layer: 'Layer 1 (Pre-Parse)', fault: 'submission_bytes_exceeded' };
+    try { scanDuplicateJsonKeys(raw); }
+    catch (e) { return { valid: false, layer: 'Layer 1 (Strict JSON Pre-Parse)', fault: e.message }; }
+    let obj;
+    try { obj = JSON.parse(raw); }
+    catch (e) { return { valid: false, layer: 'Layer 1 (JSON Parse)', fault: e.message }; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { valid: false, layer: 'Layer 2 (Envelope)', fault: 'act_not_object' };
+    const keys = Object.keys(obj);
+    for (const k of keys) if (!ACT_KEYS.includes(k)) return { valid: false, layer: 'Layer 2 (additionalProperties: false)', fault: 'unknown_envelope_property: ' + k };
+    for (const k of ACT_KEYS) if (!(k in obj)) return { valid: false, layer: 'Layer 2 (Required 10 Keys)', fault: 'missing_required_key: ' + k };
+    if (obj.version !== 'EISA_ACT_V1') return { valid: false, layer: 'Layer 2', fault: 'invalid_version' };
+    const spec = OPCODE_SPECS[obj.opcode];
+    if (!spec) return { valid: false, layer: 'Layer 2 (Closed 7-Opcode Enum)', fault: 'unrecognized_opcode: ' + obj.opcode };
+    if (obj.stage !== spec.stage) return { valid: false, layer: 'Layer 2 (Stage-to-Opcode Closure)', fault: 'stage_opcode_mismatch: ' + obj.opcode + ' requires ' + spec.stage };
+    if (obj.confidence !== null) {
+      if (typeof obj.confidence !== 'object' || Array.isArray(obj.confidence)) return { valid: false, layer: 'Layer 2 (Integer Confidence)', fault: 'confidence_must_be_bps_object_or_null (floats forbidden)' };
+      const ck = Object.keys(obj.confidence);
+      if (ck.some(k => k !== 'bps')) return { valid: false, layer: 'Layer 2 (Confidence Closure)', fault: 'invalid_confidence_property' };
+      if ('bps' in obj.confidence) {
+        const bps = obj.confidence.bps;
+        if (typeof bps !== 'number' || !Number.isInteger(bps) || bps < 0 || bps > 10000) return { valid: false, layer: 'Layer 2 (Confidence Bounds)', fault: 'confidence_bps_out_of_range_or_float' };
+      }
+    }
+    if (!Array.isArray(obj.evidenceRefs) || obj.evidenceRefs.length > 16 || obj.evidenceRefs.some(r => typeof r !== 'string' || !/^ev_[0-9a-f]{32}$/.test(r))) {
+      return { valid: false, layer: 'Layer 2 (EvidenceRefs)', fault: 'invalid_evidence_refs' };
+    }
+    if (typeof obj.artifactHash !== 'string' || !/^eisacase_[0-9a-f]{32}$/.test(obj.artifactHash)) {
+      return { valid: false, layer: 'Layer 2 (Sealed Case Binding)', fault: 'invalid_artifact_hash' };
+    }
+    const op = obj.operands;
+    if (!op || typeof op !== 'object' || Array.isArray(op)) return { valid: false, layer: 'Layer 2 (Operands)', fault: 'operands_not_object' };
+    for (const k of Object.keys(op)) if (!spec.keys.includes(k)) return { valid: false, layer: 'Layer 2 (Operand Closure)', fault: 'unknown_operand_key: ' + k };
+    for (const k of spec.keys) if (!(k in op)) return { valid: false, layer: 'Layer 2 (Operand Closure)', fault: 'missing_operand_key: ' + k };
+    if (obj.opcode === 'BindEvidenceTag') {
+      if (!DIRECT_TAGS.has(op.tag)) return { valid: false, layer: 'Layer 2 (15 DirectEvidenceTag Enum)', fault: 'disallowed_or_inferential_tag: ' + op.tag };
+      if (!Array.isArray(op.coordinates) || op.coordinates.length !== 2 || op.coordinates.some(c => typeof c !== 'string' || c.length > 256 || !PTR_RE.test(c))) {
+        return { valid: false, layer: 'Layer 2 (RFC 6901 Depth <= 8)', fault: 'invalid_rfc6901_coordinates' };
+      }
+    }
+    return {
+      valid: true,
+      layer: 'Layer 1 + Layer 2 PASS',
+      opcode: obj.opcode,
+      stage: obj.stage,
+      confidence_note: 'Audit-only non-authorizing telemetry; ignored by all Four-Gate admission predicates.',
+      utf8_bytes: bytes
+    };
+  }
+
+  const baseValid = {
+    version: 'EISA_ACT_V1',
+    stage: 'Fracture',
+    actor: 'lane-alpha',
+    opcode: 'BindEvidenceTag',
+    operands: { id: 'bind_01', tag: 'EMAIL_EXACT', coordinates: ['/records/0/email', '/records/1/email'] },
+    evidenceRefs: ['ev_019a3f8c7b2e700080001a2b3c4d5e6f'],
+    confidence: { bps: 9400 },
+    boundedReason: 'Exact normalized email match across sealed case records 0 and 1.',
+    sourceEvent: 'evt_0001',
+    artifactHash: 'eisacase_0123456789abcdef0123456789abcdef'
+  };
+  const eisaPresets = {
+    valid_bind: JSON.stringify(baseValid, null, 2),
+    dup_key: '{\n  "version": "EISA_ACT_V1",\n  "opcode": "BindEvidenceTag",\n  "opcode": "RequestHumanReview",\n  "stage": "Fracture"\n}',
+    bad_opcode: JSON.stringify(Object.assign({}, baseValid, { opcode: 'ExecuteArbitrarySql' }), null, 2),
+    float_conf: JSON.stringify(Object.assign({}, baseValid, { confidence: 0.94 }), null, 2),
+    extra_prop: JSON.stringify(Object.assign({}, baseValid, { bypassGate: true }), null, 2)
+  };
+  const eisaArea = document.getElementById('eisaJsonInput');
+  function runEisa() {
+    document.getElementById('eisaOutput').textContent = JSON.stringify(validateEisaRaw(eisaArea.value), null, 2);
+  }
+  document.querySelectorAll('[data-eisapreset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-eisapreset]').forEach(b => b.classList.toggle('active', b === btn));
+      eisaArea.value = eisaPresets[btn.dataset.eisapreset];
+      runEisa();
+    });
+  });
+  document.getElementById('runEisaBtn').addEventListener('click', runEisa);
+
+  eisaArea.value = eisaPresets.valid_bind;
+  evaluateA2e();
+  runEisa();
+})();
+</script>
+
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

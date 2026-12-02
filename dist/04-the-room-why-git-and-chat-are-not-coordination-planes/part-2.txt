@@ -1,0 +1,157 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 2 of 6
+Document Source SHA-256: 6961d5e72b554979029bdc715119aaa2e5ed9e6418b9554542b7d4283213aeae
+Payload SHA-256: 071ff2dd809c5d185da395e0eefcde6d8b72f54b73abbe7141e18ccb10646853
+Payload UTF-8 bytes: 11278
+Payload Unicode chars: 11272
+Previous: /04/part-1.txt
+Next: /04/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 2. Subsystem 1: Territory and Principal Identity
+
+Authority starts by proving which state tree and which physical project object the act concerns.
+
+### Split-brain state-tree refusal
+
+Before the engine opens its state tree, `validate_state_dir` requires the state-directory identity marker. The marker carries an `id` and `canonical_path`; the machine bootstrap supplies the canonical instance and root. A missing marker, an unreadable bootstrap, a different instance ID, a noncanonical path, or a mismatched `SQUAD_ROOT` fails closed.
+
+This prevents two `.squad` trees from independently accumulating tasks, leases, credentials, and Room history while believing they are one machine. It is not a path prettification step. It is a split-brain admission gate.
+
+### Project grants pin path and kernel object identity
+
+An owner-opened `ProjectGrant` binds:
+
+- a unique project ID and bounded name;
+- the requested and canonical root paths;
+- `root_object_id`, a 192-bit combined identity: a 64-bit volume serial number plus the 128-bit NTFS/ReFS file ID;
+- opening actor and time;
+- an optional governing-source grant and its reading policy.
+
+The directory is opened with backup semantics and queried through `GetFileInformationByHandleEx(FileIdInfo)`. Every live authorization rechecks both canonical path and object identity. A junction, symlink, replacement, or redirected root produces `project_root_redirected`.
+
+Project opening refuses non-directories, filesystem roots, broad owner containers, control and recovery storage, worker roots, and overlapping project territories. Roster membership does not widen this boundary.
+
+`ReadAuthority` applies the same provenance discipline to shared briefcases, contexts, artifacts, braindumps, and proposals: project-scoped records go to admitted project readers, coordination records to the appropriate Room roster, and legacy unscoped records only to their original author.
+
+### CSPRNG enrollment without persistent plaintext secrets
+
+Agent enrollment generates a 32-byte secret with Windows `BCryptGenRandom`. The controller stores only `secret_sha256`, issuance, revocation, and target metadata. Host configuration receives the actual token for connection authentication; enrollment receipts do not return it. Multi-agent enrollment restores exact preimages if any step fails.
+
+Every call revalidates the current credential digest, so rotation and revocation affect live connections without a restart.
+
+### Thread-local sessions and native conversation identity
+
+`SessionGuard` binds one authenticated session to one synchronous dispatch. Its `PhantomData<Rc<()>>` prevents the authority guard from moving across threads, and `Drop` removes the active frame during normal return or unwind.
+
+`IS_HTTP_WORKER` closes the privilege-fallback path: an HTTP worker thread without an active request session never inherits the process launch principal.
+
+For supported Codex hosts, `bind_tool_request_context` reads `params._meta.threadId` outside model-authored arguments, requires a non-nil canonical UUID, and binds `codex:<UUID>` as the native conversation. The authenticated host is the metadata trust boundary. This is not cryptographic attestation against every process that might possess its credential, and Article 04 does not claim otherwise.
+
+Self-identifying argument fields must match the bound principal. Mismatches produce `actor_mismatch` and an integrity signal rather than letting a model nominate a more privileged author.
+
+### Tier clamping includes the route, not just the tool name
+
+The effective tier is the minimum of:
+
+```text
+session-declared tier
+owner per-agent max_tier
+fleet-wide control ceiling
+```
+
+Owner policy and the fleet ceiling are re-read on every invocation. The multiplexer guard then derives verb routes from the MCP schema build table using `VERB_PROBE`. A denial of `room_note` therefore also blocks `squad_room` with `{"action":"note"}`. Blocking the friendly tool name while leaving the generic route open is not policy enforcement.
+
+### Stdio and pre-model egress are separate boundaries
+
+The MCP transport duplicates its original input/output as private handles and clears inheritance flags. Process standard input is detached, and standard output is redirected to diagnostics so a child cannot corrupt the JSON-RPC wire or retain the parent's pipe accidentally.
+
+Before a result or error reaches model context, every string passes `redact_checked`. If the redaction policy cannot be established, the response becomes `tool_result_withheld`. The tool may already have run; the uninspected result still does not escape.
+
+## 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary
+
+Each Room owns a physically isolated graph shard derived from the workspace instance and Room name:
+
+```text
+room_graphs/<graph_id>/
+  manifest.json
+  binding.json
+  nodes.jsonl
+  artifacts.jsonl
+  errors.jsonl
+  blobs/<sha256>.<json|txt>
+  sync_index.db
+```
+
+`binding.json` permanently fixes `Scope::Coordination` or `Scope::Project { id }`. Historical artifacts cannot be rebound to another project or scope class; `graph_project_rebind_refused` requires a new Room identity. Policy mutation uses `expected_sha256` optimistic concurrency, atomic preimage retention, and `prepared`/`applied` journal stages.
+
+Payloads over 8 KiB spill into content-addressed blobs. MCP call text over 24 KiB compacts to a blob with a 4 KiB preview. Sensitive credential arguments are omitted from audit projections rather than preserved for convenience. Legacy imports require quiescence: a live pre-shard writer triggers `room_graph_legacy_writer_detected` instead of racing the new graph. Hash-chained artifacts make alteration detectable; they do not prove non-deletion or independent validation.
+
+### Withholding closes over descendants
+
+`ProjectVisibility` first filters by project and evidence visibility, including collaborative-pass staging. It then computes a monotonic parent-withholding closure: if any parent is withheld, every child evaluation, citation, or derived record is withheld too. Legacy unscoped MCP calls degrade to `project_metadata_only`, removing arguments, responses, read/write sets, and artifact references.
+
+A hidden parent cannot leak through a visible child.
+
+### Composition is intersection, not union, of authority
+
+`squad.room_composition.v1` composes a bounded set of Rooms under an owner grant. Every constituent must remain admitted. The effective reader scope is the intersection of the composition grant, each Room grant, current membership, and active project. A failed constituent yields `incomplete_source_set`, not a partial composition that silently drops its restrictions.
+
+Pagination binds `request_sha256` to the composition, reader, filter, limit, and source snapshots. If a source changes between pages, `graph_page_snapshot_changed` prevents a mixed-generation export. Composition confers no execution authority.
+
+### Recovery refuses reparse shortcuts and preserves causal order
+
+Snapshot recovery uses `squad.room_snapshot.v1`. Copying refuses symlinks and NTFS reparse points. A verified staged tree is fingerprinted, the previous live tree is preserved, and promotion occurs only after current-state and staged-state checks. Interrupted recovery remains pending and blocks ordinary graph access until the exact operation resumes.
+
+## 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate
+
+A coordination plane cannot rely on an agent remembering what it has read. It must measure the observation.
+
+### A durable per-Room sync index
+
+Each Room has `sync_index.db` under `squad.room_sync_index.v1`. Every connection enforces and verifies:
+
+- `journal_mode = WAL`;
+- `synchronous = FULL` (`2`);
+- `foreign_keys = ON`;
+- `busy_timeout = 5000 ms`.
+
+Nine relational tables hold the rebuildable event projection, context head, graph links, receipts, checkpoints, snapshots, causal edges, confirmed events, and local event embeddings. The event index is rebuildable from the authoritative journals; receipts and checkpoints survive index repair.
+
+### Handle-pinned reconciliation
+
+Reconciliation opens `EVENTS.jsonl`, verifies its Win32 file identity, and retains a trailing anchor of up to 4,096 bytes with its SHA-256. Journal replacement or incompatible rotation is `room_sync_journal_rotated`, not an invisible reset.
+
+The reader advances in 1 MiB batches with an 8 MiB per-record ceiling, verifies the `prev_hash → hash` chain and monotonic Hybrid Logical Clock, and computes local embeddings outside the SQLite write transaction. Expensive semantic work never holds the database lock.
+
+### Checkpoints bind actor, conversation, credentials, Room, and view
+
+A delivery checkpoint is not just `agent_x read_offset = N`. It binds a `conversation_key` derived from workspace instance, bound actor, registration digest, native conversation UUID, and Room, plus a `view_gen` derived from evidence-read admission, reset state, project, participants, and readers.
+
+Changing IDE thread, rotating registration, resetting the Room, or changing the visible project invalidates the checkpoint and requires fresh synchronization.
+
+Pages are limited to 24 KiB including the MCP envelope. Oversized events split into 1,024-byte UTF-8-safe `item_chunk` fragments. Only the final `item_complete` fragment advances the journal offset, so an interrupted read re-serves the item rather than pretending it was consumed.
+
+Redaction runs again at confirmation. If policy changed the delivered representation, confirmation fails with `room_sync_delivery_policy_changed`. A receipt tip that is not an ancestor of the current journal fails with `room_sync_receipt_forked`.
+
+### The Work Gate requires frontier and causal readiness
+
+Nine participant verbs—`note`, `say`, `reply`, `send`, `done`, `blocked`, `decline`, `handoff`, and `circle`—must pass the pre-action Work Gate.
+
+Two conditions must hold:
+
+1. The conversation checkpoint is ready and `confirmed_offset` covers the live coordination frontier.
+2. `verify_causal_parents_confirmed` proves that the explicit parents and every ancestor returned by a recursive SQLite CTE over `causal_edges` are confirmed for that conversation and view. A matching confirmed event or a confirmed receipt covering the parent's offset can establish coverage; the bound identity's own events are handled explicitly.
+
+Failure returns `room_sync_required` with the next authorized page. The agent must read and confirm the missing context before acting.
+
+At commit, the writer lock revalidates the frontier and conversation, assigns HLC and hash lineage, and appends the staged events atomically. A foreign arrival triggers `room_sync_concurrent_arrival` rather than letting a stale turn slip through.
+
+The **Fold Rule (D1)** advances the author's confirmed offset only when no foreign coordination event exists between the old checkpoint and the newly written event. The author folds its own work, never someone else's unread work.
+
+Named system writers have separate authority and cannot emit participant message kinds. Finally, `RoomEventView::revalidate()` rechecks actor, project visibility, Room authority, and task-source digest after a read, catching authority changes that occurred while the view was being assembled.
+
+
+--- END PAYLOAD ---

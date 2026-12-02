@@ -1,0 +1,99 @@
+AINA CORPUS v1.1
+Document: Research & Assurance Binder — AINA Research & Assurance Programme
+Canonical URL: https://blayneaina.com/research-assurance/
+Chunk: 1 of 3
+Document Source SHA-256: 4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b
+Payload SHA-256: e7498698db66d3a1ee98d40fafc4626cb282aaa1e9d7388b3bc600343fb45b89
+Payload UTF-8 bytes: 10558
+Payload Unicode chars: 10461
+Previous: none
+Next: /research-assurance/part-2.txt
+
+--- BEGIN PAYLOAD ---
+Verifiable AI Chunks & Registries: 2 KB Orientation (/llms-orientation.txt) · Assurance Chunks (/research-assurance/part-1.txt.., all <=12 KiB payload) · Claim Registry (/claims/ / .json) · Interactive EISA & Act Lab (/act-lab/) · /corpus-manifest.json
+
+ 
+## 0a. Authoritative System Map & Evaluator Pathways (60s · 5m · 30m · Full Diligence)
+
+ 
+Evaluator Pathways: 60-Second: Case C Refusal + Non-Claim Discipline · 5-Minute Technical: Click subsystems below → test custom payloads in /act-lab/ → inspect /claims/ · 30-Minute Research: Baseline vs. Proposed (§3) + Hypotheses & Falsification (§5b) · Full Diligence: §01–§09 + Live Boundary Walkthrough (§09).
+ 
+
+ 1. The Room & Standing (§01/§04)
+ 2. Forensic Ingestion (§02)
+ 3. EISA Verdict Machine (§03)
+ 4. Leases & Vaults (§05/§06)
+ 5. Act-Pinning & Stop (§07/§08)
+ 
+ 
+ 1. Owner / Controller -> The Room Coordination Plane (§01, §04) · [Implemented & Author-Tested]: Establishes task identity, 18-field sealed wake permits (where queue wait consumes the original deadline), and monotonic workspace lineage before any worker acts. Dependencies: Local controller TCB. Fails closed on: split-brain state trees, expired wake deadlines, unauthenticated MCP sessions. Evidence: §01 · §04 · AINA-CLAIM-ROOM-004.
+ 2. Stage-Zero Forensic Document Ingestion & Server-Cut Provenance (§02) · [Implemented, Author-Tested & Offline-Verifiable Receipt]: Zero-network LPAC worker with build-pinned SQUAD_PARSER_DIGEST, 14 downward-ratcheting budgets, 35-reason omission ledger, and srv_/ev_ byte-offset spans. Dependencies: Windows LPAC + Job Object. Fails closed on: out-of-bounds selectors (Case A selector_out_of_bounds), unacknowledged lossy omissions on bounded absence claims, forged paths (not_a_path). Evidence: §02 · Case A receipt · AINA-CLAIM-EPIST-002.
+ 3. EISA Four-Gate Verdict Machine & Semantic Switch (§03) · [Implemented, Offline-Verifiable Schema + Alpha Switch]: Closed 10-key envelope, 7 opcodes across 4 DAG layers, 17-tag alphabet, 12 comparators, 47 fault codes, integer confidence (0..10000 bps, ignored by admission gates), and mandatory counterevidence surfacing (counterevidence_suppressed). Dependencies: Sealed eisacase_<32hex> & §02 ev_ spans. Evidence: §03 · Act schema · Interactive Act Lab · AINA-CLAIM-EISA-003.
+ 4. Typed Leases, Kernel Write Exclusion & Dual-Tier Vaults (§05, §06) · [Implemented, Author-Tested & Offline-Verifiable Receipts]: Pairs monotonic Room generations with long-lived server FILE_SHARE_READ exclusion, 5-role handle replacement, certified Primary baselines, and append-oriented Amber Quarantine for out-of-band/rejected states. Explicit ceiling: Short-lived CLI leases are advisory; mtime sentinel is a heuristic, while release verification uses SHA-256. Evidence: §05 · §06 · Case B & Case D.
+ 5. Act-Pinning Across Spawn, Break-Glass Stop & PCNA Receipts (§07, §08) · [Implemented, Author-Tested & Offline-Verifiable Case C]: Binds controller-fixed RequestedAct across CreateProcessW(CREATE_SUSPENDED) + PssCaptureSnapshot handle/PEB audit and SQLite row_version checks; asymmetric latch-first Break-Glass stop whose console-recovery sovereignty structurally depends on §07 AppContainer/LPAC worker confinement. Evidence: §07 · §08 · Case C receipt.
+ 
+
+ 
+## 0. Executive Briefs, Defense Quad Chart, Principal Architect CV & MIT CLI Quickstart
+
+ 
+For reviewers, security researchers, and defense/R&D evaluators who need printable summaries or immediate offline verification before reading all nine installments (§01–§09):
+ 
+ 
+* 2-Page AINA Technical Architecture Overview (PDF): Download AINA_Technical_Overview_2026.pdf — Structural risk gap, 3-layer TCB baseline, MIT verifier metrics, integration contract, and R&D roadmap.
+ 
+* 2-Slide Defense & Autonomous Edge Quad Chart (PDF): Download AINA_Defense_Quad_Chart_2026.pdf — CONOPS, MOSA Draft-07 interoperability, visual A2E fail-closed pipeline SVG, and Windows NT → Linux edge parity map.
+ 
+* Principal Architect CV & Systems Track Record (PDF): Download Blayne_Aina_CV_2026.pdf — Blayne Manuia Aina (Denver/Englewood, CO · U.S. Citizen · U.S. Marine Corps Veteran · 11+ years production enterprise data/CRM/ERP architecture · 3 solo USPTO provisionals).
+ 
+* MIT-Licensed Standalone CLI & Python Library (<60s Quickstart): eisa_verifier.py · pyproject.toml · MIT LICENSE — Run python eisa_verifier.py --self-test or import validate_eisa_act, validate_eisa_submission, validate_requested_act, and verify_pcna_receipt with zero third-party dependencies.
+ 
+
+ 
+## 1. The Specific Security Problem: Why Probabilistic Guardrails Cannot Govern Consequence
+
+ 
+As autonomous AI systems gain direct access to operating systems, databases, code execution, and cyber-physical actuators, four structural failure gaps emerge at the boundary between a model's output and an external state mutation:
+ 
+ 
+* Untrusted Proposals & Model-Monitor Failure Modes: Prompt instructions, RLHF, and secondary LLM-as-judge monitors operate over probabilistic token sequences. AINA deliberately does not rely on proving the general internal safety or alignment of an opaque neural network; instead, it restricts which externally observable operations can be authorized and checks the admissibility conditions for those operations inside a minimal, deterministic Trusted Computing Base (TCB).
+ 
+* Multi-Agent Sycophancy & Echo-Chamber Quorum Laundering: Multiple agent instances can converge on a hallucinated or adversarial action without independent primary-source evidence.
+ 
+* Approval-to-Execution (TOCTOU) Substitution: Between asynchronous human or policy approval and actual OS process execution, command-line arguments, environment blocks, target files, or inherited kernel handles can be substituted.
+ 
+* Stale-Worker Overwrites & Unverifiable Rollbacks: Delayed workers holding expired clock-based TTL locks can overwrite newer state upon waking, and ordinary application logs rarely provide cryptographic proof that a refused attempt left the target resource untouched.
+ 
+
+ 
+## 2. The Authority-to-Effect (A2E) Architecture & Three Enforcement Layers
+
+ 
+AINA interposes a deterministic reference monitor at the commit boundary across four composable mechanisms and three explicit enforcement layers:
+ 
+ 
+* Evidence Instruction Set Architecture (EISA — Seven Closed Opcodes): Every proposed action must compile into a closed 10-key envelope (squad.eisa.act_envelope.v1.json) restricted to seven closed opcodes across four acyclic layers: BindEvidenceTag (Layer 0, Fracture), RequestHumanReview (Layer 0, Fracture), RejectUnlawfulAct (Layer 0, Fracture), AssertLayoutRelation (Layer 0, Forge), AssertDuplicatePair (Layer 1, Fracture), AssertTransitiveClosure (Layer 2, Fracture), and ProposePartition (Layer 3, Fracture).
+ 
+* Three Explicit Enforcement Layers:
+ 
+ 
+* Layer 1 (Pre-Parse & Deserializer Boundary): Enforces byte caps (MAX_SUBMISSION_BYTES = 1,048,576, MAX_REQUESTED_ACT_BYTES = 65,536, MAX_EVIDENCE_REF_BYTES = 4,096), MAX_ACTS = 256, single-stage submission homogeneity, duplicate JSON key rejection (visit_map), and non-finite number rejection (visit_f64) before AST allocation.
+ 
+* Layer 2 (Recursive Draft-07 JSON Schema Validation): Enforces recursive additionalProperties: false closure across all 12 schemas, allOf opcode-to-stage-to-operands binding, integer-only confidence basis points (0..10000, zero floats), the 17-tag Evidence Alphabet (15 non-inferential DirectEvidenceTag admitted in BindEvidenceTag [14 Positive + 1 Counter DOMAIN_ROOT_MISMATCH] + 2 InferentialEvidenceTag [TRANSITIVE_CLOSURE_APPLIED, TRANSITIVE_CHAIN_DEPTH_1] reserved for AssertTransitiveClosure, evaluated by 12 deterministic comparators), 47 registered fault codes, RFC 6901 pointer depth MAX_POINTER_DEPTH = 8 (regex ^(?:/(?:[^/~\u0000-\u001f]|~[01])*){1,8}$) and MAX_POINTER_BYTES = 256, MAX_REASON_CHARS = 1,024, MAX_ID_CHARS = 64, MAX_REFS = 16, MAX_LIST = 1,000, and MAX_CHAIN = 4.
+ 
+* Layer 3 (Runtime Four-Gate Verdict Machine & OS Kernel Confinement): Enforces MAX_CASE_BYTES = 4,194,304, MAX_CASE_RECORDS = 1,000, MAX_VALUE_CHARS = 1,024, and MIN_PHONE_DIGITS = 7 over sealed eisacase_<32hex> substrates; acyclic Layer 0 → 3 DAG resolution; counterevidence_suppressed scanning; Disjoint-Set Union-Find partition verification; and Windows NT kernel process/handle confinement.
+ 
+ 
+ 
+* Stage-Zero Forensic Document Parser (src/doc_source/) ↔ Server-Cut Provenance (srv_/ev_) ↔ EISA Gate 4 Coupling (§02–§03): Binds compile-time SQUAD_PARSER_DIGEST (build.rs hashing all parser & third_party/ source + 2 verified rten neural OCR models) and 14 downward-ratcheting pre-expansion budgets into every RFC 8785 ViewManifest; executes 22 Kind and 22 Method extractors (including audited lopdf-0.45.0 and calamine-0.36.1 forks, hand-built [MS-DOC] piece-table/PapxFkp, [MS-PPT] live-generation PersistDirectoryAtom, [MS-OXMSG]/LZFu, CFB subtree re-materializer, raster header walkers, and JsonSpans source-offset lexer) inside a zero-network LPAC + Job Object jail; records 5 orthogonal status dimensions (Integrity, Inventory, Extraction, Admission, Delivery) and a 35-reason omission ledger (12 non-lossy + 23 lossy, with custom log::Log Reason::LibraryWarning interception); separates spreadsheet CellValue, CellCachedValue (value_origin: "formula_cached"), and detached CellFormula (required by require_source_reading_between interval-union srv_ reading proofs); and quantizes PDF CTM/Bezier/Liang-Barsky/double-border frame vector geometry into integer centi-points (pt * 100) in LayoutFact for EISA Gate 4's AssertLayoutRelation (LAYOUT_TOUCH = 150, LAYOUT_NEAR_TOUCH = 200, LAYOUT_FRAME_GAP = 600).
+ 
+* Server-Cut Provenance (srv_/ev_) & Sycophancy Collapse (consensusIdentity): Requires controller-computed SHA-256 digests and exact 64-bit integer byte-offset spans (squad.evidence_ref.v1.json) prior to admission, collapsing correlated agent claims lacking independent source spans.
+ 
+* Approval-to-Execution Act-Pinning (act-pin) & Monotonic Lease Fencing: Binds a controller-fixed RequestedAct digest to the OS worker process instance across spawn and enforces monotonic integer generation fencing at commit time.
+ 
+* Proof-Carrying Non-Action (PCNA): Emits canonical JSON refusal receipts binding the refusal fault code to matching pre-attempt and post-refusal SHA-256 digests on fixture-backed targets (Cases A–C), or recording an explicit reason-only receipt when refused before target creation (Case D).
+ 
+
+ 
+
+--- END PAYLOAD ---

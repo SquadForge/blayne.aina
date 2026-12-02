@@ -1,0 +1,123 @@
+AINA CORPUS v1.1
+Document: Article §01 — An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing
+Canonical URL: https://blayneaina.com/01-an-ai-output-is-not-an-act/
+Chunk: 6 of 6
+Document Source SHA-256: a11cc0b701e87a0736386897590b452dc512fd6ac48b1df55fda0c476dc1b69e
+Payload SHA-256: 3b918d9eb5b9eb2ffea6556b2ed191361fa6886f41d9cbf4be6385153cbd9da9
+Payload UTF-8 bytes: 10030
+Payload Unicode chars: 10001
+Previous: /01/part-5.txt
+Next: /02/part-1.txt
+
+--- BEGIN PAYLOAD ---
+## Before the Green Check Mark
+
+Return to the opening merge.
+
+The conventional system saw valid JSON, called a tool, and reported success. A consequence-governed system must tell a longer story.
+
+Stage Zero sealed the source records, instructions, actor roster, active governance binding, and evidence coordinates. Semantic Switch then transformed declared native identifiers into structure-preserving fictional records **before qBlock/Qdrant Edge or any later provider-exposed computation**. Native rows, keys, and the private crosswalk stayed local while qBlock and Mesh committed the protected candidate universe, ensuring no participant could enlarge the case halfway through deciding it.
+
+The model then nominated a possible relationship through a recognized EISA act. Its member identifiers and evidence references resolved. Its stage nonce matched the active instruction bundle. The proposing actor possessed nomination authority but no merge authority. Fracture tested the relationship through role-separated challenge and preserved both support and contradiction. Terminal Binding either established the identity boundary, refused it, or left it unresolved under declared rules.
+
+Only then could Forge propose a canonical record, deciding field by field which values were supported, re-walking evidence coordinates, preserving provenance and dissent, rejecting unsupported values, and producing a reversible transition plan. Shield gave later records only forward dispositions—deflect, grow through a sealed branch, or isolate in autonomous quarantine—without rewriting the baseline.
+
+Machine Force executed only the admitted plan under declared runtime and lock conditions. If the transition crossed a machine boundary, the receiving domain re-established standing rather than inheriting remote standing. At the actual target, the A2E action lane revalidated target standing and consequence assurance before releasing effect. The terminal record preserved not merely the winning values, but the reasons transitions acquired standing, what was refused, which alternatives lost, what executed, and which disposition became current.
+
+The green check mark could then mean something more substantial than “the API returned 200.” It could mean:
+
+- Protected reality was sealed before reasoning began.
+- Active governance objects verified under the declared issuance and activation procedure.
+- The candidate universe was committed.
+- The proposed act was recognized and its evidence bound.
+- Origin resolved to an eligible producer and source event.
+- Actor authority was current under the active instruction bundle.
+- All required standing results referred to the same transition and formed a disclosed acyclic dependency graph.
+- Target derived from the declared target authority without fallback laundering.
+- An eligible issuer admitted an occurrence-bound warrant, and the executor revalidated it at a single ordering point with current governance, revocation, time, and target state.
+- Execution matched the admitted transition, target, path, obligations, composition law, and available assurance tier.
+- The operating budget remained visible, and resource pressure did not widen authority or erase refusal.
+- Path inventory identified no unresolved in-scope route to the claimed effect, with exclusions named explicitly.
+- Terminal status, refusals, dissent, and non-actions were preserved, with one disposition current under the declared fork law.
+
+This does not guarantee that the machine will never be wrong. It guarantees something more useful: a falsifiable requirement that **fluency alone is insufficient to acquire authority**, and that any release while a required predicate is false defeats the path-enforcement claim.
+
+That is the route to trusting AI. Not faith in the model. Not another layer of prose. A machine that can say, for every proposed transition, exactly why it may—or may not—become real.
+
+> **The AINA rule: no proposal may award itself force. The proposed transition must satisfy every required predicate on its declared path from sealed reality to governed effect.**
+
+## Frequently Asked Questions
+
+### What is machine standing?
+
+Machine standing is the conjunctive status of one exact proposed transition under active evidence, actor, encounter, execution, governance, and time conditions. It is not a continuing trait of a model, agent, credential, or machine.
+
+### Is a valid tool-call schema or authenticated tool call enough?
+
+No. A schema proves shape. Authentication proves some identity or access path. Neither proves proposal origin, evidence validity, target pre-state, execution integrity, or terminal disposition.
+
+### Does EISA make model output true?
+
+No. EISA makes output bounded and machine-checkable. It can evaluate declared predicates over sealed matter, but it cannot make source evidence true, a policy good, or a human identity certain.
+
+### Can another architecture solve the same problem without AINA?
+
+Yes. A conventional stack that enforces the same transition identity, conjunctive predicates, current authority, release interposition, and terminal closure defeats the same defect without using AINA’s names. The names are optional; the invariant is not.
+
+### Is the work independently validated?
+
+Not in this snapshot. The implementation and measurements are author-controlled and author-verified. Controlled inspection, public availability, deterministic verification, and multi-model agreement do not constitute independent validation.
+
+### Where does the series go next?
+
+[Article 02](https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/) builds Stage Zero: hostile document confinement, immutable views, server-cut citations, bounded absence proofs, and reassessment. Without a stable evidence world, standing has no reliable object to evaluate.
+
+## Continue the Series
+
+- **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](https://blayneaina.com/)
+- **Next:** [Article 02 — Zero-Trust Document Ingestion and Server-Cut Evidence](https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/)
+- **Deployment and engagement doorway:** [Article 09 — Bring One Real Boundary](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)
+
+---
+
+## Primary 2026 Sources
+
+- [AWS Security Bulletin `2026-073-AWS` — Amazon Bedrock AgentCore harness](https://aws.amazon.com/security/security-bulletins/2026-073-aws/)
+- [Google ADK commit `c03f333769feaeaa9fe8910fbe95cb9f2d513f54`](https://github.com/google/adk-python/commit/c03f333769feaeaa9fe8910fbe95cb9f2d513f54)
+- [Google ADK commit `283e92efc2297246ff6f70ceb220b9b299aa2d67`](https://github.com/google/adk-python/commit/283e92efc2297246ff6f70ceb220b9b299aa2d67)
+- [Vercel GitHub Advisory `GHSA-qw9h-448j-6rph`](https://github.com/vercel/ai/security/advisories/GHSA-qw9h-448j-6rph)
+- [Yang Wang, *Approval Laundering*, `arXiv:2609.38983`](https://arxiv.org/abs/2609.38983)
+- [Jinqian Zhang et al., *Agent Approval Laundering*, `arXiv:2609.28586`](https://arxiv.org/abs/2609.28586)
+- [Kaiyuan Zhang et al., *ActGov*, `arXiv:2609.24446`](https://arxiv.org/abs/2609.24446)
+- [Rakesh Kumar Surapani et al., *Authorization Architectures*, `arXiv:2609.15906`](https://arxiv.org/abs/2609.15906)
+- [Genliang Zhu et al., *AcquireBound*, `arXiv:2609.14744`](https://arxiv.org/abs/2609.14744)
+- [Yu He et al., *AttriGuard*, USENIX Security ’26](https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu)
+- [Xiaokun Guo et al., *SARA*, `arXiv:2608.27146`](https://arxiv.org/abs/2608.27146)
+- [Jiten Oswal and John Cadeddu, *Field-Tier Minimization*, `arXiv:2608.25474`](https://arxiv.org/abs/2608.25474)
+- [Adam Mazzocchetti, *Aegis*, `arXiv:2608.16891`](https://arxiv.org/abs/2608.16891)
+- [Giovanni Racioppi, *Mandato*, `arXiv:2608.14074`](https://arxiv.org/abs/2608.14074)
+- [Zexun Wang, *Proof-Carrying Agent Actions*, `arXiv:2606.04104`](https://arxiv.org/abs/2606.04104)
+- [Zexun Wang, *CAVA*, `arXiv:2607.13716`](https://arxiv.org/abs/2607.13716)
+- [Genliang Zhu and Chu Wang, *IGAC/OpenPort*, `arXiv:2606.22916v3`](https://arxiv.org/abs/2606.22916)
+- [Jun He and Deying Yu, *Sovereign Assurance Boundary*, `arXiv:2606.11632`](https://arxiv.org/abs/2606.11632)
+- [Uchi Uchibeke, *Before the Tool Call*, `arXiv:2603.20953`](https://arxiv.org/abs/2603.20953)
+- [IETF `RFC 9943` — SCITT Architecture](https://www.rfc-editor.org/rfc/rfc9943.html)
+- [IETF OAuth Transaction Tokens draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/)
+- [IETF OAuth Identity Chaining draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/)
+- [IETF WIMSE Architecture draft](https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/)
+- [OpenID Authorization API 1.0](https://openid.net/specs/authorization-api-1_0.html)
+- [OpenID AuthZEN COAZ-MCP Binding](https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0.html)
+- [OpenID Shared Signals Framework 1.0](https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html)
+- [OpenID CAEP 1.0](https://openid.net/specs/openid-caep-1_0-final.html)
+- [Model Context Protocol `2026-07-28` Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- [NIST NCCoE Software and AI Agent Identity and Authorization](https://pages.nist.gov/nccoe-ai-identity/)
+
+---
+
+## Publication Metadata
+
+**Title tag:** An AI Output Is Not an Act: Machine Standing & AI Governance  
+**Meta description:** Why valid JSON, OAuth credentials, and 200 OK do not prove an AI transition is allowed to mutate enterprise state—and how EISA and The Room enforce standing.  
+**Series navigation:** [Series index](https://blayneaina.com/) · Article 01 of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Next installment:** [Article 02 — Zero-Trust Document Ingestion and Server-Cut Evidence](https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/).
+--- END PAYLOAD ---

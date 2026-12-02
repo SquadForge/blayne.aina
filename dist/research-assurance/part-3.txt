@@ -1,0 +1,88 @@
+AINA CORPUS v1.1
+Document: Research & Assurance Binder — AINA Research & Assurance Programme
+Canonical URL: https://blayneaina.com/research-assurance/
+Chunk: 3 of 3
+Document Source SHA-256: 4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b
+Payload SHA-256: bafd6df10e17397534b119a04bb5d0342ac5b8d6972cb36834e2ba0f2853c404
+Payload UTF-8 bytes: 8760
+Payload Unicode chars: 8730
+Previous: /research-assurance/part-2.txt
+Next: none
+
+--- BEGIN PAYLOAD ---
+## 5. The Independent Research & Assurance Programme (Non-Overlapping Work Packages)
+
+ 
+ 
+- Work Package Code | Research / Engineering Focus | Primary Measurable Question & Deliverables
+ 
+ 
+- PRJ-TW-01 / Assurance Initiative | Institutional Launch & Cross-Framework A2E Assurance Standard | Establish the independent public-benefit AINA Assurance Initiative, hire dedicated systems/kernel and AI-control engineers, commission two external lab audits, and publish cross-framework A2E enforcement adapters.
+ 
+- PRJ-LC-01 / Open Verifier & Audit / (PRJ-PCNA-V2) | eisa-core / pcna-verifier Release Packaging, Authenticated PCNA v2 & External Security Assessment | Package the standalone open-source admission validator and verifier, add Ed25519 / TPM 2.0 asymmetric receipt signing (Authenticated PCNA v2), and publish an unedited third-party security assessment.
+ 
+- PRJ-CG-02 / Empirical AI Control / (PRJ-BENCH-250) | 250-Case Multi-Model Comparison: Deterministic A2E vs. LLM-as-Judge Monitors | Quantify unauthorized mutation rates, false-rejection rates, sycophantic false-consensus acceptance, and p50/p95/p99 latency across 4 frontier model families comparing OS permissions, LLM judges, and A2E.
+ 
+- PRJ-TAIF-01 / Formal Semantics / (PRJ-EISA-LEAN4) | Lean 4 EISA Mechanization (eisa-lean4) & Crash-Straddling Fault-Injection Benchmark | Prove bounded-step termination and verdict uniqueness in Lean 4 across all 7 opcodes and 47 fault classes, and evaluate result_read_only successor-grant crash recovery across 10,000 injected mid-commit faults.
+ 
+- PRJ-NAVY-01 / Linux OS Hardening / (PRJ-HARDENER) | Automated Linux Debloating, Hardening & Pre-Execution Barrier (AINA-LinuxHardener) | Automate RPM/ELF/module dependency analysis, OS debloating, Landlock/seccomp-bpf synthesis, Linux Pre-Execution Authorization Barrier, and deterministic ROS 2 Humble functional regression testing on Rocky Linux 9 / RHEL 9.
+ 
+ 
+
+ 
+## 5b. Open Research Questions, Testable Hypotheses & Falsification Criteria
+
+ 
+ 
+- Research Question | Testable Hypothesis & Comparative Baselines | Explicit Falsification Criterion
+ 
+ 
+- RQ-1a (Boundary Invariant Check — PRJ-CG-02): Did any specified deterministic commit-boundary invariant fail under adversarial input? | Across covered fault classes—forged ev_ spans, uncorroborated multi-agent echo consensus (consensusIdentity), post-approval RequestedAct substitution, and stale lease generations—A2E permits zero unauthorized destination commits. | Falsified if: a single covered adversarial test case executes an unauthorized destination mutation without triggering a typed refusal receipt.
+ 
+- RQ-1b (Comparative Workload Study — PRJ-CG-02): How does deterministic A2E gating compare against OS/RBAC permissions and frontier LLM-as-judge monitors across a 250-scenario workload? | Unit of measurement: per-scenario terminal commit disposition across N = 250 scenarios (4 model families). Primary measures & denominators: unauthorized commit rate (unauthorized_commits / N_adversarial), false-refusal rate (refused_benign / N_benign), and end-to-end gate overhead distribution (p50, p95, p99 wall-clock ms). | Decision thresholds: Minimum effect-size and maximum acceptable false-refusal / p99 latency thresholds are marked to be determined (TBD) and locked in the preregistered protocol prior to benchmark execution.
+ 
+- RQ-2 (Formal Semantics — PRJ-TAIF-01): Is the 7-opcode EISA recognizer provably terminating and verdict-unique across all bounded inputs, and does result_read_only prevent duplicate side effects under mid-commit crashes? | Mechanized Lean 4 operational semantics (eisa-lean4) prove bounded-step termination and deterministic verdict uniqueness across all 7 opcodes and 47 fault codes; 10,000 injected mid-commit crash trials produce zero duplicate destination mutations. | Falsified if: Lean 4 mechanization exposes an input pair yielding divergent verdicts/non-termination within the 6 structural bounds, or any crash-straddling retry re-executes an already-committed mutation or fabricates satisfies_original_return: true.
+ 
+- RQ-3 (Linux Confinement Parity — PRJ-NAVY-01): Can a Linux pre-execution barrier achieve semantic parity with Windows NT CREATE_SUSPENDED + PssCaptureSnapshot without breaking containerized ROS 2 workloads? | Pairing clone3(CLONE_PIDFD) with a pre-exec sync barrier verifying /proc/<pid>/fd, /proc/<pid>/maps, and an F_SEAL_WRITE-sealed memfd prior to Landlock/seccomp-bpf and fexecve passes a full 45-case Linux conformance battery while preserving 100% of declared ROS 2 Humble functional regressions. | Falsified if: an unapproved file descriptor, writable shared mapping, or substituted binary survives into workload entry, or required seccomp-bpf/Landlock profiles break legitimate ROS 2 DDS/IPC transport.
+ 
+- RQ-4 (Authenticated Provenance — PRJ-LC-01): Can hardware-backed monotonic counters close offline receipt forgery without introducing a cloud TCB? | Binding PCNA v2 receipts to TPM 2.0 / Ed25519 keys and monotonic supervisor counters enables offline detection of forged or truncated refusal histories on disconnected nodes. | Falsified if: an external red-team audit demonstrates undetected receipt equivocation/rollback within the declared local-host TCB.
+ 
+ 
+
+ 
+## 6. Live & Planned Open-Source Deliverables (MIT / Apache-2.0)
+
+ 
+ 
+* Live Today — aina-eisa-verifier CLI & 12 Closed JSON Schemas (MIT): Standalone zero-dependency Python 3 verifier and CLI (eisa_verifier.py, pyproject.toml, squad.eisa.act_envelope.v1.json) published under LICENSE.
+ 
+* Roadmap — Standalone Rust eisa-core & pcna-verifier Crates + Authenticated PCNA v2 (PRJ-LC-01): Pure-Rust admission/verifier crates, hardware-backed Ed25519 / TPM 2.0 monotonic counter receipt signing, and a publicly released unedited third-party security audit.
+ 
+* Roadmap — Linux Confinement Parity (PRJ-NAVY-01): clone3(CLONE_PIDFD) synchronization barrier, F_SEAL_WRITE-sealed memfd executable pinning, Landlock LSM / seccomp-bpf policy synthesis, and ROS 2 regression testing on Rocky Linux 9 / RHEL 9.
+ 
+* Roadmap — eisa-lean4 Formal Specification & 250-Case Multi-Model AI-Control Benchmark (PRJ-TAIF-01 / PRJ-CG-02): Mechanized Lean 4 operational semantics and termination proofs for the 6-bound EISA grammar plus comparative evaluation harness for LLM-judge vs. deterministic reference-monitor benchmarking.
+ 
+
+ 
+## 7. Background IP, Verbatim USPTO Provisional Schedule & Licensing Distinction
+
+ 
+All background architecture developed prior to external grant funding is covered by three solo-authored U.S. Provisional Patent Applications filed in April–May 2026 by Blayne Manuia Aina (100% solo owned, zero third-party encumbrances):
+ 
+ 
+* U.S. Provisional #1 (Filed April 12, 2026): Autonomous Intelligent Network Architecture Protocol; Systems, Methods, and Computing Architectures for Constitutionally Governed Machine Action, Machine Participation, Machine Encounter, Machine Execution, and Machine Finality Across Multi-Stage Verifiable State-Formation, State-Extraction, and Temporal Defense.
+ 
+* U.S. Provisional #2 (Single Omnibus Application, Parts 2A & 2B — Filed May 2, 2026):
+ 
+ 
+* Part 2A: AINA Semantic Switch and MX2MX; Systems, Methods, and Computing Architectures for Constitutionally Created Machine Domains, Typed Correspondence Governance, Protected Cross-Boundary Admissibility, Consequence-Bearing Re-Binding, and Monotonic Burden Accumulation Under an Effective Constitutional Envelope.
+ 
+* Part 2B: AINA Topological Physics Pipeline; Systems, Methods, and Machine Architectures for Candidate-Universe Sealing, Asymmetrical Topology Adjudication, Claim-Graph Canonical Extraction, Reversible Patch-Plan Materialization, Baseline-State Defense, and Instruction-Bundle Constraints Under Stage-Local Constitutional Governance.
+ 
+ 
+ 
+* U.S. Provisional #3 (Filed May 15, 2026): AINA Authority-to-Effect (A2E) Governance: Layer-Zero Constitutional Transduction of Machine-Computed Authority into Consequence-Bearing Actuation Under an Effective Constitutional Envelope.
+ 
+ 
+Clean Background vs. Foreground Separation: Pre-existing background IP and the private Windows NT squad.exe runtime remain protected background assets (available for live demonstration and scoped evaluation under mutual NDA, or under applicable federal SBIR Data Rights for defense contracts). All public-interest foreground research deliverables—including the public JSON schemas, standalone verification packages (eisa-core, pcna-verifier), mechanized Lean 4 proofs (eisa-lean4), empirical benchmark datasets, and third-party security audit reports—are structured for open publication (MIT / Apache-2.0) to support independent scientific reproduction (me@blayneaina.com).
+--- END PAYLOAD ---

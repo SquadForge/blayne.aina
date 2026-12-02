@@ -1,0 +1,133 @@
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: document-domain=()
+
+/*.md
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/ai-brief.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/*/brief.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/*/*.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/sitemap.xml
+  Content-Type: text/xml; charset=utf-8
+
+/sitemap.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/*/brief
+  X-Robots-Tag: noindex, follow
+
+/*/brief/
+  X-Robots-Tag: noindex, follow
+
+/*/part-*
+  X-Robots-Tag: noindex, follow
+
+/articles/digest-*
+  X-Robots-Tag: noindex, follow
+
+/sitemap
+  X-Robots-Tag: noindex, follow
+
+/sitemap/
+  X-Robots-Tag: noindex, follow
+
+/llms-orientation.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/corpus-manifest.json
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/claims.json
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/publication-conformance.json
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/claims
+  X-Robots-Tag: noindex, follow
+
+/claims/
+  X-Robots-Tag: noindex, follow
+
+/act-lab
+  X-Robots-Tag: noindex, follow
+
+/act-lab/
+  X-Robots-Tag: noindex, follow
+
+/research-assurance/part-*
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex, follow
+
+/briefs/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/README.md
+  Link: <https://blayneaina.com/refusal-proof/>; rel="canonical"
+  X-Robots-Tag: noindex, follow
+
+/proof/one_line_verify_commands.md
+  Link: <https://blayneaina.com/refusal-proof/>; rel="canonical"
+  X-Robots-Tag: noindex, follow
+
+/proof/verifier_stdout_transcript.txt
+  Link: <https://blayneaina.com/refusal-proof/>; rel="canonical"
+  X-Robots-Tag: noindex, follow
+
+/proof/semantic-switch/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/semantic-switch/README.txt
+  Link: <https://blayneaina.com/semantic-switch-proof/>; rel="canonical"
+  X-Robots-Tag: noindex, follow
+
+/proof/conformance/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/refusal/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/schemas/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/semantic-switch/harness/*
+  X-Robots-Tag: noindex, noarchive
+
+/proof/*.py
+  X-Robots-Tag: noindex, noarchive
+
+/proof/*.zip
+  X-Robots-Tag: noindex, noarchive
+
+/proof/SHA256SUMS.txt
+  X-Robots-Tag: noindex, noarchive
