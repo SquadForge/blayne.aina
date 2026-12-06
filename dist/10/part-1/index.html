@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§10 Part 1/2: The Write Landed. The Call Failed. (Introduction &amp; Overview) | Blayne Aina</title>
+  <meta name="description" content="Sections: Introduction &amp; Overview, Case 01 · October 13, 2026 · Account 484, 1. Give the worker a task it can prove it read, 2. The destination ledger and the RPC tell different parts of the story, 3. Recover the result, then close the obligation, 4. Restore the value and advance the version">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/10-the-write-landed-the-call-failed/part-1/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§10 Part 1/2: The Write Landed. The Call Failed. (Introduction &amp; Overview)">
+  <meta property="og:description" content="Sections: Introduction &amp; Overview, Case 01 · October 13, 2026 · Account 484, 1. Give the worker a task it can prove it read, 2. The destination ledger and the RPC tell different parts of the story, 3. Recover the result, then close the obligation, 4. Restore the value and advance the version">
+  <meta property="og:url" content="https://blayneaina.com/10-the-write-landed-the-call-failed/part-1/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§10 Part 1/2: The Write Landed. The Call Failed. (Introduction &amp; Overview)">
+  <meta name="twitter:description" content="Sections: Introduction &amp; Overview, Case 01 · October 13, 2026 · Account 484, 1. Give the worker a task it can prove it read, 2. The destination ledger and the RPC tell different parts of the story, 3. Recover the result, then close the obligation, 4. Restore the value and advance the version">
+
+  <link rel="stylesheet" href="/style.css?v=20261211">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§10 Part 1/2: The Write Landed. The Call Failed. (Introduction &amp; Overview)</h1><p class="article-subtitle">Sections: Introduction &amp; Overview, Case 01 · October 13, 2026 · Account 484, 1. Give the worker a task it can prove it read, 2. The destination ledger and the RPC tell different parts of the story, 3. Recover the result, then close the obligation, 4. Restore the value and advance the version</p></header>
+
+
+
+
+        <div class="article-body execution-case-body">
+
+      <p class="part-compact-nav"><strong>§10 PART 1/2</strong> (11,598 chars · Sections: Introduction &amp; Overview; Case 01 · October 13, 2026 · Account 484; 1. Give the worker a task it can prove it read; 2. The destination ledger and the RPC tell different parts of the story; 3. Recover the result, then close the obligation; 4. Restore the value and advance the version) — <a href="/10-the-write-landed-the-call-failed/part-2/">Part 2 →</a> · <a href="/10/brief/">1-Call Brief</a> · <a href="/10-the-write-landed-the-call-failed/">Full §10</a> · <a href="/10/part-1.txt">Raw .txt</a> · All: <a href="/10-the-write-landed-the-call-failed/part-1/">P1</a> <a href="/10-the-write-landed-the-call-failed/part-2/">P2</a></p>
+
+<p>At <strong>17:56:01 on October 13, 2026</strong>, the destination ledger recorded an applied change to one SQLite row. Account <code>484</code> now held the approved billing address at version <code>15</code>.</p>
+<p>The worker got an error back from the submit call.</p>
+<p>It had been asked to make one proposal. Now it had to decide whether the error meant it should send another. It checked the submissions already recorded for its task and found one. Then it read the durable result on the original broker session.</p>
+<blockquote>
+<p>A submission exists despite the error. I&#39;ll read its result.</p>
+</blockquote>
+<p>The worker made a judgment call when it chose to check. By then, AINA had already given the proposal a durable identity. The worker could use that identity to ask the service for the recorded disposition on its original session. The error text alone could never answer that question.</p>
+<p><strong>Judgment stays probabilistic. Recovery stays deterministic.</strong> The lookup can report a pending, applied, held, or refused result. The worker gets the state the service can substantiate and can preserve any uncertainty that remains.</p>
+<p>By <strong>17:57:19</strong>, the worker had returned a correlated reply to the Room. The controller then restored the original address through a separate governed operation. The row ended at version <code>16</code>. The task passed strict acceptance.</p>
+<p>That is the first case in this article. It begins where a dashboard usually stops being informative: the client reports a failure, the destination has changed, and the next action could create a second effect. The records below show exactly what was known at each point. <a href="/proof/case-studies/2026-10-13-record-484.json" download>Download the sanitized evidence extract</a></p>
+<p><span id="case-2026-10-13"></span></p>
+<h2>Case 01 · October 13, 2026 · Account 484</h2>
+<p>The target was a disposable CRM fixture on one Windows workstation. AINA ran a real Claude Code session inside a confined <code>os_denied</code> worker environment and gave the worker a projected copy of the row. The protected database was reached through the controller&#39;s SQLite destination service. The recorded change is deliberately small enough to inspect in full.</p>
+<table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Table and key</td>
+<td><code>accounts.id = &quot;484&quot;</code></td>
+</tr>
+<tr>
+<td>Field</td>
+<td><code>billing_address</code></td>
+</tr>
+<tr>
+<td>Starting state</td>
+<td><code>9 Canal Walk, Testville</code> at row version <code>14</code></td>
+</tr>
+<tr>
+<td>Approved effect</td>
+<td><code>42 Aspen Row, Testville</code> at row version <code>15</code></td>
+</tr>
+<tr>
+<td>Governing source</td>
+<td>Six-page <em>Room Workflow Governance</em> PDF under <code>complete_text_v1</code></td>
+</tr>
+<tr>
+<td>Worker lane</td>
+<td><code>claude-bh</code> · Claude Code 2.1.296 · confined broker session</td>
+</tr>
+<tr>
+<td>Completion condition</td>
+<td>Strict <code>worker_receipt</code> with the exact actor, target, field and version delta, plus the original session&#39;s result read and correlated Room reply</td>
+</tr>
+</tbody></table>
+<p>The controller prepared the <code>RequestedAct</code> before the successful wake. That pinned the exact destination, key, field, value and expected version. The worker received enough data to read the assignment and submit the bounded proposal. The controller held destination authority, applied the project-assignment policy, and recorded the result separately from the conversation.</p>
+<p>The worker task and the controller&#39;s destination tenancy had different IDs. That distinction matters when reading the case. The worker&#39;s task identifies who owed the proposal and reply. The destination task identifies the controller&#39;s authority over account <code>484</code>. The proposal and its outcome link them. An operator reading the ledger can therefore attribute the write and the reply to the parties that actually produced them.</p>
+<h2>1. Give the worker a task it can prove it read</h2>
+<p>The Room opened a task-bound turn at <strong>17:52:17</strong>, recorded one mention and one obligation for the intended worker, and queued a sealed wake. The completed wake is sequence <code>135</code>, with native run <code>run_20261013_175237_claude-bh_da63</code>. The ledger retains earlier wake attempts under the same worker task. This case follows the completed wake and its single accepted submission.</p>
+<p>The successful worker read the governing PDF in two calls on the broker session later credited by strict acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Served interval</th>
+<th align="right">Characters</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[0, 16000)</code></td>
+<td align="right">16,000</td>
+<td><code>srv_1b971531…</code></td>
+</tr>
+<tr>
+<td><code>[16000, 21700)</code></td>
+<td align="right">5,700</td>
+<td><code>srv_fa066c04…</code></td>
+</tr>
+</tbody></table>
+<p>The intervals cover all <strong>21,700 characters</strong> of the registered text view. Each receipt identifies what was served through the broker. The task can therefore distinguish this worker&#39;s complete reading from a copy of the same PDF in another session, a briefing sent by an operator, or a model&#39;s statement that it read the source. Receipt coverage establishes delivery for the declared extraction profile. The worker&#39;s judgment about the text remains a separate question. <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">Server-cut evidence and bounded reading, §02</a></p>
+<p>A scoped assignment provides the room, worker and source. The controller-fixed act provides the exact write. Keeping those two bindings separate made it possible to inspect what the worker knew and what the executor had authority to do.</p>
+<h2>2. The destination ledger and the RPC tell different parts of the story</h2>
+<p>The protected executor had one mutation to consider. Its automatic project-assignment decision was recorded for the exact row and payload under the controller&#39;s current authority. The worker supplied the proposal. The approval record attributes the decision to the service. The record path checked the approved act and the row version inside the SQLite write transaction.</p>
+<p>At <strong>17:55:49</strong>, the destination ledger recorded the operation as unresolved, with a version <code>14</code> recovery capture for the affected field. At <strong>17:56:01</strong>, it recorded <code>resolved</code>, with a readback of version <code>15</code> and the requested value present. That is the destination&#39;s evidence of the change.</p>
+<p>The worker saw this from the submit call.</p>
+<pre><code class="language-text">view_unavailable: evidence_index_unreadable:
+lease_transition_busy: lock acquisition failed
+</code></pre>
+<p>The post-run source trace attributed the error to a response-side revalidation. After the executor applied the change, the broker rechecked the worker grant and governing-source access before returning the response. That check needed to read the evidence index through a transition guard and hit lock contention. The worker-facing response failed after the destination outcome was durable.</p>
+<p>This was a real defect. The client should have received a result that preserved the known disposition of the write and identified the response-side problem separately. In this run the durable outcome survived the response failure. That made it possible to recover the truth of the operation under the original identity while preserving the error in the record.</p>
+<h3>Exhibit 10.1 · One operation, two observations</h3>
+<table>
+<thead>
+<tr>
+<th>Recorded evidence</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Destination operation begun</td>
+<td>The executor recorded the intent for one exact write.</td>
+</tr>
+<tr>
+<td>Pre-effect recovery capture</td>
+<td>The old field value and version were preserved while the effect was still unresolved.</td>
+</tr>
+<tr>
+<td>Destination operation resolved</td>
+<td>Readback observed version <code>15</code> and the approved address.</td>
+</tr>
+<tr>
+<td>Submit response error</td>
+<td>The caller&#39;s response path could not finish its revalidation.</td>
+</tr>
+<tr>
+<td>Result read on the original session</td>
+<td>The worker recovered the recorded applied outcome for the same proposal.</td>
+</tr>
+</tbody></table>
+<p>The operation ID stayed fixed throughout. A new submission would have asked the executor to decide another request. The worker used its existing proposal identity to answer the question it actually had: <strong>what did the destination already do?</strong></p>
+<h2>3. Recover the result, then close the obligation</h2>
+<p>The worker queried <code>squad_current_work</code> and found one submission associated with its task. It passed that submission’s durable proposal ID to <code>squad_proposal_result</code>. The service returned the existing applied outcome and recorded its delivery to the original broker session. The worker reported that it had issued no second proposal or retry. The Room then correlated the reply from the native run with the original turn.</p>
+<h3>Exhibit 10.2 · The events that survive the failed response</h3>
+<p>All times are Mountain Daylight Time on October 13, 2026. The table shows whole seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Record</th>
+<th>Join</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17:52:17</td>
+<td>Room turn started</td>
+<td><code>evt_000000006acec431_3753ecd8</code></td>
+</tr>
+<tr>
+<td>17:56:01</td>
+<td>Applied outcome recorded</td>
+<td><code>evt_000000006acec511_24e9b564</code></td>
+</tr>
+<tr>
+<td>17:56:22</td>
+<td>Original worker received the applied result</td>
+<td><code>evt_000000006acec526_0d7d7dc0</code></td>
+</tr>
+<tr>
+<td>17:57:19</td>
+<td>Correlated worker reply</td>
+<td><code>evt_000000006acec55f_058c3f34</code></td>
+</tr>
+<tr>
+<td>17:57:23</td>
+<td>Addressed obligation resolved</td>
+<td><code>evt_000000006acec563_03524e84</code></td>
+</tr>
+<tr>
+<td>18:02:01</td>
+<td>Strict task acceptance passed</td>
+<td>Task <code>task_20261013_160720_dd9e2adf</code></td>
+</tr>
+</tbody></table>
+<p>The applied event and the worker receipt point back to the same Room turn. The receipt also identifies the applied event it returned. The wake proof binds the reply to that turn and to the native run. The engine checks both the mention and the obligation resolution before it credits the reply.</p>
+<p>Strict acceptance evaluated <code>worker_receipt</code> against the retained submission and outcome. It required one applied proposal with the declared worker, exact row and field, and a version delta of <code>+1</code>. It also required the original broker session to receive that result and return a correlated Room reply with all items addressed to it resolved. The passing predicate is the part that would have caught a successful write followed by the wrong session claiming completion. <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">Original-session and successor return contracts, §07</a></p>
+<h2>4. Restore the value and advance the version</h2>
+<p>The controller independently checked the committed row, then issued a separate <code>field_restore</code> against version <code>15</code>. The restore referenced the original change and required the intervening billing address still to be present. This protected the recovery from overwriting a newer change. The destination ledger then read back the original billing address at version <code>16</code>.</p>
+<pre><code class="language-text">v14  9 Canal Walk, Testville   baseline field value
+v15 42 Aspen Row, Testville   authorized field change
+v16  9 Canal Walk, Testville   separately authorized field restore
+</code></pre>
+<p>The restored field matches its initial value. The advanced version preserves the fact that two authorized operations occurred. Anyone holding the old version must obtain current authority before proposing a new change.</p>
+<ul>
+<li><strong>Application at generation 3384.</strong> The executor checked the exact row at version 14 using the controller&#39;s original destination tenancy. The readback confirmed the pinned billing address at version 15.</li>
+<li><strong>Restore at generation 3388.</strong> The controller held a fresh destination generation and submitted a separate operation with its own expected version and required current value. That operation read back version 16.</li>
+<li><strong>Acceptance after those observations.</strong> The worker&#39;s strict completion was evaluated against the first applied operation and the original return path. The restore carries its own decision record.</li>
+</ul>
+<p>The pre-effect recovery digest covers the captured row values. The following digest identifies the <strong>whole retained SQLite file after restoration</strong>. A fresh, read-only inspection of the retained fixture reproduced the recorded digest and found row <code>484</code> at version <code>16</code>.</p>
+<pre><code class="language-text">037857ef70dd4ff82ccbe99f0cd3ef3b1b513d6f80d89a11ece303c3d403384e
+</code></pre>
+<p>The public extract records both digests in their own fields. It carries selected values and event joins from the historical records. The underlying database, governing document, and raw worker transport remain in the controlled review corpus.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §10 PART 1/2</strong> — Next: <a href="/10-the-write-landed-the-call-failed/part-2/"><code>https://blayneaina.com/10-the-write-landed-the-call-failed/part-2/</code></a> · <a href="/10/brief/">§10 1-Call Brief</a> · <a href="/10.md">Raw .md</a></p>
+
+        </div>
+
+
+
+
+
+
+
+
+
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

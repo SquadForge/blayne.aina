@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§04 Part 4/8: The Room Coordination Plane (4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate) | Blayne Aina</title>
+  <meta name="description" content="Sections: 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate, 5. Subsystem 4: Contribution Verbs Have Different Authority Effects">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§04 Part 4/8: The Room Coordination Plane (4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate)">
+  <meta property="og:description" content="Sections: 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate, 5. Subsystem 4: Contribution Verbs Have Different Authority Effects">
+  <meta property="og:url" content="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§04 Part 4/8: The Room Coordination Plane (4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate)">
+  <meta name="twitter:description" content="Sections: 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate, 5. Subsystem 4: Contribution Verbs Have Different Authority Effects">
+  
+  <link rel="stylesheet" href="/style.css?v=20261211">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§04 Part 4/8: The Room Coordination Plane (4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate)</h1><p class="article-subtitle">Sections: 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate, 5. Subsystem 4: Contribution Verbs Have Different Authority Effects</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§04 PART 4/8</strong> (7,742 chars · Sections: 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate; 5. Subsystem 4: Contribution Verbs Have Different Authority Effects) — <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">← Part 3</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">Part 5 →</a> · <a href="/04/brief/">1-Call Brief</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Full §04</a> · <a href="/04/part-4.txt">Raw .txt</a> · All: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">P1</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">P2</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">P3</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">P4</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">P5</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">P6</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-7/">P7</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-8/">P8</a></p>
+    
+<h2>4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate</h2>
+<p>A coordination plane cannot rely on an agent remembering what it has read. It must measure the observation.</p>
+<h3>A durable per-Room sync index</h3>
+<p>Each Room has <code>sync_index.db</code> under <code>squad.room_sync_index.v1</code>. Every connection enforces and verifies:</p>
+<ul>
+<li><code>journal_mode = WAL</code>;</li>
+<li><code>synchronous = FULL</code> (<code>2</code>);</li>
+<li><code>foreign_keys = ON</code>;</li>
+<li><code>busy_timeout = 5000 ms</code>.</li>
+</ul>
+<p>Nine relational tables hold the rebuildable event projection, context head, graph links, receipts, checkpoints, snapshots, causal edges, confirmed events, and local event embeddings. The event index is rebuildable from the authoritative journals; receipts and checkpoints survive index repair.</p>
+<h3>Handle-pinned reconciliation</h3>
+<p>Reconciliation opens <code>EVENTS.jsonl</code>, verifies its Win32 file identity, and retains a trailing anchor of up to 4,096 bytes with its SHA-256. Journal replacement or incompatible rotation is <code>room_sync_journal_rotated</code>, not an invisible reset.</p>
+<p>The reader advances in 1 MiB batches with an 8 MiB per-record ceiling, verifies the <code>prev_hash → hash</code> chain and monotonic Hybrid Logical Clock, and computes local embeddings outside the SQLite write transaction. Expensive semantic work never holds the database lock.</p>
+<h3>Checkpoints bind actor, conversation, credentials, Room, and view</h3>
+<p>A delivery checkpoint is not just <code>agent_x read_offset = N</code>. It binds a <code>conversation_key</code> derived from workspace instance, bound actor, registration digest, native conversation UUID, and Room, plus a <code>view_gen</code> derived from evidence-read admission, reset state, project, participants, and readers.</p>
+<p>Changing IDE thread, rotating registration, resetting the Room, or changing the visible project invalidates the checkpoint and requires fresh synchronization.</p>
+<p>Pages are limited to 24 KiB including the MCP envelope. Oversized events split into 1,024-byte UTF-8-safe <code>item_chunk</code> fragments. Only the final <code>item_complete</code> fragment advances the journal offset, so an interrupted read re-serves the item rather than pretending it was consumed.</p>
+<p>Redaction runs again at confirmation. If policy changed the delivered representation, confirmation fails with <code>room_sync_delivery_policy_changed</code>. A receipt tip that is not an ancestor of the current journal fails with <code>room_sync_receipt_forked</code>.</p>
+<h3>The ACK Subsystem: procedural delivery proofs versus epistemic judgment</h3>
+<p>Across bootstrap pairing (<code>room_read</code> + <code>room_ack</code>), governed snapshot synchronization (<code>room_sync</code> with <code>dlv_&lt;uuid&gt;</code> receipts), governing-source coverage (<code>complete_text_v1</code> interval-union <code>srv_</code> receipts), and cross-task successor inspection (<code>ResultGrant</code> read acknowledgements in §07), The Room operates a unified <strong>ACK Subsystem</strong> built on two strict properties:</p>
+<ul>
+<li><strong>Byte-exact, gap-free presentation binding:</strong> On the bootstrap pairing path, paginated reads carry contiguous <code>page_start_prefix_digest → page_end_prefix_digest</code> hashes checked after outbound <code>for_model_context</code> redaction; skipping a page (<code>room_read_ack_page_gap</code>), mutating history mid-read (<code>room_read_ack_history_changed</code>), or acknowledging a stale <code>pairing_message_digest</code> (<code>room_read_ack_stale</code>) fails closed. On the governed sync path, <code>confirm_receipt</code> re-runs outbound egress redaction against the stored payload and requires ancestor continuity (<code>is_ancestor_hash</code>) before advancing the conversation checkpoint.</li>
+<li><strong>Constitutional non-equivalence of ACK and authority:</strong> Every acknowledgement receipt explicitly declares its semantic ceiling: <em>a read receipt proves exact post-redaction delivery to a bound conversation at a specific view generation and context epoch; it does not prove model comprehension, substantive agreement, an independent EISA quorum vote, or authorization to mutate state.</em> Coupled with the pre-action Work Gate and room-purpose tool scoping, the ACK Subsystem determines whether a bound session has satisfied the procedural observation prerequisite required to act, without ever laundering delivery confirmation into approval or consensus.</li>
+</ul>
+<h3>The Work Gate requires frontier and causal readiness</h3>
+<p>Nine participant verbs—<code>note</code>, <code>say</code>, <code>reply</code>, <code>send</code>, <code>done</code>, <code>blocked</code>, <code>decline</code>, <code>handoff</code>, and <code>circle</code>—must pass the pre-action Work Gate.</p>
+<p>Two conditions must hold:</p>
+<ol>
+<li>The conversation checkpoint is ready and <code>confirmed_offset</code> covers the live coordination frontier.</li>
+<li><code>verify_causal_parents_confirmed</code> proves that the explicit parents and every ancestor returned by a recursive SQLite CTE over <code>causal_edges</code> are confirmed for that conversation and view. A matching confirmed event or a confirmed receipt covering the parent&#39;s offset can establish coverage; the bound identity&#39;s own events are handled explicitly.</li>
+</ol>
+<p>Failure returns <code>room_sync_required</code> with the next authorized page. The agent must read and confirm the missing context before acting.</p>
+<p>At commit, the writer lock revalidates the frontier and conversation, assigns HLC and hash lineage, and appends the staged events atomically. A foreign arrival triggers <code>room_sync_concurrent_arrival</code> rather than letting a stale turn slip through.</p>
+<p>The <strong>Fold Rule (D1)</strong> advances the author&#39;s confirmed offset only when no foreign coordination event exists between the old checkpoint and the newly written event. The author folds its own work, never someone else&#39;s unread work.</p>
+<p>Named system writers have separate authority and cannot emit participant message kinds. Finally, <code>RoomEventView::revalidate()</code> rechecks actor, project visibility, Room authority, and task-source digest after a read, catching authority changes that occurred while the view was being assembled.</p>
+<h2>5. Subsystem 4: Contribution Verbs Have Different Authority Effects</h2>
+<p>The Room is not freeform chat with locks added later. Its verbs deliberately separate status, answer, assignment, transfer, and completion.</p>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>Wake and task rule</th>
+<th>Constitutional effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>note</code></td>
+<td>Never wakes; visible <code>@mentions</code> refused</td>
+<td>Status or identity telemetry without mentions, obligations, or dispatch</td>
+</tr>
+<tr>
+<td><code>reply</code></td>
+<td>Never wakes; explicit <code>reply_to</code> required</td>
+<td>Resolves an addressed mention or obligation after validating that it belongs to the caller</td>
+</tr>
+<tr>
+<td><code>say</code></td>
+<td>Coordination-only wake behavior; rejects <code>--task</code>; project wake delivery requires <code>send</code></td>
+<td>Conversational turn with strict targeting and ambiguity handling</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td>Task required in project Rooms; creates sealed wake jobs</td>
+<td>Two-phase message/obligation commit and authorized worker delivery</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>Bounded invitation; project no-wake inbox or coordination delivery</td>
+<td>Transfers task ownership without transferring a lease</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Task required</td>
+<td>Runs privileged acceptance and resolves only proven addressed items or verified successors</td>
+</tr>
+</tbody></table>
+<p>An untargeted <code>say</code> reply cannot resolve a mixed set of pending obligations. If open items trace to more than one source event, the Room refuses with <code>say_reply_target_ambiguous</code> before writing anything.</p>
+<p><code>send</code> prevalidates the task and every evidence handle before its first event. A citation belonging to another Room produces <code>cross_room_evidence_refused</code>. Flush 1 commits the <code>room_message</code>; Flush 2 commits the mention and obligation records. A cooldown-deferred wake is still a sealed permit, and the 2,000 ms damper clock starts at dispatch completion rather than at initial gate passage.</p>
+<p><code>handoff</code> records <code>lease_transferred: false</code> and <code>fresh_claim_required: true</code>. Ownership can move; the old kernel and lease authority cannot be inherited as a side effect. <code>done</code> can resolve items from a superseded task only when <code>verified_successor</code> proves a non-weaker replacement: same owner, source, project, requirements, and non-empty acceptance, with no wider scope.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §04 PART 4/8</strong> — Next: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/"><code>https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/</code></a> · <a href="/04/brief/">§04 1-Call Brief</a> · <a href="/04.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

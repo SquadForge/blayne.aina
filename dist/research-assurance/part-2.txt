@@ -1,0 +1,72 @@
+AINA CORPUS v1.1
+Document: Research & Assurance Binder — AINA Research & Assurance Programme
+Canonical URL: https://blayneaina.com/research-assurance/
+Chunk: 2 of 3
+Document Source SHA-256: 2b71864b2073877341a18021eff90702ef3754eb7bbbc998541a27e9a3a7c8be
+Payload SHA-256: 60ea077349bad54c2b8f794d226977be3b2e31df0c809a827d8d794339891054
+Payload UTF-8 bytes: 10164
+Payload Unicode chars: 10137
+Previous: /research-assurance/part-1.txt
+Next: /research-assurance/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 3. Existing Baseline vs. Proposed Research & Engineering Capabilities
+
+ 
+ 
+- Capability Domain | Completed Baseline (Built & Inspectable Today) | Proposed Funded R&D (Foreground Work — Not Claimed as Built Today)
+ 
+ 
+- OS Reference Monitor & Act-Pinning | Windows NT reference runtime (squad.exe): 56.2 MB Rust supervisor enforcing CreateProcessW(CREATE_SUSPENDED) + PssCaptureSnapshot pre-resume inspection, Win32 share-mode write exclusion, and SQLite row-version checks; passes 45/45 author-controlled isolated candidate cases, including 20/20 server-cut evidence cases (45-case manifest · 20-case manifest). | Linux Pre-Execution Authorization Barrier & Automated OS Hardening (AINA-LinuxHardener — PRJ-NAVY-01): Pairing clone3(CLONE_PIDFD) with a pre-execution synchronization barrier that verifies /proc/<pid>/fd, /proc/<pid>/maps, cgroup v2 membership, and an F_SEAL_WRITE-sealed memfd executable digest prior to applying Landlock LSM / seccomp-bpf and invoking fexecve(), demonstrated on Rocky Linux 9 / RHEL 9 + containerized ROS 2 Humble.
+ 
+- Refusal & Schema Verification (PCNA) | Offline Refusal-Bundle & Schema Verifier (proof/verify_refusal_proof.py): Zero-dependency Python 3 script verifying (1) 39/39 files against SHA256SUMS.txt, (2) 3 static fixture SHA-256 invariance chains (pre_sha256 == post_sha256) + 1 absent-preimage stale-generation refusal, and (3) recursive additionalProperties: false closure + 18/18 positive and 26/26 negative Draft-07 and pre-parse bound tests across all 12 schemas. | Authenticated PCNA v2 & External Security Assessment (PRJ-LC-01): Adding Ed25519 / hardware-backed TPM 2.0 asymmetric receipt signing, monotonic supervisor counter binding, and commissioning an independent third-party security audit of the runtime and verification package.
+ 
+- Formal Methods & Crash Recovery | Closed EISA JSON Schema & Runtime Recognizer: 6 structural finiteness bounds, 7 closed opcodes, and 47 fault codes enforced across pre-parse, Draft-07 schema, and Rust recognizer layers. | Mechanized Lean 4 Semantics (eisa-lean4) & Crash-Recovery Benchmark (PRJ-TAIF-01): Machine-checked Lean 4 termination and verdict-uniqueness proofs across all 7 opcodes and 47 fault classes + a 10,000-trial mid-commit crash-injection benchmark for result_read_only successor grants (satisfies_original_return: false).
+ 
+- Empirical AI-Control Benchmarking | 45/45 recorded candidate battery (including 20/20 evidence cases): Author-controlled release qualification in isolated Windows NT fixtures (browse all 45 cases ->). | 250-Case Multi-Model AI-Control Comparison Study (PRJ-CG-02): Controlled empirical comparison of (1) standard OS permissions, (2) frontier LLM-as-judge monitors, and (3) deterministic A2E enforcement across multi-agent collusion, tool manipulation, and TOCTOU races.
+ 
+- Hardware Actuation Interlock | Tier 1/2 Software/OS Reference Implementation + USPTO Provisional #3 architectural specification. | Tier 4 FPGA Proxy Substrate & Execution Latch Benchtop Demonstrator: Physical RTL / FPGA hardware bus-gating prototype for edge actuators.
+ 
+ 
+
+ 
+## 3b. Canonical Contract, Public Schema & Rust Runtime Symbol Binding Matrix (v1.0)
+
+ 
+To prevent any version-skew ambiguity between the 12 public JSON schemas (proof/schemas/), the nine-article specification (§01–§09), and the private Windows NT Rust reference runtime (squad-connector/src/, candidate squad.exe 56,239,616 bytes, SHA-256 94d26802c3744182a6cb93ac4e47250c6140b6ff92e0902a7c415ab13e59f4b5, source capture SHA-256 36a74aa36066c3b5d6eadef90b4ff51ad06344b14e2345c26a24531369645499), verify_refusal_proof.py enforces the exact symbol binding below:
+ 
+ 
+- Public Schema / Artifact (proof/) | Rust Runtime Module (squad-connector/src/) | Spec (§) | Canonical Symbols, Enums, Counts & Bounds Enforced
+ 
+ 
+- squad.eisa.act_envelope.v1.json | src/eisa/{profile.rs, strict.rs, pointer.rs, case.rs, recognize.rs, ledger.rs} | §01, §03 | EISA_ACT_V1; 10-key closed envelope (ACT_KEYS: version, stage, actor, opcode, operands, evidenceRefs, confidence, boundedReason, sourceEvent, artifactHash); 5 declared STAGES (Mesh, Fracture, Forge, Shield, Room) & 2 admitted profiles (eisa.fracture.contact/1, eisa.forge.document_layout/1); 7 closed Opcode variants across Layers 0..3 (BindEvidenceTag, RequestHumanReview, RejectUnlawfulAct, AssertLayoutRelation, AssertDuplicatePair, AssertTransitiveClosure, ProposePartition); 17-tag TAGS Evidence Alphabet (15 DirectEvidenceTag [14 Positive + 1 Counter DOMAIN_ROOT_MISMATCH] + 2 InferentialEvidenceTag [TRANSITIVE_CLOSURE_APPLIED, TRANSITIVE_CHAIN_DEPTH_1] reserved for AssertTransitiveClosure); 12 Comparator predicates (MIN_PHONE_DIGITS = 7); 47 FAULTS; 5 consequence classes; integer centi-point layout bounds (150 / 200 / 600).
+ 
+- squad.evidence.view.v1.json | src/doc_source/** (15 extractors + audited lopdf-0.45.0 & calamine-0.36.1 + build.rs), src/evidence/view.rs | §02, §03 | squad.evidence.view/1 (doc_source.report/2, profile text/v1); compile-time SQUAD_PARSER_DIGEST + 2 verified rten neural OCR models; 22 Kind variants, 22 Method variants, 20 ElementKind variants, 16 StoryKind variants; 14 pre-expansion downward-ratcheting Limits; 5 orthogonal status dimensions (Integrity, Inventory, Extraction, Admission, Delivery); 35-reason omission ledger (12 non-lossy + 23 lossy); tri-split CellValue / CellCachedValue / detached CellFormula; integer centi-point PDF LayoutFact vectors.
+ 
+- squad.evidence.receipt.v1.json, squad.evidence.handle.v1.json, squad.evidence_ref.v1.json | src/evidence/{receipts.rs, handles.rs, envelope.rs, resolve.rs, findings.rs, lineage.rs, correspond.rs, reassess.rs, capture.rs} | §02 | srv_ serving receipts (CONTENT_TOOLS = ["read", "resolve", "wake_delivery"]), interval-union primary-story + detached-formula reading proof (require_source_reading_between); ev_ handles refusing filesystem paths/URLs (not_a_path) & raw digests/offsets (agent_manufactured_ref); v1 selectors whole_node & bounded_subrange (unit: "unicode_scalar"), refusing RESERVED_LOCATOR_KINDS & RESERVED_UNITS.
+ 
+- squad.lease.declarations.v1.json | src/room/** (incl. sync/{gate,delivery,semantic}.rs, tx_graph/compose.rs), src/mcp/room_attention.rs, src/enforce/toolpolicy.rs, src/leases/**, src/invariants/** | §04, §05 | ACK Subsystem (pairing_message_digest prefix chains, 24 KiB budgeted dlv_ receipts, WITH RECURSIVE causal-parent Work Gate; read receipt != approval); fail-closed tool-policy.json + VERB_PROBE alias closure; visibility-closed squad.room_memory.v1 + semantic-vector isolation from admission gate; 6 typed lease namespaces (File, Session, Window, Account, Focus, Browser) with FNV-1a routing, atomic dist/build-input exclusion, task-scoped release fencing, two-phase room.generation.v2, .lease-transition.mutex, and 5-role Win32 handle exchange (G, W, P, T, H, G') via NtSetInformationFile class 65.
+ 
+- squad.requested_act.v1.json | src/vault/** (incl. repair.rs, commands/rescue.rs), src/lock/**, src/confine/**, src/destinations/** | §06, §07 | Primary vault (PRIMARY_KEEP = 100, .sha256 sidecars + streaming vault.jsonl VersionBinding), content-addressed Amber vault with non-destructive integrity self-repair (preserve_actual_object), and provenance-checked share_mode(0) 3-phase crash-journaled console rescue (rescue_intent -> rescue_prepared -> rescue_outcome); fresh per-launch AppContainer + S-1-9 host SID + pre-resume raw WIN://NOALLAPPPKG token check + PssCaptureSnapshot handle audit; controller-fixed RequestedAct (65,536B cap) + fenced SQLite BEGIN IMMEDIATE row-version update; non-fabricating ResultGrant (purpose: "result_read_only", satisfies_original_return: false).
+ 
+- squad.breakglass.{latch,epoch_state,recovery}.v1.json, squad.conformance.manifest.v1.json, squad.package.result.v3.json | src/enforce/breakglass/**, src/package/{run_cmd/execute.rs, mcp/conformance.rs, mcp/evidence_conformance.rs} | §08, §09 | Asymmetric engage (atomic hard_link for scoped latches) vs. interactive-console drain/recover (GetConsoleMode outside MCP); write-ahead breakglass.wal.jsonl before epoch.json; live derived phases (KILLING / RECONCILING / FROZEN_SAFE); 45/45 conformance battery (25 governance + 20 evidence cases); 5 R&D work package codes bound to descriptive track aliases (PRJ-TW-01, PRJ-LC-01 / PRJ-PCNA-V2, PRJ-CG-02 / PRJ-BENCH-250, PRJ-TAIF-01 / PRJ-EISA-LEAN4, PRJ-NAVY-01 / PRJ-HARDENER).
+ 
+ 
+
+ 
+## 4. Publicly Reproducible Evidence, MIT CLI (aina-eisa-verifier) & Exact Claim Ceiling
+
+ 
+Anyone can verify the public evidence bundle—or validate custom EISA_ACT_V1 and RequestedAct JSON payloads—offline in under 10 seconds with Python 3 and zero external dependencies under the MIT License:
+ 
+git clone https://github.com/SquadForge/blayne.aina.git
+cd blayne.aina
+python3 eisa_verifier.py --self-test
+# Or run the bundle verifier directly:
+python3 proof/verify_refusal_proof.py
+ 
+What eisa_verifier.py & verify_refusal_proof.py prove today (Three-Part Offline Verification): (1) Manifest Integrity: All 39 published files match their SHA-256 digests in SHA256SUMS.txt; (2) Fixture & Conformance Consistency: The 3 fixture-backed refusal records (evidence-selector.json, unleased-write.json, act-pinning.json) match the exact SHA-256 digests and byte lengths of the preserved static fixtures in proof/refusal/fixtures/, stale-generation.json records an absent preimage, and the 45/45 recorded candidate manifest (which includes all 20/20 cases in evidence_20_manifest.json) matches candidate attestation; and (3) Recursive Schema & Pre-Parse Bound Validation: All 12 public JSON schemas pass recursive additionalProperties: false closure plus 18/18 positive and 26/26 negative Draft-07 and pre-parse bound tests across all 7 EISA opcodes. What it does not claim by itself: It does not by itself prove independent third-party execution of the private squad.exe binary, customer production deployment (0 external deployed users today), or an asymmetric hardware signature authenticating receipt origin—capabilities explicitly scoped under Authenticated PCNA v2 and our independent external security audit milestone (PRJ-LC-01).
+
+ 
+
+--- END PAYLOAD ---

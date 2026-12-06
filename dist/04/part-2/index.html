@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§04 Part 2/8: The Room Coordination Plane (1. Git and Chat Are Necessary—and Insufficient) | Blayne Aina</title>
+  <meta name="description" content="Sections: 1. Git and Chat Are Necessary—and Insufficient">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§04 Part 2/8: The Room Coordination Plane (1. Git and Chat Are Necessary—and Insufficient)">
+  <meta property="og:description" content="Sections: 1. Git and Chat Are Necessary—and Insufficient">
+  <meta property="og:url" content="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§04 Part 2/8: The Room Coordination Plane (1. Git and Chat Are Necessary—and Insufficient)">
+  <meta name="twitter:description" content="Sections: 1. Git and Chat Are Necessary—and Insufficient">
+  
+  <link rel="stylesheet" href="/style.css?v=20261211">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§04 Part 2/8: The Room Coordination Plane (1. Git and Chat Are Necessary—and Insufficient)</h1><p class="article-subtitle">Sections: 1. Git and Chat Are Necessary—and Insufficient</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§04 PART 2/8</strong> (7,005 chars · Sections: 1. Git and Chat Are Necessary—and Insufficient) — <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">← Part 1</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">Part 3 →</a> · <a href="/04/brief/">1-Call Brief</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Full §04</a> · <a href="/04/part-2.txt">Raw .txt</a> · All: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">P1</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">P2</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">P3</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">P4</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">P5</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">P6</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-7/">P7</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-8/">P8</a></p>
+    
+<h2>1. Git and Chat Are Necessary—and Insufficient</h2>
+<p>Git is an excellent source-history plane. Chat is an excellent human and model communication surface. The Room does not replace either. It prevents their artifacts from impersonating live authority.</p>
+<table>
+<thead>
+<tr>
+<th>Existing primitive</th>
+<th>Native value</th>
+<th>Additional question the Room answers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool-call schema</td>
+<td>The proposal has a valid shape</td>
+<td>Is this exact act recognized, currently standing, and inside the caller&#39;s verb and tier authority?</td>
+</tr>
+<tr>
+<td>Graph/workflow checkpoint</td>
+<td>A prior plan can resume</td>
+<td>Is that plan valid for the current target, conversation, task lineage, registration, generation, and control epoch?</td>
+</tr>
+<tr>
+<td>Git worktree</td>
+<td>Source histories and working directories are separated</td>
+<td>Who owns the live resource and may produce this effect now?</td>
+</tr>
+<tr>
+<td>Model reviewer or vote</td>
+<td>More cognition and critique</td>
+<td>Which deterministic predicate admits or refuses the act?</td>
+</tr>
+<tr>
+<td>Execution log</td>
+<td>A tool reported an outcome</td>
+<td>Did the destination and receipt chain verify it, and did the responsible native session return it?</td>
+</tr>
+<tr>
+<td>Idempotency key</td>
+<td>A retry can be deduplicated</td>
+<td>Was the effect committed, and was the original obligation actually answered?</td>
+</tr>
+</tbody></table>
+<p>Clean merges do not prove semantic non-interference. Two agents can edit different lines and violate a shared invariant. They can modify separate files whose combination is unsafe, call the same external API twice, or make locally valid decisions against the same stale pre-state.</p>
+<h3>Why Git worktrees and advisory reservations break under autonomous execution</h3>
+<p>Prevailing multi-agent coding systems generally attempt to establish autonomy over shared repositories through one of two mechanisms: directory cloning via <code>git worktree</code>, or voluntary soft file reservations backed by pre-commit hooks. Each exhibits distinct structural failure modes under concurrent execution:</p>
+<ol>
+<li><strong>Directory cloning (<code>git worktree</code>) and LLM merge reconciliation:</strong> Assigning each concurrent worker a separate branch and working directory prevents simultaneous byte collisions during text generation, but conflates <em>isolation</em> with <em>coordination</em>. Workers diverge blindly against stale shared interfaces, type definitions, and schema invariants until integration time. When semantic conflicts surface at merge, autonomy either stalls for human triage or delegates three-way conflict resolution to an additional LLM reconciler—synthesizing merged logic without preimage verification or causal-parent proof. Physically, cloning tracked source files either multiplies heavy build directories and incremental compiler caches across lanes or forces concurrent build invocations into filesystem lock contention. Crucially, worktrees cannot clone or arbitrate non-file live resources—relational databases, localhost sockets, browser profile lockfiles, GUI window focus, or shared external accounts—and <code>.git</code> metadata churn is structurally incompatible with non-VCS operational directories such as governed document workspaces, entity-resolution folders, and continuously synchronized multi-host folder mirrors.</li>
+<li><strong>Advisory soft file reservations and pre-commit hooks:</strong> Letting agents share one working directory while recording voluntary reservations in a coordination ledger avoids directory duplication, but leaves live filesystem bytes completely unguarded during execution. If a worker pauses, undergoes context compaction, or stalls past its advisory TTL while another agent edits the file, the resumed worker can overwrite newer live bytes through native editor or shell tools long before any pre-commit hook executes. Worse, invoking <code>git checkout</code> or <code>git reset --hard</code> to recover from a collision erases the forensic record of the unauthorized bytes rather than quarantining them.</li>
+</ol>
+<h3>Comparative taxonomy of multi-agent coordination paradigms</h3>
+<p>The architectural boundary becomes concrete when comparing the five principal coordination paradigms observed across 2025–2026 multi-agent engineering systems along falsifiable operational dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Architectural paradigm</th>
+<th>Write exclusion &amp; fencing</th>
+<th>Causal freshness at mutation</th>
+<th>Non-file &amp; build-lane arbitration</th>
+<th>Epistemic &amp; forensic custody</th>
+<th>Heterogeneous &amp; non-Git coverage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VCS worktree multiplexers &amp; automated merge reconcilers</strong></td>
+<td>Branch directory separation; conflicts deferred to post-hoc merge or LLM reconciliation</td>
+<td>None during editing; agents operate on diverged snapshots</td>
+<td>None; worktrees duplicate build trees and cannot fence DBs, focus, or ports</td>
+<td>Source-history commits only; reset/rebase can discard collision artifacts</td>
+<td>Code repositories only; high friction on mirrored or non-VCS directories</td>
+</tr>
+<tr>
+<td><strong>Advisory reservation &amp; agent-mail overlays</strong></td>
+<td>Voluntary soft leases checked by cooperative callers or pre-commit hooks</td>
+<td>Message inbox / polling; no commit-time causal-ancestor verification</td>
+<td>File paths only; no OS-level exclusion on build outputs or live sessions</td>
+<td>Chat/mail logs; live overwrites precede version-control hooks</td>
+<td>Heterogeneous MCP clients over shared directories; no kernel protection</td>
+</tr>
+<tr>
+<td><strong>Single-vendor native agent teams</strong></td>
+<td>Prompt-level task claiming and vendor-internal permission prompts</td>
+<td>Shared vendor task list within one provider session model</td>
+<td>Provider-internal workspace tools; no cross-IDE OS lease algebra</td>
+<td>Vendor-managed transcript history</td>
+<td>Single-vendor lock-in; excludes heterogeneous local IDEs</td>
+</tr>
+<tr>
+<td><strong>Cloud API / MCP perimeter gateways &amp; durable workflow engines</strong></td>
+<td>HTTP policy checks and cooperative SDK replay concurrency</td>
+<td>Step-level workflow state; blind to local filesystem and IDE state</td>
+<td>Cloud API scopes; cannot fence arbitrary local processes holding OS handles</td>
+<td>API audit logs and replay event histories</td>
+<td>Cloud/SDK services; does not govern native local desktop IDEs</td>
+</tr>
+<tr>
+<td><strong>Authoritative local coordination kernel (The Room)</strong></td>
+<td>Monotonic workspace generations (<code>room.generation.v2</code>) + mandatory Windows NT <code>FILE_SHARE_READ</code> handle exclusion + SQLite <code>row_version</code> (§05)</td>
+<td>Recursive SQLite CTE over <code>causal_edges</code>, frontier recheck under writer lock, and Fold Rule (D1)</td>
+<td>Six typed namespaces (<code>file://</code>, <code>session://</code>, <code>window://</code>, <code>account://</code>, <code>focus://</code>, <code>browser://</code>) + atomic <code>dist</code> vs. build-input exclusion</td>
+<td>Procedural ACK receipts separated from judgment, server-cut <code>srv_</code>/<code>ev_</code> citations (§02), Dual-Tier Primary/Amber vaults &amp; <code>quarantine_ungated</code> (§06)</td>
+<td>Vendor-agnostic local IDEs, CLI workers, and plain non-Git operational folders (Windows NT reference baseline)</td>
+</tr>
+</tbody></table>
+<p>Mature coordination systems—consensus services, compare-and-swap stores, MVCC databases, lease and fencing protocols, durable workflow engines—absolutely can answer these questions. The claim is not that AINA invented coordination. The claim is that <strong>source history and conversation are the wrong artifacts to carry its full burden</strong>. A conventional stack that enforces the same canonical transition through the same current predicates earns the same functional credit.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §04 PART 2/8</strong> — Next: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/"><code>https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/</code></a> · <a href="/04/brief/">§04 1-Call Brief</a> · <a href="/04.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

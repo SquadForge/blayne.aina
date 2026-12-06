@@ -1,0 +1,50 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 2 of 8
+Document Source SHA-256: 33cdd0d8d143a5b752ff0d62add91aaad8de66d8aaf26bf4c68374e2aee93999
+Payload SHA-256: ad051d0bf7182426b6ecf814bfc40981e14ba08ce16bc97aadc62bd2521b1941
+Payload UTF-8 bytes: 7022
+Payload Unicode chars: 7005
+Previous: /04/part-1.txt
+Next: /04/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 1. Git and Chat Are Necessary—and Insufficient
+
+Git is an excellent source-history plane. Chat is an excellent human and model communication surface. The Room does not replace either. It prevents their artifacts from impersonating live authority.
+
+| Existing primitive | Native value | Additional question the Room answers |
+|---|---|---|
+| Tool-call schema | The proposal has a valid shape | Is this exact act recognized, currently standing, and inside the caller's verb and tier authority? |
+| Graph/workflow checkpoint | A prior plan can resume | Is that plan valid for the current target, conversation, task lineage, registration, generation, and control epoch? |
+| Git worktree | Source histories and working directories are separated | Who owns the live resource and may produce this effect now? |
+| Model reviewer or vote | More cognition and critique | Which deterministic predicate admits or refuses the act? |
+| Execution log | A tool reported an outcome | Did the destination and receipt chain verify it, and did the responsible native session return it? |
+| Idempotency key | A retry can be deduplicated | Was the effect committed, and was the original obligation actually answered? |
+
+Clean merges do not prove semantic non-interference. Two agents can edit different lines and violate a shared invariant. They can modify separate files whose combination is unsafe, call the same external API twice, or make locally valid decisions against the same stale pre-state.
+
+### Why Git worktrees and advisory reservations break under autonomous execution
+
+Prevailing multi-agent coding systems generally attempt to establish autonomy over shared repositories through one of two mechanisms: directory cloning via `git worktree`, or voluntary soft file reservations backed by pre-commit hooks. Each exhibits distinct structural failure modes under concurrent execution:
+
+1. **Directory cloning (`git worktree`) and LLM merge reconciliation:** Assigning each concurrent worker a separate branch and working directory prevents simultaneous byte collisions during text generation, but conflates *isolation* with *coordination*. Workers diverge blindly against stale shared interfaces, type definitions, and schema invariants until integration time. When semantic conflicts surface at merge, autonomy either stalls for human triage or delegates three-way conflict resolution to an additional LLM reconciler—synthesizing merged logic without preimage verification or causal-parent proof. Physically, cloning tracked source files either multiplies heavy build directories and incremental compiler caches across lanes or forces concurrent build invocations into filesystem lock contention. Crucially, worktrees cannot clone or arbitrate non-file live resources—relational databases, localhost sockets, browser profile lockfiles, GUI window focus, or shared external accounts—and `.git` metadata churn is structurally incompatible with non-VCS operational directories such as governed document workspaces, entity-resolution folders, and continuously synchronized multi-host folder mirrors.
+2. **Advisory soft file reservations and pre-commit hooks:** Letting agents share one working directory while recording voluntary reservations in a coordination ledger avoids directory duplication, but leaves live filesystem bytes completely unguarded during execution. If a worker pauses, undergoes context compaction, or stalls past its advisory TTL while another agent edits the file, the resumed worker can overwrite newer live bytes through native editor or shell tools long before any pre-commit hook executes. Worse, invoking `git checkout` or `git reset --hard` to recover from a collision erases the forensic record of the unauthorized bytes rather than quarantining them.
+
+### Comparative taxonomy of multi-agent coordination paradigms
+
+The architectural boundary becomes concrete when comparing the five principal coordination paradigms observed across 2025–2026 multi-agent engineering systems along falsifiable operational dimensions:
+
+| Architectural paradigm | Write exclusion & fencing | Causal freshness at mutation | Non-file & build-lane arbitration | Epistemic & forensic custody | Heterogeneous & non-Git coverage |
+|---|---|---|---|---|---|
+| **VCS worktree multiplexers & automated merge reconcilers** | Branch directory separation; conflicts deferred to post-hoc merge or LLM reconciliation | None during editing; agents operate on diverged snapshots | None; worktrees duplicate build trees and cannot fence DBs, focus, or ports | Source-history commits only; reset/rebase can discard collision artifacts | Code repositories only; high friction on mirrored or non-VCS directories |
+| **Advisory reservation & agent-mail overlays** | Voluntary soft leases checked by cooperative callers or pre-commit hooks | Message inbox / polling; no commit-time causal-ancestor verification | File paths only; no OS-level exclusion on build outputs or live sessions | Chat/mail logs; live overwrites precede version-control hooks | Heterogeneous MCP clients over shared directories; no kernel protection |
+| **Single-vendor native agent teams** | Prompt-level task claiming and vendor-internal permission prompts | Shared vendor task list within one provider session model | Provider-internal workspace tools; no cross-IDE OS lease algebra | Vendor-managed transcript history | Single-vendor lock-in; excludes heterogeneous local IDEs |
+| **Cloud API / MCP perimeter gateways & durable workflow engines** | HTTP policy checks and cooperative SDK replay concurrency | Step-level workflow state; blind to local filesystem and IDE state | Cloud API scopes; cannot fence arbitrary local processes holding OS handles | API audit logs and replay event histories | Cloud/SDK services; does not govern native local desktop IDEs |
+| **Authoritative local coordination kernel (The Room)** | Monotonic workspace generations (`room.generation.v2`) + mandatory Windows NT `FILE_SHARE_READ` handle exclusion + SQLite `row_version` (§05) | Recursive SQLite CTE over `causal_edges`, frontier recheck under writer lock, and Fold Rule (D1) | Six typed namespaces (`file://`, `session://`, `window://`, `account://`, `focus://`, `browser://`) + atomic `dist` vs. build-input exclusion | Procedural ACK receipts separated from judgment, server-cut `srv_`/`ev_` citations (§02), Dual-Tier Primary/Amber vaults & `quarantine_ungated` (§06) | Vendor-agnostic local IDEs, CLI workers, and plain non-Git operational folders (Windows NT reference baseline) |
+
+Mature coordination systems—consensus services, compare-and-swap stores, MVCC databases, lease and fencing protocols, durable workflow engines—absolutely can answer these questions. The claim is not that AINA invented coordination. The claim is that **source history and conversation are the wrong artifacts to carry its full burden**. A conventional stack that enforces the same canonical transition through the same current predicates earns the same functional credit.
+
+
+--- END PAYLOAD ---

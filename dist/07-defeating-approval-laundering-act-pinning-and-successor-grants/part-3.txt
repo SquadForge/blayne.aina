@@ -1,0 +1,125 @@
+AINA CORPUS v1.1
+Document: Article §07 — Defeating Approval Laundering: Act Pinning and Successor Grants
+Canonical URL: https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/
+Chunk: 3 of 4
+Document Source SHA-256: d592cb47ea852f964f6d237ed78feca4c346638ca459e65a27b6b63428ef720f
+Payload SHA-256: 7a8ca38e75caa39daba626e84a87b060acc9046dfa13ea7addd9e3c62734b57d
+Payload UTF-8 bytes: 10332
+Payload Unicode chars: 10330
+Previous: /07/part-2.txt
+Next: /07/part-4.txt
+
+--- BEGIN PAYLOAD ---
+## 6. Non-Fabricating Successor Grants
+
+A committed effect and its first receipt are different events. A crash can separate them permanently.
+
+### The `ResultGrant`
+
+A controller may issue a `ResultGrant` for one historical proposal to a **new receiving task and environment**. The grant binds:
+
+- the original proposal ID and nested payload digest;
+- the whole immutable submission record digest;
+- the whole executor outcome digest and outcome class;
+- the receiving worker, task, environment, project, tenancy, and control epoch;
+- the issuer's current authenticated controller identity and grant expiry.
+
+The receiving environment gets persistent `purpose: "result_read_only"`. It receives no destination tenancy, proposal, apply, restore, private-write, or terminal authority. Revoking or superseding the grant cannot restore those privileges.
+
+The original controller remains historical provenance. The current trusted issuer must own and stage the receiving task.
+
+### What a successor acknowledgement must prove
+
+`successor_return_for_task` verifies all of the following:
+
+1. The expected original's current proposal head and receiving-environment head name the same unrevoked, unexpired grant, and the saved original has not changed.
+2. The receiving task, environment, tenancy, Room, and current lease still reproduce the grant's binding. The receiving task remains a fresh result-only recipient with no protected submission of its own.
+3. Exactly one acknowledgement exists. Its source event is fresh, not the original delivery.
+4. The native `room-wake-job-v3` verifies, names the expected Room, worker, task, sender, registration, attempt, and has `dispatch_status: "completed"`.
+5. Acknowledgement time lies inside the grant's validity window and the wake job's sealed window.
+6. The acknowledgement's delivery identity matches the actual sealed wake job.
+7. The governing source was served to that worker on the same broker session.
+8. A fresh correlated Room return exists and every addressed mention and obligation is resolved by the Room service at or after the reply.
+
+Only then does the return report an historical outcome. It does not execute, repair, issue, revoke, register, or resend anything.
+
+### Exhibit 7.9 — Successor acknowledgement
+
+```json
+{
+  "schema": 1,
+  "kind": "successor_result_receipt",
+  "successor": true,
+  "satisfies_original_return": false,
+  "resolves_original_obligation": false,
+  "grant_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "proposal_id": "a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5d6e7f809",
+  "proposal_sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+  "record_bytes_sha256": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+  "outcome_bytes_sha256": "9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e",
+  "outcome": "applied",
+  "outcome_at": "2026-10-31T19:22:15.012480Z",
+  "worker": "reviewer-beta",
+  "task": "TSK-2026-SUCCESSOR-009",
+  "environment_id": "env_synthetic_successor_11",
+  "worker_session": "worker-mcp:00000000-0000-0000-0000-000000000011",
+  "delivery_id": "dlv_synthetic_fresh_wake_8821",
+  "delivery": {
+    "room": "architecture-demo",
+    "agent": "reviewer-beta",
+    "task": "TSK-2026-SUCCESSOR-009",
+    "source_event": "evt_0123456789abcdef_0000beef",
+    "wake_attempt": 1,
+    "worker_pid": 14208
+  },
+  "at": "2026-10-31T19:24:00.912004Z"
+}
+```
+
+The original return obligation is untouched. The successor has read and acknowledged the historical result; the original session has not been made to witness it.
+
+## 7. Official Platform and Standards Crosswalk
+
+The architecture uses existing platform primitives without pretending they are complete governance systems by themselves.
+
+| Platform or specification | Native property | How AINA composes it into execution standing |
+|---|---|---|
+| Microsoft AppContainer and LPAC security architecture | Package identity, capability restriction, and the `WIN://NOALLAPPPKG` attribute can limit ambient package access. | Fresh identity per launch, exact raw-token verification, exclusive grants, and anti-fallback native spawn refusal. |
+| Microsoft [`CompareObjectHandles`](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-compareobjecthandles) | Determines whether two handles refer to the same underlying kernel object without imposing object-specific access requirements. | Audits suspended-child handles by object identity, expected provenance, and deliberate sentinel exclusion instead of trusting numeric values. |
+| Microsoft Process Snapshotting | Captures the current handle table and basic descriptors for a process. | Produces pre-resume inventory while explicitly declining to claim historical inheritance. |
+| Microsoft [`CreateFileW` sharing modes](https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-files) | Sharing declarations control whether later opens are compatible. | Keeps the immutable `RequestedAct` pinned with `FILE_SHARE_READ` through update and commit. |
+| IETF [`RFC 8785`](https://www.rfc-editor.org/rfc/rfc8785.html), JSON Canonicalization Scheme, Informational RFC | Defines deterministic JSON representation for repeatable cryptographic operations. | Binds the fixed act, source, tenancy, and destination to one digest recomputed at persistence, validation, and historical verification. |
+| SQLite [`BEGIN IMMEDIATE`](https://www.sqlite.org/lang_transaction.html) | Starts a write transaction immediately; concurrent write transactions are limited by the engine. | Takes the write reservation before rereading and re-deciding, then adds exact row-version and readback predicates. |
+| Crash-straddling and multi-destination failure physics | A destination commit and its receipt are different events; heterogeneous destinations do not share a transaction coordinator. | Uses historical result grants with explicit non-fabrication and capability plans with holds instead of imaginary distributed ACID. |
+
+The functional-equivalence concession remains: another stack that fixes the same exact act, confines its workers, fences the destination, and preserves honest return semantics can defeat approval laundering without AINA's names. The names are optional; the proof obligations are not.
+
+**Evidence availability and performance boundary:** the confinement, act, destination, and successor records are `CONTROLLED` for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. Pre-resume inspection, broker calls, transition serialization, recovery capture, and receipt verification must be measured for the exact worker count, projection size, database profile, and destination latency; this article does not claim a universal performance envelope.
+
+## The Confinement, Act-Pinning & Crash-Straddling Continuity Challenge
+
+The **Confinement, Act-Pinning & Crash-Straddling Continuity Challenge** uses one approved database mutation or worker result that could be replayed. It demonstrates a fixed-act refusal when the payload changes, a fenced row update with current authority and pre-state, and the receipt distinction between original-session completion and successor historical acknowledgement.
+
+The challenge excludes cross-destination atomicity, universal external exactly-once effects, fabricated original-session proof, and independent validation. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through [Article 09](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/).
+
+## The Fourteen Execution Claims
+
+| ID | Bounded claim | Evidence and ceiling |
+|---|---|---|
+| `07-C01` | AppContainer profiles are single-launch and anti-reuse | Implemented and author-verified; existing identities fail with `confinement_identity_reused` |
+| `07-C02` | Brokered hosts use deterministic `S-1-9` identities with `SQAD` and 128 digest bits | Implemented and author-verified; no SAM account or ambient group authority is inherited |
+| `07-C03` | LPAC is verified directly from raw token attributes before resume | Implemented and author-verified for package, kind, count, flags, and nonzero value |
+| `07-C04` | Suspended handles are compared by kernel object identity with sentinel exclusion | Implemented and author-verified; PSS inventory is not historical inheritance proof |
+| `07-C05` | Mandated actors cannot escape through native launch or existing-session attachment | Implemented and author-verified; revoked/expired grants create no fallback |
+| `07-C06` | Model access is controller-brokered over authenticated local channels | Implemented and author-verified for LPAC and brokered-host routes; no ambient worker network |
+| `07-C07` | Model requests are journaled before dispatch and uncertain outcomes remain unresolved | Implemented and author-verified; reconciliation never resends or fabricates a free retry |
+| `07-C08` | `RequestedAct` derives a single typed row and permitted changes from projected bytes | Implemented and author-verified; multi-row and out-of-scope changes are refused |
+| `07-C09` | Fixed acts are JCS-bound, create-only, and readback verified | Implemented and author-verified; persistence and binding are distinct from authority |
+| `07-C10` | Act files remain pinned while current authority and exact destination are revalidated | Implemented and author-verified through update and commit; historical checks consult no current tenancy |
+| `07-C11` | SQLite uses `BEGIN IMMEDIATE` plus exact row-version predicates | Implemented and author-verified; concurrent and uncooperative changes are refused, not overwritten |
+| `07-C12` | Pre-commit readback must equal approved fields and version +1 | Implemented and author-verified; mismatch prevents commit and remains unresolved |
+| `07-C13` | Capability plans hold unmet requirements and expose non-atomic partial completion | Implemented and author-verified; revisions name weaker semantics and invalidate old decisions |
+| `07-C14` | Successor grants deliver historical outcomes without fabricating original receipt or write authority | Implemented and author-verified through fresh receiving tenancy, purpose, wake, source, and Room-return proof |
+
+
+--- END PAYLOAD ---

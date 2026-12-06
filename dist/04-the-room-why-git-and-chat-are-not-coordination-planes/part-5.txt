@@ -1,0 +1,156 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 5 of 8
+Document Source SHA-256: 33cdd0d8d143a5b752ff0d62add91aaad8de66d8aaf26bf4c68374e2aee93999
+Payload SHA-256: 7d933972d3e3a39fcbf755df5c2ec187a0878e5fa2f2b03a0b1d1bc7de6a7c92
+Payload UTF-8 bytes: 11493
+Payload Unicode chars: 11467
+Previous: /04/part-4.txt
+Next: /04/part-6.txt
+
+--- BEGIN PAYLOAD ---
+## 6. Subsystem 5: A Wake Is a Sealed Authority Transition
+
+A queued prompt is not execution authority. It is a proposal to deliver work later, under conditions that may have changed.
+
+### The 18-field `room-wake-job-v3` binding
+
+`binding_sha256` covers these exact queue fields:
+
+```text
+schema, room, agent, from, source_event, path, prompt,
+task (explicit null when untasked), evidence_refs (when present),
+mention_ids, obligation_ids, pulse_message, deadline_ms,
+created_at, not_after, control_epoch, room_authority,
+registration_sha256
+```
+
+The explicit `task: null` matters: adding or stripping a task binding changes the digest. `not_after` is computed from the original creation time and deadline—60 seconds for untasked delivery and 20 minutes for task-bound work—so queue wait consumes the same budget as execution. Registration and Room authority are sealed for comparison, not treated as evergreen.
+
+Prompt and pulse text pass the egress redactor before the job is stored. The queue path itself must resolve to the canonical regular, non-reparse object.
+
+`binding_sha256` is an **integrity comparison, not a digital signature or standalone authentication mechanism**. Authenticity comes from the controller-governed queue object and write protocol plus the live revalidation below. A party that rewrites both the job and its digest still does not inherit the sealed recipient, registration, Room authority, task, project, or control epoch; those must independently match now. This is not a claim to contain a privileged host administrator outside the governed boundary.
+
+### Five live dispatch checks
+
+`authority::validate` re-derives five independent authority centers before launch:
+
+1. **Sealed integrity and replay eligibility.** Schema, binding digest, canonical queue object, and `retry_allowed` must hold. Tampering records `wake_job_binding_changed` as an integrity signal.
+2. **Current Room and recipient authority.** The Room must be open and uncancelled; recipient and sender rosters, owner grant, reset/session state, graph-reader admission, and registration digest must match the sealed values. Replacement authority produces `wake_room_authority_changed` or `wake_recipient_registration_changed`.
+3. **Active task and governing-source authority.** The task must be open or claimed, have valid ancestry, remain owned by the sealed sender or an eligible operator/delegator, and pass `pin_task_source`. Project Rooms require a task from the exact project; project tasks cannot hide in coordination Rooms.
+4. **Current admission and control epoch.** Project closure, control admission, break-glass subject, and sealed `control_epoch` must still permit a new effect.
+5. **Original deadline and running-process binding.** `not_after` must still have budget. Once claimed, `RequestPermit` binds the canonical path, digest, `running` status, and worker PID; later effects revalidate that exact claim.
+
+### Single flight, capacity, and split-lock claim
+
+Dispatch enforces one active worker per recipient with `recipient_busy` and defers excess model-route load through `worker_route_capacity`, preserving the obligation instead of dropping it. The launcher uses the verified installed engine, strips caller credentials and tier overrides, and isolates standard handles.
+
+The worker claim uses a split-lock protocol:
+
+```text
+validated_context outside with_transition
+→ file, ancestry, task, and source checks without starving sender lease locks
+→ enter with_transition
+→ re-read job and require unchanged binding_sha256
+→ require remaining deadline
+→ mark running with worker_pid and attempts + 1
+```
+
+A change between those phases becomes `wake_job_changed_during_validation`, not a replay.
+
+### Evidence is delivered to the recipient, not inherited from the sender
+
+`attach_evidence` rechecks every `ev_` handle for the specific recipient at wake time. Admitted passages ride inline in the wake prompt, while served and withheld dispositions are recorded. Each delivery receives a fresh `squad.evidence.receipt/1` with `tool: "wake_delivery"` and an `srv_<32hex>` identifier.
+
+For governing-source tasks, `require_source_reading_between` proves that the native actor/session's receipts cover the continuous `[0, length)` interval across every primary story and detached element of one complete current parser view, inside the `[not_before, not_after]` connection/checkpoint window. Registration, summaries, or a few impressive chunks do not satisfy `complete_text_v1`.
+
+### Exhibit 1 — A sealed wake binding excerpt
+
+Synthetic values show the current binding shape. The digest covers all 18 fields, not only this display excerpt.
+
+```json
+{
+  "schema": "room-wake-job-v3",
+  "room": "architecture-demo",
+  "agent": "reviewer-beta",
+  "from": "coordinator-alpha",
+  "source_event": "evt_0123456789abcdef_a1b2c3d4",
+  "path": "room_wake_jobs/architecture-demo/reviewer-beta/evt_0123456789abcdef_a1b2c3d4.json",
+  "prompt": "Review the sealed renewal evidence and answer the assigned obligation.",
+  "task": "TSK-2026-ROOM-004",
+  "evidence_refs": ["ev_8f31c09a4b2e11d08a7c65e41902b3a1"],
+  "mention_ids": ["mention_synthetic_01"],
+  "obligation_ids": ["obligation_synthetic_01"],
+  "pulse_message": "Review the sealed renewal evidence.",
+  "deadline_ms": 1200000,
+  "created_at": "2026-10-31T16:00:00Z",
+  "not_after": "2026-10-31T16:20:00Z",
+  "control_epoch": 7,
+  "room_authority": {
+    "owner_grant": "synthetic-owner-grant",
+    "revision": 12,
+    "reset_at": null,
+    "session": "room-session-synthetic"
+  },
+  "registration_sha256": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567",
+  "binding_sha256": "e01928374655647382910abcdef1234567890abcdef1234567890abcdef12345"
+}
+```
+
+### Exhibit 2 — Registration changed after sealing
+
+```json
+"wake_recipient_registration_changed"
+```
+
+The old prompt may still be intact. Its recipient authority is not.
+
+### Exhibit 3 — Deadline consumed before dispatch
+
+```json
+"wake_job_expired: queue time counts against the original deadline"
+```
+
+A prompt that became stale in the queue cannot acquire fresh execution time merely because a worker became available.
+
+## 7. Subsystem 6: Native Session Delivery and Reply Are Different Proofs
+
+A tool transport can deliver a request to a process. It cannot prove that the intended native conversation received it or that the resulting obligation was answered.
+
+### Session Factory v1
+
+`session_factory_v1` gives each native session a global ID of the form `sf_<ide>_<native>`, with lane, native session ID, working directory, transport, model profile, proof cursor, parent, lease, tags, and per-adapter operation coverage. The current contract covers 15 IDE/CLI adapter families and eleven operations: `list`, `create`, `bind`, `resume`, `focus`, `send`, `prove`, `summarize`, `fork`, `archive`, and `restore`.
+
+For stateful IDE wakes, `spawn_policy: "never"` requires delivery into the bound native session rather than launching an untracked sibling. Adapter capability remains explicit; a shared session schema does not invent identical native features everywhere. Each adapter's `operation_coverage` determines which lifecycle operations and proof states it can actually supply. `dispatched` may be available where body-visible or correlated-reply evidence is not; an unsupported proof is reported as unsupported, never inferred from transport success.
+
+### The five delivery/reply proof states
+
+| State | What is proven | Obligation status |
+|---|---|---|
+| `dispatched` | A delivery attempt exists, not body delivery | `delivery_unproven`; unresolved |
+| `delivered_to_body` / `ide_delivered` | The prompt reached the native session body | `pending_reply`; unresolved |
+| `body_visible_pending_reply` | The target thread UI or store shows the prompt | `pending_reply`; unresolved |
+| `wrong_body_rejected` | A nonmatching open thread was refused | Unresolved; no cross-thread credit |
+| `replied` | A correlated native reply exists | Resolved mentions and obligations |
+
+These are not fungible green statuses. Body delivery does not prove a reply. A reply does not prove destination acceptance. A wrong-body result never counts as delivery.
+
+For ACP/CLI execution, `exited_ok` without a correlated Room reply produces `proof_kind: "process_exit_only"` and leaves the job in `pending_reply`. Exit code zero is not an answered obligation.
+
+`WakeObligationFold` promotes obligations that remain unproven beyond the declared age threshold to `dead_obligation`, and cycle detection walks up to 20 links to surface circular waits. Unfinished work remains visible instead of disappearing behind a process status.
+
+### Architectural trajectory: decoupling surface actuation from vendor-private internals
+
+Maintaining bespoke delivery and state-scraping adapters across rapidly evolving vendor-private IDE internals—undocumented editor SQLite/WAL schemas, private loopback sockets, and non-uniform desktop RPC endpoints—creates a continuously shifting maintenance surface that breaks whenever an upstream IDE changes internal storage formats. While the current author-verified reference baseline retains the sealed wake permit and Session Factory v1 contracts documented above, the runtime architecture is deliberately converging away from brittle vendor-private wake plumbing toward **decoupled surface actuation paired with the confined, digest-pinned perception and extraction pipeline (§02 `doc_source`, including build-pinned in-process CPU OCR emitting millipixel coordinate facts and structural layout geometry) and typed OS surface leases (`window://`, `focus://`, `browser://`, `session://`, `account://`)**. Under this trajectory, heterogeneous local IDEs and desktop workspaces remain interoperable without single-vendor lock-in, exclusively metered API dependence, or fragile reliance on undocumented editor internals, while every actuated session reconnects to The Room's authoritative MCP/CLI boundary for causal sync, leasing, and acceptance. This convergence is an active engineering transition and is explicitly distinguished from the frozen `45/45` reference conformance baseline.
+
+### Shared-workspace operational primitives beyond messaging
+
+Operating multiple concurrent lanes against one live workspace requires operational coordination primitives that source-control wrappers omit:
+
+- **Self-serve work discovery and build-captain arbitration:** `room work` projects a bound participant's prioritized queue, blockers, verification probes, and `factory_state` build-captain status. To prevent concurrent lanes from corrupting builds or duplicating heavy compilation trees into Git worktrees, the lease authority enforces atomic mutual exclusion between the `file://dist` build/conformance captain lease and every build-input source lease (`package_source_exclusion`, detailed in §05).
+- **Bound-identity collaborative surfaces:** Scoped collaborative blackboards (`canvas`, enforcing per-section owner identity against impersonation) and structured multi-participant planning/consensus ledgers (`planning/consensus`, enforcing bound-identity anti-ballot-stuffing) inherit `ReadAuthority` provenance filtering so cross-project leakage cannot occur through auxiliary workspaces.
+- **Asymmetric push-only federation:** The federation endpoint intentionally enforces `federation_pull_refused`, permitting bounded outbound projection while refusing to merge unverified external files into the authoritative local Room history.
+
+
+--- END PAYLOAD ---

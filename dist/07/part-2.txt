@@ -1,0 +1,195 @@
+AINA CORPUS v1.1
+Document: Article §07 — Defeating Approval Laundering: Act Pinning and Successor Grants
+Canonical URL: https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/
+Chunk: 2 of 4
+Document Source SHA-256: d592cb47ea852f964f6d237ed78feca4c346638ca459e65a27b6b63428ef720f
+Payload SHA-256: 945a844f1b2b18b5f5b949144189386703356759b0cc2276cfeb89c80c12a8a4
+Payload UTF-8 bytes: 8846
+Payload Unicode chars: 8792
+Previous: /07/part-1.txt
+Next: /07/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 3. Controller-Fixed `RequestedAct`
+
+The act is derived from exact projected bytes before the worker environment is issued. It is not re-read from live model prose at execution time.
+
+This is the **strict confined-worker staging path**. The destination also admits controller-driven record changes, whose authority must not be described as if every call used identical staging. Those changes still require the exact task, row, pre-state, act, approval, and current tenancy; they do not inherit the worker environment's proof by implication. The common invariant is exact-act and current-authority verification, not a claim that all routes are physically identical.
+
+### Exhibit 7.2 — `RequestedAct` lifecycle
+
+```text
+prepare: projected bytes → one typed row key + integer version + permitted changes
+→ persist: environment + task authority + source tenancy + RFC 8785 digest
+→ create-only requested_acts/<sha256>.json + sync_all + exact readback
+→ worker receives environment and act reference
+→ validate: open with FILE_SHARE_READ and retain handle through UPDATE/commit
+→ re-derive current task authority, source tenancy, and exact destination
+→ historical: verify completed act without consulting current tenancy
+```
+
+### Derivation
+
+`prepare` requires one staged SQLite row and validates that its typed key matches the projection. Proposed changes must be nonempty, at most 64 fields and 16 KiB, exclude the key and `version`, and remain inside the declared projection fields. The current version must be a nonnegative integer.
+
+The destination becomes `{source}#{table}#{key_column}={typed_key}`. Worker input does not select a different row.
+
+### Durable fixation
+
+`persist` re-resolves task authority and source tenancy, then binds:
+
+- environment ID and worker;
+- staging actor and complete task binding;
+- exact source projection receipt;
+- source generation and source tenancy;
+- the controller-fixed destination.
+
+RFC 8785 JCS canonicalization produces the act reference. The record is written with create-new semantics to `requested_acts/<sha256>.json`, flushed with `sync_all()`, and read back for exact body and digest equality. JCS is an **Informational RFC**, and the implementation uses it to make the digest repeatable rather than to make the act authorized by hashing alone.
+
+### Execution revalidation
+
+`validate` opens the act with Windows `share_mode(1)` and retains that handle through update and commit. It recomputes the digest, re-derives current task authority and source tenancy, and requires the environment, worker, actor, task binding, source, generation, and exact destination to match. Any authority drift becomes `requested_act_authority_changed`; any target, key, field, or version divergence becomes `requested_act_mismatch`.
+
+The pinned handle prevents deletion or replacement of the act object during the mutation window.
+
+### Historical verification
+
+`historical` verifies a completed act against the immutable submission without consulting current tenancy (`current_authority_consulted: false`). A retired environment or released row task does not falsify a valid past act. It checks the reference, environment, worker, task, staged source, tenancy-at-staging, and exact destination rather than reviving execution authority.
+
+### Exhibit 7.4 — Sanitized `RequestedAct` record
+
+```json
+{
+  "schema": 1,
+  "environment_id": "env_synthetic_worker_07",
+  "worker": "reviewer-beta",
+  "actor": "controller-alpha",
+  "task_binding": {
+    "id": "TSK-2026-ACT-007",
+    "owner": "controller-alpha",
+    "project_id": "proj_synthetic",
+    "project_root_pin": "project:/workspace",
+    "source": "doc_20261030_142011_a1b2c3d4",
+    "scope": "session://sqlite.records/accounts.db#customers#customer_id=cust_994182",
+    "coordination_only": false,
+    "epoch": 4,
+    "revision": 2,
+    "delegation": null
+  },
+  "source": {
+    "path": "project:/data/accounts.db",
+    "projection": {
+      "format": "sqlite",
+      "table": "customers",
+      "row_key": "customer_id",
+      "row_values": ["cust_994182"],
+      "fields": ["tier", "status", "credit_limit"]
+    },
+    "sha256": "4a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b"
+  },
+  "source_generation": 12,
+  "source_tenancy": {
+    "scope": "session://sqlite.records/accounts.db#customers#customer_id=cust_994182",
+    "task": "TSK-2026-ACT-007",
+    "generation": 12,
+    "control_epoch": 4
+  },
+  "act": {
+    "destination": {
+      "target": "accounts.db#customers#customer_id=cust_994182",
+      "key": "cust_994182",
+      "key_field": "customer_id",
+      "expected_version": 3,
+      "fields": {
+        "tier": "enterprise_gold",
+        "status": "active"
+      }
+    }
+  }
+}
+```
+
+### Exhibit 7.5 — `requested_act_mismatch`
+
+```json
+"requested_act_mismatch: proposed target, key, changes or prepared version differs from the controller-fixed act"
+```
+
+The worker's altered proposal does not acquire authority by resembling the approved one.
+
+## 4. The Fenced SQLite Execution Window
+
+`destinations/records.rs` executes the mutation inside one ordered window that joins lease authority, transaction isolation, act validation, recovery, and observation.
+
+### Exhibit 7.3 — SQLite fenced execution flow
+
+```text
+acquire file coordination lease
+→ with_transition
+→ BEGIN IMMEDIATE (write reservation)
+→ reread row and require now_version == expected
+→ capture prior row values + JCS digest for recovery
+→ recheck locator identity
+→ revalidate pinned RequestedAct
+→ recheck live approval
+→ recheck locator identity again
+→ UPDATE ... WHERE key = ? AND version = expected
+→ require changed_rows == 1
+→ pre-commit readback: exact fields and version = expected + 1
+→ transaction.commit()
+→ release lease
+→ independent post-commit observation and durable outcome
+```
+
+`BEGIN IMMEDIATE` starts a write transaction immediately instead of waiting for the first write statement. The version predicate adds a second, destination-native optimistic concurrency check: if an uncooperative writer moved the row, the conditional update cannot satisfy `key + expected_version`, and the operation refuses rather than overwriting it.
+
+The transaction is not trusted merely because it is immediate. The engine also revalidates target, act, and approval inside that same window and requires readback to equal the approved result before commit.
+
+### Exhibit 7.7 — Row-version refusal
+
+```json
+"record_version_changed: the row moved to version 4 after operation model_op_synthetic_07 was proposed; nothing applied, it returns for review (reconcile the operation as absent)"
+```
+
+The proposed version was 3. The current version is 4. Nothing was applied.
+
+### Recovery capture is separate from the mutation
+
+Before update, the engine records prior row values and their JCS digest through `prepare_recovery`. A governed restoration is separately authorized and requires the exact post-operation state. Recovery is not a license to repeat the original mutation or to erase its uncertainty.
+
+### Exhibit 7.8 — Pre-write recovery capture
+
+```json
+{
+  "method": "row_values",
+  "version": 3,
+  "values": {
+    "customer_id": "cust_994182",
+    "tier": "standard",
+    "status": "pending",
+    "credit_limit": 10000
+  },
+  "sha256": "58b2e91f4c03d8a7126590ef4312ab98c7654321fedcba09876543210fedcba9"
+}
+```
+
+The capture proves what preceded the write. It does not prove that the write occurred or that its result was returned.
+
+## 5. Multi-Destination Capability Plans
+
+A coordinated plan is not a distributed transaction. Each destination declares what its own write path can actually guarantee.
+
+| Destination | Declared guarantees | `cross_destination_atomic` |
+|---|---|---|
+| `sqlite.records` | `conditional_write`, `idempotent_retry`, `recovery_capture` | `false` |
+| `goose.sessions.db` | `conditional_write`, `idempotent_retry`, `recovery_capture` | `false` |
+| `opencode.http_api` | Empty set; every fresh effect is held | `false` |
+
+A plan names required guarantees for each step. `require_route` evaluates them before an operation begins and again before effect. An unmet requirement produces `destination_route_incompatible` and the step is held. Nothing silently accepts the gap.
+
+A versioned revision is the only way to change those requirements. It names every removed requirement and the weaker semantics now in force, records its authorization, and invalidates decisions made for the prior version. Authorization comes from a trusted operator other than the plan's author, or from the author only when every step runs under the owner's exact project assignment.
+
+Partial completion is tracked per step. Compensation is a separately governed restore naming the exact applied operation. There is no simulated 2PC and no `cross_destination_atomic: true` hiding behind an orchestration diagram.
+
+
+--- END PAYLOAD ---

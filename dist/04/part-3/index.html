@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§04 Part 3/8: The Room Coordination Plane (2. Subsystem 1: Territory and Principal Identity) | Blayne Aina</title>
+  <meta name="description" content="Sections: 2. Subsystem 1: Territory and Principal Identity, 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§04 Part 3/8: The Room Coordination Plane (2. Subsystem 1: Territory and Principal Identity)">
+  <meta property="og:description" content="Sections: 2. Subsystem 1: Territory and Principal Identity, 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary">
+  <meta property="og:url" content="https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§04 Part 3/8: The Room Coordination Plane (2. Subsystem 1: Territory and Principal Identity)">
+  <meta name="twitter:description" content="Sections: 2. Subsystem 1: Territory and Principal Identity, 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary">
+  
+  <link rel="stylesheet" href="/style.css?v=20261211">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§04 Part 3/8: The Room Coordination Plane (2. Subsystem 1: Territory and Principal Identity)</h1><p class="article-subtitle">Sections: 2. Subsystem 1: Territory and Principal Identity, 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§04 PART 3/8</strong> (11,178 chars · Sections: 2. Subsystem 1: Territory and Principal Identity; 3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary) — <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">← Part 2</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">Part 4 →</a> · <a href="/04/brief/">1-Call Brief</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Full §04</a> · <a href="/04/part-3.txt">Raw .txt</a> · All: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-1/">P1</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-2/">P2</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-3/">P3</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/">P4</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-5/">P5</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-6/">P6</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-7/">P7</a> <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-8/">P8</a></p>
+    
+<h2>2. Subsystem 1: Territory and Principal Identity</h2>
+<p>Authority starts by proving which state tree and which physical project object the act concerns.</p>
+<h3>Split-brain state-tree refusal</h3>
+<p>Before the engine opens its state tree, <code>validate_state_dir</code> requires the state-directory identity marker. The marker carries an <code>id</code> and <code>canonical_path</code>; the machine bootstrap supplies the canonical instance and root. A missing marker, an unreadable bootstrap, a different instance ID, a noncanonical path, or a mismatched <code>SQUAD_ROOT</code> fails closed.</p>
+<p>This prevents two <code>.squad</code> trees from independently accumulating tasks, leases, credentials, and Room history while believing they are one machine. It is not a path prettification step. It is a split-brain admission gate.</p>
+<h3>Project grants pin path and kernel object identity</h3>
+<p>An owner-opened <code>ProjectGrant</code> binds:</p>
+<ul>
+<li>a unique project ID and bounded name;</li>
+<li>the requested and canonical root paths;</li>
+<li><code>root_object_id</code>, a 192-bit combined identity: a 64-bit volume serial number plus the 128-bit NTFS/ReFS file ID;</li>
+<li>opening actor and time;</li>
+<li>an optional governing-source grant and its reading policy.</li>
+</ul>
+<p>The directory is opened with backup semantics and queried through <code>GetFileInformationByHandleEx(FileIdInfo)</code>. Every live authorization rechecks both canonical path and object identity. A junction, symlink, replacement, or redirected root produces <code>project_root_redirected</code>.</p>
+<p>Project opening refuses non-directories, filesystem roots, broad owner containers, control and recovery storage, worker roots, and overlapping project territories. Roster membership does not widen this boundary.</p>
+<p><code>ReadAuthority</code> applies the same provenance discipline to shared briefcases, contexts, artifacts, braindumps, and proposals: project-scoped records go to admitted project readers, coordination records to the appropriate Room roster, and legacy unscoped records only to their original author.</p>
+<h3>CSPRNG enrollment without persistent plaintext secrets</h3>
+<p>Agent enrollment generates a 32-byte secret with Windows <code>BCryptGenRandom</code>. The controller stores only <code>secret_sha256</code>, issuance, revocation, and target metadata. Host configuration receives the actual token for connection authentication; enrollment receipts do not return it. Multi-agent enrollment restores exact preimages if any step fails.</p>
+<p>Every call revalidates the current credential digest, so rotation and revocation affect live connections without a restart.</p>
+<h3>Thread-local sessions and native conversation identity</h3>
+<p><code>SessionGuard</code> binds one authenticated session to one synchronous dispatch. Its <code>PhantomData&lt;Rc&lt;()&gt;&gt;</code> prevents the authority guard from moving across threads, and <code>Drop</code> removes the active frame during normal return or unwind.</p>
+<p><code>IS_HTTP_WORKER</code> closes the privilege-fallback path: an HTTP worker thread without an active request session never inherits the process launch principal.</p>
+<p>For supported Codex hosts, <code>bind_tool_request_context</code> reads <code>params._meta.threadId</code> outside model-authored arguments, requires a non-nil canonical UUID, and binds <code>codex:&lt;UUID&gt;</code> as the native conversation. The authenticated host is the metadata trust boundary. This is not cryptographic attestation against every process that might possess its credential, and Article 04 does not claim otherwise.</p>
+<p>Self-identifying argument fields must match the bound principal. Mismatches produce <code>actor_mismatch</code> and an integrity signal rather than letting a model nominate a more privileged author.</p>
+<h3>Tier clamping, verb-route closure, and room-purpose tool scoping</h3>
+<p>A rich coordination kernel must not expose every administrative or mutating surface to every worker indiscriminately. Tool visibility and invocation authority are governed by two orthogonal, owner-controlled mechanisms re-read on every request:</p>
+<ol>
+<li><strong>Fail-closed per-agent tool policy (<code>.squad/control/tool-policy.json</code>):</strong> Every bound identity is evaluated against an explicit owner whitelist and denylist (<code>deny</code> always overrides <code>allow</code>). An absent, unreadable, or syntactically invalid policy file refuses <em>all</em> worker tools—including reads—rather than falling back to a tier ceiling. Self-reported protocol capabilities (<code>capabilities.jsonl</code>) are explicitly excluded from authority decisions; content supplied by a worker is never a grant. The same filter governs both <code>tools/list</code> (<code>visible_catalogue</code>) and <code>tools/call</code>, so an agent sees only the tools it is permitted to invoke and cannot bypass catalog filtering via direct invocation.</li>
+<li><strong>Monotonic tier clamping and multiplexer verb-route closure:</strong> The effective tier across the four-rung ladder (<code>SafeRead &lt; SafeCompute &lt; Mutating &lt; Destructive</code>) is the minimum of:</li>
+</ol>
+<pre><code class="language-text">session-declared tier
+owner per-agent max_tier
+fleet-wide control ceiling
+</code></pre>
+<p>A session can lower its declared tier, never widen the owner grant; exceeding <code>owner_max_tier</code> is refused and recorded as <code>tier_owner_max_refused</code>. The multiplexer guard then derives every tool route reaching a target <code>(command, action)</code> verb directly from the single MCP schema build table using <code>VERB_PROBE</code> (<code>&quot;squad-policy-verb-probe&quot;</code>). A denial of <code>room_note</code> therefore also closes <code>squad_room</code> with <code>{&quot;action&quot;:&quot;note&quot;}</code> and CLI <code>room --action note</code>. Blocking the friendly tool name while leaving the generic route open is not policy enforcement.</p>
+<p>At the coordination layer, turns and records already separate authority by operational mode and scope: <code>TurnMode::Planning</code> versus <code>TurnMode::Execution</code> (where execution turns require an active lease, a journaled idempotency-keyed effect, and the operator gate, while planning turns do not) and <code>RecordScope::{Ungranted, Coordination, Project(id)}</code>. As an active architectural refinement (work in progress, not yet claimed as universal across every room surface), tool projection is being coupled directly to <strong>room type, declared room purpose, and the caller&#39;s confirmed ACK state</strong>—so an EISA adjudication room, a document-review room, a planning/consensus room, and a governed build room each project only the exact verb subset lawful for that workflow and readiness phase.</p>
+<h3>Stdio and pre-model egress are separate boundaries</h3>
+<p>The MCP transport duplicates its original input/output as private handles and clears inheritance flags. Process standard input is detached, and standard output is redirected to diagnostics so a child cannot corrupt the JSON-RPC wire or retain the parent&#39;s pipe accidentally.</p>
+<p>Before a result or error reaches model context, every string passes <code>redact_checked</code>. If the redaction policy cannot be established, the response becomes <code>tool_result_withheld</code>. The tool may already have run; the uninspected result still does not escape.</p>
+<h2>3. Subsystem 2: The Room Graph Is a Visibility and Recovery Boundary</h2>
+<p>Each Room owns a physically isolated graph shard derived from the workspace instance and Room name:</p>
+<pre><code class="language-text">room_graphs/&lt;graph_id&gt;/
+  manifest.json
+  binding.json
+  nodes.jsonl
+  artifacts.jsonl
+  errors.jsonl
+  blobs/&lt;sha256&gt;.&lt;json|txt&gt;
+  sync_index.db
+</code></pre>
+<p><code>binding.json</code> permanently fixes <code>Scope::Coordination</code> or <code>Scope::Project { id }</code>. Historical artifacts cannot be rebound to another project or scope class; <code>graph_project_rebind_refused</code> requires a new Room identity. Policy mutation uses <code>expected_sha256</code> optimistic concurrency, atomic preimage retention, and <code>prepared</code>/<code>applied</code> journal stages.</p>
+<p>Payloads over 8 KiB spill into content-addressed blobs. MCP call text over 24 KiB compacts to a blob with a 4 KiB preview. Sensitive credential arguments are omitted from audit projections rather than preserved for convenience. Legacy imports require quiescence: a live pre-shard writer triggers <code>room_graph_legacy_writer_detected</code> instead of racing the new graph. Hash-chained artifacts make alteration detectable; they do not prove non-deletion or independent validation.</p>
+<h3>Withholding closes over descendants</h3>
+<p><code>ProjectVisibility</code> first filters by project and evidence visibility, including collaborative-pass staging. It then computes a monotonic parent-withholding closure: if any parent is withheld, every child evaluation, citation, or derived record is withheld too. Legacy unscoped MCP calls degrade to <code>project_metadata_only</code>, removing arguments, responses, read/write sets, and artifact references.</p>
+<p>A hidden parent cannot leak through a visible child.</p>
+<h3>Composition is intersection, not union, of authority</h3>
+<p><code>squad.room_composition.v1</code> composes a bounded set of Rooms under an owner grant. Every constituent must remain admitted. The effective reader scope is the intersection of the composition grant, each Room grant, current membership, and active project. A failed constituent yields <code>incomplete_source_set</code>, not a partial composition that silently drops its restrictions.</p>
+<p>Pagination binds <code>request_sha256</code> to the composition, reader, filter, limit, and source snapshots. If a source changes between pages, <code>graph_page_snapshot_changed</code> prevents a mixed-generation export. Composition confers no execution authority.</p>
+<h3>Governed memory export, semantic isolation, and post-compaction rehydration</h3>
+<p>Conventional agent memory layers and RAG stores frequently suffer from <strong>retrieval-driven privilege escalation</strong> and <strong>cross-generation memory poisoning</strong>: vector search retrieves unverified, superseded, or cross-project fragments and injects them directly into action decisions. The Room enforces three structural boundaries across graph export and local indexing:</p>
+<ol>
+<li><strong>Visibility-closed incremental memory export (<code>squad.room_memory.v1</code>):</strong> Exposed via <code>query=memory-export</code>, memory export applies the same <code>ProjectVisibility</code> filter and monotonic parent-withholding closure as graph composition, supports <code>known_snapshots</code> diffing for incremental transfer, pins pagination to <code>request_sha256</code> within a hard budget (128 MiB / 100,000 nodes), and fails closed with <code>incomplete_source_set</code> if any constituent shard cannot be verified.</li>
+<li><strong>Strict epistemic isolation of vector search:</strong> Local cosine-similarity embeddings stored in <code>sync_index.db</code> (<code>event_embeddings</code>) accelerate onboarding and discovery, under an explicit architectural invariant: <strong>vectors never touch or influence the admission gate.</strong> Semantic similarity cannot establish causal readiness, satisfy an evidence predicate, widen visibility, or authorize a state transition.</li>
+<li><strong>Idempotent post-compaction context rehydration:</strong> When an LLM worker undergoes context-window compaction, <code>room_sync</code> supports <code>refresh_context=true</code> paired with a caller-supplied <code>refresh_id</code>. <code>bump_context_epoch</code> records the retry identity atomically so a lost transport response can be retried idempotently without double-incrementing the context epoch or silently discarding an already-offered delivery page.</li>
+</ol>
+<h3>Recovery refuses reparse shortcuts and preserves causal order</h3>
+<p>Snapshot recovery uses <code>squad.room_snapshot.v1</code>. Copying refuses symlinks and NTFS reparse points. A verified staged tree is fingerprinted, the previous live tree is preserved, and promotion occurs only after current-state and staged-state checks. Interrupted recovery remains pending and blocks ordinary graph access until the exact operation resumes.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §04 PART 3/8</strong> — Next: <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/"><code>https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/part-4/</code></a> · <a href="/04/brief/">§04 1-Call Brief</a> · <a href="/04.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

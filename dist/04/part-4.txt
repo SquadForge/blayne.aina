@@ -1,0 +1,88 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 4 of 8
+Document Source SHA-256: 33cdd0d8d143a5b752ff0d62add91aaad8de66d8aaf26bf4c68374e2aee93999
+Payload SHA-256: cc992d782252d3a83f9f280317403908b2f3bb7ed624a24d3af5e27bc9b6c4cc
+Payload UTF-8 bytes: 7751
+Payload Unicode chars: 7742
+Previous: /04/part-3.txt
+Next: /04/part-5.txt
+
+--- BEGIN PAYLOAD ---
+## 4. Subsystem 3: The Room Sync Engine and the Pre-Action Work Gate
+
+A coordination plane cannot rely on an agent remembering what it has read. It must measure the observation.
+
+### A durable per-Room sync index
+
+Each Room has `sync_index.db` under `squad.room_sync_index.v1`. Every connection enforces and verifies:
+
+- `journal_mode = WAL`;
+- `synchronous = FULL` (`2`);
+- `foreign_keys = ON`;
+- `busy_timeout = 5000 ms`.
+
+Nine relational tables hold the rebuildable event projection, context head, graph links, receipts, checkpoints, snapshots, causal edges, confirmed events, and local event embeddings. The event index is rebuildable from the authoritative journals; receipts and checkpoints survive index repair.
+
+### Handle-pinned reconciliation
+
+Reconciliation opens `EVENTS.jsonl`, verifies its Win32 file identity, and retains a trailing anchor of up to 4,096 bytes with its SHA-256. Journal replacement or incompatible rotation is `room_sync_journal_rotated`, not an invisible reset.
+
+The reader advances in 1 MiB batches with an 8 MiB per-record ceiling, verifies the `prev_hash → hash` chain and monotonic Hybrid Logical Clock, and computes local embeddings outside the SQLite write transaction. Expensive semantic work never holds the database lock.
+
+### Checkpoints bind actor, conversation, credentials, Room, and view
+
+A delivery checkpoint is not just `agent_x read_offset = N`. It binds a `conversation_key` derived from workspace instance, bound actor, registration digest, native conversation UUID, and Room, plus a `view_gen` derived from evidence-read admission, reset state, project, participants, and readers.
+
+Changing IDE thread, rotating registration, resetting the Room, or changing the visible project invalidates the checkpoint and requires fresh synchronization.
+
+Pages are limited to 24 KiB including the MCP envelope. Oversized events split into 1,024-byte UTF-8-safe `item_chunk` fragments. Only the final `item_complete` fragment advances the journal offset, so an interrupted read re-serves the item rather than pretending it was consumed.
+
+Redaction runs again at confirmation. If policy changed the delivered representation, confirmation fails with `room_sync_delivery_policy_changed`. A receipt tip that is not an ancestor of the current journal fails with `room_sync_receipt_forked`.
+
+### The ACK Subsystem: procedural delivery proofs versus epistemic judgment
+
+Across bootstrap pairing (`room_read` + `room_ack`), governed snapshot synchronization (`room_sync` with `dlv_<uuid>` receipts), governing-source coverage (`complete_text_v1` interval-union `srv_` receipts), and cross-task successor inspection (`ResultGrant` read acknowledgements in §07), The Room operates a unified **ACK Subsystem** built on two strict properties:
+
+- **Byte-exact, gap-free presentation binding:** On the bootstrap pairing path, paginated reads carry contiguous `page_start_prefix_digest → page_end_prefix_digest` hashes checked after outbound `for_model_context` redaction; skipping a page (`room_read_ack_page_gap`), mutating history mid-read (`room_read_ack_history_changed`), or acknowledging a stale `pairing_message_digest` (`room_read_ack_stale`) fails closed. On the governed sync path, `confirm_receipt` re-runs outbound egress redaction against the stored payload and requires ancestor continuity (`is_ancestor_hash`) before advancing the conversation checkpoint.
+- **Constitutional non-equivalence of ACK and authority:** Every acknowledgement receipt explicitly declares its semantic ceiling: *a read receipt proves exact post-redaction delivery to a bound conversation at a specific view generation and context epoch; it does not prove model comprehension, substantive agreement, an independent EISA quorum vote, or authorization to mutate state.* Coupled with the pre-action Work Gate and room-purpose tool scoping, the ACK Subsystem determines whether a bound session has satisfied the procedural observation prerequisite required to act, without ever laundering delivery confirmation into approval or consensus.
+
+### The Work Gate requires frontier and causal readiness
+
+Nine participant verbs—`note`, `say`, `reply`, `send`, `done`, `blocked`, `decline`, `handoff`, and `circle`—must pass the pre-action Work Gate.
+
+Two conditions must hold:
+
+1. The conversation checkpoint is ready and `confirmed_offset` covers the live coordination frontier.
+2. `verify_causal_parents_confirmed` proves that the explicit parents and every ancestor returned by a recursive SQLite CTE over `causal_edges` are confirmed for that conversation and view. A matching confirmed event or a confirmed receipt covering the parent's offset can establish coverage; the bound identity's own events are handled explicitly.
+
+Failure returns `room_sync_required` with the next authorized page. The agent must read and confirm the missing context before acting.
+
+At commit, the writer lock revalidates the frontier and conversation, assigns HLC and hash lineage, and appends the staged events atomically. A foreign arrival triggers `room_sync_concurrent_arrival` rather than letting a stale turn slip through.
+
+The **Fold Rule (D1)** advances the author's confirmed offset only when no foreign coordination event exists between the old checkpoint and the newly written event. The author folds its own work, never someone else's unread work.
+
+Named system writers have separate authority and cannot emit participant message kinds. Finally, `RoomEventView::revalidate()` rechecks actor, project visibility, Room authority, and task-source digest after a read, catching authority changes that occurred while the view was being assembled.
+
+## 5. Subsystem 4: Contribution Verbs Have Different Authority Effects
+
+The Room is not freeform chat with locks added later. Its verbs deliberately separate status, answer, assignment, transfer, and completion.
+
+| Verb | Wake and task rule | Constitutional effect |
+|---|---|---|
+| `note` | Never wakes; visible `@mentions` refused | Status or identity telemetry without mentions, obligations, or dispatch |
+| `reply` | Never wakes; explicit `reply_to` required | Resolves an addressed mention or obligation after validating that it belongs to the caller |
+| `say` | Coordination-only wake behavior; rejects `--task`; project wake delivery requires `send` | Conversational turn with strict targeting and ambiguity handling |
+| `send` | Task required in project Rooms; creates sealed wake jobs | Two-phase message/obligation commit and authorized worker delivery |
+| `handoff` | Bounded invitation; project no-wake inbox or coordination delivery | Transfers task ownership without transferring a lease |
+| `done` | Task required | Runs privileged acceptance and resolves only proven addressed items or verified successors |
+
+An untargeted `say` reply cannot resolve a mixed set of pending obligations. If open items trace to more than one source event, the Room refuses with `say_reply_target_ambiguous` before writing anything.
+
+`send` prevalidates the task and every evidence handle before its first event. A citation belonging to another Room produces `cross_room_evidence_refused`. Flush 1 commits the `room_message`; Flush 2 commits the mention and obligation records. A cooldown-deferred wake is still a sealed permit, and the 2,000 ms damper clock starts at dispatch completion rather than at initial gate passage.
+
+`handoff` records `lease_transferred: false` and `fresh_claim_required: true`. Ownership can move; the old kernel and lease authority cannot be inherited as a side effect. `done` can resolve items from a superseded task only when `verified_successor` proves a non-weaker replacement: same owner, source, project, requirements, and non-empty acceptance, with no wider scope.
+
+
+--- END PAYLOAD ---

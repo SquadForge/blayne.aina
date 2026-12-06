@@ -1,0 +1,65 @@
+AINA CORPUS v1.1
+Document: Article §08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate
+Canonical URL: https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/
+Chunk: 5 of 5
+Document Source SHA-256: c47d4b76611eb2b47264957cd5c115b93df9a50828e524fa66666b3a0392e420
+Payload SHA-256: c5923792c6f5cdbed110dab6fc095b25df4a7e3c3fdae7babac296d34adb88d7
+Payload UTF-8 bytes: 3972
+Payload Unicode chars: 3953
+Previous: /08/part-4.txt
+Next: /09/part-1.txt
+
+--- BEGIN PAYLOAD ---
+## Frequently Asked Questions
+
+### Why can any admitted caller engage the stop?
+
+Stopping is the safe direction. Requiring elevated recovery authority before containment would create a dangerous delay. Engage still requires admission, a nonempty reason, and a valid machine, agent, or project scope.
+
+### Can an agent clear its own emergency stop through MCP or a script?
+
+No. Recovery refuses an active MCP session, requires `--by operator`, and requires interactive terminal handles for stdin and stderr. This is a local console boundary, not a claim of biometric identity; confined workers additionally lack OS permission to the control directory.
+
+### Does advancing `control_epoch` revoke every lease on the host?
+
+Only when the advancing scope covers the authority. Machine recovery covers all scopes; an agent or project revision revokes matching older authority while unrelated scopes retain theirs. A future or unproven lineage fails closed.
+
+### Does recovery resolve operations whose outcomes are unknown?
+
+No. Recovery records unresolved file, destination, and model operations in `carried_forward_operations`. Each remains unresolved and blocking until separately reconciled under fresh authority.
+
+### What happens if another stop arrives during recovery?
+
+Recovery clears only the latch names fixed in its plan, then rescans. A new machine-covering latch survives, the state becomes `FROZEN_SAFE`, and the receipt does not report a successful all-clear.
+
+### Do the 45 passing cases certify the system independently?
+
+No. They are author-controlled release qualification against the candidate binary in isolated fixtures. They prove the exercised positive and negative vectors, not independent certification, formal verification, exhaustive coverage, or reversal of external effects.
+
+## Continue the Series
+
+- **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](https://blayneaina.com/)
+- **Previous:** [Article 07 — Defeating Approval Laundering: Act Pinning and Successor Grants](https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/)
+- **Next:** [Article 09 — Bring One Real Boundary](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)
+- **Deployment and independent review:** [Bring one real boundary or propose a method-scoped evaluation](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)
+
+---
+
+## Primary Platform References
+
+- [Microsoft `GetConsoleMode` — console input and screen-buffer mode inspection](https://learn.microsoft.com/en-us/windows/console/getconsolemode)
+- [Rust `std::io::IsTerminal` — terminal/TTY detection and platform behavior](https://doc.rust-lang.org/std/io/trait.IsTerminal.html)
+- [Microsoft `CreateHardLinkW` — NTFS hard-link creation](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createhardlinkw)
+- [Microsoft Job Objects — grouped process management and `TerminateJobObject`](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)
+- [IETF RFC 8785 — JSON Canonicalization Scheme vectors used by the evidence battery](https://www.rfc-editor.org/rfc/rfc8785.html)
+
+---
+
+## Publication Metadata
+
+**Title tag:** The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate  
+**Meta description:** Asymmetric emergency containment, scoped control-epoch revocation, in-doubt recovery, managed Job termination, and the 45-case candidate-binary publication gate.  
+**Series navigation:** [Series index](https://blayneaina.com/) · Article 08 of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Previous installment:** [Article 07 — Defeating Approval Laundering: Act Pinning and Successor Grants](https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/).  
+**Next installment:** [Article 09 — Bring One Real Boundary](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/).
+--- END PAYLOAD ---
