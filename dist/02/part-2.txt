@@ -1,0 +1,84 @@
+AINA CORPUS v1.1
+Document: Article §02 — Zero-Trust Document Ingestion and Server-Cut Evidence
+Canonical URL: https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/
+Chunk: 2 of 7
+Document Source SHA-256: 1a651e9dba6354618bd394af599c03e56aac19ad65c67774282bc8b742832d0e
+Payload SHA-256: 10a263c66b3b93654bca48b377942d856673156a77f8cae5db23401d8091dc6e
+Payload UTF-8 bytes: 10420
+Payload Unicode chars: 10406
+Previous: /02/part-1.txt
+Next: /02/part-3.txt
+
+--- BEGIN PAYLOAD ---
+## 2. Content Decides the Format—Inside the Jail
+
+Format identification is itself parsing. A ZIP central directory must be inspected before the system can know whether a package is a DOCX, an XLSX, or an ordinary archive. That means identification cannot safely occur in the controller while only the resulting parser is confined.
+
+AINA performs identification and extraction in the restricted worker. Byte signatures and container structure take priority; extensions break defined ties. The current `Kind` enum has **22 variants**, but that is not a claim of universal file support: `Unknown` is deliberately unsupported, `Image(format)` is a parameterized family, and `EncryptedOffice` has a typed refusal rather than a text reader.
+
+| `Kind` variant | Content or structural identity | Extraction or typed outcome |
+|---|---|---|
+| `Pdf` | `%PDF-` signature | Structural PDF extraction, layout, annotations, and admitted local OCR paths |
+| `Json` | `.json` or `.jsonld` tie-break after higher-priority signatures | UTF-8 JSON document with bounded RFC 6901 source locators |
+| `Doc` | OLE2 plus `WordDocument` and a valid binary Word probe | Binary Word FIB and piece-table reconstruction |
+| `Docx` | ZIP package with Word document structure or an allowed OOXML extension tie-break | Body, tables, headers, footers, notes, comments, and revision accounting |
+| `Ppt` | OLE2 plus `PowerPoint Document` and a valid binary PowerPoint probe | Binary presentation record-tree text |
+| `Pptx` | ZIP package with PowerPoint presentation structure or an allowed extension tie-break | Slides, notes, comments, and relationships |
+| `Rtf` | `{\rtf` signature or `.rtf` | Bounded RTF control-word and encoding state machine |
+| `Xlsx` | ZIP package with `xl/workbook.xml` or an allowed extension tie-break | Workbook, cell, cached-value, formula, and comment extraction |
+| `Xlsb` | ZIP package with `xl/workbook.bin` | Binary workbook extraction |
+| `Xls` | OLE2 `Workbook`/`Book` probe, or `.xls`/`.xla`/`.xlt` fallback | BIFF workbook extraction |
+| `Ods` | ODF `mimetype` for a spreadsheet | OpenDocument spreadsheet extraction |
+| `Odt` | ODF `mimetype` for text | OpenDocument text extraction |
+| `Odp` | ODF `mimetype` for a presentation | OpenDocument presentation extraction |
+| `Eml` | `.eml` or bounded RFC 5322-style header recognition | MIME tree, headers, body, and recursive child sources |
+| `Msg` | OLE2 property streams plus root-property probe | MAPI properties, body, and attachments |
+| `Zip` | ZIP signature without a more specific package identity | Bounded archive inventory and child extraction |
+| `Html` | Decodable HTML, an HTML extension tie-break, or declared legacy HTML bytes | DOM-derived reading text plus preserved markup story |
+| `Text` | Successful strict text decoding without HTML identity | Normalized text stories and line elements |
+| `EncryptedOffice` | OLE2 `EncryptedPackage` | `encrypted` / `doc_source_extraction_failed`, never fake empty text |
+| `Ole2` | Other OLE2 compound storage | Embedded-object extraction or a named refusal |
+| `Image(format)` | Valid image signature and header | Header inventory and admitted OCR behavior under the selected profile |
+| `Unknown` | No supported identity | `unsupported_format`, never an empty successful document |
+
+This is allowlisted recognition, not extension trust and not a promise to parse every file on earth.
+
+### Fourteen budgets govern expansion
+
+The outer operating-system jail is the backstop. Inside it, a 14-field `Limits` object admits expensive work before expansion and charges actual output. Callers may ratchet limits downward; zero and values above the ceiling are rejected. The exact limits are serialized with RFC 8785 JCS and hashed into `limits_sha256`, so changing a budget changes extraction identity.
+
+| Limit | Default ceiling | Failure it bounds |
+|---|---:|---|
+| `max_child_bytes` | 32 MiB | Oversized attachment, archive member, or embedded child |
+| `max_item_decompressed` | 64 MiB | Single-stream or single-member expansion |
+| `max_total_decompressed` | 256 MiB | Cumulative decompression across the document and children |
+| `max_parts` | 20,000 | Container-entry, mail-part, and page floods |
+| `max_nesting` | 3 | Recursive child-source descent |
+| `max_xml_depth` | 256 | Deep or amplifying XML structure |
+| `max_pdf_objects` | 500,000 | PDF object-graph amplification |
+| `max_form_depth` | 8 | Recursive PDF Form XObjects |
+| `max_cells` | 2,000,000 | Spreadsheet cell explosion |
+| `max_elements` | 250,000 | Addressable-element flood; later text may still be extracted without receiving nodes |
+| `max_output_chars` | 32 MiB | Extracted character-volume exhaustion |
+| `max_wall_ms` | 60,000 ms | Parser CPU/time overrun, with a 15-second outer kill allowance |
+| `max_image_pixels` | 16,000,000 | Single-image pixel expansion, admitted before decode |
+| `max_total_pixels` | 64,000,000 | Aggregate pixel expansion across pages and children |
+
+Budget refusal is evidence. It becomes a typed `budget_exceeded` condition rather than a partial answer with the exhaustion removed from the story.
+
+### Inside the confined extractors: build-pinned digest, audited forks, tri-split formulas, and EISA layout geometry
+
+Because `doc_source` feeds `srv_`/`ev_` citations and EISA's deterministic Four-Gate Verdict Machine (`§03`), general-purpose best-effort document wrappers are insufficient. The parser (`squad-connector/src/doc_source/` and `third_party/`) is engineered as a coverage-accounting forensic subsystem that goes hand-in-hand with EISA:
+
+- **Compile-time cryptographic parser & neural OCR model pinning (`build.rs` → `SQUAD_PARSER_DIGEST`):** At build time, `compute_parser_digest()` computes a domain-separated SHA-256 over `Cargo.toml`, `Cargo.lock`, `build.rs`, every file in `src/doc_source/**`, and every file in `third_party/**`, while `verify_ocr_models()` verifies the exact byte lengths and SHA-256 digests of the two embedded `ocrs`/`rten` CPU OCR models (`text-detection.rten` = `2,520,668` bytes; `text-rec-checkpoint-s52qdbqt.rten` = `13,801,340` bytes). That digest is bound directly into `ViewManifest` (`source_sha256 + parser_digest + config_limits_sha256`), so any change to parser code, third-party forks, or OCR weights forks a new view lineage automatically.
+- **Audited `lopdf-0.45.0` and `calamine-0.36.1` forks (`third_party/`):** The local `lopdf-0.45.0` fork strips out five silent corrupt-recovery paths (damaged xref tables, truncated object streams, and failed stream filters) so corrupted PDF objects surface as lossy omissions rather than disappearing silently. The local `calamine-0.36.1` fork removes forged `Vec::with_capacity` pre-allocations (where a hostile `<sst count="4000000000">` or BIFF8 `Dimensions` record could trigger a multi-gigabyte allocation panic before reading a single cell), caps pre-allocations to `4,096`, and surfaces BIFF8 `FilePass` (`0x002F`) encryption and cell error tokens (`#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`).
+- **Tri-split spreadsheet provenance & detached formula reading proof (`extract/sheet.rs` + `evidence/receipts.rs`):** A spreadsheet formula and the value cached when the file was last saved are never conflated. Literal cells emit `ElementKind::CellValue`, formula-backed cells emit `ElementKind::CellCachedValue` (`value_origin: "formula_cached"`), and formulas emit detached `ElementKind::CellFormula` (`!<cell>#formula`). Before a task governed by `complete_text_v1` can complete, `require_source_reading_between` verifies interval-union `srv_` receipt coverage across every primary story **and** every detached `CellFormula` element (`element_covered`)—preventing an agent from grounding a conclusion on a stale cached number without reading the formula behind it. Custom state machines also extract XLSB BIFF12 comments (`BrtBeginComment` `0x027B` / `BrtCommentText` `0x027D`), XLS BIFF8 comments (`Note` `0x001C` / `Obj` `0x005D` / `TxO` `0x01B6` / `Continue` `0x003C` with per-chunk encoding flags), and ODS `<office:annotation>` notes.
+- **Hand-built binary, compound-file, raster-header, and source-span parsers (`extract/`):**
+  - *Legacy Binary Word (`[MS-DOC]`, `extract/doc.rs`):* Walks the Word File Information Block (`FIB`), `0Table`/`1Table` `Clx`/`PlcPcd` piece table (decoding both bit-30 `0x40000000` compressed `cp1252` pieces and UTF-16LE pieces), `PlcfBtePapx`/`PapxFkp` 512-byte formatted disk pages, and `sprm` table/cell modifiers across all seven subdocument stories (`ccpText..ccpHdrTxbx`).
+  - *Legacy Binary PowerPoint (`[MS-PPT]`, `extract/ppt.rs`):* Walks `Current User` → `UserEditAtom` (`0x0FF5`) → `PersistDirectoryAtom` (`0x1772`) live-generation offset tables so dead/overwritten fast-save edits are never extracted as current slide text, detects `CryptSession10Container` (`0x2F14`), and decompresses `ExOleObjStg` (`0x1011`) embedded OLE containers.
+  - *Outlook MAPI & Compressed RTF (`[MS-OXMSG]` / `[MS-OXRTFCP]`, `extract/msg.rs`):* Parses `__properties_version1.0` and `__substg1.0_XXXXYYYY` streams, maps MAPI codepages via Win32 `MultiByteToWideChar(MB_ERR_INVALID_CHARS)` (refusing silent `U+FFFD` replacement), and decompresses `LZFu` streams pre-seeded with the 207-byte Microsoft RTF dictionary.
+  - *Embedded CFB subtree re-materializer (`extract/ole.rs`), manual ZIP/ZIP64 central-directory scanner (`extract/archive.rs`), pre-decode byte-level raster header walkers (`extract/image.rs` for PNG/APNG, JPEG, GIF, TIFF/BigTIFF, BMP, WebP, and JP2/J2K), and recursive source-span JSON lexer (`JsonSpans` in `extract/text.rs`, preserving exact character offsets for RFC 6901 JSON Pointers while rejecting duplicate keys).*
+- **Integer centi-point PDF vector geometry feeding EISA Gate 4 (`extract/pdf/layout.rs` → `src/eisa/recognize.rs`):** To let EISA (`eisa.forge.document_layout/1`) verify diagram and flowchart topology without vision-model guesswork or IEEE-754 floating-point drift, `pdf/layout.rs` evaluates the PDF graphics state machine (`cm`, `q`, `Q`, analytic cubic Bezier extrema, Liang-Barsky segment-box intersection, filled/open arrowheads, double-border frames, and branch label ownership) and quantizes every coordinate into **integer centi-points (`pt * 100.0`)** in `LayoutFact`, directly matching EISA Gate 4's `LAYOUT_TOUCH = 150`, `LAYOUT_NEAR_TOUCH = 200`, and `LAYOUT_FRAME_GAP = 600` centi-point proofs (`§03.6`).
+
+
+--- END PAYLOAD ---

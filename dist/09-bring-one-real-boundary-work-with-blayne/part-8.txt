@@ -1,0 +1,101 @@
+AINA CORPUS v1.1
+Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
+Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
+Chunk: 8 of 9
+Document Source SHA-256: e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7
+Payload SHA-256: 4942c6ed06877b2c989c0f82b321678518504d9b91782c03dc1df9b3d3579c53
+Payload UTF-8 bytes: 11078
+Payload Unicode chars: 11044
+Previous: /09/part-7.txt
+Next: /09/part-9.txt
+
+--- BEGIN PAYLOAD ---
+<h2 id="exhibit-9-6">Technical &amp; Security Due Diligence FAQ</h2>
+
+These are the concrete mechanisms and assurance ceilings behind a technical walkthrough. Each answer links back to the relevant architectural proof surface.
+
+<details class="faq-item" id="faq-q1">
+<summary><strong>1. How can an already-authorized operation become a different operation between human approval and execution, and what precise mechanism prevents it?</strong></summary>
+
+A high-level tool call can be approved at time <em>t1</em> and mutated before execution at <em>t2</em>: a path or image can be substituted, child arguments or environment state can change, or an inherited writable handle can address an unapproved target. AINA binds approval to a controller-fixed, RFC 8785 JCS-hashed <code>RequestedAct</code> before the worker environment exists. The worker is spawned suspended inside a restricted Job Object; the pre-resume audit observes its token, image and handle inventory before instruction 0. <code>requested_act::validate</code> re-resolves current task, source, tenancy, destination and act identity at execution. A mismatch such as <code>requested_act_mismatch</code> or an unclassified pre-resume capability fails closed; no resume or destination mutation occurs.
+
+<p><strong>Proof:</strong> <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">§07 Act Pinning</a> · <a href="/proof/refusal/act-pinning.json">actual refused-substitution receipt and unchanged SQLite digest</a></p>
+</details>
+
+<details class="faq-item" id="faq-q2">
+<summary><strong>2. What happens when an agent or local process already holds a writable handle to a file before the kernel lease is established?</strong></summary>
+
+The lease cannot be granted. On Windows, the coordinator opens the target with <code>FILE_SHARE_READ</code> and without write/delete sharing. If another process already holds a compatible writable handle, the kernel rejects the coordinator's open with <code>ERROR_SHARING_VIOLATION</code> (os error 32). Acquisition fails closed, no generation token is issued, and the territory remains contested until the foreign handles are closed and the baseline is re-verified. The gate does not pretend that a clock expiry revoked a handle the OS still holds open.
+
+<p><strong>Proof:</strong> <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">§05 Kernel Write Exclusion</a> · <code>os_lock_conflict</code> in <code>leases/oshandle.rs</code></p>
+</details>
+
+<details class="faq-item" id="faq-q3">
+<summary><strong>3. What happens when the protected destination changes out-of-band after authorization but before final commit?</strong></summary>
+
+Authorization binds a baseline file digest or SQLite row version; it does not authorize whatever bytes happen to exist later. At commit, file guards recheck the current preimage and tenancy while SQLite uses an immediate write reservation and a conditional <code>UPDATE ... WHERE version = expected</code>. A drift produces <code>preimage_hash_mismatch</code> or <code>record_version_changed</code> rather than an overwrite. Where candidate file bytes exist, divergence is preserved for forensic review rather than silently laundering it into a clean baseline. Quarantine is mechanism-specific, not a claim that every refused API call creates Amber bytes.
+
+<p><strong>Proof:</strong> <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">§03 Deterministic judgment</a> · <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">§05 fencing</a> · <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">§07 fenced SQLite</a></p>
+</details>
+
+<details class="faq-item" id="faq-q4">
+<summary><strong>4. What happens after a successful database commit or atomic rename followed by a crash before the receipt reaches the caller?</strong></summary>
+
+The operation is treated as in-doubt, not blindly retried. Durable operation identities and pre/post execution records let recovery determine whether the effect committed. A fresh successor task can receive a narrowly scoped <code>result_read_only</code> grant to inspect the historical outcome after its tenancy, grant, source, delivery, and receipt bindings validate. The successor does not re-execute the mutation and does not fabricate the original worker's first receipt: <code>satisfies_original_return: false</code> and <code>resolves_original_obligation: false</code>.
+
+<p><strong>Proof:</strong> <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">§07 crash continuity and successor grants</a> · <code>result_grant_*</code> refusal family</p>
+</details>
+
+<details class="faq-item" id="faq-q5">
+<summary><strong>5. How does Semantic Switch preserve useful matching relationships without exposing native identifiers, and what are its actual limits?</strong></summary>
+
+For structured CRM and logistics records, Semantic Switch replaces lexical identifiers with deterministic surrogates while preserving equality relations, edit-distance structure, blocking keys, and graph topology. A confined worker can perform blind entity-resolution tasks without receiving raw customer identifiers in its prompt. It is an experimental alpha relational-confinement layer, not encryption or universal anonymization. Tokenizer boundaries, unconstrained prose, frequency analysis, auxiliary-data correlation, and production matching accuracy remain outside the demonstrated guarantee.
+
+<p><strong>Proof:</strong> <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">§03 production EISA core and alpha module</a> · <a href="/semantic-switch-proof/">synthetic invariance testbed</a></p>
+</details>
+
+<details class="faq-item" id="faq-q6">
+<summary><strong>6. What attacks have been tested against transformed records, how do you distinguish preserved relationships from re-identified entities, and what evidence exists beyond synthetic fixtures?</strong></summary>
+
+Current public validation is limited to deterministic synthetic invariance fixtures and offline verifier behavior. The 20/20 block and 23/23 relation results test structural transport fidelity, not anonymity or population accuracy. I have not completed formal frequency-analysis, auxiliary-graph reconstruction, or production-corpus re-identification benchmarks, and no such guarantee is claimed. The dedicated isomorphic prototype's result is not evidence that every generator branch preserves every tokenizer or semantic relationship.
+
+<p><strong>Proof:</strong> <a href="/semantic-switch-proof/">published fixtures, harnesses, and alpha claim ceiling</a></p>
+</details>
+
+<details class="faq-item" id="faq-q7">
+<summary><strong>7. What is the smallest useful deployment of AINA in a real company today?</strong></summary>
+
+The smallest practical enterprise deployment is a **single deterministic mutation gate** around one high-consequence CRM or relational-database workflow—combining §01 (proposal versus act), §03 (deterministic EISA checks), §06 (pre-image and forensic vaulting), and §07 (controller-fixed `RequestedAct` + optimistic row-version checks). An existing model or subagent interacting with HubSpot, Salesforce, SQLite, or another relational store is placed behind one bounded MCP tool gate that validates the baseline, requires current tenancy, and forces unapproved substitutions to fail closed with zero database effects. You do not need to deploy all nine modules or migrate the whole company to prove value.
+
+<p><strong>Proof:</strong> <a href="/01-an-ai-output-is-not-an-act/">§01 machine standing</a> · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">§06 forensic history</a> · <a href="/refusal-proof/#sqlite-forensics-title">Case C SQLite refusal proof</a></p>
+</details>
+
+<details class="faq-item" id="faq-q8">
+<summary><strong>8. What are the actual latency and resource costs?</strong></summary>
+
+Operational gate latency and full-lifecycle test duration are different measurements, and there is no standalone per-gate millisecond benchmark published yet (no `&lt;5 ms` figure is claimed):
+
+- **In-process gate work:** JCS canonicalization, SHA-256 hashing, EISA evaluation, handle operations, and SQLite predicates are local primitives, but their per-operation cost and LPAC worker-spawn overhead must be measured on the target profile (formal `p50`/`p95`/`p99` benchmarking is scoped under `PRJ-CG-02`).
+- **Full battery duration:** The fresh 45-case conformance battery took **118.753576 seconds** end to end (~2.64 seconds per scenario), including isolated fixture provisioning, process launches, document parsing, SQLite initialization, lease contention, and durable disk flushes—not the cost of evaluating one envelope in memory.
+
+<p><strong>Proof:</strong> <a href="/refusal-proof/#timing-notes">binary composition and timing note</a> · <a href="/proof/conformance/binary_attestation.json">fresh execution timing and candidate attestation</a> · <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">§08 assurance boundary</a></p>
+</details>
+
+<details class="faq-item" id="faq-q9">
+<summary><strong>9. What happens when the governing controller itself is compromised by a local administrator or kernel exploit?</strong></summary>
+
+AINA does not claim to defeat a hostile OS kernel, ring-0 rootkit, or administrator controlling the same host. The local interactive-console owner, operating-system kernel, and controller host are inside the v1 trusted computing base. The current runtime confines untrusted model outputs, hostile documents, and concurrent workers beneath that controller. Hardware attestation or multi-node enclave designs are outside the current implementation and are not represented as deployed capabilities.
+
+<p><strong>Proof:</strong> <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">§08 sovereign stop and its trust boundary</a></p>
+</details>
+
+<details class="faq-item" id="faq-q10">
+<summary><strong>10. How much of the architecture is deployable across multiple machines, and which parts have run in customer production?</strong></summary>
+
+The unified AINA reference runtime, Room coordinator, and 45-case gate were built and exercised on a single Windows workstation as independent R&amp;D. They have not yet been deployed as a unified system in an external enterprise production environment, and multi-machine distributed consensus is not claimed. The 11+ years of production history is the underlying delivery record—CRM data hygiene, multi-company ETL migration, 800+ carrier workflows at DrayMaster, deterministic operational state machines at Photector, and HubSpot/Salesforce integration work—which informs the architecture but is not represented as external production validation of AINA itself.
+
+<p><strong>Proof:</strong> <a href="/09-bring-one-real-boundary-work-with-blayne/#faq-q10">this deployment boundary</a> · <a href="/refusal-proof/">local candidate evidence and its stated ceiling</a></p>
+</details>
+
+
+--- END PAYLOAD ---

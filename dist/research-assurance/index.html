@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AINA Research &amp; Assurance Programme — Independent Due-Diligence Binder | Blayne Aina</title>
+  <meta name="description" content="Security problem, Authority-to-Effect (A2E) architecture, existing baseline vs. proposed capabilities, reproducible evidence, open-source deliverables, and background-IP boundaries.">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://blayneaina.com/research-assurance/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AINA Research &amp; Assurance Programme — Independent Due-Diligence Binder">
+  <meta property="og:description" content="Security problem, Authority-to-Effect (A2E) architecture, existing baseline vs. proposed capabilities, reproducible evidence, open-source deliverables, and background-IP boundaries.">
+  <meta property="og:url" content="https://blayneaina.com/research-assurance/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AINA Research &amp; Assurance Programme — Independent Due-Diligence Binder">
+  <meta name="twitter:description" content="Security problem, Authority-to-Effect (A2E) architecture, existing baseline vs. proposed capabilities, reproducible evidence, open-source deliverables, and background-IP boundaries.">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header"><div class="header-inner"><a href="/" class="brand"><span class="brand-name">BLAYNE AINA</span> <span class="brand-divider">/</span> <span class="brand-tagline">The Route to Trusting AI</span></a> <nav class="header-actions" aria-label="Primary site navigation"><a href="/ai-brief/" class="header-link">AI Brief (§01–§09)</a> <a href="/articles/" class="header-link">All 9 Articles</a> <a href="/research-assurance/" class="header-link">Assurance</a> <a href="/refusal-proof/" class="header-link">Proof</a> <a href="/claims/" class="header-link">Claims</a> <a href="/#about-blayne" class="header-link">About Blayne</a> <a href="https://github.com/SquadForge/blayne.aina" class="header-link" rel="noopener noreferrer">GitHub</a> <button type="button" class="header-link header-search" id="quickSearchBtn" aria-label="Search articles and proof artifacts">Search</button> <a href="/09-bring-one-real-boundary-work-with-blayne/" class="header-cta">Peer Review (§09)</a> <button id="themeToggle" class="theme-btn" aria-label="Toggle theme"><span class="theme-icon light">☀️</span><span class="theme-icon dark">🌙</span></button><button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button></nav></div></header>
+  <div class="candidate-ribbon" role="region" aria-label="Peer review and structured brief navigation"><span class="candidate-identity"><strong>TECHNICAL REVIEW &amp; BRIEF INDEX:</strong></span> <nav class="candidate-links" aria-label="Evaluation paths"><a href="/ai-brief/">Master Brief</a> · <a href="/ai-brief.txt">Plain Text</a> · <a href="/claims/">Claim Registry</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/research-assurance/">Assurance</a> · <a href="/#about-blayne">About &amp; CV</a> · <a href="mailto:me@blayneaina.com" class="candidate-email">me@blayneaina.com</a></nav></div>
+  <div class="layout-container ">
+    <main class="content-area">
+      <article class="prose-wrapper ">
+<section class="series-hero" aria-labelledby="research-assurance-title">
+  <div class="hero-kicker"><span class="kicker-dot"></span><span>AINA RESEARCH &amp; ASSURANCE INITIATIVE · INDEPENDENT DUE-DILIGENCE BINDER</span></div>
+  <h1 class="series-title" id="research-assurance-title">AINA Research &amp; Assurance Programme</h1>
+  <p class="series-subtitle"><strong>AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals. It independently validates evidence, authorization, execution identity, and permitted state transitions at the boundary where external effects are committed, producing independently verifiable evidence when an attempted operation is refused.</strong></p>
+  <div class="hero-actions">
+    <a href="/refusal-proof/" class="btn-primary">Run Offline Refusal Verifier (<10s)</a>
+    <a href="https://github.com/SquadForge/blayne.aina" class="btn-secondary" rel="noopener noreferrer">Public Proof Repository</a>
+    <a href="mailto:me@blayneaina.com?subject=[RESEARCH]%20AINA%20Assurance%20Evaluation" class="btn-secondary">Contact PI: me@blayneaina.com</a>
+  </div>
+</section>
+
+        
+        
+    <section class="executive-brief" aria-label="Executive reading guide">
+      <div class="brief-label">Executive reading guide · 60 seconds</div>
+      <dl class="brief-grid">
+        <div class="brief-item">
+          <dt>Problem</dt>
+          <dd>Writing code by hand is no longer the bottleneck. The hard problem is decomposing ambiguous work across parallel AI agents without context collapse, catching plausible-but-wrong output, and proving the result.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>What it proves</dt>
+          <dd>AINA is both a deterministic execution-governance architecture and a recursive proof-of-work: one architect directing 9 concurrent IDE lanes under the runtime&#039;s own confinement and verification rules.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Peer review &amp; diligence scope</dt>
+          <dd>Published for independent technical peer review, security and formal-verification critique, and R&amp;D / research grant due diligence.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Next step</dt>
+          <dd>Start with Article 01, or inspect the Refusal &amp; Conformance proof pack.</dd>
+        </div>
+      </dl>
+    </section>
+  
+
+        <div class="article-body">
+          
+<div class="subpage-purpose">Verifiable AI Chunks &amp; Registries: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/research-assurance/part-1.txt">Assurance Chunks (<code>/research-assurance/part-1.txt</code>.., all &le;12 KiB payload)</a> · <a href="/claims/">Claim Registry (<code>/claims/</code></a> / <a href="/claims.json"><code>.json</code></a>) · <a href="/act-lab/">Interactive EISA &amp; Act Lab (<code>/act-lab/</code>)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a></div>
+
+<section class="portability-note" id="system-map">
+  <h2>0a. Authoritative System Map &amp; Evaluator Pathways (60s · 5m · 30m · Full Diligence)</h2>
+  <p><strong>Evaluator Pathways:</strong> <strong>60-Second:</strong> <a href="/#refusal-cases">Case C Refusal</a> + <a href="/#non-claim-discipline">Non-Claim Discipline</a> · <strong>5-Minute Technical:</strong> Click subsystems below → test custom payloads in <a href="/act-lab/"><code>/act-lab/</code></a> → inspect <a href="/claims/"><code>/claims/</code></a> · <strong>30-Minute Research:</strong> <a href="#baseline-vs-proposed">Baseline vs. Proposed (§3)</a> + <a href="#research-questions">Hypotheses &amp; Falsification (§5b)</a> · <strong>Full Diligence:</strong> <a href="/articles/">§01–§09</a> + <a href="/09-bring-one-real-boundary-work-with-blayne/">Live Boundary Walkthrough (§09)</a>.</p>
+  <p class="case-tabs" role="tablist" aria-label="AINA subsystem dependency map">
+    <button class="case-tab active" type="button" data-sysnode="room">1. The Room &amp; Standing (§01/§04)</button>
+    <button class="case-tab" type="button" data-sysnode="doc">2. Forensic Ingestion (§02)</button>
+    <button class="case-tab" type="button" data-sysnode="eisa">3. EISA Verdict Machine (§03)</button>
+    <button class="case-tab" type="button" data-sysnode="fencing">4. Leases &amp; Vaults (§05/§06)</button>
+    <button class="case-tab" type="button" data-sysnode="actpin">5. Act-Pinning &amp; Stop (§07/§08)</button>
+  </p>
+  <div id="sysmap-explorer">
+    <div class="case-panel" data-syspanel="room"><strong>1. Owner / Controller &rarr; The Room Coordination Plane (§01, §04) · [Implemented &amp; Author-Tested]:</strong> Establishes task identity, 18-field sealed wake permits (where queue wait consumes the original deadline), and monotonic workspace lineage before any worker acts. <em>Dependencies:</em> Local controller TCB. <em>Fails closed on:</em> split-brain state trees, expired wake deadlines, unauthenticated MCP sessions. <em>Evidence:</em> <a href="/01-an-ai-output-is-not-an-act/">§01</a> · <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">§04</a> · <a href="/claims/#AINA-CLAIM-ROOM-004">AINA-CLAIM-ROOM-004</a>.</div>
+    <div class="case-panel" data-syspanel="doc" hidden><strong>2. Stage-Zero Forensic Document Ingestion &amp; Server-Cut Provenance (§02) · [Implemented, Author-Tested &amp; Offline-Verifiable Receipt]:</strong> Zero-network LPAC worker with build-pinned <code>SQUAD_PARSER_DIGEST</code>, 14 downward-ratcheting budgets, 35-reason omission ledger, and <code>srv_</code>/<code>ev_</code> byte-offset spans. <em>Dependencies:</em> Windows LPAC + Job Object. <em>Fails closed on:</em> out-of-bounds selectors (Case A <code>selector_out_of_bounds</code>), unacknowledged lossy omissions on bounded absence claims, forged paths (<code>not_a_path</code>). <em>Evidence:</em> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">§02</a> · <a href="/proof/refusal/evidence-selector.json">Case A receipt</a> · <a href="/claims/#AINA-CLAIM-EPIST-002">AINA-CLAIM-EPIST-002</a>.</div>
+    <div class="case-panel" data-syspanel="eisa" hidden><strong>3. EISA Four-Gate Verdict Machine &amp; Semantic Switch (§03) · [Implemented, Offline-Verifiable Schema + Alpha Switch]:</strong> Closed 10-key envelope, 7 opcodes across 4 DAG layers, 17-tag alphabet, 12 comparators, 47 fault codes, integer confidence (<code>0..10000</code> bps, ignored by admission gates), and mandatory counterevidence surfacing (<code>counterevidence_suppressed</code>). <em>Dependencies:</em> Sealed <code>eisacase_&lt;32hex&gt;</code> &amp; §02 <code>ev_</code> spans. <em>Evidence:</em> <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">§03</a> · <a href="/proof/schemas/squad.eisa.act_envelope.v1.json">Act schema</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/claims/#AINA-CLAIM-EISA-003">AINA-CLAIM-EISA-003</a>.</div>
+    <div class="case-panel" data-syspanel="fencing" hidden><strong>4. Typed Leases, Kernel Write Exclusion &amp; Dual-Tier Vaults (§05, §06) · [Implemented, Author-Tested &amp; Offline-Verifiable Receipts]:</strong> Pairs monotonic Room generations with long-lived server <code>FILE_SHARE_READ</code> exclusion, 5-role handle replacement, certified Primary baselines, and append-oriented Amber Quarantine for out-of-band/rejected states. <em>Explicit ceiling:</em> Short-lived CLI leases are advisory; mtime sentinel is a heuristic, while release verification uses SHA-256. <em>Evidence:</em> <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">§05</a> · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">§06</a> · <a href="/proof/refusal/unleased-write.json">Case B</a> &amp; <a href="/proof/refusal/stale-generation.json">Case D</a>.</div>
+    <div class="case-panel" data-syspanel="actpin" hidden><strong>5. Act-Pinning Across Spawn, Break-Glass Stop &amp; PCNA Receipts (§07, §08) · [Implemented, Author-Tested &amp; Offline-Verifiable Case C]:</strong> Binds controller-fixed <code>RequestedAct</code> across <code>CreateProcessW(CREATE_SUSPENDED)</code> + <code>PssCaptureSnapshot</code> handle/PEB audit and SQLite <code>row_version</code> checks; asymmetric latch-first Break-Glass stop whose console-recovery sovereignty structurally depends on §07 AppContainer/LPAC worker confinement. <em>Evidence:</em> <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">§07</a> · <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">§08</a> · <a href="/proof/refusal/act-pinning.json">Case C receipt</a>.</div>
+  </div>
+</section>
+
+<section class="portability-note" id="public-briefs">
+  <h2>0. Executive Briefs, Defense Quad Chart, Principal Architect CV &amp; MIT CLI Quickstart</h2>
+  <p>For reviewers, security researchers, and defense/R&amp;D evaluators who need printable summaries or immediate offline verification before reading all nine installments (§01–§09):</p>
+  <ul>
+    <li><strong>2-Page AINA Technical Architecture Overview (PDF):</strong> <a href="/briefs/AINA_Technical_Overview_2026.pdf" rel="nofollow">Download <code>AINA_Technical_Overview_2026.pdf</code></a> — Structural risk gap, 3-layer TCB baseline, MIT verifier metrics, integration contract, and R&amp;D roadmap.</li>
+    <li><strong>2-Slide Defense &amp; Autonomous Edge Quad Chart (PDF):</strong> <a href="/briefs/AINA_Defense_Quad_Chart_2026.pdf" rel="nofollow">Download <code>AINA_Defense_Quad_Chart_2026.pdf</code></a> — CONOPS, MOSA Draft-07 interoperability, visual A2E fail-closed pipeline SVG, and Windows NT → Linux edge parity map.</li>
+    <li><strong>Principal Architect CV &amp; Systems Track Record (PDF):</strong> <a href="/briefs/Blayne_Aina_CV_2026.pdf" rel="nofollow">Download <code>Blayne_Aina_CV_2026.pdf</code></a> — Blayne Manuia Aina (Denver/Englewood, CO · U.S. Citizen · U.S. Marine Corps Veteran · 11+ years production enterprise data/CRM/ERP architecture · 3 solo USPTO provisionals).</li>
+    <li><strong>MIT-Licensed Standalone CLI &amp; Python Library (<code>&lt;60s</code> Quickstart):</strong> <a href="https://github.com/SquadForge/blayne.aina/blob/main/eisa_verifier.py" rel="noopener noreferrer"><code>eisa_verifier.py</code></a> · <a href="https://github.com/SquadForge/blayne.aina/blob/main/pyproject.toml" rel="noopener noreferrer"><code>pyproject.toml</code></a> · <a href="https://github.com/SquadForge/blayne.aina/blob/main/LICENSE" rel="noopener noreferrer"><code>MIT LICENSE</code></a> — Run <code>python eisa_verifier.py --self-test</code> or import <code>validate_eisa_act</code>, <code>validate_eisa_submission</code>, <code>validate_requested_act</code>, and <code>verify_pcna_receipt</code> with zero third-party dependencies.</li>
+  </ul>
+</section>
+
+<section class="portability-note" id="security-problem">
+  <h2>1. The Specific Security Problem: Why Probabilistic Guardrails Cannot Govern Consequence</h2>
+  <p>As autonomous AI systems gain direct access to operating systems, databases, code execution, and cyber-physical actuators, four structural failure gaps emerge at the boundary between a model's output and an external state mutation:</p>
+  <ol>
+    <li><strong>Untrusted Proposals &amp; Model-Monitor Failure Modes:</strong> Prompt instructions, RLHF, and secondary LLM-as-judge monitors operate over probabilistic token sequences. AINA deliberately does not rely on proving the general internal safety or alignment of an opaque neural network; instead, it restricts which externally observable operations can be authorized and checks the admissibility conditions for those operations inside a minimal, deterministic Trusted Computing Base (TCB).</li>
+    <li><strong>Multi-Agent Sycophancy &amp; Echo-Chamber Quorum Laundering:</strong> Multiple agent instances can converge on a hallucinated or adversarial action without independent primary-source evidence.</li>
+    <li><strong>Approval-to-Execution (TOCTOU) Substitution:</strong> Between asynchronous human or policy approval and actual OS process execution, command-line arguments, environment blocks, target files, or inherited kernel handles can be substituted.</li>
+    <li><strong>Stale-Worker Overwrites &amp; Unverifiable Rollbacks:</strong> Delayed workers holding expired clock-based TTL locks can overwrite newer state upon waking, and ordinary application logs rarely provide cryptographic proof that a refused attempt left the target resource untouched.</li>
+  </ol>
+</section>
+
+<section class="portability-note" id="a2e-architecture">
+  <h2>2. The Authority-to-Effect (<code>A2E</code>) Architecture &amp; Three Enforcement Layers</h2>
+  <p>AINA interposes a deterministic reference monitor at the commit boundary across four composable mechanisms and three explicit enforcement layers:</p>
+  <ul>
+    <li><strong>Evidence Instruction Set Architecture (<code>EISA</code> — Seven Closed Opcodes):</strong> Every proposed action must compile into a closed 10-key envelope (<a href="/proof/schemas/squad.eisa.act_envelope.v1.json"><code>squad.eisa.act_envelope.v1.json</code></a>) restricted to <strong>seven closed opcodes</strong> across four acyclic layers: <code>BindEvidenceTag</code> (Layer 0, <code>Fracture</code>), <code>RequestHumanReview</code> (Layer 0, <code>Fracture</code>), <code>RejectUnlawfulAct</code> (Layer 0, <code>Fracture</code>), <code>AssertLayoutRelation</code> (Layer 0, <code>Forge</code>), <code>AssertDuplicatePair</code> (Layer 1, <code>Fracture</code>), <code>AssertTransitiveClosure</code> (Layer 2, <code>Fracture</code>), and <code>ProposePartition</code> (Layer 3, <code>Fracture</code>).</li>
+    <li><strong>Three Explicit Enforcement Layers:</strong>
+      <ol>
+        <li><strong>Layer 1 (Pre-Parse &amp; Deserializer Boundary):</strong> Enforces byte caps (<code>MAX_SUBMISSION_BYTES = 1,048,576</code>, <code>MAX_REQUESTED_ACT_BYTES = 65,536</code>, <code>MAX_EVIDENCE_REF_BYTES = 4,096</code>), <code>MAX_ACTS = 256</code>, single-stage submission homogeneity, duplicate JSON key rejection (<code>visit_map</code>), and non-finite number rejection (<code>visit_f64</code>) before AST allocation.</li>
+        <li><strong>Layer 2 (Recursive Draft-07 JSON Schema Validation):</strong> Enforces recursive <code>additionalProperties: false</code> closure across all 12 schemas, <code>allOf</code> opcode-to-stage-to-operands binding, integer-only <code>confidence</code> basis points (<code>0..10000</code>, zero floats), the <strong>17-tag Evidence Alphabet</strong> (<code>15</code> non-inferential <code>DirectEvidenceTag</code> admitted in <code>BindEvidenceTag</code> [14 <code>Positive</code> + 1 <code>Counter</code> <code>DOMAIN_ROOT_MISMATCH</code>] + <code>2</code> <code>InferentialEvidenceTag</code> [<code>TRANSITIVE_CLOSURE_APPLIED</code>, <code>TRANSITIVE_CHAIN_DEPTH_1</code>] reserved for <code>AssertTransitiveClosure</code>, evaluated by <strong>12 deterministic comparators</strong>), <strong>47 registered fault codes</strong>, RFC 6901 pointer depth <code>MAX_POINTER_DEPTH = 8</code> (regex <code>^(?:/(?:[^/~\u0000-\u001f]|~[01])*){1,8}$</code>) and <code>MAX_POINTER_BYTES = 256</code>, <code>MAX_REASON_CHARS = 1,024</code>, <code>MAX_ID_CHARS = 64</code>, <code>MAX_REFS = 16</code>, <code>MAX_LIST = 1,000</code>, and <code>MAX_CHAIN = 4</code>.</li>
+        <li><strong>Layer 3 (Runtime Four-Gate Verdict Machine &amp; OS Kernel Confinement):</strong> Enforces <code>MAX_CASE_BYTES = 4,194,304</code>, <code>MAX_CASE_RECORDS = 1,000</code>, <code>MAX_VALUE_CHARS = 1,024</code>, and <code>MIN_PHONE_DIGITS = 7</code> over sealed <code>eisacase_&lt;32hex&gt;</code> substrates; acyclic Layer <code>0 → 3</code> DAG resolution; <code>counterevidence_suppressed</code> scanning; Disjoint-Set Union-Find partition verification; and Windows NT kernel process/handle confinement.</li>
+      </ol>
+    </li>
+    <li><strong>Stage-Zero Forensic Document Parser (<code>src/doc_source/</code>) ↔ Server-Cut Provenance (<code>srv_</code>/<code>ev_</code>) ↔ EISA Gate 4 Coupling (§02–§03):</strong> Binds compile-time <code>SQUAD_PARSER_DIGEST</code> (<code>build.rs</code> hashing all parser &amp; <code>third_party/</code> source + 2 verified <code>rten</code> neural OCR models) and 14 downward-ratcheting pre-expansion budgets into every RFC 8785 <code>ViewManifest</code>; executes 22 <code>Kind</code> and 22 <code>Method</code> extractors (including audited <code>lopdf-0.45.0</code> and <code>calamine-0.36.1</code> forks, hand-built <code>[MS-DOC]</code> piece-table/<code>PapxFkp</code>, <code>[MS-PPT]</code> live-generation <code>PersistDirectoryAtom</code>, <code>[MS-OXMSG]</code>/<code>LZFu</code>, CFB subtree re-materializer, raster header walkers, and <code>JsonSpans</code> source-offset lexer) inside a zero-network LPAC + Job Object jail; records 5 orthogonal status dimensions (<code>Integrity</code>, <code>Inventory</code>, <code>Extraction</code>, <code>Admission</code>, <code>Delivery</code>) and a 35-reason omission ledger (<code>12</code> non-lossy + <code>23</code> lossy, with custom <code>log::Log</code> <code>Reason::LibraryWarning</code> interception); separates spreadsheet <code>CellValue</code>, <code>CellCachedValue</code> (<code>value_origin: "formula_cached"</code>), and detached <code>CellFormula</code> (required by <code>require_source_reading_between</code> interval-union <code>srv_</code> reading proofs); and quantizes PDF CTM/Bezier/Liang-Barsky/double-border frame vector geometry into integer centi-points (<code>pt * 100</code>) in <code>LayoutFact</code> for EISA Gate 4's <code>AssertLayoutRelation</code> (<code>LAYOUT_TOUCH = 150</code>, <code>LAYOUT_NEAR_TOUCH = 200</code>, <code>LAYOUT_FRAME_GAP = 600</code>).</li>
+    <li><strong>Server-Cut Provenance (<code>srv_</code>/<code>ev_</code>) &amp; Sycophancy Collapse (<code>consensusIdentity</code>):</strong> Requires controller-computed SHA-256 digests and exact 64-bit integer byte-offset spans (<a href="/proof/schemas/squad.evidence_ref.v1.json"><code>squad.evidence_ref.v1.json</code></a>) prior to admission, collapsing correlated agent claims lacking independent source spans.</li>
+    <li><strong>Approval-to-Execution Act-Pinning (<code>act-pin</code>) &amp; Monotonic Lease Fencing:</strong> Binds a controller-fixed <a href="/proof/schemas/squad.requested_act.v1.json"><code>RequestedAct</code></a> digest to the OS worker process instance across spawn and enforces monotonic integer generation fencing at commit time.</li>
+    <li><strong>Proof-Carrying Non-Action (<code>PCNA</code>):</strong> Emits canonical JSON refusal receipts binding the refusal fault code to matching pre-attempt and post-refusal SHA-256 digests on fixture-backed targets (Cases A–C), or recording an explicit reason-only receipt when refused before target creation (Case D).</li>
+  </ul>
+</section>
+
+<section class="portability-note" id="baseline-vs-proposed">
+  <h2>3. Existing Baseline vs. Proposed Research &amp; Engineering Capabilities</h2>
+  <table>
+    <thead><tr><th scope="col">Capability Domain</th><th scope="col">Completed Baseline (Built &amp; Inspectable Today)</th><th scope="col">Proposed Funded R&amp;D (Foreground Work — Not Claimed as Built Today)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>OS Reference Monitor &amp; Act-Pinning</strong></td><td><strong>Windows NT reference runtime (<code>squad.exe</code>):</strong> 56.2 MB Rust supervisor enforcing <code>CreateProcessW(CREATE_SUSPENDED)</code> + <code>PssCaptureSnapshot</code> pre-resume inspection, Win32 share-mode write exclusion, and SQLite row-version checks; passes <code>45/45</code> author-controlled isolated candidate cases, <em>including</em> <code>20/20</code> server-cut evidence cases (<a href="/proof/conformance/conformance_45_manifest.json">45-case manifest</a> · <a href="/proof/conformance/evidence_20_manifest.json">20-case manifest</a>).</td><td><strong>Linux Pre-Execution Authorization Barrier &amp; Automated OS Hardening (<code>AINA-LinuxHardener</code> — <code>PRJ-NAVY-01</code>):</strong> Pairing <code>clone3(CLONE_PIDFD)</code> with a pre-execution synchronization barrier that verifies <code>/proc/&lt;pid&gt;/fd</code>, <code>/proc/&lt;pid&gt;/maps</code>, cgroup v2 membership, and an <code>F_SEAL_WRITE</code>-sealed <code>memfd</code> executable digest prior to applying <code>Landlock</code> LSM / <code>seccomp-bpf</code> and invoking <code>fexecve()</code>, demonstrated on <strong>Rocky Linux 9 / RHEL 9 + containerized ROS 2 Humble</strong>.</td></tr>
+      <tr><td><strong>Refusal &amp; Schema Verification (<code>PCNA</code>)</strong></td><td><strong>Offline Refusal-Bundle &amp; Schema Verifier (<code>proof/verify_refusal_proof.py</code>):</strong> Zero-dependency Python 3 script verifying (1) <code>39/39</code> files against <code>SHA256SUMS.txt</code>, (2) <code>3</code> static fixture SHA-256 invariance chains (<code>pre_sha256 == post_sha256</code>) + <code>1</code> absent-preimage stale-generation refusal, and (3) recursive <code>additionalProperties: false</code> closure + <code>18/18</code> positive and <code>26/26</code> negative Draft-07 and pre-parse bound tests across all <code>12</code> schemas.</td><td><strong>Authenticated <code>PCNA</code> v2 &amp; External Security Assessment (<code>PRJ-LC-01</code>):</strong> Adding Ed25519 / hardware-backed TPM 2.0 asymmetric receipt signing, monotonic supervisor counter binding, and commissioning an independent third-party security audit of the runtime and verification package.</td></tr>
+      <tr><td><strong>Formal Methods &amp; Crash Recovery</strong></td><td><strong>Closed <code>EISA</code> JSON Schema &amp; Runtime Recognizer:</strong> 6 structural finiteness bounds, 7 closed opcodes, and 47 fault codes enforced across pre-parse, Draft-07 schema, and Rust recognizer layers.</td><td><strong>Mechanized Lean 4 Semantics (<code>eisa-lean4</code>) &amp; Crash-Recovery Benchmark (<code>PRJ-TAIF-01</code>):</strong> Machine-checked Lean 4 termination and verdict-uniqueness proofs across all 7 opcodes and 47 fault classes + a 10,000-trial mid-commit crash-injection benchmark for <code>result_read_only</code> successor grants (<code>satisfies_original_return: false</code>).</td></tr>
+      <tr><td><strong>Empirical AI-Control Benchmarking</strong></td><td><strong><code>45/45</code> recorded candidate battery (including <code>20/20</code> evidence cases):</strong> Author-controlled release qualification in isolated Windows NT fixtures (<a href="/refusal-proof/#conformance-explorer">browse all 45 cases &rarr;</a>).</td><td><strong>250-Case Multi-Model AI-Control Comparison Study (<code>PRJ-CG-02</code>):</strong> Controlled empirical comparison of (1) standard OS permissions, (2) frontier LLM-as-judge monitors, and (3) deterministic <code>A2E</code> enforcement across multi-agent collusion, tool manipulation, and TOCTOU races.</td></tr>
+      <tr><td><strong>Hardware Actuation Interlock</strong></td><td><strong>Tier 1/2 Software/OS Reference Implementation</strong> + USPTO Provisional #3 architectural specification.</td><td><strong>Tier 4 FPGA Proxy Substrate &amp; Execution Latch Benchtop Demonstrator:</strong> Physical RTL / FPGA hardware bus-gating prototype for edge actuators.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="portability-note" id="canonical-contract-binding-assurance">
+  <h2>3b. Canonical Contract, Public Schema &amp; Rust Runtime Symbol Binding Matrix (<code>v1.0</code>)</h2>
+  <p>To prevent any version-skew ambiguity between the 12 public JSON schemas (<a href="/proof/README.md"><code>proof/schemas/</code></a>), the nine-article specification (§01–§09), and the private Windows NT Rust reference runtime (<code>squad-connector/src/</code>, candidate <code>squad.exe</code> <code>56,239,616</code> bytes, SHA-256 <code>94d26802c3744182a6cb93ac4e47250c6140b6ff92e0902a7c415ab13e59f4b5</code>, source capture SHA-256 <code>36a74aa36066c3b5d6eadef90b4ff51ad06344b14e2345c26a24531369645499</code>), <code>verify_refusal_proof.py</code> enforces the exact symbol binding below:</p>
+  <table>
+    <thead><tr><th scope="col">Public Schema / Artifact (<code>proof/</code>)</th><th scope="col">Rust Runtime Module (<code>squad-connector/src/</code>)</th><th scope="col">Spec (§)</th><th scope="col">Canonical Symbols, Enums, Counts &amp; Bounds Enforced</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/proof/schemas/squad.eisa.act_envelope.v1.json"><code>squad.eisa.act_envelope.v1.json</code></a></td><td><code>src/eisa/{profile.rs, strict.rs, pointer.rs, case.rs, recognize.rs, ledger.rs}</code></td><td>§01, §03</td><td><code>EISA_ACT_V1</code>; 10-key closed envelope (<code>ACT_KEYS</code>: <code>version</code>, <code>stage</code>, <code>actor</code>, <code>opcode</code>, <code>operands</code>, <code>evidenceRefs</code>, <code>confidence</code>, <code>boundedReason</code>, <code>sourceEvent</code>, <code>artifactHash</code>); 5 declared <code>STAGES</code> (<code>Mesh</code>, <code>Fracture</code>, <code>Forge</code>, <code>Shield</code>, <code>Room</code>) &amp; 2 admitted profiles (<code>eisa.fracture.contact/1</code>, <code>eisa.forge.document_layout/1</code>); 7 closed <code>Opcode</code> variants across Layers <code>0..3</code> (<code>BindEvidenceTag</code>, <code>RequestHumanReview</code>, <code>RejectUnlawfulAct</code>, <code>AssertLayoutRelation</code>, <code>AssertDuplicatePair</code>, <code>AssertTransitiveClosure</code>, <code>ProposePartition</code>); 17-tag <code>TAGS</code> Evidence Alphabet (<code>15 DirectEvidenceTag</code> [14 <code>Positive</code> + 1 <code>Counter</code> <code>DOMAIN_ROOT_MISMATCH</code>] + <code>2 InferentialEvidenceTag</code> [<code>TRANSITIVE_CLOSURE_APPLIED</code>, <code>TRANSITIVE_CHAIN_DEPTH_1</code>] reserved for <code>AssertTransitiveClosure</code>); 12 <code>Comparator</code> predicates (<code>MIN_PHONE_DIGITS = 7</code>); 47 <code>FAULTS</code>; 5 consequence classes; integer centi-point layout bounds (<code>150</code> / <code>200</code> / <code>600</code>).</td></tr>
+      <tr><td><a href="/proof/schemas/squad.evidence.view.v1.json"><code>squad.evidence.view.v1.json</code></a></td><td><code>src/doc_source/**</code> (15 extractors + audited <code>lopdf-0.45.0</code> &amp; <code>calamine-0.36.1</code> + <code>build.rs</code>), <code>src/evidence/view.rs</code></td><td>§02, §03</td><td><code>squad.evidence.view/1</code> (<code>doc_source.report/2</code>, profile <code>text/v1</code>); compile-time <code>SQUAD_PARSER_DIGEST</code> + 2 verified <code>rten</code> neural OCR models; 22 <code>Kind</code> variants, 22 <code>Method</code> variants, 20 <code>ElementKind</code> variants, 16 <code>StoryKind</code> variants; 14 pre-expansion downward-ratcheting <code>Limits</code>; 5 orthogonal status dimensions (<code>Integrity</code>, <code>Inventory</code>, <code>Extraction</code>, <code>Admission</code>, <code>Delivery</code>); 35-reason omission ledger (<code>12</code> non-lossy + <code>23</code> lossy); tri-split <code>CellValue</code> / <code>CellCachedValue</code> / detached <code>CellFormula</code>; integer centi-point PDF <code>LayoutFact</code> vectors.</td></tr>
+      <tr><td><a href="/proof/schemas/squad.evidence.receipt.v1.json"><code>squad.evidence.receipt.v1.json</code></a>, <a href="/proof/schemas/squad.evidence.handle.v1.json"><code>squad.evidence.handle.v1.json</code></a>, <a href="/proof/schemas/squad.evidence_ref.v1.json"><code>squad.evidence_ref.v1.json</code></a></td><td><code>src/evidence/{receipts.rs, handles.rs, envelope.rs, resolve.rs, findings.rs, lineage.rs, correspond.rs, reassess.rs, capture.rs}</code></td><td>§02</td><td><code>srv_</code> serving receipts (<code>CONTENT_TOOLS = ["read", "resolve", "wake_delivery"]</code>), interval-union primary-story + detached-formula reading proof (<code>require_source_reading_between</code>); <code>ev_</code> handles refusing filesystem paths/URLs (<code>not_a_path</code>) &amp; raw digests/offsets (<code>agent_manufactured_ref</code>); v1 selectors <code>whole_node</code> &amp; <code>bounded_subrange</code> (<code>unit: "unicode_scalar"</code>), refusing <code>RESERVED_LOCATOR_KINDS</code> &amp; <code>RESERVED_UNITS</code>.</td></tr>
+      <tr><td><a href="/proof/schemas/squad.lease.declarations.v1.json"><code>squad.lease.declarations.v1.json</code></a></td><td><code>src/room/**</code>, <code>src/enforce/**</code>, <code>src/leases/**</code>, <code>src/invariants/**</code></td><td>§04, §05</td><td>6 typed lease namespaces (<code>File</code>, <code>Session</code>, <code>Window</code>, <code>Account</code>, <code>Focus</code>, <code>Browser</code>) with 64-bit FNV-1a routing (<code>0xcbf29ce484222325</code>, <code>0x100000001b3</code>); two-phase <code>room.generation.v2</code> (<code>.generations-initialized</code>); <code>.lease-transition.mutex</code>; 5-role overlapping Win32 handle exchange (<code>G</code>, <code>W</code>, <code>P</code>, <code>T</code>, <code>H</code>, <code>G'</code>) via <code>NtSetInformationFile</code> class <code>65</code>.</td></tr>
+      <tr><td><a href="/proof/schemas/squad.requested_act.v1.json"><code>squad.requested_act.v1.json</code></a></td><td><code>src/vault/**</code>, <code>src/lock/**</code>, <code>src/confine/**</code>, <code>src/destinations/**</code></td><td>§06, §07</td><td>Primary vault (<code>PRIMARY_KEEP = 100</code>, <code>.sha256</code> sidecars + streaming <code>vault.jsonl</code> <code>VersionBinding</code>) &amp; content-addressed Amber vault (readback verification before receipt across 5 capture classes); fresh per-launch AppContainer + <code>S-1-9</code> host SID + pre-resume raw <code>WIN://NOALLAPPPKG</code> token check + <code>PssCaptureSnapshot</code> handle audit; controller-fixed <code>RequestedAct</code> (<code>65,536B</code> cap) + fenced SQLite <code>BEGIN IMMEDIATE</code> row-version update; non-fabricating <code>ResultGrant</code> (<code>purpose: "result_read_only"</code>, <code>satisfies_original_return: false</code>).</td></tr>
+      <tr><td><code>squad.breakglass.{latch,epoch_state,recovery}.v1.json</code>, <code>squad.conformance.manifest.v1.json</code>, <code>squad.package.result.v3.json</code></td><td><code>src/enforce/breakglass/**</code>, <code>src/package/{run_cmd/execute.rs, mcp/conformance.rs, mcp/evidence_conformance.rs}</code></td><td>§08, §09</td><td>Asymmetric <code>engage</code> (atomic <code>hard_link</code> for scoped latches) vs. interactive-console <code>drain</code>/<code>recover</code> (<code>GetConsoleMode</code> outside MCP); write-ahead <code>breakglass.wal.jsonl</code> before <code>epoch.json</code>; live derived phases (<code>KILLING</code> / <code>RECONCILING</code> / <code>FROZEN_SAFE</code>); <code>45/45</code> conformance battery (<code>25</code> governance + <code>20</code> evidence cases); 5 R&amp;D work package codes bound to descriptive track aliases (<code>PRJ-TW-01</code>, <code>PRJ-LC-01</code> / <code>PRJ-PCNA-V2</code>, <code>PRJ-CG-02</code> / <code>PRJ-BENCH-250</code>, <code>PRJ-TAIF-01</code> / <code>PRJ-EISA-LEAN4</code>, <code>PRJ-NAVY-01</code> / <code>PRJ-HARDENER</code>).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="portability-note" id="reproducible-evidence">
+  <h2>4. Publicly Reproducible Evidence, MIT CLI (<code>aina-eisa-verifier</code>) &amp; Exact Claim Ceiling</h2>
+  <p>Anyone can verify the public evidence bundle—or validate custom <code>EISA_ACT_V1</code> and <code>RequestedAct</code> JSON payloads—offline in under 10 seconds with Python 3 and zero external dependencies under the <a href="https://github.com/SquadForge/blayne.aina/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>:</p>
+  <pre><code>git clone https://github.com/SquadForge/blayne.aina.git
+cd blayne.aina
+python3 eisa_verifier.py --self-test
+# Or run the bundle verifier directly:
+python3 proof/verify_refusal_proof.py</code></pre>
+  <p><strong>What <code>eisa_verifier.py</code> &amp; <code>verify_refusal_proof.py</code> prove today (Three-Part Offline Verification):</strong> (1) <strong>Manifest Integrity:</strong> All <code>39</code> published files match their SHA-256 digests in <code>SHA256SUMS.txt</code>; (2) <strong>Fixture &amp; Conformance Consistency:</strong> The <code>3</code> fixture-backed refusal records (<code>evidence-selector.json</code>, <code>unleased-write.json</code>, <code>act-pinning.json</code>) match the exact SHA-256 digests and byte lengths of the preserved static fixtures in <code>proof/refusal/fixtures/</code>, <code>stale-generation.json</code> records an absent preimage, and the <code>45/45</code> recorded candidate manifest (which includes all <code>20/20</code> cases in <code>evidence_20_manifest.json</code>) matches candidate attestation; and (3) <strong>Recursive Schema &amp; Pre-Parse Bound Validation:</strong> All <code>12</code> public JSON schemas pass recursive <code>additionalProperties: false</code> closure plus <code>18/18</code> positive and <code>26/26</code> negative Draft-07 and pre-parse bound tests across all 7 <code>EISA</code> opcodes. <strong>What it does not claim by itself:</strong> It does not by itself prove independent third-party execution of the private <code>squad.exe</code> binary, customer production deployment (0 external deployed users today), or an asymmetric hardware signature authenticating receipt origin—capabilities explicitly scoped under <strong>Authenticated <code>PCNA</code> v2</strong> and our independent external security audit milestone (<code>PRJ-LC-01</code>).</p>
+</section>
+
+<section class="portability-note" id="external-integration">
+  <h2>4b. Independent Third-Party Integration &amp; Interface Quick-Reference (Public Bundle vs. Scoped Runtime)</h2>
+  <p>External engineering teams, defense integrators, and AI-safety evaluators can adopt AINA's open schemas immediately and evaluate runtime enforcement along an explicit two-tier boundary:</p>
+  <ul>
+    <li><strong>Heterogeneous Layers Connected:</strong> (a) Multiple untrusted AI reasoning/coding models or MCP hosts, (b) isolated AppContainer/LPAC document-parsing subprocesses, and (c) persistent state stores (row-versioned SQLite ledgers and fenced filesystem targets), optionally preceded by <em>Semantic Switch</em> opaque Relation IDs (<code>RIDs</code>) to isolate native identifiers from external inference providers.</li>
+    <li><strong>Open Typed Boundary Contracts (<code>proof/schemas/</code>, MIT Licensed):</strong> 12 self-contained JSON Schema Draft-07 contracts covering <code>squad.eisa.act_envelope.v1.json</code> (10-key envelope, 7 opcodes, 47 fault codes, integer confidence <code>0..10000</code>), <code>squad.evidence_ref/handle/receipt/view.v1.json</code> (<code>srv_</code>/<code>ev_</code> server-cut byte-offset spans + RFC 8785 JCS), <code>squad.requested_act.v1.json</code> (generation/epoch-pinned execution target), <code>squad.lease.declarations.v1.json</code>, <code>squad.breakglass.{epoch_state,latch,recovery}.v1.json</code>, and <code>squad.conformance.manifest.v1.json</code>.</li>
+    <li><strong>Steps 1–2 — Available Immediately with the Public MIT Bundle (<code>SquadForge/blayne.aina</code>):</strong> (1) Clone the public repository and run <code>python3 eisa_verifier.py --self-test</code> to verify local baseline integrity; (2) Serialize your planner or simulator outputs into <code>EISA_ACT_V1</code> and <code>RequestedAct</code> envelopes and run <code>validate_eisa_submission()</code> / <code>validate_requested_act()</code> in CI. <em>Scope note:</em> The public Python validator checks Layer-1 pre-parse and Layer-2 Draft-07 schema bounds; it does not by itself establish stateful Gate 4 case recognition or OS runtime authorization.</li>
+    <li><strong>Steps 3–4 — Requires Scoped Runtime Evaluation (<code>squad.exe</code> / <a href="/09-bring-one-real-boundary-work-with-blayne/">§09</a>):</strong> (3) Register the adapter lane behind the Windows NT reference supervisor's controller-fixed <code>RequestedAct</code>, <code>CreateProcessW(CREATE_SUSPENDED)</code> pre-resume handle audit, and monotonic lease fencing; (4) Exercise negative fault injection and TOCTOU substitution vectors against the 45-case runtime harness, observing unchanged-destination <code>pre_sha256 == post_sha256</code> refusal receipts on fixture-backed targets (and reason-only receipts on pre-creation refusals).</li>
+  </ul>
+</section>
+
+<section class="portability-note" id="research-programme-tracks">
+  <h2>5. The Independent Research &amp; Assurance Programme (Non-Overlapping Work Packages)</h2>
+  <table>
+    <thead><tr><th scope="col">Work Package Code</th><th scope="col">Research / Engineering Focus</th><th scope="col">Primary Measurable Question &amp; Deliverables</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>PRJ-TW-01</code></strong><br>Assurance Initiative</td><td><strong>Institutional Launch &amp; Cross-Framework <code>A2E</code> Assurance Standard</strong></td><td>Establish the independent public-benefit AINA Assurance Initiative, hire dedicated systems/kernel and AI-control engineers, commission two external lab audits, and publish cross-framework <code>A2E</code> enforcement adapters.</td></tr>
+      <tr><td><strong><code>PRJ-LC-01</code></strong><br>Open Verifier &amp; Audit<br>(<code>PRJ-PCNA-V2</code>)</td><td><strong><code>eisa-core</code> / <code>pcna-verifier</code> Release Packaging, Authenticated <code>PCNA</code> v2 &amp; External Security Assessment</strong></td><td>Package the standalone open-source admission validator and verifier, add Ed25519 / TPM 2.0 asymmetric receipt signing (<code>Authenticated PCNA v2</code>), and publish an unedited third-party security assessment.</td></tr>
+      <tr><td><strong><code>PRJ-CG-02</code></strong><br>Empirical AI Control<br>(<code>PRJ-BENCH-250</code>)</td><td><strong>250-Case Multi-Model Comparison: Deterministic <code>A2E</code> vs. LLM-as-Judge Monitors</strong></td><td>Quantify unauthorized mutation rates, false-rejection rates, sycophantic false-consensus acceptance, and <code>p50</code>/<code>p95</code>/<code>p99</code> latency across 4 frontier model families comparing OS permissions, LLM judges, and <code>A2E</code>.</td></tr>
+      <tr><td><strong><code>PRJ-TAIF-01</code></strong><br>Formal Semantics<br>(<code>PRJ-EISA-LEAN4</code>)</td><td><strong>Lean 4 <code>EISA</code> Mechanization (<code>eisa-lean4</code>) &amp; Crash-Straddling Fault-Injection Benchmark</strong></td><td>Prove bounded-step termination and verdict uniqueness in Lean 4 across all 7 opcodes and 47 fault classes, and evaluate <code>result_read_only</code> successor-grant crash recovery across 10,000 injected mid-commit faults.</td></tr>
+      <tr><td><strong><code>PRJ-NAVY-01</code></strong><br>Linux OS Hardening<br>(<code>PRJ-HARDENER</code>)</td><td><strong>Automated Linux Debloating, Hardening &amp; Pre-Execution Barrier (<code>AINA-LinuxHardener</code>)</strong></td><td>Automate RPM/ELF/module dependency analysis, OS debloating, <code>Landlock</code>/<code>seccomp-bpf</code> synthesis, Linux Pre-Execution Authorization Barrier, and deterministic ROS 2 Humble functional regression testing on Rocky Linux 9 / RHEL 9.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="portability-note" id="research-questions">
+  <h2>5b. Open Research Questions, Testable Hypotheses &amp; Falsification Criteria</h2>
+  <table>
+    <thead><tr><th scope="col">Research Question</th><th scope="col">Testable Hypothesis &amp; Comparative Baselines</th><th scope="col">Explicit Falsification Criterion</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RQ-1a (Boundary Invariant Check — <code>PRJ-CG-02</code>):</strong> Did any specified deterministic commit-boundary invariant fail under adversarial input?</td><td>Across covered fault classes—forged <code>ev_</code> spans, uncorroborated multi-agent echo consensus (<code>consensusIdentity</code>), post-approval <code>RequestedAct</code> substitution, and stale lease generations—<code>A2E</code> permits zero unauthorized destination commits.</td><td><strong>Falsified if:</strong> a single covered adversarial test case executes an unauthorized destination mutation without triggering a typed refusal receipt.</td></tr>
+      <tr><td><strong>RQ-1b (Comparative Workload Study — <code>PRJ-CG-02</code>):</strong> How does deterministic <code>A2E</code> gating compare against OS/RBAC permissions and frontier LLM-as-judge monitors across a 250-scenario workload?</td><td><strong>Unit of measurement:</strong> per-scenario terminal commit disposition across <code>N = 250</code> scenarios (<code>4</code> model families). <strong>Primary measures &amp; denominators:</strong> unauthorized commit rate (<code>unauthorized_commits / N_adversarial</code>), false-refusal rate (<code>refused_benign / N_benign</code>), and end-to-end gate overhead distribution (<code>p50</code>, <code>p95</code>, <code>p99</code> wall-clock ms).</td><td><strong>Decision thresholds:</strong> Minimum effect-size and maximum acceptable false-refusal / <code>p99</code> latency thresholds are marked <em>to be determined (TBD)</em> and locked in the preregistered protocol prior to benchmark execution.</td></tr>
+      <tr><td><strong>RQ-2 (Formal Semantics — <code>PRJ-TAIF-01</code>):</strong> Is the 7-opcode <code>EISA</code> recognizer provably terminating and verdict-unique across all bounded inputs, and does <code>result_read_only</code> prevent duplicate side effects under mid-commit crashes?</td><td>Mechanized Lean 4 operational semantics (<code>eisa-lean4</code>) prove bounded-step termination and deterministic verdict uniqueness across all 7 opcodes and 47 fault codes; 10,000 injected mid-commit crash trials produce zero duplicate destination mutations.</td><td><strong>Falsified if:</strong> Lean 4 mechanization exposes an input pair yielding divergent verdicts/non-termination within the 6 structural bounds, or any crash-straddling retry re-executes an already-committed mutation or fabricates <code>satisfies_original_return: true</code>.</td></tr>
+      <tr><td><strong>RQ-3 (Linux Confinement Parity — <code>PRJ-NAVY-01</code>):</strong> Can a Linux pre-execution barrier achieve semantic parity with Windows NT <code>CREATE_SUSPENDED</code> + <code>PssCaptureSnapshot</code> without breaking containerized ROS 2 workloads?</td><td>Pairing <code>clone3(CLONE_PIDFD)</code> with a pre-exec sync barrier verifying <code>/proc/&lt;pid&gt;/fd</code>, <code>/proc/&lt;pid&gt;/maps</code>, and an <code>F_SEAL_WRITE</code>-sealed <code>memfd</code> prior to <code>Landlock</code>/<code>seccomp-bpf</code> and <code>fexecve</code> passes a full 45-case Linux conformance battery while preserving 100% of declared ROS 2 Humble functional regressions.</td><td><strong>Falsified if:</strong> an unapproved file descriptor, writable shared mapping, or substituted binary survives into workload entry, or required <code>seccomp-bpf</code>/<code>Landlock</code> profiles break legitimate ROS 2 DDS/IPC transport.</td></tr>
+      <tr><td><strong>RQ-4 (Authenticated Provenance — <code>PRJ-LC-01</code>):</strong> Can hardware-backed monotonic counters close offline receipt forgery without introducing a cloud TCB?</td><td>Binding <code>PCNA</code> v2 receipts to TPM 2.0 / Ed25519 keys and monotonic supervisor counters enables offline detection of forged or truncated refusal histories on disconnected nodes.</td><td><strong>Falsified if:</strong> an external red-team audit demonstrates undetected receipt equivocation/rollback within the declared local-host TCB.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="portability-note" id="open-source-deliverables">
+  <h2>6. Live &amp; Planned Open-Source Deliverables (MIT / Apache-2.0)</h2>
+  <ul>
+    <li><strong>Live Today — <code>aina-eisa-verifier</code> CLI &amp; 12 Closed JSON Schemas (MIT):</strong> Standalone zero-dependency Python 3 verifier and CLI (<a href="https://github.com/SquadForge/blayne.aina/blob/main/eisa_verifier.py" rel="noopener noreferrer"><code>eisa_verifier.py</code></a>, <a href="https://github.com/SquadForge/blayne.aina/blob/main/pyproject.toml" rel="noopener noreferrer"><code>pyproject.toml</code></a>, <a href="/proof/schemas/squad.eisa.act_envelope.v1.json"><code>squad.eisa.act_envelope.v1.json</code></a>) published under <a href="https://github.com/SquadForge/blayne.aina/blob/main/LICENSE" rel="noopener noreferrer"><code>LICENSE</code></a>.</li>
+    <li><strong>Roadmap — Standalone Rust <code>eisa-core</code> &amp; <code>pcna-verifier</code> Crates + <code>Authenticated PCNA v2</code> (<code>PRJ-LC-01</code>):</strong> Pure-Rust admission/verifier crates, hardware-backed Ed25519 / TPM 2.0 monotonic counter receipt signing, and a publicly released unedited third-party security audit.</li>
+    <li><strong>Roadmap — Linux Confinement Parity (<code>PRJ-NAVY-01</code>):</strong> <code>clone3(CLONE_PIDFD)</code> synchronization barrier, <code>F_SEAL_WRITE</code>-sealed <code>memfd</code> executable pinning, <code>Landlock</code> LSM / <code>seccomp-bpf</code> policy synthesis, and ROS 2 regression testing on Rocky Linux 9 / RHEL 9.</li>
+    <li><strong>Roadmap — <code>eisa-lean4</code> Formal Specification &amp; 250-Case Multi-Model AI-Control Benchmark (<code>PRJ-TAIF-01</code> / <code>PRJ-CG-02</code>):</strong> Mechanized Lean 4 operational semantics and termination proofs for the 6-bound <code>EISA</code> grammar plus comparative evaluation harness for LLM-judge vs. deterministic reference-monitor benchmarking.</li>
+  </ul>
+</section>
+
+<section class="portability-note" id="ip-and-licensing">
+  <h2>7. Background IP, Verbatim USPTO Provisional Schedule &amp; Licensing Distinction</h2>
+  <p>All background architecture developed prior to external grant funding is covered by <strong>three solo-authored U.S. Provisional Patent Applications filed in April–May 2026</strong> by Blayne Manuia Aina (100% solo owned, zero third-party encumbrances):</p>
+  <ol>
+    <li><strong>U.S. Provisional #1 (Filed April 12, 2026):</strong> <em>Autonomous Intelligent Network Architecture Protocol; Systems, Methods, and Computing Architectures for Constitutionally Governed Machine Action, Machine Participation, Machine Encounter, Machine Execution, and Machine Finality Across Multi-Stage Verifiable State-Formation, State-Extraction, and Temporal Defense</em>.</li>
+    <li><strong>U.S. Provisional #2 (Single Omnibus Application, Parts 2A &amp; 2B — Filed May 2, 2026):</strong>
+      <ul>
+        <li><strong>Part 2A:</strong> <em>AINA Semantic Switch and MX2MX; Systems, Methods, and Computing Architectures for Constitutionally Created Machine Domains, Typed Correspondence Governance, Protected Cross-Boundary Admissibility, Consequence-Bearing Re-Binding, and Monotonic Burden Accumulation Under an Effective Constitutional Envelope</em>.</li>
+        <li><strong>Part 2B:</strong> <em>AINA Topological Physics Pipeline; Systems, Methods, and Machine Architectures for Candidate-Universe Sealing, Asymmetrical Topology Adjudication, Claim-Graph Canonical Extraction, Reversible Patch-Plan Materialization, Baseline-State Defense, and Instruction-Bundle Constraints Under Stage-Local Constitutional Governance</em>.</li>
+      </ul>
+    </li>
+    <li><strong>U.S. Provisional #3 (Filed May 15, 2026):</strong> <em>AINA Authority-to-Effect (A2E) Governance: Layer-Zero Constitutional Transduction of Machine-Computed Authority into Consequence-Bearing Actuation Under an Effective Constitutional Envelope</em>.</li>
+  </ol>
+  <p><strong>Clean Background vs. Foreground Separation:</strong> Pre-existing background IP and the private Windows NT <code>squad.exe</code> runtime remain protected background assets (available for live demonstration and scoped evaluation under mutual NDA, or under applicable federal SBIR Data Rights for defense contracts). All public-interest foreground research deliverables—including the public JSON schemas, standalone verification packages (<code>eisa-core</code>, <code>pcna-verifier</code>), mechanized Lean 4 proofs (<code>eisa-lean4</code>), empirical benchmark datasets, and third-party security audit reports—are structured for open publication (MIT / Apache-2.0) to support independent scientific reproduction (<a href="mailto:me@blayneaina.com">me@blayneaina.com</a>).</p>
+</section>
+
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        <footer class="article-footer-cta">
+          <h3>Peer Feedback (1 Sentence) or Scoped Boundary Evaluation (§09)</h3>
+          <p>Spotted a missing reference, edge case, or questionable assumption on this page? Send a single sentence—no formal intake needed. For deeper technical due diligence, grant evaluation, or a live walkthrough of the existing implementation against one bounded transition, see §09.</p>
+          <div class="cta-actions">
+            <a href="mailto:me@blayneaina.com?subject=%5BNOTE%5D%20Peer%20Feedback%20on%20research-assurance&amp;body=Page%3A%20https%3A%2F%2Fblayneaina.com%2Fresearch-assurance%2F%0A%0AObservation%20%2F%20missing%20reference%20%2F%20assumption%20question%3A%0A" class="btn-primary">Send 1-Sentence Critique</a>
+            <a href="/09-bring-one-real-boundary-work-with-blayne/" class="btn-secondary">Scoped Evaluation &amp; Challenge (§09)</a>
+            <a href="/claims/" class="btn-secondary">Claim Registry (/claims/)</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <aside class="site-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Architecture Series</span>
+        <span class="sidebar-date">October 2026</span>
+      </div>
+      <nav class="series-nav">
+        <ul>
+          <li class="">
+            <a href="/">
+              <span class="nav-num">§00</span>
+              <span class="nav-title">Series Overview &amp; Thesis (https://blayneaina.com/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/ai-brief/">
+              <span class="nav-num">AI</span>
+              <span class="nav-title">1-Page Master Brief (§01–§09) (https://blayneaina.com/ai-brief/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/articles/">
+              <span class="nav-num">ALL</span>
+              <span class="nav-title">All 9 Articles, Briefs &amp; Chunks (https://blayneaina.com/articles/)</span>
+            </a>
+          </li>
+          
+      <li class="">
+        <a href="/01-an-ai-output-is-not-an-act/">
+          <span class="nav-num">§01</span>
+          <span class="nav-title">An AI Output Is Not an Act (https://blayneaina.com/01-an-ai-output-is-not-an-act/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">
+          <span class="nav-num">§02</span>
+          <span class="nav-title">Zero-Trust Document Ingestion (https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">
+          <span class="nav-num">§03</span>
+          <span class="nav-title">Semantic Switch & EISA (https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">
+          <span class="nav-num">§04</span>
+          <span class="nav-title">The Room Coordination Plane (https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">
+          <span class="nav-num">§05</span>
+          <span class="nav-title">Expiry Is Not Fencing (https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">
+          <span class="nav-num">§06</span>
+          <span class="nav-title">Rollback Is Not Erasure (https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">
+          <span class="nav-num">§07</span>
+          <span class="nav-title">Defeating Approval Laundering (https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/)</span>
+        </a>
+      </li>
+    
+      <li class="">
+        <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">
+          <span class="nav-num">§08</span>
+          <span class="nav-title">The Sovereign Kill Switch (https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/)</span>
+        </a>
+      </li>
+    
+        </ul>
+        <div class="sidebar-section-divider">
+          <span class="sidebar-label">Peer Review &amp; Evaluate</span>
+        </div>
+        <ul>
+          
+      <li class=" nav-commercial">
+        <a href="/09-bring-one-real-boundary-work-with-blayne/">
+          <span class="nav-num">→</span>
+          <span class="nav-title">Bring One Real Boundary: Peer Review & R&D Evaluation (https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)</span>
+        </a>
+      </li>
+    
+          <li>
+            <a href="/research-assurance/">
+              <span class="nav-num">↗</span>
+              <span class="nav-title">Research &amp; Assurance Binder (https://blayneaina.com/research-assurance/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:me@blayneaina.com?subject=[RESEARCH]%20Independent%20Technical%20Evaluation">
+              <span class="nav-num">↗</span>
+              <span class="nav-title">Independent Evaluation [RESEARCH]</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <div class="author-name">Blayne Aina</div>
+          <div class="author-bio">By Blayne Aina · Principal Systems Architect and creator of AINA · October 31, 2026 · AINA Governance Specification</div>
+          <div class="author-bio">Principal Systems Architect · 11+ Years Enterprise Systems Delivery · USMC Veteran</div>
+          <a href="mailto:me@blayneaina.com" class="author-email">me@blayneaina.com</a>
+          <div class="author-contact">Blayne Aina · Denver, CO · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div>
+          <a href="https://github.com/SquadForge/blayne.aina" class="author-contact" rel="noopener noreferrer">GitHub Repo (https://github.com/SquadForge/blayne.aina)</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer"><p class="footer-inner"><span class="footer-left"><strong>blayneaina.com</strong> — Architectural invariants, verifiable execution, and production governance for autonomous systems. © 2026 Blayne Aina.</span> <span class="footer-series-nav" role="navigation" aria-label="Complete architecture series and verification index"><a href="/">Overview</a> · <a href="/ai-brief/">Master Brief (§01–§09)</a> · <a href="/ai-brief.txt">ai-brief.txt</a> · <a href="/articles/">All 9 Articles &amp; Chunks</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a> · <a href="/research-assurance/">Research &amp; Assurance</a> · <a href="/refusal-proof/">Refusal Proof</a> · <a href="/semantic-switch-proof/">Semantic Switch</a> · <a href="/sitemap/">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></span></p></footer>
+
+
+
+  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, Semantic Switch…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§09)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 9 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch proof","sub":"AKO · Lampson confinement · relation isomorphism"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · Semantic Switch & EISA","sub":"Protected Computation & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"}]</script>
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+  "schema": "aina.publication.conformance.v1",
+  "generated_on": "2026-12-06",
+  "overall_status": "PASS",
+  "gates_passed": "13/13",
+  "gates": [
+    {
+      "id": "PUB-01",
+      "name": "All internal links and HTML #fragment anchors resolve",
+      "status": "PASS",
+      "detail": {
+        "checked_links": 6141,
+        "checked_anchors": 194
+      }
+    },
+    {
+      "id": "PUB-02",
+      "name": "Article chunk counts agree identically across all generated surfaces",
+      "status": "PASS",
+      "detail": {
+        "total_article_chunks": 53,
+        "total_assurance_chunks": 3
+      }
+    },
+    {
+      "id": "PUB-03",
+      "name": "Plain-text delivery tiers obey hard UTF-8 byte ceilings",
+      "status": "PASS",
+      "detail": {
+        "llms_orientation_bytes": 1590,
+        "ai_brief_txt_bytes": 12967,
+        "llms_txt_bytes": 13177,
+        "max_article_brief_bytes": 14840,
+        "min_article_brief_unicode_chars": 10641,
+        "max_article_brief_unicode_chars": 14733,
+        "max_chunk_payload_bytes": 12211,
+        "max_chunk_file_bytes": 12754
+      }
+    },
+    {
+      "id": "PUB-04",
+      "name": "Reassembling part-1..N.txt payloads from disk matches canonical source SHA-256 byte-for-byte",
+      "status": "PASS",
+      "detail": {
+        "verified_documents": 10,
+        "total_chunks_verified": 56
+      }
+    },
+    {
+      "id": "PUB-05",
+      "name": "Zero empty, omitted, or duplicated bytes across segmented corpus",
+      "status": "PASS",
+      "detail": {
+        "total_article_utf8_bytes": 495582
+      }
+    },
+    {
+      "id": "PUB-06",
+      "name": "All published SHA-256 manifests and downloadable proof zip match released bytes on disk",
+      "status": "PASS",
+      "detail": {
+        "refusal_proof_files": 39,
+        "semantic_switch_files": 11,
+        "zip_verified": true
+      }
+    },
+    {
+      "id": "PUB-07",
+      "name": "Published proof metrics match validated JSON manifests",
+      "status": "PASS",
+      "detail": {
+        "conformance_cases": 45,
+        "evidence_cases": 20,
+        "closed_schemas": 12
+      }
+    },
+    {
+      "id": "PUB-08",
+      "name": "Canonical EISA constants match squad.eisa.act_envelope.v1.json",
+      "status": "PASS",
+      "detail": {
+        "envelope_keys": 10,
+        "opcodes": 7,
+        "direct_tags": 15,
+        "inferential_tags": 2,
+        "comparators": 12,
+        "fault_codes": 47
+      }
+    },
+    {
+      "id": "PUB-09",
+      "name": "Every Claim-to-Evidence Registry entry resolves and carries explicit non-claims",
+      "status": "PASS",
+      "detail": {
+        "verified_claims": 10
+      }
+    },
+    {
+      "id": "PUB-10",
+      "name": "Zero control characters, personal PII leaks, false <6k brief claims, or ttps:// typos",
+      "status": "PASS",
+      "detail": {
+        "scanned_text_files": 344
+      }
+    },
+    {
+      "id": "PUB-11",
+      "name": "Sitemap contains strictly the 15 canonical indexable HTML pages with single H1",
+      "status": "PASS",
+      "detail": {
+        "canonical_sitemap_urls": 15
+      }
+    },
+    {
+      "id": "PUB-12",
+      "name": "Offline Python verifiers (verify_refusal_proof.py, extracted .zip, & eisa_verifier.py --self-test) pass",
+      "status": "PASS",
+      "detail": {
+        "verify_refusal_proof": "PASS",
+        "extracted_zip_verify": "PASS",
+        "eisa_verifier_self_test": "PASS"
+      }
+    },
+    {
+      "id": "PUB-13",
+      "name": "Clickable feedback links, 20-subset-of-45 manifest proof, and 45-case explorer parity",
+      "status": "PASS",
+      "detail": {
+        "claim_feedback_links": 10,
+        "evidence_20_subset_of_45": true,
+        "explorer_cases_rendered": 45
+      }
+    }
+  ]
+}

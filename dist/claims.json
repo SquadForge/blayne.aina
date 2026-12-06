@@ -1,0 +1,251 @@
+{
+  "schema": "aina.claims.registry.v1",
+  "generated_on": "2026-12-06",
+  "total_claims": 10,
+  "status_definitions": {
+    "Specified": "Defined in the public §01–§09 specification.",
+    "Implemented": "Corresponding Rust/tooling implementation exists in the author workspace.",
+    "AuthorTested": "Exercised in recorded author-controlled runs on Windows NT.",
+    "OfflineVerifiable": "Public receipt, fixture, or schema consistency can be independently checked offline via MIT eisa_verifier.py.",
+    "IndependentlyReproduced": "An external party independently executed the runtime and reproduced the behavior (0 claims today).",
+    "FormallyVerified": "Machine-proved in a theorem prover under explicit assumptions (0 claims today; scoped in PRJ-TAIF-01).",
+    "Proposed": "Future research or engineering milestone — explicitly not claimed as completed baseline."
+  },
+  "claims": [
+    {
+      "id": "AINA-CLAIM-STAGE0-001",
+      "domain": "Stage Zero & Machine Standing (§01)",
+      "title": "Separation of probabilistic proposal from consequence-bearing act",
+      "proposition": "Model outputs, OAuth credentials, JSON schema validity, and HTTP 200 responses do not establish authority to mutate protected state; every mutation requires transition-specific machine standing across actor, evidence, target pre-state, lease generation, and execution identity.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/01-an-ai-output-is-not-an-act/",
+        "/proof/schemas/squad.eisa.act_envelope.v1.json",
+        "/proof/schemas/squad.requested_act.v1.json"
+      ],
+      "assumptions": "Local host OS kernel and interactive operator console remain within the v1 TCB.",
+      "established_scope": "Architectural contract, closed Draft-07 schema envelopes, and author-controlled Windows NT reference gate.",
+      "not_established": "Universal coverage of undeclared side-effect channels or external customer production deployment."
+    },
+    {
+      "id": "AINA-CLAIM-EPIST-002",
+      "domain": "Forensic Ingestion & Server-Cut Evidence (§02)",
+      "title": "Out-of-bounds evidence selector refusal & bounded absence accounting",
+      "proposition": "Evidence references must resolve to controller-cut srv_/ev_ spans inside committed views with 35-reason omission accounting; out-of-bounds byte/scalar selectors fail closed before serving without mutating source bytes.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/02-zero-trust-document-ingestion-and-server-cut-evidence/",
+        "/proof/refusal/evidence-selector.json",
+        "/proof/refusal/fixtures/er-repeat.txt",
+        "/proof/schemas/squad.evidence.view.v1.json"
+      ],
+      "assumptions": "Document ingestion executes through the pinned LPAC worker and committed ViewManifest.",
+      "established_scope": "Case A recorded refusal (selector 0..9999 on 26-char node -> selector_out_of_bounds; 65/65 er-repeat.txt bytes unchanged, SHA-256 bf15f863...caa2f8c) and 20/20 recorded evidence manifest.",
+      "not_established": "Independent third-party execution of the private LPAC parser binary across arbitrary malformed corpus wild-types."
+    },
+    {
+      "id": "AINA-CLAIM-EISA-003",
+      "domain": "EISA Four-Gate Verdict Machine (§03)",
+      "title": "Closed 7-opcode acyclic grammar, non-authorizing confidence & counterevidence check",
+      "proposition": "Admissible EISA_ACT_V1 envelopes are restricted to 10 closed keys, 7 opcodes across 4 DAG layers, 17 evidence tags, 12 comparators, 47 fault codes, and integer 0..10000 bps confidence (ignored by admission predicates), faulting on suppressed counterevidence.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/03-eisa-four-gate-verdict-machine-and-entity-resolution/",
+        "/proof/schemas/squad.eisa.act_envelope.v1.json",
+        "/proof/verify_refusal_proof.py",
+        "/act-lab/"
+      ],
+      "assumptions": "Layer-1 strict JSON pre-parse precedes Layer-2 schema and Layer-3 stateful DAG recognition.",
+      "established_scope": "18/18 positive and 26/26 negative Draft-07 + pre-parse bound tests in MIT offline verifier (eisa_verifier.py).",
+      "not_established": "Machine-checked Lean 4 termination and verdict-uniqueness proofs (scoped as future R&D under PRJ-TAIF-01)."
+    },
+    {
+      "id": "AINA-CLAIM-ROOM-004",
+      "domain": "The Room Coordination Plane (§04)",
+      "title": "Durable transaction-graph coordination & deadline-consuming wake permits",
+      "proposition": "Multi-agent work, delivery, and execution obligations are governed through persisted Room state trees, 192-bit project identities, and 18-field wake permits where queue wait consumes the original deadline.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": false,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/04-the-room-why-git-and-chat-are-not-coordination-planes/",
+        "/proof/conformance/conformance_45_manifest.json"
+      ],
+      "assumptions": "Single-workstation Windows NT local filesystem custody.",
+      "established_scope": "Specification in §04 and author-recorded candidate conformance transcripts.",
+      "not_established": "Multi-machine distributed consensus, native qualification across external IDEs (Session Factory), or public source release of squad-connector."
+    },
+    {
+      "id": "AINA-CLAIM-LEASE-005",
+      "domain": "Typed Leases & Kernel Write Exclusion (§05)",
+      "title": "Unleased write refusal, stale-generation refusal & server FILE_SHARE_READ exclusion",
+      "proposition": "Protected mutations require an active typed lease at the current monotonic generation; long-lived servers hold FILE_SHARE_READ handles to block later incompatible opens while refusing unleased or stale-generation writes.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/",
+        "/proof/refusal/unleased-write.json",
+        "/proof/refusal/stale-generation.json",
+        "/proof/schemas/squad.lease.declarations.v1.json"
+      ],
+      "assumptions": "Long-lived coordinator process holds the Win32 handle; volume is local NTFS/ReFS.",
+      "established_scope": "Case B (ungated.txt 3/3 bytes unchanged, SHA-256 2d27fbdf...debadcf) and Case D (reason-only stale_lease_generation expected 8, current 1 prior to target creation).",
+      "not_established": "Retroactive revocation of pre-existing handles/mappings, kernel exclusion during short-lived advisory CLI leases, or defense against privileged whole-volume snapshot restore."
+    },
+    {
+      "id": "AINA-CLAIM-VAULT-006",
+      "domain": "Dual-Tier Vaults & Forensic Quarantine (§06)",
+      "title": "Certified Primary baselines & non-destructive Amber Quarantine on release mismatch",
+      "proposition": "Governed checkouts certify Primary state-0 baselines with readback verification while preserving divergent or out-of-band release bytes in content-addressed Amber Quarantine instead of erasing forensic state.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": false,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/",
+        "/proof/conformance/conformance_45_manifest.json"
+      ],
+      "assumptions": "Local vault storage remains intact under host TCB; active mtime sentinel is an anomaly heuristic only.",
+      "established_scope": "Author-tested conformance cases and SHA-256 release verification semantics (§06).",
+      "not_established": "Tamper-proof mtime bypass detection (defeated by SetFileTime), deletion-proof immutable storage against host admin, or reversal of already-transmitted external effects."
+    },
+    {
+      "id": "AINA-CLAIM-ACTPIN-007",
+      "domain": "Act-Pinning & Approval Laundering Defense (§07)",
+      "title": "Case C: Worker parameter substitution refused with zero SQLite destination effects",
+      "proposition": "When a worker substitutes a schema-valid SQLite field value (\"Unrequested but valid value\") for the controller-pinned RequestedAct (\"Controller fixed value\"), the commit gate aborts with requested_act_mismatch and zero destination mutations.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/07-defeating-approval-laundering-act-pinning-and-successor-grants/",
+        "/proof/refusal/act-pinning.json",
+        "/proof/refusal/fixtures/contacts.db",
+        "/proof/schemas/squad.requested_act.v1.json",
+        "/refusal-proof/#sqlite-forensics-title"
+      ],
+      "assumptions": "Single-row SQLite destination bounded to <=64 fields and <=16 KiB payload under Windows NT supervisor.",
+      "established_scope": "Recorded Case C receipt and preserved 16,384-byte contacts.db fixture (pre/post SHA-256 362088a1...b47d719 match, row_version 1->1, trigger counter n=0, 0 model calls).",
+      "not_established": "Independent external re-execution of the private squad.exe binary or hardware-signed receipt authorship."
+    },
+    {
+      "id": "AINA-CLAIM-STOP-008",
+      "domain": "Sovereign Break-Glass & Candidate Gate (§08)",
+      "title": "Asymmetric latch-first stop & 45/45 recorded candidate conformance battery",
+      "proposition": "Any admitted caller can engage a latch-first stop while drain/recovery requires an non-MCP operator console (structurally backed by §07 worker confinement); candidate release requires 45/45 governance+evidence cases.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": false
+      },
+      "evidence": [
+        "/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/",
+        "/proof/conformance/conformance_45_manifest.json",
+        "/proof/conformance/evidence_20_manifest.json",
+        "/proof/conformance/binary_attestation.json"
+      ],
+      "assumptions": "Console-recovery sovereignty structurally depends on §07 AppContainer/LPAC worker confinement because same-user processes can allocate ConPTY.",
+      "established_scope": "Offline-verifiable manifest consistency bound to candidate squad.exe digest 94d26802...13e59f4b5 (118.753576s full harness wall-clock).",
+      "not_established": "Independent third-party certification, biometric human proof, or standalone per-gate millisecond latency benchmarks."
+    },
+    {
+      "id": "AINA-CLAIM-SWITCH-009",
+      "domain": "Semantic Switch & AKO Alpha (§03 / Prov. #2A)",
+      "title": "Relation-isomorphic projection on synthetic fixtures & bounded O(1) AKO lookup",
+      "proposition": "The experimental Semantic Switch alpha preserves 20/20 blocking groups and 23/23 exact native relations across synthetic test vectors with zero external provider calls, using O(1) expected-complexity AKO lookups.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": true,
+        "AuthorTested": true,
+        "OfflineVerifiable": true,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": true
+      },
+      "evidence": [
+        "/semantic-switch-proof/",
+        "/proof/semantic-switch/iso.result.json",
+        "/proof/semantic-switch/iso.relations.json",
+        "/proof/semantic-switch/verify.py"
+      ],
+      "assumptions": "Evaluated on synthetic CRM/entity fixtures only.",
+      "established_scope": "Offline-verifiable structural isomorphism on published synthetic fixtures.",
+      "not_established": "Cryptographic anonymity, differential privacy, resistance to auxiliary-graph intersection, production recall on noisy prose, or hardware constant-cycle timing resistance."
+    },
+    {
+      "id": "AINA-CLAIM-RD-010",
+      "domain": "Foreground Research Roadmap (PRJ-TW/LC/CG/TAIF/NAVY)",
+      "title": "Proposed R&D: Authenticated PCNA v2, Lean 4 mechanization, 250-case study & Linux parity",
+      "proposition": "Ed25519/TPM 2.0 receipt signing (PRJ-LC-01), Lean 4 mechanization & 10k crash benchmark (PRJ-TAIF-01), 250-case LLM-judge comparison (PRJ-CG-02), Rocky/RHEL 9 pre-exec barrier (PRJ-NAVY-01), and Tier 4 FPGA latches are scoped foreground research.",
+      "statuses": {
+        "Specified": true,
+        "Implemented": false,
+        "AuthorTested": false,
+        "OfflineVerifiable": false,
+        "IndependentlyReproduced": false,
+        "FormallyVerified": false,
+        "Proposed": true
+      },
+      "evidence": [
+        "/research-assurance/#baseline-vs-proposed",
+        "/research-assurance/#research-questions",
+        "/09-bring-one-real-boundary-work-with-blayne/"
+      ],
+      "assumptions": "Subject to R&D execution and independent external evaluation.",
+      "established_scope": "Explicitly demarcated research specifications, falsification criteria, and interface schemas.",
+      "not_established": "None of these foreground milestones are claimed as built, deployed, or verified today."
+    }
+  ]
+}

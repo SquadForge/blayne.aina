@@ -1,0 +1,12 @@
+# AINA ORIENTATION (TIER 0 <= 2 KB) — blayneaina.com
+Thesis: Probabilistic AI outputs are untrusted proposals that cannot authorize their own execution. AINA enforces evidence (srv_/ev_), closed 7-opcode EISA admissibility, Room lease generations, and OS act-pinning at the commit boundary.
+Author: Blayne Aina (Denver, CO; USMC Veteran) | Contact: me@blayneaina.com | Repo: https://github.com/SquadForge/blayne.aina
+Offline-Verifiable Today (MIT eisa_verifier.py): 39/39 SHA256SUMS, 4/4 refusal receipts (Case C contacts.db 16,384B unchanged, 0 effects + Case D reason-only), 45/45 recorded NT cases (including 20/20 evidence cases), 12 closed schemas (18/18 pos, 26/26 neg tests).
+Not Claimed Today: 0 external production deployments; offline bundle check != live squad.exe reproduction; Ed25519/TPM PCNA v2, Linux port, Lean 4, and 250-case study are proposed R&D.
+Bounded UTF-8 Reading Tiers (all verified in /publication-conformance.json):
+- Tier 0 (<=2 KB): /llms-orientation.txt (this file)
+- Tier 1 (<=16 KB): /ai-brief.txt (all §01-§09 summary) | /llms.txt (chunk directory)
+- Tier 2 (10k-15k chars): /01/brief.txt .. /09/brief.txt (per-article technical briefs)
+- Tier 3 (<=12 KiB payload / <=13.5 KB file): 53 SHA-256-verifiable lossless article chunks (/01/part-1.txt ..) + 3 assurance chunks (/research-assurance/part-1.txt ..)
+- Machine Registries: /corpus-manifest.json (chunk digests) | /claims.json & /claims/ (Claim-to-Evidence Registry) | /act-lab/ (Interactive Validator)
+- Tier 4 (Unbounded): /01.md .. /09.md (complete articles) | /llms-full.txt (complete corpus)

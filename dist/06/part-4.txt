@@ -1,0 +1,65 @@
+AINA CORPUS v1.1
+Document: Article §06 — Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine
+Canonical URL: https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/
+Chunk: 4 of 4
+Document Source SHA-256: ebf2429c453dfc1d5b5d0b2becc8a8929537bda0a6162ffcb311822061ef740b
+Payload SHA-256: 5fadc706ca4aa740b87ed67c7938754c3763a8dca04be86ac57bd14a1e844e9b
+Payload UTF-8 bytes: 4137
+Payload Unicode chars: 4116
+Previous: /06/part-3.txt
+Next: /07/part-1.txt
+
+--- BEGIN PAYLOAD ---
+## Frequently Asked Questions
+
+### Why is rollback not erasure?
+
+Rollback changes current bytes to a prior state. It does not remove the fact that an action occurred, erase downstream reliance, or eliminate the need to investigate it. A governed recovery preserves both the restored baseline and the complete forensic history.
+
+### What makes a Primary version a certified baseline?
+
+The saved bytes must match the original readback, the adjacent sidecar must match their SHA-256, the full capture-ledger replay must bind that exact version to the same canonical source, digest, and size, and any caller pin must match. Unbound files are not trusted recovery images.
+
+### Why keep two vaults instead of one backup?
+
+Primary preserves the clean pre-checkout operational baseline. Amber accumulates per-edit, post-edit, native snapshot, and quarantine objects. Separating them prevents repeated edits or ungated writes from overwriting the baseline and laundering provenance.
+
+### Does `bypass_detected` prove every out-of-band write was seen?
+
+No. It is an mtime and ledger-based heuristic. Timestamp manipulation, pre-existing handles, memory mappings, and unindexed paths can evade it. Article 05 supplies kernel exclusion for later incompatible opens; the sentinel adds forensic visibility.
+
+### What happens when release content does not match the last gated state?
+
+The divergent bytes are archived to Amber as `quarantine_ungated`, the Room receives `released_with_ungated_content`, and the receipt reports `content_mismatch: true`. The bytes remain on disk for inspection instead of being silently restored or deleted.
+
+### Can recovery undo external API calls or disclosures?
+
+No. Recovery restores local file state. It cannot recall webhooks, third-party syncs, queries, disclosures, or another agent's subsequent reasoning. Those require destination-specific reconciliation driven by the quarantine evidence.
+
+## Continue the Series
+
+- **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](https://blayneaina.com/)
+- **Previous:** [Article 05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion](https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/)
+- **Next:** [Article 07 — Defeating Approval Laundering: Act Pinning and Successor Grants](https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/)
+- **Deployment and independent review:** [Article 09 — Bring One Real Boundary](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)
+
+---
+
+## Primary 2026 Sources
+
+- [Shu — *Boundary-State Control for Tool-Using Language-Model Agents*, `arXiv:2609.37475`](https://arxiv.org/abs/2609.37475)
+- [Pino — *Hard Stop: Kernel-Level Preemption and Containment for Rogue Agentic Execution*, `arXiv:2609.29808`](https://arxiv.org/abs/2609.29808)
+- [Qin et al. — *LLM Agents Can Easily Tamper With Their Own Traces*, `arXiv:2609.30266`](https://arxiv.org/abs/2609.30266)
+- [Bindschaedler, Botha, and Siebenbrunner — *Agent Flight Recorder*, `arXiv:2609.01931`](https://arxiv.org/abs/2609.01931)
+- [Ghosh — *Tracekit: Tamper-Evident Intent-Reasoning-Action Auditing for AI Agents*, `arXiv:2609.35659`](https://arxiv.org/abs/2609.35659)
+
+---
+
+## Publication Metadata
+
+**Title tag:** Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine  
+**Meta description:** Why single-tier undo fails autonomous agents: certified Primary baselines, content-addressed Amber forensics, fail-closed checkout, bypass detection, and ungated quarantine.  
+**Series navigation:** [Series index](https://blayneaina.com/) · Article 06 of *From Proposal to Consequence: The AINA Transition-Governance Series*.  
+**Previous installment:** [Article 05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion](https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/).  
+**Next installment:** [Article 07 — Defeating Approval Laundering: Act Pinning and Successor Grants](https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/).
+--- END PAYLOAD ---

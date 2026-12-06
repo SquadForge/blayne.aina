@@ -1,0 +1,122 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 1 of 6
+Document Source SHA-256: 6961d5e72b554979029bdc715119aaa2e5ed9e6418b9554542b7d4283213aeae
+Payload SHA-256: c26b5434367b738e5381987fab7f624d91af965788bf591c4375ecd84a3adf06
+Payload UTF-8 bytes: 9311
+Payload Unicode chars: 9257
+Previous: /03/part-7.txt
+Next: /04/part-2.txt
+
+--- BEGIN PAYLOAD ---
+A commit proves what source history recorded. A chat message proves what someone said.
+
+Neither proves who may mutate a live resource now, whether the intended native session received the assignment, whether the worker saw every causal parent before acting, whether a queued instruction still has authority, or whether the resulting work passed acceptance.
+
+That is the coordination problem. It does not disappear because agents have worktrees, checkpoints, tool schemas, and an execution log.
+
+Article 03 produced recognized constitutional acts and committed them as `eisa_<32hex>`. Article 04 is the machine that gives those acts a live authority domain: **The Room**.
+
+> **The Room is not a chat channel. It is a coordination plane that binds territory, identity, observation, delivery, execution, cancellation, and completion into one revalidated authority chain.**
+
+<aside class="context-callout" aria-label="Production dogfooding with nine concurrent AI IDEs">
+  <h2>Production Dogfooding Note: 9 Concurrent AI IDEs in The Room</h2>
+  <p>In daily operation, The Room coordinates 9 concurrent AI IDE worker lanes running on a single Windows workstation against one shared repository. Rather than relying on Git branches or chat logs—which only record collisions after they happen—each of the 9 IDE lanes must acquire a live territory lease and causal wake token from The Room before mutating any file or SQLite row.</p>
+  <ol>
+    <li><strong>Human architect owns invariants and slice boundaries:</strong> No single model holds the entire multi-module architecture in context. Blayne holds the global state-machine contract and decomposes work into bounded, single-responsibility slices—for example, an RFC 8785 JCS serializer, a Win32 <code>FILE_SHARE_READ</code> wrapper, or an adversarial conformance-vector generator.</li>
+    <li><strong>Vendor-agnostic model assignment:</strong> Different IDE lanes use different models and assistants suited to each slice: high-reasoning models for state-machine logic and edge-case auditing, and fast local/flash models for codebase tracing, log extraction, and fixture generation.</li>
+    <li><strong>Plausible-but-wrong output is rejected through conformance:</strong> No lane is accepted because its code compiles or its explanation sounds coherent. Every slice must pass strict schema validation (<code>StrictVisitor</code>), pre/post SHA-256 fixture checks, and the 45-case conformance gate before entering the Primary Vault.</li>
+  </ol>
+</aside>
+
+## The Whole Machine, Not a Wake Queue
+
+The Room includes eleven cooperating mechanism families grouped into six architectural domains. Nine receive numbered subsystem sections below; worker staging and controller-side brokerage are developed within native execution and cancellation rather than numbered separately. Treating the Room as a messaging API leaves most of its assurance on the table.
+
+```text
+[1. TERRITORY & PRINCIPAL PINNING]
+  state-tree identity + 192-bit combined Win32 project object IDs
+  CSPRNG enrollment + thread-local SessionGuard + native conversation binding
+  EffectiveTier clamp + multiplexer verb probing + stdio/pre-model egress isolation
+          │
+          ▼
+[2. PER-ROOM GRAPH SHARDS & VISIBILITY]
+  immutable scope binding + content-addressed artifacts
+  monotonic parent-withholding closure + multi-Room composition
+  reparse-safe snapshot recovery
+          │
+          ▼
+[3. ROOM SYNC ENGINE & PRE-ACTION WORK GATE]
+  per-Room SQLite WAL sync index + handle-pinned journal reconciliation
+  conversation/view checkpoints + recursive causal-parent verification
+  atomic turn commit + Fold Rule + post-read revalidation
+          │
+          ▼
+[4. CONTRIBUTION GRAMMAR & SEALED WAKE PERMITS]
+  note / reply / say / send / handoff / done with different authority effects
+  18-field room-wake-job-v3 + dispatch and split-lock revalidation
+  per-recipient evidence delivery + complete governing-source coverage
+          │
+          ▼
+[5. NATIVE SESSIONS, CONFINED WORKERS & ACTIVE CANCELLATION]
+  Session Factory v1 + five delivery/reply proof states
+  row/column staging + controller-side MCP broker
+  held in-flight operations + 1 Hz Job observer + two-phase stop outbox
+          │
+          ▼
+[6. TASK LINEAGE, PRIVILEGED ACCEPTANCE & RUNTIME INVARIANTS]
+  16-level delegation ancestry + 14-key completion revalidation
+  7 engine-evaluated acceptance kinds
+  exactly_once + well_formed + exclusive + causal + resolution
+```
+
+The result is a continuous authority path:
+
+```text
+EISA-recognized act
+→ live actor, credential, native conversation, project, and Room scope
+→ confirmed observation of the live causal frontier
+→ task-bound contribution and sealed wake permit
+→ dispatch-time and worker-claim authority revalidation
+→ confined execution and native reply proof
+→ destination and artifact acceptance
+→ terminal evidence or explicit in-doubt state
+```
+
+## One Assignment Through the Machine
+
+Consider a coordinator assigning renewal-evidence review to `reviewer-beta`. The path is not “write a prompt and hope the right agent answers”:
+
+1. **Territory and principal.** The coordinator's credential, native conversation, project object, and Room scope are re-derived. The recipient's registration is current.
+2. **Recognized work.** An EISA submission supplies the constitutional act and its evidence handles. The task binds that work to an exact project and acceptance contract.
+3. **Observed readiness.** Before the coordinator can send, the Work Gate proves the conversation checkpoint covers the live frontier and every required causal parent is confirmed.
+4. **Sealed assignment.** `send` writes the message and obligations, then seals an 18-field wake permit with the recipient, task, evidence, registration, Room authority, control epoch, and original deadline.
+5. **Dispatch revalidation.** The Room rechecks the permit, roster, registration, task ancestry, governing source, project, admission, epoch, and remaining time. Evidence is admitted specifically for `reviewer-beta` and delivered with a fresh `wake_delivery` receipt.
+6. **Split-lock worker claim.** The worker first validates context outside the transition lock, then rereads the job inside it and requires the unchanged binding digest before claiming.
+7. **Native delivery.** The bound native session receives the prompt. Dispatch, body delivery, body visibility, wrong-body refusal, and reply remain separate facts.
+8. **Reply and production.** The worker returns a correlated reply and produces the required artifact. Process exit alone would leave the obligation unresolved.
+9. **Privileged acceptance.** The engine measures the artifact digest, distinct evidence origins, destination effect, and original worker receipt against the declared acceptance checks.
+10. **Terminal closure.** Completion revalidates all 14 task-authority keys, releases the scope through the structured path, and records `task_done`.
+
+If registration changes before dispatch, the old wake stops with `wake_recipient_registration_changed`. If cancellation arrives after launch, new effects stop, the owned Job is terminated, and only `ActiveProcesses == 0` confirms quiescence. Any destination operation whose outcome is uncertain remains `held_until_reconciled`; it is not relabeled “cancelled and safe.”
+
+## 1. Git and Chat Are Necessary—and Insufficient
+
+Git is an excellent source-history plane. Chat is an excellent human and model communication surface. The Room does not replace either. It prevents their artifacts from impersonating live authority.
+
+| Existing primitive | Native value | Additional question the Room answers |
+|---|---|---|
+| Tool-call schema | The proposal has a valid shape | Is this exact act recognized, currently standing, and inside the caller's verb and tier authority? |
+| Graph/workflow checkpoint | A prior plan can resume | Is that plan valid for the current target, conversation, task lineage, registration, generation, and control epoch? |
+| Git worktree | Source histories and working directories are separated | Who owns the live resource and may produce this effect now? |
+| Model reviewer or vote | More cognition and critique | Which deterministic predicate admits or refuses the act? |
+| Execution log | A tool reported an outcome | Did the destination and receipt chain verify it, and did the responsible native session return it? |
+| Idempotency key | A retry can be deduplicated | Was the effect committed, and was the original obligation actually answered? |
+
+Clean merges do not prove semantic non-interference. Two agents can edit different lines and violate a shared invariant. They can modify separate files whose combination is unsafe, call the same external API twice, or make locally valid decisions against the same stale pre-state.
+
+Mature coordination systems—consensus services, compare-and-swap stores, MVCC databases, lease and fencing protocols, durable workflow engines—absolutely can answer these questions. The claim is not that AINA invented coordination. The claim is that **source history and conversation are the wrong artifacts to carry its full burden**. A conventional stack that enforces the same canonical transition through the same current predicates earns the same functional credit.
+
+
+--- END PAYLOAD ---

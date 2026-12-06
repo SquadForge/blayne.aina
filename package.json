@@ -1,0 +1,16 @@
+{
+  "name": "blayneaina.com",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "Blayne Manuia Aina <me@blayneaina.com>",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "marked": "^18.1.2"
+  }
+}

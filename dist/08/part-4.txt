@@ -1,0 +1,149 @@
+AINA CORPUS v1.1
+Document: Article §08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate
+Canonical URL: https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/
+Chunk: 4 of 5
+Document Source SHA-256: c47d4b76611eb2b47264957cd5c115b93df9a50828e524fa66666b3a0392e420
+Payload SHA-256: 920b91b402826b5991fb9c620c96eb55d09331c8c9c3c0e893877d3f2ade195e
+Payload UTF-8 bytes: 11463
+Payload Unicode chars: 11437
+Previous: /08/part-3.txt
+Next: /08/part-5.txt
+
+--- BEGIN PAYLOAD ---
+## 6. What the Gate Proves—and What It Cannot
+
+The release gate closes an important bootstrapping hole. The candidate carries its own inventory and enforcement code, the surface receipt binds the expected harness and target image hashes, and the source digest is checked before and after a potentially long run. Losing the package build lease stops the path to promotion. Post-copy checks then compare the installed artifacts and their checksums rather than assuming a copy succeeded faithfully.
+
+The report is simple: each case records its ID, expectation, observation, and Boolean pass; `ok` is true only when no case failed. A nonzero candidate exit, malformed report, failed case, timeout, or heartbeat failure refuses publication.
+
+### Exhibit 8.9 — Publication summary shape
+
+```json
+{
+  "ok": true,
+  "total": 45,
+  "failed": 0,
+  "note": "boundary battery against the shipped binary in isolated throwaway state; refusals are the pass condition"
+}
+```
+
+That shape is not a claim of universal assurance. The 45 cases are an **author-controlled, end-to-end release-qualification gate against the candidate binary**. They are not independent third-party certification, a formal proof of the whole system, exhaustive topology coverage, or evidence that no defect exists outside the exercised vectors.
+
+The same honesty applies to containment. A latch and epoch cannot un-send a webhook, reverse a committed third-party database transaction, or erase data already disclosed. Local control files also cannot survive a hostile administrator deleting the underlying volume. AINA governs declared boundaries and preserves uncertainty; it does not claim physical irreversibility or universal host control.
+
+| Primitive or test mechanism | What it establishes | What AINA adds—and refuses to infer |
+|---|---|---|
+| Rust `IsTerminal` / console handles | Whether standard handles belong to a terminal | Combines terminal detection with no MCP session, explicit operator identity, and OS confinement; terminal presence alone is not human identity. |
+| `CreateHardLinkW` / `std::fs::hard_link` | Atomic publication of a directory entry | Uses it for complete scoped latches after flush; machine latches use direct final-path creation. Filesystem publication does not prove worker quiescence. |
+| `TerminateJobObject` plus Job accounting | A termination request and separately queried Job state | Requires a fresh active-process count of zero, retains two-phase stop evidence, and exposes uncovered servers instead of assuming full coverage. |
+| Candidate-controlled conformance report | The candidate's observed results for its embedded inventory | Binds image/source identities, bounds the child, requires every case to pass, and still labels the result author-controlled release qualification. |
+
+**Evidence availability and performance boundary:** latch, WAL, epoch, Job-census, stop-outbox, recovery, candidate-surface, and package records are `CONTROLLED` for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. The one-second observer is a polling cadence, not a universal worst-case stop-latency guarantee; the 30-minute and 90-second conformance clocks are test bounds, not production recovery-time or recovery-point objectives. Actual containment and publication latency must be measured for the host, worker count, filesystem, destination mix, and release topology.
+
+## The Break-Glass & Conformance Qualification Challenge
+
+The **Break-Glass & Conformance Qualification Challenge** uses one AI workflow that needs emergency containment or release qualification. It demonstrates a scoped stop with stale-authority refusal, explicit handling of unconfirmed cleanup, an unresolved-operation recovery plan, a stop-versus-recovery race, and a candidate-gate coverage review.
+
+The challenge excludes independent certification, universal external-effect reversal, universal host control, and an unmeasured production recovery objective. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through [Article 09](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/).
+
+## The Fourteen Containment and Assurance Claims
+
+| ID | Claim | Evidence and ceiling |
+|---|---|---|
+| `08-C01` | Any admitted caller can engage a validated stop with a mandatory reason | Implemented and author-verified for machine, agent, and canonical project scopes |
+| `08-C02` | The active latch is persisted before secondary cleanup; scoped latches use staging and hard-link publication | Implemented and author-verified; machine latches use direct final-path creation |
+| `08-C03` | Cleanup, epoch, WAL, or signal failures after latching do not roll back containment | Implemented and author-verified through warnings and engaged receipts |
+| `08-C04` | Drain and recovery require no MCP session, explicit operator identity, and interactive stdin/stderr | Implemented and author-verified as a local console surface |
+| `08-C05` | Console detection (`IsTerminal` / `GetConsoleMode`) is not biometric proof and is spoofable by a same-user ConPTY/pseudo-console | Explicit structural dependency: kill-switch sovereignty against a hostile worker depends structurally on §07 AppContainer/LPAC worker confinement, not `IsTerminal` alone |
+| `08-C06` | Epoch intent is WAL-durable before atomic snapshot replacement and readback | Implemented and author-verified; interrupted lineage fails closed and has console-gated reconciliation |
+| `08-C07` | Later matching scope revisions revoke old authority without waiting for TTL | Implemented and author-verified for leases, wakes, and receiving tenancies; unrelated scopes survive |
+| `08-C08` | Managed Job termination requires a fresh active-process count of zero | Implemented and author-verified; termination-call success alone is not quiescence evidence |
+| `08-C09` | Recovery carries unresolved file, destination, and model operations forward | Implemented and author-verified; no carried operation is marked complete by latch clearance |
+| `08-C10` | Drain admits only durably prepared effects for a bounded interval after a machine stop | Implemented and author-verified for 1–3,600-second deadlines; new effects remain refused |
+| `08-C11` | A stop racing machine recovery survives and produces `FROZEN_SAFE` | Implemented and author-verified through exact planned-name clearance and post-clearance rescan |
+| `08-C12` | Candidate conformance runs as an owned, bounded child under a live package build lease | Implemented and author-verified with timeout, heartbeat, output draining, and cancellation |
+| `08-C13` | The default candidate battery contains 25 governance and 20 evidence cases | Implemented and author-verified against the binary in isolated state with source/image identity checks |
+| `08-C14` | Passing the battery is release qualification, not independent certification or exhaustive proof | Explicit assurance ceiling, preserved in publication evidence |
+
+## The Article 08 Claim Card
+
+```text
+Mechanism:
+  AINA Sovereign Containment and Candidate-Binary Assurance
+  (latch-first break-glass, scoped control epochs, owned-Job observation,
+   in-doubt recovery, interactive owner recovery, 45-case publication gate)
+
+Failure it governs:
+  Agents or scripts clearing their own emergency stop;
+  stale authority surviving after a matching stop;
+  successful termination calls mistaken for observed quiescence;
+  uncertain operations erased or blindly replayed during recovery;
+  stop/recovery races and unqualified release-binary promotion.
+
+Positive path:
+  engage and persist latch
+  → refuse new effects and observe owned-worker termination
+  → append epoch intent and publish the scoped lineage
+  → census and carry forward unresolved operations
+  → owner-console recovery with a new epoch and post-clearance rescan
+  → candidate source/image binding + 45 passing cases
+  → verified publication and post-copy hashes.
+
+Refusal / hold path:
+  owner_control_required, break_glass_contained, stale_control_epoch,
+  control_epoch_unconfirmed, control_wal_corrupt,
+  unresolved file/destination/model operation,
+  FROZEN_SAFE after a racing engage,
+  candidate timeout, lease-heartbeat loss, failed case, or ok != true.
+
+Evidence status:
+  Implemented and Author-Verified on the declared Windows reference path.
+  Official platform documentation establishes primitive behavior, not independent
+  validation of AINA. The 45 cases are author-controlled release qualification.
+
+Verifier and artifacts:
+  active and cleared latch records; run/wake cancellation receipts;
+  breakglass WAL, epoch snapshot, and recovery-evidence image;
+  fresh Job active-process counts and two-phase Room stop reports;
+  derived status phase, affected-worker quiescence, and uncovered_servers;
+  recovery_intent with carried_forward_operations and FROZEN_SAFE state;
+  candidate surface hashes, source digest, 45-case report, and package result.
+
+Scope and claim ceiling:
+  Console presence is not biometric identity.
+  Scoped revocation preserves unrelated scopes; machine revocation covers all.
+  A stop cannot recall external effects or survive destruction of the host volume.
+  Conformance proves the exercised candidate vectors, not all possible behavior,
+  independent certification, or formal verification of the complete system.
+
+Next stage in the machine:
+  Article 08 completes containment and release assurance. Article 09 applies the
+  full evidence-to-effect machine to one real customer-controlled boundary with
+  an explicit acceptance contract.
+
+Commercial doorway:
+  Break-Glass & Conformance Qualification Challenge — bring one AI workflow that
+  needs emergency containment or release qualification; receive a scoped-stop and
+  stale-authority demonstration, unresolved-operation recovery plan, race test,
+  and candidate-gate coverage review (Article 09 · me@blayneaina.com).
+```
+
+## A Stop Is a Transition, Not a Button
+
+Trustworthy emergency control is not a red icon that calls `kill()`.
+
+It is a sequence with asymmetric authority: the latch appears before fallible cleanup; new effects close immediately; old scoped authority is refused; owned Jobs are observed quiescent; uncertain operations remain blocked; recovery requires a different physical control surface and mints a new lineage. If stop and recovery race, stop wins.
+
+The release path follows the same philosophy. The candidate must demonstrate its refusals as itself, under a bounded and identity-checked publication process. Compilation is necessary. It is not sufficient.
+
+> **The machine may resume only through the owner surface, under fresh authority, with every unresolved effect still visible.**
+
+Article 09 turns this completed architecture into a deployment engagement: one real boundary, one written acceptance contract, and evidence that the customer can independently inspect.
+
+<aside class="context-callout" aria-label="Technical and security due diligence">
+  <h2>Technical &amp; Security Due Diligence</h2>
+  <p><a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">Reviewing for Technical Due Diligence? Read the 14-Point Execution Security &amp; Operational Reality FAQ (Exhibit 9.6) →</a> Each answer links to the corresponding article and public proof artifact, including the latency and trusted-computing-base boundaries.</p>
+</aside>
+
+
+--- END PAYLOAD ---

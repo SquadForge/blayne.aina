@@ -1,0 +1,141 @@
+AINA CORPUS v1.1
+Document: Article §05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion
+Canonical URL: https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/
+Chunk: 4 of 5
+Document Source SHA-256: 1f528246b2151bf8edcf17dfe11762457781d1a84716055003b77f58342c80ec
+Payload SHA-256: ecdd7b7dea8f87c3b28f78c0d9c728c79509e6b9c60f160cc05d164e42e2cf60
+Payload UTF-8 bytes: 12211
+Payload Unicode chars: 12194
+Previous: /05/part-3.txt
+Next: /05/part-5.txt
+
+--- BEGIN PAYLOAD ---
+## 10. The 2026 Fencing Evidence Landscape
+
+The research supports monotonic execution fencing and exposes the same limitation that matters here: a mechanism proves only the effect classes its boundary actually covers.
+
+| 2026 primary source | What it establishes | How this architecture composes with it |
+|---|---|---|
+| Shu, [*Boundary-State Control for Tool-Using Language-Model Agents*](https://arxiv.org/abs/2609.37475), September 2026 preprint | BSC-R binds a single-use authorization to the exact action and semantic authorization state. It rejects all ten represented changed/replayed classes across 10,302 frozen proposals, prevents 1,200 represented non-replay invalid effects in CONTINUITY, handles 160 replay lifecycles, and withholds 200 ambiguous cases. In the broader external suite, it commits 25% of invalid effects. | This is direct evidence for exact-act and generation binding at commit. It is equally strong evidence for path and effect coverage ceilings: no fencing claim should exceed the contexts actually governed. |
+| Lyu et al., [*CoAgent: Concurrency Control for Multi-Agent Systems*](https://arxiv.org/abs/2606.15376), June 2026 preprint | MTPO fixes a serialization order, serves order-filtered reads, and repairs dependent plans while preserving serializable outcomes. CoAgent stays within 5% of serial correctness at a 1.4× speedup and improves a bash-only target from 45/71 to 63/71 passes at 0.80× time. | Multi-agent concurrency requires authoritative ordering and current-state evaluation, not prompt cooperation. AINA's transition mutex and workspace high-water sequence supply that ordering for the local reference embodiment. |
+| [Redisson FencedLock documentation](https://redisson.org/glossary/java-fencedlock.html), current 2026 reference | Defines a fencing token as a monotonically increasing value issued on each lock acquisition and presented to the resource so stale holders can be rejected. | This is the basic distributed-system model behind generation fencing. The Room adds two-phase counter persistence, kernel share-mode exclusion, and per-route verification rather than treating the token as self-enforcing. |
+| Microsoft [`CreateFileW` and file-sharing documentation](https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-files), current 2026 reference | Desired access and sharing modes determine which later opens are compatible; `FILE_SHARE_DELETE` is required for rename/delete semantics. | Explains why the long-term `FILE_SHARE_READ` guard must hand off through `W`, `T`, and `H` rather than closing and reopening around the rename. |
+| Microsoft [`FILE_RENAME_INFORMATION_EX`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information), current 2026 reference | Defines POSIX rename and replacement flags and relative rename behavior. | Grounds the native handle-relative atomic replacement with POSIX semantics; it is a primitive, not a complete proof of continuous exclusion. |
+| Microsoft [`GetFinalPathNameByHandleW`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew), current 2026 reference | Resolves the canonical target of an opened file object through reparse indirection. | Grounds parent and published-object identity verification, catching cases where identity and content match but the leased name points elsewhere. |
+
+The functional-equivalence concession still applies. A conventional stack using leases, fencing tokens, compare-and-swap, MVCC, durable logs, and destination-specific conditional writes can defeat the same defect if it binds the same exact transition through the same predicates. AINA's value is the inspectable composition and its refusal/evidence grammar, not a claim that alternative coordination theory cannot work.
+
+**Evidence availability and performance boundary:** the implementation and replacement records are `CONTROLLED` for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. Handle timing, lock contention, rename latency, and recovery cost must be measured for the exact Windows filesystem, antivirus/storage stack, destination state, and worker count; this article does not claim a universal performance envelope.
+
+## The Adversarial Stale-Writer Challenge
+
+The **Shared-Resource Lease & Kernel Fencing Challenge** uses a deliberately hostile sequence, not just a happy-path replacement:
+
+1. Worker A acquires generation 14 and stalls.
+2. Worker B acquires generation 15 and completes a guarded replacement.
+3. Worker A resumes and attempts both a stale-generation write and a direct incompatible file open.
+4. The executor returns `stale_lease_generation`; the kernel returns `ERROR_SHARING_VIOLATION`.
+5. A separate parent-redirection or preimage-displacement attempt produces typed reconciliation evidence and, where applicable, `quarantine_ungated` rather than an invented clean rollback.
+
+The challenge excludes retroactive revocation of pre-existing handles and mappings, universal OS/filesystem coverage, total effect coverage, and independent validation. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through [Article 09](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/).
+
+## The Twelve Execution Claims
+
+| ID | Bounded claim | Evidence and ceiling |
+|---|---|---|
+| `05-C01` | Six typed lease namespaces and hierarchical conflict rules govern ownership; FNV-1a is only a routing key | Implemented and author-verified for all lease requests; full canonical identity decides authority |
+| `05-C02` | Filesystem scopes reject ambiguous paths and resolve opened object identity through handles | Implemented and author-verified on local NTFS/ReFS targets |
+| `05-C03` | Workspace-wide monotonic generations use two-phase persistence and refuse one-sided rollback or reset | Implemented and author-verified; missing state never resets to zero, but does not defend against a privileged whole-volume snapshot restore rolling back both state tree and marker together |
+| `05-C04` | A 30-second cross-process mutex serializes lease and write transitions | Implemented and author-verified for local controller and worker transitions; it is never stolen by age |
+| `05-C05` | Dead-holder re-granting requires same owner/task and proof of death, then mints a new generation | Implemented and author-verified; unknown or reused PIDs fail closed |
+| `05-C06` | Heartbeats clamp to 15 minutes and cannot resurrect expired tenancies; holder transfer is all-or-restored | Implemented and author-verified for current lifecycle paths |
+| `05-C07` | Long-lived servers deny later incompatible write/delete opens with `FILE_SHARE_READ` | Implemented and author-verified; pre-existing handles/mappings are not retroactively revoked and CLI leases are advisory |
+| `05-C08` | Parent directories are pinned by handle and re-resolved during replacement | Implemented and author-verified for parent redirection, not volume unmount or privileged host-admin behavior |
+| `05-C09` | Five-role overlapping replacement uses native POSIX handle rename with continuous write-open exclusion | Implemented and author-verified on supported Windows filesystems; delete/rename residuals remain separately disclosed |
+| `05-C10` | Surviving `W` handles prove positive preimage displacement | Implemented and author-verified for intact-link, nondeleted, different-path cases; delete-and-recreate can remain indistinguishable |
+| `05-C11` | Publication failures classify into six structured reconciliation records with exact next actions | Implemented and author-verified; no automatic rollback or clean success is invented |
+| `05-C12` | Server liveness is PID-reuse-resistant and image handoff preserves exclusion | Implemented and author-verified through sharing-violation records and shared handle adoption |
+
+## The Article 05 Claim Card
+
+```text
+Mechanism:
+  AINA Typed Leases, Monotonic Generation Fencing, and Guarded Replacement
+  (typed scopes, room.generation.v2, transition mutex, lifecycle guards,
+   G/W/T/H/G' handles, parent pin, liveness, SQLite fences, and release quarantine)
+
+Failure it governs:
+  Stale workers resurrecting after lease expiry;
+  uncooperative local write/delete/rename opens;
+  rolled-back generation stores and successor-tenancy confusion;
+  parent junction swaps and destination reparse redirection;
+  displaced preimages and divergent post-release content.
+
+Positive path:
+  current task and tenancy
+  → workspace-wide generation and control epoch
+  → exact server-held scope and preimage observation
+  → five-role guarded replacement with parent pin
+  → identity + content + resolved-path + displacement verification
+  → fresh destination observation
+  → structured release or quarantine.
+
+Refusal / reconciliation path:
+  stale_lease_generation, lease_expired, lease_task_mismatch
+  generation_store_missing, generation_checkpoint_mismatch
+  ERROR_SHARING_VIOLATION (32), destination_parent_redirected
+  GuardLost, NameRedirected, IdentityChanged, ContentDiverged,
+  PreimageDisplaced, Unverifiable
+  record_version_changed, result_grant_tenancy_required
+  content_mismatch and released_with_ungated_content.
+
+Evidence status:
+  Implemented and Author-Verified on the declared Windows reference embodiment.
+  2026 research is primary-source context, not endorsement or independent validation.
+  No universal external exactly-once or total-effect-coverage claim is made.
+
+Verifier and artifacts:
+  .generations-initialized and generations.json
+  lease tenancy records and pre-write state
+  .lease-transition.mutex
+  G/W/T/H/G' handle identities and content hashes
+  parent object identity and resolved paths
+  six structured PublishFault records
+  server liveness records and transfer_holder
+  SQLite readback and result_grant tenancy
+  Amber post_edit and quarantine_ungated.
+
+Scope and claim ceiling:
+  Win32 NTFS/ReFS reference mechanisms, not POSIX-equivalent guarantees.
+  Later incompatible opens are denied; pre-existing handles/mappings are not revoked.
+  Delete/rename intervals are bounded and reconciled, not claimed eliminated.
+  Third-party delete-and-recreate can remain indistinguishable from ordinary replace.
+  External effects require destination-specific guarantees and observation.
+  No privileged host-admin or universal external exactly-once claim.
+
+Next stage in the machine:
+  Article 05 enforces current ownership at the mutation window.
+  Article 06 proves rollback is not erasure: Primary and Amber recovery,
+  pre-write baseline verification, and ungated-content quarantine.
+
+Commercial doorway:
+  Shared-Resource Lease & Kernel Fencing Challenge — bring one shared file
+  or SQLite row exposed to multiple workers; receive a stale-generation replay,
+  guarded replacement demonstration, and recovery/quarantine evidence map
+  (Article 09 · me@blayneaina.com).
+```
+
+## The Clock Is Not the Fence
+
+A lease expires because coordination needs a way forward. That does not mean the old worker has become harmless. Authority must change form at the resource: a new generation, a new holder, a new epoch, and a kernel-enforced exclusion that survives the replacement.
+
+The architecture does not stop at that success condition. It also preserves what happened when the world did not cooperate: which guard was lost, which name redirected, which object changed, which content diverged, which preimage moved, and which checks could not run. Failure becomes reconciliation evidence rather than a vague error or a fabricated rollback.
+
+That is the difference between a lease timer and execution fencing.
+
+> **Expiry lets ownership move. Generation decides whether an act is current. Kernel exclusion decides whether an uncooperative writer can open the file. Verification decides whether the published object actually earned success.**
+
+Article 06 takes up the next non-equivalence: a verified replacement still needs recovery. Rollback restores a prior state; it does not erase what happened, and ungated mutations must never be hidden inside a clean baseline.
+
+
+--- END PAYLOAD ---

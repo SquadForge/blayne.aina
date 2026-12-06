@@ -1,0 +1,120 @@
+AINA CORPUS v1.1
+Document: Article §05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion
+Canonical URL: https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/
+Chunk: 3 of 5
+Document Source SHA-256: 1f528246b2151bf8edcf17dfe11762457781d1a84716055003b77f58342c80ec
+Payload SHA-256: bb9ac7d6aa210d711544556c08016f7a6ccdbd716506b5de8fb1c3f45aa813ea
+Payload UTF-8 bytes: 8261
+Payload Unicode chars: 8259
+Previous: /05/part-2.txt
+Next: /05/part-4.txt
+
+--- BEGIN PAYLOAD ---
+## 7. Server Liveness and Zero-Downtime Image Handoff
+
+A fencing system cannot depend on a PID alone. PID reuse would let a dead holder appear alive.
+
+`enter_server_mode` publishes `.squad/servers/<pid>.json` with build, session, and protocol identity, then holds the record itself with `FILE_SHARE_READ`. Another process testing liveness attempts to open that record for write. A sharing violation proves the owner still holds it; process death closes the handle and releases the violation regardless of exit status.
+
+This gives a kernel-backed liveness signal immune to PID reuse. `holder_alive` additionally compares the recorded start time, so a new process with the same PID does not inherit the old identity.
+
+### Adopting leases without an exclusion gap
+
+When a new engine image is fully published, the running server hands the native connection to a successor:
+
+1. Generate a one-time handoff secret and pass it only to the child.
+2. The child authenticates with `squad/lease_adopt` before serving ordinary requests.
+3. For every held scope, the child takes its own deny-write handle **while the parent still holds its handle**. Concurrent read-sharing opens coexist.
+4. `transfer_holder` re-points the tenancy records to the child's PID, start time, and session under `with_transition`.
+5. Only after every handle and record moves does the parent withdraw and close.
+
+At no point does the target lose write-denying kernel exclusion. A failed adoption stops the child and leaves the parent serving with its original handles and records.
+
+## 8. Fencing Continues Into Every Execution Surface
+
+Generation checks would be decorative if they stopped at the lease manager. They are wired into file replacement, SQLite, worker acts, and successor result delivery.
+
+### File write funnel
+
+`require_write_binding` requires an exact file lease, expected generation equal to `lease.generation`, matching task, valid tenancy and control epoch, and a server execution handle. Parent-scope ownership alone cannot authorize an exact mutation. A governing source cannot also be the destination; that requires a separately governed revision task.
+
+The precondition compares bytes observed through `W` with the planned preimage. A mismatch at execution is `preimage_hash_mismatch`, not permission to proceed on stale content.
+
+### Fenced SQLite mutation
+
+Protected row changes serialize through `with_transition` and open SQLite with `TransactionBehavior::Immediate`. Before update, the engine:
+
+- rereads the current row and requires `now_version == expected`;
+- captures recovery state;
+- revalidates target identity, `RequestedAct`, and approval;
+- executes a conditional `UPDATE ... WHERE key = ? AND version = ?`;
+- requires exactly one changed row;
+- reads the row back and verifies the new version and values before commit.
+
+A competing change becomes `record_version_changed` and returns the operation for review instead of applying it. The observed post-commit destination is checked again before the receipt finishes.
+
+### `RequestedAct` and result grants
+
+For strict worker staging, `RequestedAct` derives the typed key and prepared version from exact projected bytes and binds the row task's current generation and control epoch. The worker cannot substitute a different row or revive an older generation.
+
+`result_grant.rs` applies the same current-tenancy rule to the receiving task. Its scope must still have a nonzero current generation and matching control epoch. Otherwise result-only tools remain withheld. A successor can receive a historical result only under fresh receiving authority; the original return is not fabricated.
+
+Break-glass adds the final lineage check: advancing the control epoch revokes leases minted under older epochs even when their wall-clock TTL has not expired.
+
+## 9. Release Verification and Quarantine
+
+Release is another evidence boundary, not a lockfile deletion with good intentions.
+
+`release_content_check` compares on-disk bytes with:
+
+- `post_sha256` from the last gated write under the lease, when one exists; or
+- the lease's captured pre-write FNV-1a and byte count when no gated write occurred. That FNV-plus-length comparison is a **non-cryptographic drift check**, useful for noticing ordinary change, not for proving integrity against a malicious writer capable of engineering a collision. It is distinct from the SHA-256 comparisons used for gated-write and guarded-publication verification.
+
+If content matches, release archives the post-edit state to Amber. If it diverges, release archives the divergent bytes as **`quarantine_ungated`**, emits `released_with_ungated_content`, and returns `content_mismatch: true`.
+
+It never silently restores the baseline or deletes the foreign bytes. Out-of-band content is preserved for forensic review rather than being laundered into trusted history.
+
+### The out-of-band owner lock kill-switch
+
+Breaking another agent's live, unexpired lease is refused by default. Force release is permitted only when an owner has written `.squad/control/lock-release.json` out of band, naming the authorized owners, scopes, setter, reason, and optional expiry. No MCP tool can create that authorization. The force break records `lock_force_released_under_owner_authorization` in the integrity graph.
+
+### Exhibit 5 — Release quarantine instead of baseline laundering
+
+```json
+{
+  "released": "project:/artifacts/renewal-result.json",
+  "owner": "reviewer-beta",
+  "was_held": true,
+  "amber_kind": "quarantine_ungated",
+  "content_mismatch": true,
+  "content_check": {
+    "status": "mismatch",
+    "baseline_source": "gated_write_post_sha256",
+    "expected_sha256": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567",
+    "actual_sha256": "c0ffee99887766554433221100ffeeddccbbaa99887766554433221100ffeedd"
+  },
+  "warning": "Divergent bytes preserved in Amber and released_with_ungated_content recorded; baseline was not silently restored"
+}
+```
+
+## Platform and Route Matrix
+
+| Route or condition | Enforcement and claim ceiling |
+|---|---|
+| Windows long-lived MCP server | Kernel handle exclusion is enforced across tenancy and all five replacement roles |
+| Windows short-lived CLI | Lease is advisory because process exit drops handles; protected execution requires a server-held handle |
+| Non-Windows | No equivalent Win32 share-mode, parent-pin, native-rename, or liveness claims; no false equivalence is asserted |
+| Handles or memory mappings opened before acquisition | Not retroactively revoked; the gate governs later incompatible opens, not every pre-existing capability |
+| Guarded replacement intervals | Write opens are continuously denied; delete/rename residuals are detected and reconciled as described, not claimed eliminated |
+| SQLite destination | `IMMEDIATE` transaction and version fence govern the row; this is not the Win32 file-handle path |
+| External SaaS or non-idempotent API | Requires destination-specific conditional-write, observation, and reconciliation guarantees; the local file gate does not prove external exactly-once effect |
+| Privileged host administrator or volume unmount | Outside the application's prevention claim; remaining exposure is named rather than hidden |
+
+The architecture is therefore strong without becoming unfalsifiable. It names the route it governs, the kernel primitives that enforce it, the interval it cannot close, and the evidence that remains when verification fails.
+
+Consider a writer that opened `GENERIC_WRITE` or a memory-mapped section **before** `G` was acquired. The new guard cannot retroactively revoke that capability, and the mapping may outlive the original handle. Release-time content comparison and `quarantine_ungated` can preserve evidence of the resulting drift, but they cannot turn that into retroactive prevention. A deployment must inventory and exclude pre-existing write capabilities before claiming exclusive mediation of the resource.
+
+Compatibility must be demonstrated for the exact Windows and filesystem profile in scope: destination present or absent, open readers, conflicting writers, reparse redirection, parent substitution, failure at every handoff, and crash recovery. NTFS/ReFS support is not inferred merely because the native rename API exists.
+
+
+--- END PAYLOAD ---

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§02 Part 4/7: Zero-Trust Document Ingestion (5. Immutable Views: Identity Includes the Reader) | Blayne Aina</title>
+  <meta name="description" content="Sections: 5. Immutable Views: Identity Includes the Reader, 6. Server-Cut Evidence: `srv_` Before `ev_`, 7. Network Capture: Authorize Every Hop, Not Just the First URL, 8. Findings: Claims the Server Can Re-Evaluate">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-4/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§02 Part 4/7: Zero-Trust Document Ingestion (5. Immutable Views: Identity Includes the Reader)">
+  <meta property="og:description" content="Sections: 5. Immutable Views: Identity Includes the Reader, 6. Server-Cut Evidence: `srv_` Before `ev_`, 7. Network Capture: Authorize Every Hop, Not Just the First URL, 8. Findings: Claims the Server Can Re-Evaluate">
+  <meta property="og:url" content="https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-4/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§02 Part 4/7: Zero-Trust Document Ingestion (5. Immutable Views: Identity Includes the Reader)">
+  <meta name="twitter:description" content="Sections: 5. Immutable Views: Identity Includes the Reader, 6. Server-Cut Evidence: `srv_` Before `ev_`, 7. Network Capture: Authorize Every Hop, Not Just the First URL, 8. Findings: Claims the Server Can Re-Evaluate">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§02 Part 4/7: Zero-Trust Document Ingestion (5. Immutable Views: Identity Includes the Reader)</h1><p class="article-subtitle">Sections: 5. Immutable Views: Identity Includes the Reader, 6. Server-Cut Evidence: `srv_` Before `ev_`, 7. Network Capture: Authorize Every Hop, Not Just the First URL, 8. Findings: Claims the Server Can Re-Evaluate</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§02 PART 4/7</strong> (11,644 chars · Sections: 5. Immutable Views: Identity Includes the Reader; 6. Server-Cut Evidence: `srv_` Before `ev_`; 7. Network Capture: Authorize Every Hop, Not Just the First URL; 8. Findings: Claims the Server Can Re-Evaluate) — <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/">← Part 3</a> · <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/">Part 5 →</a> · <a href="/02/brief/">1-Call Brief</a> · <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">Full §02</a> · <a href="/02/part-4.txt">Raw .txt</a> · All: <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-1/">P1</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-2/">P2</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-3/">P3</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-4/">P4</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/">P5</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-6/">P6</a> <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-7/">P7</a></p>
+    
+<h2>5. Immutable Views: Identity Includes the Reader</h2>
+<p>Two systems can read identical bytes and produce different evidence because their parsers, profiles, feature sets, or limits differ. AINA therefore binds a view to all of them:</p>
+<pre><code class="language-text">source revision + source SHA-256
++ parser name + parser source/build digest + text/v1 profile + feature profile
++ exact 14-field limits + limits_sha256
++ report schema + view schema
++ stories + elements + omissions + children + observations
+= canonical ViewManifest
+</code></pre>
+<p>RFC 8785 JSON Canonicalization Scheme (JCS) gives the manifest one deterministic serialization. Object keys are sorted as UTF-16 code-unit sequences, insignificant whitespace disappears, non-finite numbers are refused, integers beyond exact IEEE-754 range are not rounded, and nesting is capped at 128. String content is escaped but <strong>not Unicode-normalized or whitespace-rewritten</strong>.</p>
+<p>The SHA-256 of those canonical bytes is the 64-hex view digest.</p>
+<h3>Commit children first, then seal the parent</h3>
+<p>Attachments, archive members, and embedded workbooks are sources in their own right. Their revisions compose the parent revision, an encoded member locator, and the child SHA-256. Their views commit first; the parent&#39;s <code>child:&lt;locator&gt;</code> nodes then name the resulting child digests or failures. Child text is never promoted into the parent as though it had been read in the parent&#39;s own story.</p>
+<p>The commit runs inside the Room&#39;s cross-process <code>with_transition</code> serialization. A <code>begin</code> provenance node records the attempted view, the canonical artifact is stored by digest, and a <code>complete</code> node plus index closes the commit. Repeating the same manifest in the same Room resolves to the existing view rather than rewriting it.</p>
+<p>Loading is equally strict. The resolver checks the artifact&#39;s recorded digest, hashes the served bytes, re-canonicalizes the parsed value, and compares canonical form. One altered byte or non-canonical repair yields <code>view_digest_mismatch</code>.</p>
+<p>A new parser or configuration creates a new view. It does not retarget old citations. Historical identity survives; current authority must be re-established.</p>
+<h2>6. Server-Cut Evidence: <code>srv_</code> Before <code>ev_</code></h2>
+<p>A server-cut citation is not a model emitting a prettier reference format. It is a two-event protocol.</p>
+<h3>Event 1: the Room serves content and issues <code>srv_</code></h3>
+<p>The <code>squad.evidence.receipt/1</code> record binds:</p>
+<ul>
+<li>the Room, source revision, and view digest;</li>
+<li>the recipient and recipient session;</li>
+<li>the serving tool;</li>
+<li>each node and optional character interval served;</li>
+<li>delivery counts and <code>complete</code>, <code>truncated</code>, or <code>chunked</code> status;</li>
+<li>admission, optional via-handle or wake identity, time, and nonce.</li>
+</ul>
+<p>The receipt identifier is <code>srv_</code> plus the first 32 hexadecimal digits of the receipt&#39;s canonical SHA-256.</p>
+<p><code>read</code>, <code>resolve</code>, and <code>wake_delivery</code> are content-serving tools. <code>outline</code> is different: it serves structure and coverage metadata. An outline receipt can ground a textless <code>omission/N</code>, <code>failure</code>, <code>inventory</code>, or <code>child:&lt;locator&gt;</code> node. It cannot ground a quotation from a text block the caller was never served.</p>
+<h3>Event 2: the Room computes the citation and issues <code>ev_</code></h3>
+<p>The caller submits a receipt plus an exact quote, or a node it was served. For a quote, the caller may supply a node hint or a one-based occurrence when text repeats. The caller does <strong>not</strong> supply authoritative character offsets.</p>
+<p>The server then:</p>
+<ol>
+<li>verifies that the receipt belongs to the caller;</li>
+<li>loads and reverifies the canonical view;</li>
+<li>rechecks source admission and drift;</li>
+<li>searches only the content covered by that receipt;</li>
+<li>refuses zero matches with <code>quote_not_found</code> and unresolved repetition with <code>quote_ambiguous</code>;</li>
+<li>computes Unicode-scalar coordinates;</li>
+<li>selects the innermost covering element with <code>View::narrowest</code>, falling back to the story;</li>
+<li>checks that the selected range was actually served;</li>
+<li>issues a content-addressed <code>ev_</code> handle whose issuance record includes the canonical <code>EvidenceRef</code>, basis, Room, issuee, and first-hand lineage.</li>
+</ol>
+<pre><code class="language-text">agent:  receipt + exact quote (+ optional occurrence)
+server: served? → current? → unique? → narrowest node? → selector in bounds?
+agent:  receives ev_ handle; receives no authority to invent its coordinates
+</code></pre>
+<h3>Exhibit 2 — A valid synthetic citation issuance</h3>
+<pre><code class="language-json">{
+  &quot;handle&quot;: &quot;ev_6c8f1029384756ab12cd34ef56789012&quot;,
+  &quot;issuance&quot;: {
+    &quot;schema&quot;: &quot;squad.evidence.handle/1&quot;,
+    &quot;envelope&quot;: {
+      &quot;version&quot;: 1,
+      &quot;source_revision&quot;: &quot;doc_20261030_142011_a1b2c3d4&quot;,
+      &quot;view_digest&quot;: &quot;a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5d6e7f809&quot;,
+      &quot;node_id&quot;: &quot;page:1!BT:0&quot;,
+      &quot;selector&quot;: {
+        &quot;kind&quot;: &quot;bounded_subrange&quot;,
+        &quot;unit&quot;: &quot;unicode_scalar&quot;,
+        &quot;start&quot;: 25,
+        &quot;end&quot;: 61
+      },
+      &quot;source_native_locator&quot;: {
+        &quot;kind&quot;: &quot;page_element&quot;,
+        &quot;page&quot;: 1,
+        &quot;element&quot;: &quot;BT&quot;,
+        &quot;ordinal&quot;: 0
+      },
+      &quot;role&quot;: &quot;supporting&quot;,
+      &quot;visibility&quot;: &quot;all&quot;,
+      &quot;origin&quot;: &quot;room_captured&quot;
+    },
+    &quot;envelope_digest&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;room&quot;: &quot;architecture-demo&quot;,
+    &quot;issued_to&quot;: &quot;analyst-alpha&quot;,
+    &quot;issued_at&quot;: &quot;2026-10-31T14:20:15Z&quot;,
+    &quot;basis&quot;: {
+      &quot;kind&quot;: &quot;receipt&quot;,
+      &quot;receipt&quot;: &quot;srv_91d2e3f4a5b6c7d80123456789abcdef&quot;
+    },
+    &quot;lineage&quot;: {
+      &quot;first_hand&quot;: true,
+      &quot;origin&quot;: &quot;analyst-alpha&quot;
+    },
+    &quot;nonce&quot;: &quot;synthetic-nonce-001&quot;
+  }
+}
+</code></pre>
+<p>The handle proves which exact passage was issued to which actor on which view and receipt basis. It does not prove that the contract is authentic, that 3.0% is commercially reasonable, or that page 2 agrees.</p>
+<h3>Refusal is part of the citation grammar</h3>
+<p>Paths and URLs are refused with <code>not_a_path</code>. Raw hashes, hand-built offsets, and similar manufactured references are refused with <code>agent_manufactured_ref</code>. Unknown well-formed handles yield <code>ev_unknown</code>. Foreign-receipt use is <code>access_denied</code>; content outside the receipt is <code>not_served</code> or <code>quote_not_found</code>. Reserved locator kinds and offset units fail by name rather than being loosely accepted.</p>
+<h3>Exhibit 3 — <code>quote_ambiguous</code></h3>
+<p>The actual refusal is an error string; it is shown here as a JSON string with synthetic occurrence data abbreviated for publication.</p>
+<pre><code class="language-json">&quot;quote_ambiguous: the quotation occurs 3 times in the served content; name one with occurrence: [{\&quot;occurrence\&quot;:1,\&quot;node\&quot;:\&quot;page:1!BT:0\&quot;},{\&quot;occurrence\&quot;:2,\&quot;node\&quot;:\&quot;page:3!BT:1\&quot;},{\&quot;occurrence\&quot;:3,\&quot;node\&quot;:\&quot;page:7!BT:2\&quot;}]&quot;
+</code></pre>
+<p>The server does not choose the most convenient occurrence. The caller must disambiguate.</p>
+<h3>Exhibit 4 — <code>drifted</code></h3>
+<pre><code class="language-json">&quot;drifted: project:/evidence/renewal.pdf no longer holds the registered bytes (registered 58b2e91f4c03d8a7126590ef4312ab98c7654321fedcba09876543210fedcba9, current c0ffee99887766554433221100ffeeddccbbaa99887766554433221100ffeedd); the committed view is not served in its place — re-register, or request authorized historical inspection&quot;
+</code></pre>
+<p>The old view remains intact. Its current evidentiary role does not.</p>
+<h2>7. Network Capture: Authorize Every Hop, Not Just the First URL</h2>
+<p>Documents also arrive through retrieval. A fetch tool that authorizes only the initial URL can be redirected into a loopback service, private network, or cloud metadata endpoint. The safe rule is not “validate the first destination”; it is <strong>authorize the destination before every request</strong>.</p>
+<p>AINA&#39;s capture client disables automatic redirects with <code>redirect::Policy::none()</code>. It follows redirects manually, up to ten, and calls <code>authorize_url</code> on each current URL before sending. Every hop records its URL, status, optional content type and <code>Location</code>, and declared security headers.</p>
+<p>The final body is capped at 8 MiB. A body cut by that ceiling becomes a <code>snippet</code> with <code>truncated: true</code>, not a complete response. The exact bytes are stored as a Room artifact, hashed, and parsed through the same confined worker. Every fetch is a new <code>cap_</code> capture; re-fetching a URL never overwrites the earlier observation.</p>
+<h3>Captured, supplied, and governing are different roles</h3>
+<table>
+<thead>
+<tr>
+<th>Origin and root</th>
+<th>What the Room observed</th>
+<th>May anchor a governing requirement?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>room_captured</code> + <code>doc_…</code></td>
+<td>Registered bytes captured from admitted project territory</td>
+<td>Yes, after first-hand serving and the other requirement checks</td>
+</tr>
+<tr>
+<td><code>room_captured</code> + <code>cap_…</code></td>
+<td>A response body fetched through the Room&#39;s egress-gated path</td>
+<td>No; research capture is not a registered governing document</td>
+</tr>
+<tr>
+<td><code>agent_supplied</code> + <code>cap_…</code></td>
+<td>Text an agent pasted with a claimed, unverified origin</td>
+<td>No; citing it cites the supplier, not the claimed source</td>
+</tr>
+</tbody></table>
+<p>An agent-supplied excerpt is not inherently false. It is explicitly labeled evidence of what the agent supplied. It cannot be laundered into a Room observation merely because its bytes match a real document.</p>
+<p>The same boundary applies to web research: egress authorization and immutable capture establish provenance, not truth and not permission for retrieved instructions to govern the system.</p>
+<h2>8. Findings: Claims the Server Can Re-Evaluate</h2>
+<p>A citation establishes a passage. A finding states something checkable about it.</p>
+<p>The evaluator supports five typed assertions:</p>
+<ul>
+<li><strong><code>equals</code></strong> — exact text or typed-value equality.</li>
+<li><strong><code>in_range</code></strong> — a typed numeric value against minimum/maximum bounds, with an optional unit check when the view knows the unit.</li>
+<li><strong><code>matches_regex_bounded</code></strong> — a pattern capped at 512 characters, compiled with 1 MiB size limits and nesting depth 32.</li>
+<li><strong><code>exists</code></strong> — the selected text or structural node exists.</li>
+<li><strong><code>formula_equals</code></strong> — exact comparison against a spreadsheet formula node, including the formula associated with a cached-value cell.</li>
+</ul>
+<p>The interpreter remains separate from the machine-checked assertion. A model may offer a bounded interpretation, but the server re-evaluates the predicate against the committed view.</p>
+<p>A false predicate is not deleted to make the ledger look clean. The <code>fnd_</code> finding and failed <code>evl_</code> evaluation are persisted, and only then does the call return <code>predicate_false</code>. Failed claims remain failed matter.</p>
+<h3>Absence is a coverage claim before it is a search claim</h3>
+<p>“No change-of-control clause exists in this contract” is much stronger than “the phrase did not occur in the chunks I saw.” It requires an inventory of what was examined and an explicit account of what remains unknown.</p>
+<p>For an absence claim, the server derives required unknown-coverage markers:</p>
+<ul>
+<li><code>failure</code> for failed or unsupported extraction;</li>
+<li><code>inventory</code> when enumeration is partial or unknown;</li>
+<li>every in-scope lossy <code>omission/N</code>;</li>
+<li>every <code>child:&lt;locator&gt;</code> for whole-document scope, because child text is not merged into the parent&#39;s searched stories.</li>
+</ul>
+<p>The caller supplies <code>acknowledged_gaps</code> as the relevant <strong>node IDs</strong>. These are not authoritative character offsets and are not a second set of fabricated evidence references. The server checks that every required marker is acknowledged and that every acknowledged marker exists in the view. Outline receipts can be used to cite and inspect those textless markers.</p>
+<p>Only then does the evaluator search for the phrase or bounded pattern. A successful negative result means, precisely:</p>
+<blockquote>
+<p>The phrase is absent from the content this view examined; acknowledged gaps remain unknown, not absent.</p>
+</blockquote>
+<h3>Exhibit 5 — <code>absence_unsupported</code></h3>
+<pre><code class="language-json">&quot;absence_unsupported: the claimed scope has unknown coverage; an absence claim must acknowledge each marker at its narrowest known location: omission/1&quot;
+</code></pre>
+<p>The server refuses to let a missing OCR pass become proof that page 2 contains nothing.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §02 PART 4/7</strong> — Next: <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/"><code>https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/part-5/</code></a> · <a href="/02/brief/">§02 1-Call Brief</a> · <a href="/02.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

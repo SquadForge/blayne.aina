@@ -1,0 +1,99 @@
+# Blayne Aina — AINA Transition-Governance Architecture & Verification Corpus (blayneaina.com)
+
+> Canonical orientation, bounded UTF-8 reading tiers, SHA-256-verifiable corpus chunks, and Claim-to-Evidence Registry for automated inspection, technical peer reviewers, and R&D grant evaluators.
+> Contact: Blayne Aina (Principal Systems Architect & Creator of AINA, Denver, CO, USA; USMC Veteran) — me@blayneaina.com
+
+## 1. Two-Sentence Architecture Summary
+AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals that cannot authorize their own execution. It validates server-cut evidence, authorization, execution identity, and permitted state transitions at the commit boundary, emitting offline-verifiable refusal receipts when an attempted operation is rejected.
+
+## 2. Mechanically Enforced UTF-8 Reading Tiers & Verifiable Ingestion
+> **Measured Fetch Budgets (enforced by `PUB-03` in `/publication-conformance.json`):** Full canonical articles (`/01-.../`–`/09-.../`), raw full markdown (`/01.md`–`/09.md`), and `/llms-full.txt` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against `https://blayneaina.com/corpus-manifest.json`:
+0. **Tier 0 — Orientation (<=2,048 UTF-8 bytes):** https://blayneaina.com/llms-orientation.txt
+1. **Tier 1 — Complete Master Brief (<=16,384 UTF-8 bytes, <=48 lines):**
+   - Plain Text: https://blayneaina.com/ai-brief.txt | HTML: https://blayneaina.com/ai-brief/
+2. **Tier 2 — Per-Article Technical Briefs (10,300–15,000 chars / <=16,384 UTF-8 bytes each, <=44 lines):**
+   - Plain Text: https://blayneaina.com/01/brief.txt through https://blayneaina.com/09/brief.txt (HTML: `/01/brief/`..`/09/brief/`)
+3. **Tier 3 — SHA-256-Attested Lossless Chunks (EVERY payload <=12,288 UTF-8 bytes / file <=13,500 UTF-8 bytes):**
+   - 53 Article Chunks (`--- BEGIN PAYLOAD ---` / `--- END PAYLOAD ---`): `/01/part-1.txt` .. `/09/part-9.txt`
+   - 3 Research & Assurance Chunks: https://blayneaina.com/research-assurance/part-1.txt | https://blayneaina.com/research-assurance/part-2.txt | https://blayneaina.com/research-assurance/part-3.txt
+   - Verifiable Chunk & Digest Manifest: https://blayneaina.com/corpus-manifest.json
+4. **Registries, Interactive Lab & Proof Packs:**
+   - Claim-to-Evidence Registry: https://blayneaina.com/claims/ (JSON: https://blayneaina.com/claims.json)
+   - Interactive EISA & Act-Pinning Lab: https://blayneaina.com/act-lab/
+   - Publication Conformance Report: https://blayneaina.com/publication-conformance.json
+   - Offline Refusal Proof Pack: https://blayneaina.com/refusal-proof/ | Semantic Switch Alpha: https://blayneaina.com/semantic-switch-proof/
+   - Articles Index: https://blayneaina.com/articles/ | Digests: `/articles/digest-1/` .. `/articles/digest-3/` | GitHub: https://github.com/SquadForge/blayne.aina
+5. **Tier 4 — Unbounded Full Corpus (local clone / uncapped tools only):** `/01.md`..`/09.md` & https://blayneaina.com/llms-full.txt
+
+## 3. Complete 9-Article Series, Measured Sizes & Verifiable Chunk URLs
+### §01 — An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing
+- Source SHA-256: `a11cc0b701e87a0736386897590b452dc512fd6ac48b1df55fda0c476dc1b69e` (61935 UTF-8 bytes / 61653 chars)
+- Technical Brief (~13 KB): https://blayneaina.com/01/brief.txt (HTML: https://blayneaina.com/01/brief/)
+- Canonical Full Page: https://blayneaina.com/01-an-ai-output-is-not-an-act/ (Raw MD: https://blayneaina.com/01.md)
+- Problem: Valid JSON, credentials, confidence, and a green tool result can make an AI proposal look authorized when it is not.
+- What It Proves: Machine standing binds the exact act, actor, evidence, target, execution, time, and terminal disposition before consequence.
+- Lossless Verifiable Chunks (6 Chunks, <=12 KiB payload each): https://blayneaina.com/01/part-1.txt (10669B) | https://blayneaina.com/01/part-2.txt (7380B) | https://blayneaina.com/01/part-3.txt (12046B) | https://blayneaina.com/01/part-4.txt (12026B) | https://blayneaina.com/01/part-5.txt (9784B) | https://blayneaina.com/01/part-6.txt (10030B)
+
+### §02 — Zero-Trust Document Ingestion and Server-Cut Evidence
+- Source SHA-256: `1a651e9dba6354618bd394af599c03e56aac19ad65c67774282bc8b742832d0e` (62739 UTF-8 bytes / 62455 chars)
+- Technical Brief (~14 KB): https://blayneaina.com/02/brief.txt (HTML: https://blayneaina.com/02/brief/)
+- Canonical Full Page: https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/ (Raw MD: https://blayneaina.com/02.md)
+- Problem: Hostile documents can attack the parser, while models can fabricate citations, rely on stale cached spreadsheet values, and make unknown extraction coverage disappear.
+- What It Proves: Build-pinned SQUAD_PARSER_DIGEST + 2 neural OCR models, 14 pre-expansion budgets, LPAC + Job Object confinement, audited lopdf/calamine forks, 35-reason omission ledger (12 non-lossy + 23 lossy), tri-split CellValue/CellCachedValue/detached CellFormula, integer centi-point PDF LayoutFact geometry feeding EISA Gate 4, and server-cut srv_/ev_ receipts.
+- Lossless Verifiable Chunks (7 Chunks, <=12 KiB payload each): https://blayneaina.com/02/part-1.txt (7980B) | https://blayneaina.com/02/part-2.txt (10420B) | https://blayneaina.com/02/part-3.txt (10432B) | https://blayneaina.com/02/part-4.txt (11690B) | https://blayneaina.com/02/part-5.txt (8917B) | https://blayneaina.com/02/part-6.txt (11195B) | https://blayneaina.com/02/part-7.txt (2105B)
+
+### §03 — EISA Four-Gate Verdict Machine & Strict AST Parser
+- Source SHA-256: `22413f22c2240f1db10402b06c12c730b884aa596d9257143d0394c17be69adf` (70547 UTF-8 bytes / 70208 chars)
+- Technical Brief (~15 KB): https://blayneaina.com/03/brief.txt (HTML: https://blayneaina.com/03/brief/)
+- Canonical Full Page: https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/ (Raw MD: https://blayneaina.com/03.md)
+- Problem: Entity resolution needs rich comparison structure, but raw contacts, companies, and products should not be sent to external AI providers.
+- What It Proves: The production EISA Four-Gate machine validates bounded acts over sealed evidence; Semantic Switch is an experimental alpha structure-preservation research module.
+- Lossless Verifiable Chunks (7 Chunks, <=12 KiB payload each): https://blayneaina.com/03/part-1.txt (10308B) | https://blayneaina.com/03/part-2.txt (9226B) | https://blayneaina.com/03/part-3.txt (9851B) | https://blayneaina.com/03/part-4.txt (8119B) | https://blayneaina.com/03/part-5.txt (11846B) | https://blayneaina.com/03/part-6.txt (10714B) | https://blayneaina.com/03/part-7.txt (10483B)
+
+### §04 — The Room: Why Git and Chat Are Not Coordination Planes
+- Source SHA-256: `6961d5e72b554979029bdc715119aaa2e5ed9e6418b9554542b7d4283213aeae` (61903 UTF-8 bytes / 61753 chars)
+- Technical Brief (~15 KB): https://blayneaina.com/04/brief.txt (HTML: https://blayneaina.com/04/brief/)
+- Canonical Full Page: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/ (Raw MD: https://blayneaina.com/04.md)
+- Problem: Git history and chat transcripts cannot establish who may act, receive, stop, or complete work now.
+- What It Proves: The Room revalidates territory, causal observation, sealed wakes, native replies, cancellation, and privileged acceptance.
+- Lossless Verifiable Chunks (6 Chunks, <=12 KiB payload each): https://blayneaina.com/04/part-1.txt (9311B) | https://blayneaina.com/04/part-2.txt (11278B) | https://blayneaina.com/04/part-3.txt (10756B) | https://blayneaina.com/04/part-4.txt (12025B) | https://blayneaina.com/04/part-5.txt (9143B) | https://blayneaina.com/04/part-6.txt (9390B)
+
+### §05 — Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion
+- Source SHA-256: `1f528246b2151bf8edcf17dfe11762457781d1a84716055003b77f58342c80ec` (45851 UTF-8 bytes / 45695 chars)
+- Technical Brief (~13 KB): https://blayneaina.com/05/brief.txt (HTML: https://blayneaina.com/05/brief/)
+- Canonical Full Page: https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/ (Raw MD: https://blayneaina.com/05.md)
+- Problem: An expired lease does not physically stop a stale worker or an uncooperative local writer from changing a resource.
+- What It Proves: Monotonic generations, current tenancy, typed scopes, and overlapping Win32 handle exclusion fence the write itself.
+- Lossless Verifiable Chunks (5 Chunks, <=12 KiB payload each): https://blayneaina.com/05/part-1.txt (10320B) | https://blayneaina.com/05/part-2.txt (10907B) | https://blayneaina.com/05/part-3.txt (8261B) | https://blayneaina.com/05/part-4.txt (12211B) | https://blayneaina.com/05/part-5.txt (4152B)
+
+### §06 — Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine
+- Source SHA-256: `ebf2429c453dfc1d5b5d0b2becc8a8929537bda0a6162ffcb311822061ef740b` (36353 UTF-8 bytes / 35993 chars)
+- Technical Brief (~11 KB): https://blayneaina.com/06/brief.txt (HTML: https://blayneaina.com/06/brief/)
+- Canonical Full Page: https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/ (Raw MD: https://blayneaina.com/06.md)
+- Problem: A single undo snapshot can destroy intermediate states and launder unauthorized writes into a clean baseline.
+- What It Proves: Primary certifies operational recovery while Amber preserves every intermediate and ungated state for forensics.
+- Lossless Verifiable Chunks (4 Chunks, <=12 KiB payload each): https://blayneaina.com/06/part-1.txt (11454B) | https://blayneaina.com/06/part-2.txt (9552B) | https://blayneaina.com/06/part-3.txt (11210B) | https://blayneaina.com/06/part-4.txt (4137B)
+
+### §07 — Defeating Approval Laundering: Act Pinning and Successor Grants
+- Source SHA-256: `d592cb47ea852f964f6d237ed78feca4c346638ca459e65a27b6b63428ef720f` (37001 UTF-8 bytes / 36883 chars)
+- Technical Brief (~11 KB): https://blayneaina.com/07/brief.txt (HTML: https://blayneaina.com/07/brief/)
+- Canonical Full Page: https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/ (Raw MD: https://blayneaina.com/07.md)
+- Problem: Approval for action A can become a different action A′ at execution, and a crash can separate commit from receipt.
+- What It Proves: Pre-resume confinement, controller-fixed RequestedAct, fenced SQLite, and non-fabricating successor grants preserve act and return continuity.
+- Lossless Verifiable Chunks (4 Chunks, <=12 KiB payload each): https://blayneaina.com/07/part-1.txt (9651B) | https://blayneaina.com/07/part-2.txt (8846B) | https://blayneaina.com/07/part-3.txt (10332B) | https://blayneaina.com/07/part-4.txt (8172B)
+
+### §08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate
+- Source SHA-256: `c47d4b76611eb2b47264957cd5c115b93df9a50828e524fa66666b3a0392e420` (42583 UTF-8 bytes / 42408 chars)
+- Technical Brief (~11 KB): https://blayneaina.com/08/brief.txt (HTML: https://blayneaina.com/08/brief/)
+- Canonical Full Page: https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/ (Raw MD: https://blayneaina.com/08.md)
+- Problem: A kill switch the agent can clear is not a boundary, and a green build does not prove the release enforces refusals.
+- What It Proves: Latch-first containment, scoped epochs, observed Job termination, in-doubt recovery, and the 45-case candidate gate close the loop.
+- Lossless Verifiable Chunks (5 Chunks, <=12 KiB payload each): https://blayneaina.com/08/part-1.txt (10960B) | https://blayneaina.com/08/part-2.txt (7047B) | https://blayneaina.com/08/part-3.txt (9141B) | https://blayneaina.com/08/part-4.txt (11463B) | https://blayneaina.com/08/part-5.txt (3972B)
+
+### §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
+- Source SHA-256: `e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7` (76670 UTF-8 bytes / 76337 chars)
+- Technical Brief (~14 KB): https://blayneaina.com/09/brief.txt (HTML: https://blayneaina.com/09/brief/)
+- Canonical Full Page: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/ (Raw MD: https://blayneaina.com/09.md)
+- Problem: Writing code by hand is no longer the bottleneck. The bottleneck is formalizing the trust boundary, decomposing work across parallel AI agents without context collapse, catching plausible-but-wrong outputs, and proving that invalid transitions fail closed.
+- What It Proves: AINA is both a deterministic execution-governance runtime (squad.exe) and Exhibit A of a repeatable 9-IDE multi-agent engineering methodology grounded in 11+ years of production systems delivery.
+- Lossless Verifiable Chunks (9 Chunks, <=12 KiB payload each): https://blayneaina.com/09/part-1.txt (5880B) | https://blayneaina.com/09/part-2.txt (7144B) | https://blayneaina.com/09/part-3.txt (8684B) | https://blayneaina.com/09/part-4.txt (10086B) | https://blayneaina.com/09/part-5.txt (6845B) | https://blayneaina.com/09/part-6.txt (8705B) | https://blayneaina.com/09/part-7.txt (7567B) | https://blayneaina.com/09/part-8.txt (11078B) | https://blayneaina.com/09/part-9.txt (10681B)

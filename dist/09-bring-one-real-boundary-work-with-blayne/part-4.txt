@@ -1,0 +1,119 @@
+AINA CORPUS v1.1
+Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
+Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
+Chunk: 4 of 9
+Document Source SHA-256: e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7
+Payload SHA-256: b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885
+Payload UTF-8 bytes: 10086
+Payload Unicode chars: 10036
+Previous: /09/part-3.txt
+Next: /09/part-5.txt
+
+--- BEGIN PAYLOAD ---
+## 4. Deployment: Small-Sufficient and Client-Controlled
+
+A qualified deployment does not need to clone the author's full fleet or depend on a mandatory vendor-hosted AINA cloud. The reference deployment shape is an **AINA Portable Deployment Node**: a dedicated client-controlled small-form-factor computer or an on-site Windows reference environment, provisioned for the admitted transition.
+
+Deployment is organized as four capability layers:
+
+| Deployment layer | Delivered capability | Engagement role |
+|---|---|---|
+| **1. Existing Windows reference implementation** | **Reference runtime** | Runs the bounded Track 1, Track 2, or Track 3 challenge on controlled fixtures and produces inspectable receipts and refusal records. |
+| **2. Repeatable deployment & qualification procedure** | **Release qualification** | Defines how a candidate binary, local ledger, and destination plan are provisioned, rebound, and checked against the 45-case conformance gate. |
+| **3. Customer-provisioned Portable Deployment Node** | **Customer-controlled profile** | Adapts the smallest-sufficient reference profile to a specific customer's admitted hardware or VM, credentials, schemas, and target workflows. |
+| **4. Supported customer-operated lifecycle** | **Operating lifecycle** | Establishes ongoing monitoring, connector-drift handling, `rsa_` reassessment workflows, and client-operated, founder-supported, or joint operations. |
+
+There is no universal hardware specification. The smallest-sufficient profile follows the workload, evidence retention, provider dependencies, and consequence surface.
+
+### Exhibit 9.4 — From bounded challenge to controlled deployment
+
+```text
+qualified asset and acceptance contract
+  → existing-path demonstration and inspectable result
+  → separately scoped paid pilot
+       local dependency and credential rebinding
+       smallest-sufficient IDEs, providers, schemas, workflows, and destinations
+       affected-path replay and acceptance evidence
+  → client-controlled Portable Deployment Node or on-site environment
+       launch + local bindings + retained receipts + operating handoff
+  → client-operated, founder-supported, or joint-support lifecycle
+  → optional vertical package or distribution agreement
+```
+
+The destination profile includes only admitted IDEs, subscriptions, APIs, local models, schemas, workflows, and consequence surfaces. Credentials, authority, targets, and effect paths are rebound for the destination. Controller-brokered model access keeps provider credentials outside the worker, while local state and artifacts remain under the client's custody.
+
+Portability is deliberately bounded:
+
+- **Software portability** means the qualified package can be provisioned in the declared environment.
+- **Authority is not portable.** A copied lease, grant, approval, or Room identity does not automatically become valid at the destination.
+- **State currency is not portable.** Local ledgers, generations, source views, and unresolved operations must be rebound and verified.
+- **Network independence is not automatic.** Local execution can avoid a vendor-hosted AINA cloud, but an external model or destination still requires its declared provider route and terms.
+- **Effect coverage is not portable.** Every new destination and alternate mutation path requires its own admission and evidence.
+
+Deployment completion is not the arrival of files or the passage of a day. It means launch, local dependency binding, satisfaction of the written acceptance predicates, retained receipts, declared exclusions, and an operating owner. A narrow node may be brought up during a concentrated on-site engagement; there is no universal one-day deployment claim.
+
+## 5. Operating Reality: Maintenance Is Part of the System
+
+A governed deployment changes with its environment. Connectors and IDE adapters evolve. Provider APIs deprecate fields. Parser updates create new extraction identities. Schemas and destination policies change. New source views can require reassessment of earlier findings.
+
+The operating model therefore includes monitoring, staging, affected-path replay, and requalification—not silent auto-upgrade.
+
+### Exhibit 9.5 — Deployment and requalification checklist
+
+```text
+[ ] Destination authority, credentials, targets, and project roots rebound
+[ ] Admitted model/provider routes and external dependencies declared
+[ ] Source revisions, parser profiles, and view supersession rules recorded
+[ ] Reassessment flags (`rsa_`) assigned to affected dependent findings/tasks
+[ ] Connector/schema changes reflected in versioned destination plans
+[ ] Alternate effect paths and new consequence surfaces admitted or excluded
+[ ] Positive, refusal, unresolved, and recovery predicates replayed
+[ ] Candidate source/image identity verified and 45-case gate passed before promotion
+[ ] Latency, storage, availability, refusal, recovery, and operator load observed
+[ ] Receipts, unresolved operations, exclusions, and recovery duties handed to an owner
+[ ] Support model selected: client-operated, founder-supported, or joint
+```
+
+A source or requirement revision does not launder an old conclusion into a new context. Evidence-linked `rsa_` flags keep dependent findings and tasks marked for reassessment. A new parser identity creates a new view; historical handles remain tied to their historical view. Runtime changes require the candidate-binary publication gate again.
+
+The client's responsibilities remain explicit: credential and key custody, protected local storage, provider entitlements, backup and retention policy, destination authorization, operating escalation, and any organizational control outside the software. Support can be client-operated, founder-supported, or joint, but it is not maintenance-free.
+
+## 6. The Commercial Wedge: Duplicates to Defensible Relationships
+
+Entity resolution is a strong first wedge because duplicate records are common, consequential, and evidence-rich. The problem is easy to describe and difficult to fake: which records represent the same entity, which values should survive, and what evidence justifies each decision?
+
+The commercial expansion follows a disciplined chain.
+
+### Exhibit 9.6 — From duplicates to distribution
+
+```text
+duplicate records
+  → defensible identity substrate
+  → canonical values with field-level provenance
+  → evidence-linked relationships
+  → inspectable graph paths
+  → authorized read-only vertical pilot
+  → repeatable vertical package
+  → deployment, distribution, and principal mandates
+```
+
+The wedge is not generic “AI safety.” It is **entity resolution and evidence-linked state**. A resolved contact or company becomes more useful when deals, activities, tickets, addresses, parent organizations, and other associations can retain their provenance. HubSpot is one concrete CRM topology; Salesforce, Dynamics, NetSuite, and custom systems may present different authorized schemas and are not assumed to be identical.
+
+An evidence-linked relationship graph retains source coordinates, relation type, scope, freshness, authority, and status for its nodes and edges. Unsupported paths remain candidate or unresolved. A configured search may include six-hop paths, but six hops are a **query horizon**, not proof of familiarity, influence, willingness to introduce, consent, or business value.
+
+A graph path does not authorize outreach, disclosure, enrichment, mutation, or a CRM write. Those require separate authority and, where applicable, a controller-fixed destination act. Production graph ingestion and lead generation are separately paid scopes, not gifts hidden inside the initial challenge.
+
+This creates a credible distribution path. A founding deployment partner can fund vertical customization. A distribution partner can contribute domain knowledge, qualified client access, and a repeatable channel. Neither label means sponsor, equity cofounder, or independent validator. Licensing, exclusivity, revenue sharing, support, data responsibility, and runtime rights require separate agreements.
+
+The architectural differentiator is the common transition grammar—the layer that compiles organizational authority into per-transition technical standing so that evidence, actor, act, target, execution, effect, and closure remain bound even as model providers and adapters rotate. Client-controlled Windows execution is a differentiated deployment niche, not a claim that other platforms or a conventional composition cannot achieve equivalent properties. A mature stack that demonstrates the same bindings and failure behavior earns functional credit.
+
+## Why an Enterprise Integrator Built AINA: 11+ Years in the Data Trenches Before AI
+
+AINA was not designed in an academic vacuum. Before spending 14 months architecting AINA, I spent 11+ years embedded inside enterprise operations—building inbound and outbound HubSpot and Salesforce data pipelines and deduplication workflows at Agile Education Marketing (2022–2025), migrating six years of operational data across seven operating companies and **800+ intermodal transportation, logistics, and supply chain carriers** for DrayMaster's intermodal drayage rate-management and carrier-onboarding platform (2019–2022), designing deterministic stage-gate state machines for photographic evidence capture at Photector, and migrating six retail/distribution locations and 15,000+ SKUs from legacy ecommerce infrastructure at Jacuzzi Colorado (2015–2018).
+
+At Photector, I facilitated daily architectural whiteboarding sessions with a distributed team to define edge-case scenario criteria and deterministic state-machine workflows for a patent-pending blockchain photographic evidence application. That work was workflow and scenario architecture, not a claim of authorship over Photector's patent.
+
+Every mechanism in AINA—from server-cut provenance to lease fencing and quarantine vaults—exists because I have seen firsthand how unverified merges, race conditions, and silent rollbacks corrupt production enterprise databases.
+
+
+--- END PAYLOAD ---

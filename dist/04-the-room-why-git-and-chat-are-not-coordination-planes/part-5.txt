@@ -1,0 +1,57 @@
+AINA CORPUS v1.1
+Document: Article §04 — The Room: Why Git and Chat Are Not Coordination Planes
+Canonical URL: https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/
+Chunk: 5 of 6
+Document Source SHA-256: 6961d5e72b554979029bdc715119aaa2e5ed9e6418b9554542b7d4283213aeae
+Payload SHA-256: 082b2a21a6c3d6d7ef9256e32c1b8eab3ff3bb25f5b0b16734ca5e36b75608b9
+Payload UTF-8 bytes: 9143
+Payload Unicode chars: 9139
+Previous: /04/part-4.txt
+Next: /04/part-6.txt
+
+--- BEGIN PAYLOAD ---
+## 11. The 2026 Coordination Evidence Landscape
+
+The 2026 literature and protocol specifications reinforce the same architectural distinction: state management, native session identity, revalidation, and measured completion are separate control surfaces. Each source has a bounded claim.
+
+| 2026 primary source | What it actually establishes | How the Room composes with it |
+|---|---|---|
+| Liu et al., [*Multi-agent Collaboration with State Management (STORM)*](https://arxiv.org/abs/2605.20563), May 2026 preprint | Worktree isolation defers conflicts to post-hoc merge; STORM mediates shared-workspace state at write time and outperforms the baseline by 18.7 points on Commit0-Lite and 1.4 on PaperBench, with comparable or better cost efficiency. | Strong evidence for live state mediation. Git remains the source-history plane; the Room handles current observation, admission, and ownership. |
+| Sarkar, [*Before the Pull Request: Mining Multi-Agent Coordination*](https://arxiv.org/abs/2606.19616), June 2026 preprint | A shared coordination substrate reduced redundant work from 78% to 0% while useful throughput more than tripled, converged without silently dropped writes, and exposed lock starvation, rediscovery, and race-to-close hidden from PR history. | Coordination artifacts must preserve claims and collisions before the PR. The Room additionally gates their authority and acceptance rather than merely mining them afterward. |
+| Nechepurenko and Shuvalov, [*Coordination as an Architectural Layer for LLM-Based Multi-Agent Systems*](https://arxiv.org/abs/2605.03310), May 2026 preprint | An information-controlled prediction-market study reports distinguishable coordination signatures and a cost-quality Pareto frontier. The authors call it a methodology-validating first instantiation, not a general cross-model claim; pairwise tests do not survive correction. | Coordination belongs in architecture, not only prompts. The Room does not borrow a universal failure-rate claim from this bounded study. |
+| [Model Context Protocol `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28) | Defines stateless, self-contained requests and per-request capability negotiation, with optional tasks and context features. | Stateless transport does not supply native conversational standing. The Room binds actor, registration, native conversation, and current view explicitly. |
+| [Agent Client Protocol documentation](https://agentclientprotocol.com), 2026 | Standardizes editor–agent communication and native session lifecycle across local JSON-RPC/stdio and remote transports. | Native sessions are the delivery boundary. The Room's Session Factory and proof ladder distinguish dispatch, body visibility, wrong body, reply, and process exit. |
+| Wang, Wang, and Wu, [*The Unreliable Progress Bar*](https://arxiv.org/abs/2609.08589), September 2026 preprint | Reporting reliability varies by task stage: most tested models lose accuracy mid-task and recover at completion, while newer models become conservative at the finish line. The authors advise against controlling flow from state reports alone. | `done` requires privileged artifact and destination acceptance, not a model's progress bar. |
+| Lyu et al., [*From Version Conflicts to Decision Conflicts*](https://arxiv.org/abs/2609.08015), September 2026 preprint | ATR rechecks only decision-affecting conditions, matched every specified outcome across 210,000 controlled executions, evaluated 0.6 versus 6.0 conditions per change, and reports a large latency reduction. The authors limit this to controlled feasibility. | The Room rechecks current authority at turn entry, dispatch, worker claim, completion, and destination—not merely whether bytes changed. |
+| Khan, [*S-Bus: Automatic Read-Set Reconstruction for Multi-Agent LLM State Coordination*](https://arxiv.org/abs/2605.17076), May 2026 preprint, revised v2 | Observable-Read Isolation reconstructs read sets from observed GET traffic, with formal checks and zero Type-I corruptions across 884,110 commit attempts. It also documents topology-dependent limits and agent over-reporting. | The Room measures confirmed read coverage and causal ancestry rather than assuming an agent observed the state it cites. |
+| [SQLite WAL documentation](https://www.sqlite.org/wal.html) and [Microsoft Win32 documentation](https://learn.microsoft.com/en-us/windows/win32/api/), current 2026 references | WAL durability modes govern when transactions reach stable storage; `GetFileInformationByHandleEx`, Job Object termination, and accounting provide kernel object identity and process-count observations. | These are implementation primitives, not complete coordination semantics. The Room composes them into object pinning, journal reconciliation, and durable stop proof. |
+
+A final concession matters: a conventional deployment can implement the same invariants with different names. The Room's claim is not exclusive ownership of coordination theory. Its claim is a concrete, inspectable composition of the required predicates in one continuous machine.
+
+**Evidence availability and performance boundary:** the implementation and acceptance artifacts are `CONTROLLED` for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. The architecture does not claim a universal latency or throughput envelope: recursive causal queries, journal folds, live revalidation, recipient evidence checks, native-session proof, and stop confirmation must be measured against the actual Room topology, adapters, and workload.
+
+## Bring One Assignment With an Uncertain Outcome
+
+The **Multi-Agent Coordination & Acceptance Audit Challenge** evaluates one assignment whose delivery, ownership, or completion is currently hard to prove. The demonstration maps causal readiness, replays sealed-wake acceptance and refusal, and measures the resulting artifact and destination rather than trusting completion prose.
+
+The challenge excludes universal adapter or native-session attestation, production write authority, and exactly-once external effects. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through [Article 09](https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/).
+
+## The Twelve Coordination Claims
+
+| ID | Bounded claim | Evidence and ceiling |
+|---|---|---|
+| `04-C01` | Split-brain state trees are refused, and project grants revalidate canonical path plus 192-bit combined kernel object identity | Implemented and author-verified on local NTFS/ReFS territory; not a remote-share or host-admin guarantee |
+| `04-C02` | Enrollment, thread-local sessions, native conversation binding, tier clamping, and multiplexer verb probing bind every connector call to a principal and route | Implemented and author-verified on declared MCP/CLI paths and host contracts |
+| `04-C03` | Room shards carry immutable scope bindings and parent-withholding closure | Implemented and author-verified for graph queries, compositions, and exports; hash artifacts do not prove non-deletion |
+| `04-C04` | The sync index reconciles handle-pinned journals across hash/HLC chains and binds checkpoints to conversation and view | Implemented and author-verified for rotation, fork, and delivery-policy refusal paths |
+| `04-C05` | The Work Gate requires live frontier and recursive causal-parent confirmation before all nine participant verbs | Implemented and author-verified; blind writes receive a sync page, not authority |
+| `04-C06` | Contribution verbs separate status, response, assignment, ownership transfer, and completion | Implemented and author-verified for ambiguity, cross-Room evidence, successor, and no-wake paths |
+| `04-C07` | Every wake is an 18-field permit revalidated at dispatch and worker claim | Implemented and author-verified for binding, roster, registration, task, epoch, path, PID, and original-deadline changes |
+| `04-C08` | Wake-time evidence is recipient-specific and governing-source coverage is continuous over `[0, length)` | Implemented and author-verified through `wake_delivery` receipts and bounded time windows |
+| `04-C09` | Native delivery and reply are distinct proof states; process exit alone never resolves an obligation | Implemented and author-verified for declared adapters; not a universal UI or remote-session attestation |
+| `04-C10` | Cancellation holds in-flight work and confirms owned-Job termination only at zero active processes | Implemented and author-verified through the two-phase durable stop outbox; accepted destination effects remain for reconciliation |
+| `04-C11` | Delegation and completion use 16-level ancestry, 7 acceptance kinds, and 14-key final authority revalidation | Implemented and author-verified; acceptance is bounded by configured predicates and protected observation paths |
+| `04-C12` | Five runtime invariants constrain event law and emit dedicated violation evidence | Implemented and author-verified; exactly-once event handling does not prove exactly-once external effect |
+
+
+--- END PAYLOAD ---

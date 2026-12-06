@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Squad Canonical View Manifest (squad.evidence.view/1)",
+  "type": "object",
+  "additionalProperties": false,
+  "maxProperties": 9,
+  "description": "RFC 8785 canonical view manifest binding source bytes, reader parser profile, and extracted nodes (squad-connector/src/evidence/view.rs, src/doc_source/).",
+  "x_doc_source_contract": {
+    "report_schema": "doc_source.report/2",
+    "profile": "text/v1",
+    "budget_limits_14": {
+      "max_child_bytes": 33554432,
+      "max_item_decompressed": 67108864,
+      "max_total_decompressed": 268435456,
+      "max_parts": 20000,
+      "max_nesting": 3,
+      "max_xml_depth": 256,
+      "max_pdf_objects": 500000,
+      "max_form_depth": 8,
+      "max_cells": 2000000,
+      "max_elements": 250000,
+      "max_output_chars": 33554432,
+      "max_wall_ms": 60000,
+      "max_image_pixels": 16000000,
+      "max_total_pixels": 64000000
+    },
+    "status_dimensions_5": ["integrity", "inventory", "extraction", "admission", "delivery"],
+    "omission_reasons_total": 35,
+    "omission_reasons_non_lossy_count": 12,
+    "omission_reasons_lossy_count": 23,
+    "extraction_methods_count": 22,
+    "element_kinds_count": 20,
+    "story_kinds_count": 16
+  },
+  "required": [
+    "view_digest",
+    "room",
+    "source_revision",
+    "source_sha256",
+    "parser",
+    "config",
+    "stories"
+  ],
+  "properties": {
+    "view_digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "room": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parser": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 3,
+      "required": [
+        "name",
+        "profile",
+        "digest"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 1,
+      "required": [
+        "limits_sha256"
+      ],
+      "properties": {
+        "limits_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "stories": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4096
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16384
+    },
+    "omissions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4096
+    }
+  }
+}

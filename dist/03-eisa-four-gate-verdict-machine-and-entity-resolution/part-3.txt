@@ -1,0 +1,173 @@
+AINA CORPUS v1.1
+Document: Article §03 — EISA Four-Gate Verdict Machine & Strict AST Parser
+Canonical URL: https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/
+Chunk: 3 of 7
+Document Source SHA-256: 22413f22c2240f1db10402b06c12c730b884aa596d9257143d0394c17be69adf
+Payload SHA-256: 835e2e97c3e512a564a0ccddaa6fac985173519c3c43b70ff275a7f2d33e0e1a
+Payload UTF-8 bytes: 9851
+Payload Unicode chars: 9837
+Previous: /03/part-2.txt
+Next: /03/part-4.txt
+
+--- BEGIN PAYLOAD ---
+## 5. The Four-Gate Verdict Machine
+
+| Gate | What the recognizer establishes | What it refuses to let the proposal do |
+|---|---|---|
+| **1. Syntax and stage isolation** | Strict JSON, exact keys, closed symbols, authenticated actor, unique IDs, bounded sizes, one act family, matching `artifactHash` | Smuggle duplicate fields, foreign opcodes, mixed stages, self-declared actors, or unbounded matter |
+| **2. Spatial containment** | Every coordinate resolves inside the named sealed case; every layout citation names the same committed view, revision, parser, and page | Point at foreign records, manufactured geometry, another Room's evidence, or unstored fields |
+| **3. Type and canonical identity** | Values are non-empty bounded strings, dependencies have the right opcode/layer, and admitted acts receive JCS consensus identities | Coerce shapes, cite faulted dependencies, or let prose and local naming change the proof identity |
+| **4. Substance and coverage** | Comparators hold, counterevidence stays visible, chains are simple paths, and partitions are exact, connected, and non-contradicted | Suppress contradiction, break a chain, omit members, split proven duplicates, or assert an unsupported cluster |
+
+Each act ends in one consequence class:
+
+- **`operative`** — a recognized act with a consensus identity.
+- **`lawful_non_operative`** — a valid review request, which creates no operative identity claim.
+- **`anti_knowledge`** — a valid rejection of other matter.
+- **`typed_fault`** — preserved residue with a fault code and no standing.
+
+A malformed whole submission is `inadmissible`. A recognized submission reports `decision: partition`, `review`, `relation`, or `none`; it does not acquire a blanket database-execution verdict.
+
+### Counterevidence is submission-complete
+
+For `AssertDuplicatePair`, **at least one admitted positive `BindEvidenceTag` on the same pair is required**. Every listed support dependency must be such a binding. Every listed counter dependency must be an admitted counter binding on that pair. An empty counter list is valid only when the submission contains no admitted counter binding for that pair.
+
+Then EISA scans all admitted acts in the submission. If any counter binding on that pair is absent from `operands.counter`, the pair faults with `counterevidence_suppressed`. This is the minimum support and complete-counter rule—not a domain-specific claim that one similarity signal is sufficient proof of real-world identity.
+
+The proposer cannot bind `DOMAIN_ROOT_MISMATCH` in one act and then omit it when asserting identity in another. The check is deliberately scoped to the **current submission's admitted acts**; it is not a claim to have searched every historical record or external source in the world.
+
+### Transitive closure is a path proof, not a slogan
+
+`AssertTransitiveClosure` cites two to four admitted `AssertDuplicatePair` links. Pairs are canonically ordered, but the walker can traverse each edge in either direction. It starts from either requested endpoint, requires every link to continue from the current record, tracks visited IDs to reject cycles, and must end at the other endpoint.
+
+This establishes that the cited simple path exists. It does not prove that transitivity is a safe business rule for every relationship.
+
+### Partition verification is global across the admitted submission
+
+`ProposePartition` enforces four separate mathematical properties:
+
+1. **Exact disjoint cover.** Every group member exists in the case, appears in at most one group, and every sealed record appears somewhere. Empty groups are meaningless.
+2. **Cited support stays inside groups.** Every support reference must be an admitted duplicate pair or transitive closure.
+3. **No admitted relation crosses a boundary.** EISA scans all admitted Layer 1/2 acts, including those omitted from `support`. If any links records in different groups, the result is `partition_contradicts_support`.
+4. **Every multi-record group is connected.** A Disjoint-Set Union-Find structure unions cited support edges within each group. If members do not share one root, the result is `partition_unsupported_group`.
+
+A proposal cannot prove A=B and B=C, then place C outside the cluster because it dislikes the consequence. Nor can it place A, B, and C together without a cited path connecting them.
+
+### Consensus identity removes narrative, not responsibility
+
+For an admitted act, `consensusIdentity` is the SHA-256 of an RFC 8785 basis containing the version, stage, opcode, case `artifactHash`, and canonical operands. Dependency IDs are replaced by the sorted consensus identities of the acts they name. Layout acts additionally bind their profile and committed geometric identity.
+
+Excluded from that identity are `actor`, `boundedReason`, `confidence`, `sourceEvent`, `evidenceRefs`, and local act IDs.
+
+Two proposers using different names, confidence scores, and explanations therefore receive the same consensus identity only when they prove the same structural transition over the same sealed case. Their raw acts remain separately attributable through `act_sha256`, Room actor, session, and submission identity. Canonical consensus does not create independent evidence.
+
+## Exhibit A — A Valid Contact Submission
+
+The following synthetic submission binds two email relationships, asserts a pair, and proposes a complete partition over three sealed records. `artifactHash` is the case's bare digest. Values are resolved from the sealed case, not trusted from the prose.
+
+```json
+[
+  {
+    "version": "EISA_ACT_V1",
+    "stage": "Fracture",
+    "actor": "agent_er_worker_01",
+    "opcode": "BindEvidenceTag",
+    "operands": {
+      "id": "act_bind_email_01",
+      "tag": "EMAIL_LOCAL_MATCH",
+      "coordinates": [
+        { "artifact": "records", "recordId": "rec_101", "pointer": "/email" },
+        { "artifact": "records", "recordId": "rec_102", "pointer": "/contact/workEmail" }
+      ]
+    },
+    "evidenceRefs": ["ev_8f31c09a4b2e11d08a7c65e41902b3a1"],
+    "confidence": { "bps": 9400 },
+    "boundedReason": "Both sealed values share the local part m.chen across regional domains.",
+    "sourceEvent": "evt_0123456789abcdef_a1b2c3d4",
+    "artifactHash": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567"
+  },
+  {
+    "version": "EISA_ACT_V1",
+    "stage": "Fracture",
+    "actor": "agent_er_worker_01",
+    "opcode": "BindEvidenceTag",
+    "operands": {
+      "id": "act_bind_tld_02",
+      "tag": "DOMAIN_COUNTRY_TLD_VARIATION",
+      "coordinates": [
+        { "artifact": "records", "recordId": "rec_101", "pointer": "/email" },
+        { "artifact": "records", "recordId": "rec_102", "pointer": "/contact/workEmail" }
+      ]
+    },
+    "evidenceRefs": ["ev_8f31c09a4b2e11d08a7c65e41902b3a1"],
+    "confidence": { "bps": 9400 },
+    "boundedReason": "The first domain labels match and the full regional domains differ.",
+    "sourceEvent": "evt_0123456789abcdef_a1b2c3d4",
+    "artifactHash": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567"
+  },
+  {
+    "version": "EISA_ACT_V1",
+    "stage": "Fracture",
+    "actor": "agent_er_worker_01",
+    "opcode": "AssertDuplicatePair",
+    "operands": {
+      "id": "act_dup_101_102",
+      "pair": ["rec_101", "rec_102"],
+      "support": ["act_bind_email_01", "act_bind_tld_02"],
+      "counter": []
+    },
+    "evidenceRefs": ["ev_8f31c09a4b2e11d08a7c65e41902b3a1"],
+    "confidence": { "bps": 9100 },
+    "boundedReason": "Two admitted positive bindings support this pair; no counter binding exists in this submission.",
+    "sourceEvent": "evt_0123456789abcdef_a1b2c3d4",
+    "artifactHash": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567"
+  },
+  {
+    "version": "EISA_ACT_V1",
+    "stage": "Fracture",
+    "actor": "agent_er_worker_01",
+    "opcode": "ProposePartition",
+    "operands": {
+      "id": "act_part_final",
+      "groups": [["rec_101", "rec_102"], ["rec_103"]],
+      "support": ["act_dup_101_102"]
+    },
+    "evidenceRefs": ["ev_8f31c09a4b2e11d08a7c65e41902b3a1"],
+    "confidence": { "bps": 9100 },
+    "boundedReason": "A complete disjoint cover with one connected pair and one singleton.",
+    "sourceEvent": "evt_0123456789abcdef_a1b2c3d4",
+    "artifactHash": "4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567"
+  }
+]
+```
+
+The recognizer, not the narrative, decides whether the sealed values satisfy `EmailLocalEqual` and `EmailTldVariation`, whether the dependencies match, and whether the partition laws hold.
+
+## Exhibit B — `counterevidence_suppressed`
+
+Suppose the same submission also admitted `act_bind_counter_03`, binding `DOMAIN_ROOT_MISMATCH` on the pair, but `act_dup_101_102` omitted it from `counter`. Its recognized-act report entry is:
+
+```json
+{
+  "index": 2,
+  "id": "act_dup_101_102",
+  "opcode": "AssertDuplicatePair",
+  "class": "typed_fault",
+  "identity": null,
+  "act_sha256": "01928374655647382910abcdef1234567890abcdef1234567890abcdef123456",
+  "canonical": "{\"actor\":\"agent_er_worker_01\",\"artifactHash\":\"4a9c8e12f03b7d651928374655647382910abcdef1234567890abcdef1234567\",\"boundedReason\":\"Pair asserted without admitted counterevidence.\",\"confidence\":{\"bps\":9100},\"evidenceRefs\":[],\"opcode\":\"AssertDuplicatePair\",\"operands\":{\"counter\":[],\"id\":\"act_dup_101_102\",\"pair\":[\"rec_101\",\"rec_102\"],\"support\":[\"act_bind_email_01\"]},\"sourceEvent\":\"evt_0123456789abcdef_a1b2c3d4\",\"stage\":\"Fracture\",\"version\":\"EISA_ACT_V1\"}",
+  "fault": {
+    "code": "counterevidence_suppressed",
+    "detail": "admitted counterevidence on this pair is not listed in counter: act_bind_counter_03"
+  },
+  "observations": [],
+  "comparator": null,
+  "depends_on": [],
+  "evidence_refs": []
+}
+```
+
+The refusal is not a score penalty. It is the absence of standing for that pair.
+
+
+--- END PAYLOAD ---

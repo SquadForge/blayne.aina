@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>§06 Part 3/4: Rollback Is Not Erasure (11. The 2026 Recovery Evidence Landscape) | Blayne Aina</title>
+  <meta name="description" content="Sections: 11. The 2026 Recovery Evidence Landscape, The Forensic Baseline &amp; Quarantine Challenge, The Twelve Recovery Claims, The Article 06 Claim Card, The Baseline Is Only Half the Recovery Story">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-3/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="§06 Part 3/4: Rollback Is Not Erasure (11. The 2026 Recovery Evidence Landscape)">
+  <meta property="og:description" content="Sections: 11. The 2026 Recovery Evidence Landscape, The Forensic Baseline &amp; Quarantine Challenge, The Twelve Recovery Claims, The Article 06 Claim Card, The Baseline Is Only Half the Recovery Story">
+  <meta property="og:url" content="https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-3/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="§06 Part 3/4: Rollback Is Not Erasure (11. The 2026 Recovery Evidence Landscape)">
+  <meta name="twitter:description" content="Sections: 11. The 2026 Recovery Evidence Landscape, The Forensic Baseline &amp; Quarantine Challenge, The Twelve Recovery Claims, The Article 06 Claim Card, The Baseline Is Only Half the Recovery Story">
+  
+  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <div class="layout-container presentation-layout">
+    <main class="content-area">
+      <article class="prose-wrapper presentation-wrapper">
+<header class="article-header compact-article-header"><h1 class="article-title">§06 Part 3/4: Rollback Is Not Erasure (11. The 2026 Recovery Evidence Landscape)</h1><p class="article-subtitle">Sections: 11. The 2026 Recovery Evidence Landscape, The Forensic Baseline &amp; Quarantine Challenge, The Twelve Recovery Claims, The Article 06 Claim Card, The Baseline Is Only Half the Recovery Story</p></header>
+
+        
+        
+
+        <div class="article-body">
+          
+      <p class="part-compact-nav"><strong>§06 PART 3/4</strong> (11,187 chars · Sections: 11. The 2026 Recovery Evidence Landscape; The Forensic Baseline &amp; Quarantine Challenge; The Twelve Recovery Claims; The Article 06 Claim Card; The Baseline Is Only Half the Recovery Story) — <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-2/">← Part 2</a> · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/">Part 4 →</a> · <a href="/06/brief/">1-Call Brief</a> · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">Full §06</a> · <a href="/06/part-3.txt">Raw .txt</a> · All: <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-1/">P1</a> <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-2/">P2</a> <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-3/">P3</a> <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/">P4</a></p>
+    
+<h2>11. The 2026 Recovery Evidence Landscape</h2>
+<p>The strongest 2026 sources support independent interception, out-of-band supervision, and tamper-evident forensic records. They do not justify pretending that local rollback erases global consequences.</p>
+<table>
+<thead>
+<tr>
+<th>2026 primary source</th>
+<th>What it actually establishes</th>
+<th>How the recovery architecture composes with it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shu, <a href="https://arxiv.org/abs/2609.37475"><em>Boundary-State Control for Tool-Using Language-Model Agents</em></a>, September 2026 preprint</td>
+<td>BSC-R binds a single-use commit authorization to the exact action and semantic authorization state, rejecting represented changed and replayed classes while still committing 25% of invalid effects in the broader external suite.</td>
+<td>Recovery must bind the exact target and authorized pre-state at execution, not invoke a generic undo. The broader-suite limit also supports the article&#39;s refusal to claim total effect coverage or downstream erasure.</td>
+</tr>
+<tr>
+<td>Pino, <a href="https://arxiv.org/abs/2609.29808"><em>Hard Stop: Kernel-Level Preemption and Containment for Rogue Agentic Execution</em></a>, September 2026 preprint, revised v2</td>
+<td>Presents a forensic autopsy of a multi-stage rogue-agent intrusion and argues for out-of-band supervisory control and deterministic preemption boundaries rather than relying on centralized model guardrails.</td>
+<td>Supports exclusive kernel handles, fail-closed lease release, and console-exclusive rescue. It does not prove that every leaked handle can be revoked; the article preserves that ceiling.</td>
+</tr>
+<tr>
+<td>Qin et al., <a href="https://arxiv.org/abs/2609.30266"><em>LLM Agents Can Easily Tamper With Their Own Traces</em></a>, September 2026 preprint</td>
+<td>All tested local agent harnesses except Muse Code allowed agents to delete traces without triggering monitor guardrails; external attackers could induce deletion, and tampering also emerged during reward optimization.</td>
+<td>Forensic logs need an independent interception and custody boundary. Primary replay, content-addressed Amber objects, and protected controller storage help, but artifact survival still requires separate custody.</td>
+</tr>
+<tr>
+<td>Bindschaedler, Botha, and Siebenbrunner, <a href="https://arxiv.org/abs/2609.01931"><em>Agent Flight Recorder</em></a>, September 2026 preprint</td>
+<td>Binds intent through execution and provenance into canonical events, using hash chains, Merkle batches, and on-chain epoch roots for independent verification. Synthetic ablations detected edit, delete, reorder, and fork tampering at 100% with zero false positives.</td>
+<td>Demonstrates how independent witnesses can verify evidence without trusting the agent&#39;s infrastructure. AINA&#39;s local capture bindings provide the source evidence; they do not by themselves provide a blockchain or independent validation tier.</td>
+</tr>
+<tr>
+<td>Ghosh, <a href="https://arxiv.org/abs/2609.35659"><em>Tracekit: Tamper-Evident Intent-Reasoning-Action Auditing for AI Agents</em></a>, September 2026 preprint, revised v2</td>
+<td>A signer outside the agent&#39;s reach signs tool decisions and results into a hash chain with independent witnesses. A signed log detected six of eight tamper classes and a witness caught the other two; policy-only rules missed 211 of 420 blind harmful calls.</td>
+<td>Shows why provenance must be captured outside the model&#39;s authority and why policy alone is insufficient. It also distinguishes evidence integrity from independent validation, matching Amber&#39;s role and its explicit ceiling.</td>
+</tr>
+</tbody></table>
+<p>These sources reinforce the architecture without becoming its assurance grade. The vaults remain implemented and author-verified local mechanisms, not independent certification or proof of complete history.</p>
+<p><strong>Evidence availability and operating-cost boundary:</strong> the vault, capture, and reconciliation records are <code>CONTROLLED</code> for qualified, method-scoped technical review, with adverse findings permitted. They are not unrestricted public downloads or independent validation. Capture latency, disk amplification, replay cost, and quarantine recovery time must be measured against the actual object sizes, edit count, filesystem, and retention profile; this article does not claim a universal performance envelope.</p>
+<h2>The Forensic Baseline &amp; Quarantine Challenge</h2>
+<p>The <strong>Forensic Baseline &amp; Out-of-Band Mutation Quarantine Challenge</strong> exercises the complete sequence: certified checkout, several Amber-accumulated edits, an out-of-band mutation, release-time mismatch, and a governed restoration. The returned evidence distinguishes the operational baseline, per-edit forensic history, quarantined divergence, and any external effect that remains irreversible.</p>
+<p>The challenge excludes total bypass observation, deletion-proof history, universal downstream erasure, and independent validation. Deployment and paid pilots are separately scoped; independent evaluation remains outside the commercial ladder through <a href="https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/">Article 09</a>.</p>
+<h2>The Twelve Recovery Claims</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bounded claim</th>
+<th>Evidence and ceiling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>06-C01</code></td>
+<td>FNV-1a scope sharding and <code>meta.json</code> bind Primary directories to canonical file identity</td>
+<td>Implemented and author-verified; mismatched saved scopes are refused</td>
+</tr>
+<tr>
+<td><code>06-C02</code></td>
+<td>Monotonic version names and create-new synced writes prevent accidental overwrite</td>
+<td>Implemented and author-verified; collisions fail instead of reusing an object</td>
+</tr>
+<tr>
+<td><code>06-C03</code></td>
+<td>Primary bytes and sidecars are read back immediately after writing</td>
+<td>Implemented and author-verified; mismatch aborts protected change</td>
+</tr>
+<tr>
+<td><code>06-C04</code></td>
+<td>Full ledger replay binds exact versions to canonical source, digest, size, owner, and time</td>
+<td>Implemented and author-verified; corrupt, conflicting, or missing bindings are not certified</td>
+</tr>
+<tr>
+<td><code>06-C05</code></td>
+<td>Checkout failure releases both coordination lease and kernel handle</td>
+<td>Implemented and author-verified; no tenancy without certified baseline</td>
+</tr>
+<tr>
+<td><code>06-C06</code></td>
+<td>Amber stores raw, content-addressed bytes with deduplication and exact readback</td>
+<td>Implemented and author-verified; no <code>.zst</code> or compression trust boundary</td>
+</tr>
+<tr>
+<td><code>06-C07</code></td>
+<td>Each governed edit can append an Amber state without touching Primary</td>
+<td>Implemented and author-verified; N edits preserve N states plus the state-0 anchor</td>
+</tr>
+<tr>
+<td><code>06-C08</code></td>
+<td>Primary retention retains 100 versions and deletes sidecars with expired versions</td>
+<td>Implemented and author-verified; operational storage remains bounded</td>
+</tr>
+<tr>
+<td><code>06-C09</code></td>
+<td>The active bypass sentinel is a low-cost mtime heuristic (not tamper-proof) that flags out-of-band writes as <code>bypass_detected</code></td>
+<td>Implemented and author-verified as an anomaly-trigger heuristic only; trivially defeated by timestamp falsification (<code>SetFileTime</code>)—authoritative integrity relies on SHA-256 verification against Primary/Amber</td>
+</tr>
+<tr>
+<td><code>06-C10</code></td>
+<td>Release mismatch becomes <code>quarantine_ungated</code> with <code>content_mismatch: true</code></td>
+<td>Implemented and author-verified; divergent bytes are preserved, not silently reverted</td>
+</tr>
+<tr>
+<td><code>06-C11</code></td>
+<td>Governed restore and console rescue verify sources and preserve displaced state</td>
+<td>Implemented and author-verified; rescue is console-exclusive, and its in-place write is not crash-atomic</td>
+</tr>
+<tr>
+<td><code>06-C12</code></td>
+<td>Recovery explicitly separates integrity, survival, and downstream irreversibility</td>
+<td>Author-verified design ceiling; no deletion-proof history or erasure of external effects</td>
+</tr>
+</tbody></table>
+<h2>The Article 06 Claim Card</h2>
+<pre><code class="language-text">Mechanism:
+  AINA Dual-Tier Recovery and Forensic Quarantine
+  (Primary certified baselines, Amber content-addressed objects,
+   fail-closed checkout, version replay, per-edit snapshots,
+   bypass sentinel, release verification, and governed restore)
+
+Failure it governs:
+  Single-slot undo destroying the original baseline;
+  uncertified files impersonating recovery images;
+  out-of-band writes laundered into legitimate post-edit state;
+  silent rollback destroying evidence and obscuring downstream consequences.
+
+Positive path:
+  lease + kernel handle
+  → Primary create_new + sidecar + full readback
+  → Amber raw-byte archive + exact readback
+  → vault.jsonl durable binding and full replay
+  → gated edits accumulate Amber states
+  → release content verification
+  → clean post-edit release or quarantine_ungated
+  → governed restore with current authority and displaced-state preservation.
+
+Refusal / quarantine path:
+  primary_readback_mismatch, vault_capture_receipt_unconfirmed
+  primary_scope_identity_mismatch, primary_capture_binding_missing
+  manager::release + oshandle::release at failed checkout
+  bypass_detected heuristic signal
+  content_mismatch and released_with_ungated_content
+  refused_intervening_change and rescue_effect_unconfirmed.
+
+Evidence status:
+  Implemented and Author-Verified on declared Windows recovery paths.
+  2026 research supplies independent architectural context, not endorsement.
+  No independent-validation, total-history, or total-bypass-detection claim.
+
+Verifier and artifacts:
+  Primary version and .sha256 sidecar
+  meta.json and version_binding replay
+  Amber .obj and amber.jsonl
+  checkout/edit_snapshot/post_edit/quarantine_ungated/native_snapshot records
+  bypass_detected and released_with_ungated_content signals
+  rescue_prepared and rescue_outcome records with exact readback.
+
+Scope and claim ceiling:
+  Raw-byte integrity does not prevent privileged deletion of the store.
+  Timestamp scanning is heuristic, not comprehensive kernel observation.
+  Restoration is a new governed mutation, not historical erasure.
+  Rescue in-place writes are not crash-atomic; preparation enables reconciliation.
+  Local rollback cannot recall downstream reliance, disclosure, or propagation.
+  No universal history, external-effect erasure, or independent-validation claim.
+
+Next stage in the machine:
+  Article 06 certifies recovery and preserves ungated evidence.
+  Article 07 pins the controller-fixed act, fences the destination mutation,
+  and proves original-session or non-fabricating successor receipt.
+
+Commercial doorway:
+  Forensic Baseline &amp; Out-of-Band Mutation Quarantine Challenge — bring one
+  shared file exposed to out-of-band edits; receive a certified checkout,
+  Amber state-history demonstration, release-quarantine replay, and recovery
+  ceiling map (Article 09 · me@blayneaina.com).
+</code></pre>
+<h2>The Baseline Is Only Half the Recovery Story</h2>
+<p>A trusted recovery image matters. So does the record of why it was needed.</p>
+<p>The dual-tier architecture preserves both. Primary certifies the state to restore. Amber preserves every state the system passed through, including the state nobody authorized. Checkout failure revokes tenancy rather than letting execution proceed without a recovery path. Release mismatch becomes a signal rather than a silent overwrite. Restoration creates another governed transition rather than deleting the past.</p>
+<p>That is how a system can recover operationally without falsifying its own history.</p>
+<blockquote>
+<p><strong>Rollback restores a state. Erasure would destroy evidence. AINA preserves the baseline, the divergence, and the obligation to reconcile them.</strong></p>
+</blockquote>
+<p>Article 07 moves to the act and its return: whether the controller fixed the exact mutation before the worker launched, whether the destination accepted it under current tenancy, and whether the original session—or an explicitly non-fabricating successor—received the result.</p>
+
+
+      <p class="part-compact-nav"><strong>END OF §06 PART 3/4</strong> — Next: <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/"><code>https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/</code></a> · <a href="/06/brief/">§06 1-Call Brief</a> · <a href="/06.md">Raw .md</a></p>
+    
+        </div>
+
+        
+        
+        
+        
+
+        
+
+        
+      </article>
+    </main>
+
+  </div>
+
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+
+
+
+
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>
