@@ -117,6 +117,10 @@
 /proof/refusal/*
   X-Robots-Tag: noindex, noarchive
 
+/proof/case-studies/*
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex, noarchive
+
 /proof/schemas/*
   X-Robots-Tag: noindex, noarchive
 

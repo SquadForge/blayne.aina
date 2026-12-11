@@ -717,6 +717,7 @@ No. They identify technical evidence that may support an organization's obligati
 
 - **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](/)
 - **Previous:** [Article 08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate](/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/)
+- **Next:** [Article 10 — The Write Landed. The Call Failed.](/10-the-write-landed-the-call-failed/)
 - **Start at the doctrine:** [Article 01 — An AI Output Is Not an Act](/01-an-ai-output-is-not-an-act/)
 - **Independent evaluation:** [Email me@blayneaina.com](mailto:me@blayneaina.com?subject=%5BRESEARCH%5D%20Independent%20Technical%20Evaluation) (`[RESEARCH]` Independent Technical Evaluation); adverse findings remain publishable and payment is never required.
 

@@ -2,10 +2,10 @@ AINA CORPUS v1.1
 Document: Research & Assurance Binder — AINA Research & Assurance Programme
 Canonical URL: https://blayneaina.com/research-assurance/
 Chunk: 1 of 3
-Document Source SHA-256: 4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b
-Payload SHA-256: e7498698db66d3a1ee98d40fafc4626cb282aaa1e9d7388b3bc600343fb45b89
-Payload UTF-8 bytes: 10558
-Payload Unicode chars: 10461
+Document Source SHA-256: 7d33c2d78f37023ab40b7f901bdb281ecf64eca45a20d478cff23c13f1bc7735
+Payload SHA-256: 10a3e0554d0674cf2b40c41ea9797a978c4bfdcfab7298f85680f0e0aea6ce94
+Payload UTF-8 bytes: 10557
+Payload Unicode chars: 10460
 Previous: none
 Next: /research-assurance/part-2.txt
 
@@ -16,7 +16,7 @@ Verifiable AI Chunks & Registries: 2 KB Orientation (/llms-orientation.txt) · A
 ## 0a. Authoritative System Map & Evaluator Pathways (60s · 5m · 30m · Full Diligence)
 
  
-Evaluator Pathways: 60-Second: Case C Refusal + Non-Claim Discipline · 5-Minute Technical: Click subsystems below → test custom payloads in /act-lab/ → inspect /claims/ · 30-Minute Research: Baseline vs. Proposed (§3) + Hypotheses & Falsification (§5b) · Full Diligence: §01–§09 + Live Boundary Walkthrough (§09).
+Evaluator Pathways: 60-Second: Case C Refusal + Non-Claim Discipline · 5-Minute Technical: Click subsystems below → test custom payloads in /act-lab/ → inspect /claims/ · 30-Minute Research: Baseline vs. Proposed (§3) + Hypotheses & Falsification (§5b) · Full Diligence: §01–§10 + Live Boundary Walkthrough (§09).
  
 
  1. The Room & Standing (§01/§04)
@@ -37,7 +37,7 @@ Evaluator Pathways: 60-Second: Case C Refusal + Non-Claim Discipline · 5-Minute
 ## 0. Executive Briefs, Defense Quad Chart, Principal Architect CV & MIT CLI Quickstart
 
  
-For reviewers, security researchers, and defense/R&D evaluators who need printable summaries or immediate offline verification before reading all nine installments (§01–§09):
+For reviewers, security researchers, and defense/R&D evaluators who need printable summaries or immediate offline verification before reading all ten installments (§01–§10):
  
  
 * 2-Page AINA Technical Architecture Overview (PDF): Download AINA_Technical_Overview_2026.pdf — Structural risk gap, 3-layer TCB baseline, MIT verifier metrics, integration contract, and R&D roadmap.

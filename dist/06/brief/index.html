@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>§06 One-Call Technical Brief: Rollback Is Not Erasure | Blayne Aina</title>
-  <meta name="description" content="4 lossless parts summarized from 01–09 source markdown · For full prose see /06.md">
+  <meta name="description" content="4 lossless parts summarized from the article source · For full prose see /06.md">
   <meta name="author" content="Blayne Aina">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://blayneaina.com/06/brief/">
@@ -14,29 +14,29 @@
   <!-- OpenGraph / Social -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="§06 One-Call Technical Brief: Rollback Is Not Erasure">
-  <meta property="og:description" content="4 lossless parts summarized from 01–09 source markdown · For full prose see /06.md">
+  <meta property="og:description" content="4 lossless parts summarized from the article source · For full prose see /06.md">
   <meta property="og:url" content="https://blayneaina.com/06/brief/">
   <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="§06 One-Call Technical Brief: Rollback Is Not Erasure">
-  <meta name="twitter:description" content="4 lossless parts summarized from 01–09 source markdown · For full prose see /06.md">
+  <meta name="twitter:description" content="4 lossless parts summarized from the article source · For full prose see /06.md">
   
-  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+  <link rel="stylesheet" href="/style.css?v=20261211">
 </head>
 <body>
   <div class="reading-progress-bar" id="progressBar"></div>
 
-  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
+  <header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>
   <div class="layout-container presentation-layout">
     <main class="content-area">
       <article class="prose-wrapper presentation-wrapper">
-<header class="article-header compact-article-header"><h1 class="article-title">§06 One-Call Technical Brief: Rollback Is Not Erasure</h1><p class="article-subtitle">4 lossless parts summarized from 01–09 source markdown · For full prose see /06.md</p></header>
+<header class="article-header compact-article-header"><h1 class="article-title">§06 One-Call Technical Brief: Rollback Is Not Erasure</h1><p class="article-subtitle">4 lossless parts summarized from the article source · For full prose see /06.md</p></header>
 
         
         
 
         <div class="article-body">
-          <p><strong>Canonical URLs:</strong> <a href="https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">Full §06</a> · <a href="https://blayneaina.com/06.md">Raw Markdown</a> · <a href="https://blayneaina.com/06/brief.txt">Plain-Text Brief</a> · <a href="/05/brief/">← §05 Brief</a> · <a href="/07/brief/">§07 Brief →</a> · <a href="/ai-brief/">All §01–§09 Master Brief</a> · <a href="/articles/">All Articles</a> · <a href="/06.md">Raw Markdown</a>
+          <p><strong>Canonical URLs:</strong> <a href="https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">Full §06</a> · <a href="https://blayneaina.com/06.md">Raw Markdown</a> · <a href="https://blayneaina.com/06/brief.txt">Plain-Text Brief</a> · <a href="/05/brief/">← §05 Brief</a> · <a href="/07/brief/">§07 Brief →</a> · <a href="/ai-brief/">All §01–§10 Master Brief</a> · <a href="/articles/">All Articles</a> · <a href="/06.md">Raw Markdown</a>
 <strong>Executive Synthesis:</strong> <strong>Problem:</strong> A single undo snapshot can destroy intermediate states and launder unauthorized writes into a clean baseline. — <strong>Proves:</strong> Primary certifies operational recovery while Amber preserves every intermediate and ungated state for forensics. — <strong>Evaluation Scope:</strong> Use the Forensic Baseline &amp; Quarantine Challenge on one file exposed to out-of-band edits.
 <strong>Lossless Parts (4 total, 100% unabridged):</strong> <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-1/">Part 1/4</a> (<a href="/06/part-1.txt">.txt</a>) · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-2/">Part 2/4</a> (<a href="/06/part-2.txt">.txt</a>) · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-3/">Part 3/4</a> (<a href="/06/part-3.txt">.txt</a>) · <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/part-4/">Part 4/4</a> (<a href="/06/part-4.txt">.txt</a>)</p>
 <ul>
@@ -78,7 +78,7 @@
 
   </div>
 
-  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
+  <footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>
 
 
 

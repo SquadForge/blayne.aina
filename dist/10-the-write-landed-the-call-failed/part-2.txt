@@ -1,0 +1,96 @@
+AINA CORPUS v1.1
+Document: Article §10 — The Write Landed. The Call Failed.
+Canonical URL: https://blayneaina.com/10-the-write-landed-the-call-failed/
+Chunk: 2 of 2
+Document Source SHA-256: 9c48327a829afec81b025c3dcecd9e9d5e5d8654045af84fd81b2f9234501a6e
+Payload SHA-256: 76ce4df4a37cf29fa1754a7d190c823d37a9266ff29220febb82aa1f16aa0cf3
+Payload UTF-8 bytes: 9067
+Payload Unicode chars: 9062
+Previous: /10/part-1.txt
+Next: none
+
+--- BEGIN PAYLOAD ---
+## 5. The orchestration decision that made the run legible
+
+On a shared fleet, it is easy to let one model carry the task, the authority and the verdict in the same conversation. That makes it hard to find out what happened when the conversation, tool response and destination disagree. In this run, the owner set a task with one allowed effect. The worker read the source and proposed it. The controller executed and restored under bounded authority. A separate review lane inspected the launcher and Room evidence. Each role had an artifact the next role could check.
+
+The review lane challenged an awkward field in the result, `current_authority_consulted: false`. The source trace resolved the ambiguity. That field described the staged `RequestedAct` metadata. The executor had its own fresh authorization call inside the active SQLite transaction before the update. The same review surfaced the submit-response failure and kept it in the record alongside the successful effect. A reviewer could credit the outcome and still hold the response design to a higher bar.
+
+The working ledger credited **R04d**, the specific criterion for a typed proposal through the same confined environment with a bound result and reply. The internal checklist then stood at **55 of 62**, across work performed in multiple runs. The October 15 attempt to exercise the broader acceptance contract stopped in preflight. Case 01 establishes the specific October 13 chain on one fixture and one worker path. Its evidence is author-controlled and available for scoped technical review. [How to review a live boundary, §09](/09-bring-one-real-boundary-work-with-blayne/)
+
+## 6. Reconstruct the run by identity
+
+A useful audit starts with the joins, then uses timestamps to order the observations. Several attempts shared the same worker task that afternoon. A matching task ID is therefore the first check in a reconstruction. The sealed wake, its source event and the native run select the successful attempt. The proposal, destination operation and result receipt then locate the effect.
+
+| Follow this link | Inspect this record |
+| --- | --- |
+| Worker task to native run | The completed wake binds sequence `135`, the task, the Room source event and the intended worker. |
+| Native run to accepted proposal | The retained proposal identifies the worker and task. Strict acceptance identifies that proposal as the single applied submission for the successful run. |
+| Proposal to destination | The destination operation uses the worker proposal ID and records a controller decision for the exact row, field, expected version and content. |
+| Destination to worker | The worker result receipt names the applied event and binds the receipt to the original broker session. |
+| Worker to task closure | The verified Room reply resolves the original addressed items. Engine acceptance records the test that passed. |
+
+A review that starts with an exit code risks crediting a launch that never owed the right reply. A review that starts with an address value risks attributing another operation's effect to this one. The effective result in Case 01 depends on a continuous identity across the records. The timeline lets a reviewer see where each identity was bound and how it was used.
+
+A final detail matters for reproducibility. The published JSON projects separate fields from several retained sources. The proposal digest names the retained proposal. The recovery digest covers the captured row values. The fixture digest covers the retained database file. Each digest has a different subject, and the evidence names the subject explicitly. A reader can compare the published extract to the article today and ask to follow any one of those joins during a scoped review.
+
+## 7. The response contract this run exposed
+
+A better response design follows from an ordinary requirement. After the service knows a destination outcome, a response-side check may still decide what the current caller may receive. The execution outcome needs to remain durable through that decision. A withheld, partial or failed response should leave the operation in a state an authorized reader can look up by identity.
+
+| Condition at return | What a coordinator can safely conclude |
+| --- | --- |
+| Durable outcome says applied | The service recorded the effect. A permitted caller can reconcile it against readback. |
+| Durable outcome says refused | The service recorded a refusal for the exact proposal. The caller can inspect the refusal evidence before deciding what to do next. |
+| Effect is still unresolved | Preserve the operation identity and inspect the destination under current authority before issuing another mutation. |
+| Result exists and delivery failed | Preserve the effect disposition and the delivery failure as separate facts. An eligible session can recover the result. |
+| Result received and Room reply observed | The task evaluator can test the original-session obligation and any remaining acceptance criteria. |
+
+This is a response-design lesson from the incident. The case records a failed response, a successful original-session lookup and one accepted proposal. A future fault test can hold the same response-side guard and evaluate the proposed contract directly by measuring the destination, recorded outcome, response disposition and number of admitted writes.
+
+The standard I want the operator to inherit is simple. An error may require investigation. The decision to repeat an effect requires evidence about the effect.
+
+## 8. Which evidence closes which part of the workflow
+
+The three panels of the governing document describe scoped work, intended-session delivery, and controlled change. Case 01 gives the positive path of each panel a concrete observation. This matters whenever an independent reviewer wants to tell a successful destination call from a successfully governed assignment.
+
+| Panel | Evidence carried by this case |
+| --- | --- |
+| Scoped work | A named task and acceptance rule, a confined worker, a projected row and two source-read receipts under the worker's credited session. |
+| Intended-session delivery | A sealed wake tied to one source event, a verified native run and a correlated reply that resolved the addressed items. |
+| Controlled change | A pinned act, a recovery capture, an automatic project-policy decision, a version-fenced effect and readback, plus a separate governed restore. |
+
+Those observations cover the selected positive workflow. A platform-level evaluation also exercises refusals on each declared route, including stale authority, an altered approved payload, an out-of-scope read, an ungated write and a cancelled task. Each has its own expected destination evidence and should be credited to the occurrence that actually exercised it. [See the recorded refusal exhibits](/refusal-proof/)
+
+## The Article 10 Claim Card
+
+| Field | Claim |
+| --- | --- |
+| Mechanism | Controller-fixed `RequestedAct`, SQLite recovery capture and version fence, durable proposal outcome, original-session receipt and strict Room acceptance |
+| Failure observed | The submit response returned a revalidation error after the approved mutation was durably recorded. |
+| Accepted chain | Full source served in the worker session, one admitted proposal, one observed effect, result recovered in that session, correlated reply, and strict task acceptance |
+| Recovery observation | A separately governed restore returned the address at version `16`, with a matching retained database digest. |
+| Scope | One author-controlled Windows and SQLite fixture run with a named worker lane and exact claim boundary |
+
+## Frequently Asked Questions
+
+### Why did the worker look up the result before doing anything else?
+
+The response could no longer answer whether the destination committed. The worker had a durable proposal already associated with the task. Its read-only result lookup resolved the uncertainty under the same broker session before the worker took another action.
+
+### How can the task pass when a tool call failed?
+
+The acceptance contract measured the applied proposal, destination version, original-session receipt, correlated reply and obligation resolution. Those observations satisfied the configured predicate. The failed response remains a defect in its own right, preserved in the run's audit record.
+
+### Why does the restored row have a newer version?
+
+The service executed a new transition authorized against version `15`. Restoring the address at version `16` preserves mutation history and gives future writes a current version to test.
+
+## Continue the Series
+
+- [Read the architectural contract, §01](/01-an-ai-output-is-not-an-act/)
+- [Inspect live coordination and task acceptance, §04](/04-the-room-why-git-and-chat-are-not-coordination-planes/)
+- [Read act pinning and original-session continuity, §07](/07-defeating-approval-laundering-act-pinning-and-successor-grants/)
+- [Bring a boundary for technical review, §09](/09-bring-one-real-boundary-work-with-blayne/)
+- [Browse the complete series](/articles/)
+--- END PAYLOAD ---

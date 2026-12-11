@@ -7,14 +7,14 @@
 AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals that cannot authorize their own execution. It validates server-cut evidence, authorization, execution identity, and permitted state transitions at the commit boundary, emitting offline-verifiable refusal receipts when an attempted operation is rejected.
 
 ## 2. Mechanically Enforced UTF-8 Reading Tiers & Verifiable Ingestion
-> **Measured Fetch Budgets (enforced by `PUB-03` in `/publication-conformance.json`):** Full canonical articles (`/01-.../`–`/09-.../`), raw full markdown (`/01.md`–`/09.md`), and `/llms-full.txt` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against `https://blayneaina.com/corpus-manifest.json`:
+> **Measured Fetch Budgets (enforced by `PUB-03` in `/publication-conformance.json`):** Full canonical articles (`/01-.../`–`/10-.../`), raw full markdown (`/01.md`–`/10.md`), and `/llms-full.txt` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against `https://blayneaina.com/corpus-manifest.json`:
 0. **Tier 0 — Orientation (<=2,048 UTF-8 bytes):** https://blayneaina.com/llms-orientation.txt
 1. **Tier 1 — Complete Master Brief (<=16,384 UTF-8 bytes, <=48 lines):**
    - Plain Text: https://blayneaina.com/ai-brief.txt | HTML: https://blayneaina.com/ai-brief/
 2. **Tier 2 — Per-Article Technical Briefs (10,300–15,000 chars / <=16,384 UTF-8 bytes each, <=44 lines):**
-   - Plain Text: https://blayneaina.com/01/brief.txt through https://blayneaina.com/09/brief.txt (HTML: `/01/brief/`..`/09/brief/`)
+   - Plain Text: https://blayneaina.com/01/brief.txt through https://blayneaina.com/10/brief.txt (HTML: `/01/brief/`..`/10/brief/`)
 3. **Tier 3 — SHA-256-Attested Lossless Chunks (EVERY payload <=12,288 UTF-8 bytes / file <=13,500 UTF-8 bytes):**
-   - 53 Article Chunks (`--- BEGIN PAYLOAD ---` / `--- END PAYLOAD ---`): `/01/part-1.txt` .. `/09/part-9.txt`
+   - 55 Article Chunks (`--- BEGIN PAYLOAD ---` / `--- END PAYLOAD ---`): `/01/part-1.txt` .. `/10/part-2.txt`
    - 3 Research & Assurance Chunks: https://blayneaina.com/research-assurance/part-1.txt | https://blayneaina.com/research-assurance/part-2.txt | https://blayneaina.com/research-assurance/part-3.txt
    - Verifiable Chunk & Digest Manifest: https://blayneaina.com/corpus-manifest.json
 4. **Registries, Interactive Lab & Proof Packs:**
@@ -22,10 +22,11 @@ AINA is a deterministic authority-enforcement architecture that treats probabili
    - Interactive EISA & Act-Pinning Lab: https://blayneaina.com/act-lab/
    - Publication Conformance Report: https://blayneaina.com/publication-conformance.json
    - Offline Refusal Proof Pack: https://blayneaina.com/refusal-proof/ | Semantic Switch Alpha: https://blayneaina.com/semantic-switch-proof/
+   - Recorded execution case: https://blayneaina.com/10-the-write-landed-the-call-failed/ | Case evidence: https://blayneaina.com/proof/case-studies/2026-10-13-record-484.json
    - Articles Index: https://blayneaina.com/articles/ | Digests: `/articles/digest-1/` .. `/articles/digest-3/` | GitHub: https://github.com/SquadForge/blayne.aina
-5. **Tier 4 — Unbounded Full Corpus (local clone / uncapped tools only):** `/01.md`..`/09.md` & https://blayneaina.com/llms-full.txt
+5. **Tier 4 — Unbounded Full Corpus (local clone / uncapped tools only):** `/01.md`..`/10.md` & https://blayneaina.com/llms-full.txt
 
-## 3. Complete 9-Article Series, Measured Sizes & Verifiable Chunk URLs
+## 3. Complete 10-Article Series, Measured Sizes & Verifiable Chunk URLs
 ### §01 — An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing
 - Source SHA-256: `a11cc0b701e87a0736386897590b452dc512fd6ac48b1df55fda0c476dc1b69e` (61935 UTF-8 bytes / 61653 chars)
 - Technical Brief (~13 KB): https://blayneaina.com/01/brief.txt (HTML: https://blayneaina.com/01/brief/)
@@ -91,9 +92,17 @@ AINA is a deterministic authority-enforcement architecture that treats probabili
 - Lossless Verifiable Chunks (5 Chunks, <=12 KiB payload each): https://blayneaina.com/08/part-1.txt (10960B) | https://blayneaina.com/08/part-2.txt (7047B) | https://blayneaina.com/08/part-3.txt (9141B) | https://blayneaina.com/08/part-4.txt (11463B) | https://blayneaina.com/08/part-5.txt (3972B)
 
 ### §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
-- Source SHA-256: `e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7` (76670 UTF-8 bytes / 76337 chars)
+- Source SHA-256: `47e8a5c08f5ae67d0b5deb873e46e880a1de63d575f0dd732c27eadac3a617f8` (76773 UTF-8 bytes / 76438 chars)
 - Technical Brief (~14 KB): https://blayneaina.com/09/brief.txt (HTML: https://blayneaina.com/09/brief/)
 - Canonical Full Page: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/ (Raw MD: https://blayneaina.com/09.md)
 - Problem: Writing code by hand is no longer the bottleneck. The bottleneck is formalizing the trust boundary, decomposing work across parallel AI agents without context collapse, catching plausible-but-wrong outputs, and proving that invalid transitions fail closed.
 - What It Proves: AINA is both a deterministic execution-governance runtime (squad.exe) and Exhibit A of a repeatable 9-IDE multi-agent engineering methodology grounded in 11+ years of production systems delivery.
-- Lossless Verifiable Chunks (9 Chunks, <=12 KiB payload each): https://blayneaina.com/09/part-1.txt (5880B) | https://blayneaina.com/09/part-2.txt (7144B) | https://blayneaina.com/09/part-3.txt (8684B) | https://blayneaina.com/09/part-4.txt (10086B) | https://blayneaina.com/09/part-5.txt (6845B) | https://blayneaina.com/09/part-6.txt (8705B) | https://blayneaina.com/09/part-7.txt (7567B) | https://blayneaina.com/09/part-8.txt (11078B) | https://blayneaina.com/09/part-9.txt (10681B)
+- Lossless Verifiable Chunks (9 Chunks, <=12 KiB payload each): https://blayneaina.com/09/part-1.txt (5880B) | https://blayneaina.com/09/part-2.txt (7144B) | https://blayneaina.com/09/part-3.txt (8684B) | https://blayneaina.com/09/part-4.txt (10086B) | https://blayneaina.com/09/part-5.txt (6845B) | https://blayneaina.com/09/part-6.txt (8705B) | https://blayneaina.com/09/part-7.txt (7567B) | https://blayneaina.com/09/part-8.txt (11078B) | https://blayneaina.com/09/part-9.txt (10784B)
+
+### §10 — The Write Landed. The Call Failed.
+- Source SHA-256: `9c48327a829afec81b025c3dcecd9e9d5e5d8654045af84fd81b2f9234501a6e` (20679 UTF-8 bytes / 20660 chars)
+- Technical Brief (~13 KB): https://blayneaina.com/10/brief.txt (HTML: https://blayneaina.com/10/brief/)
+- Canonical Full Page: https://blayneaina.com/10-the-write-landed-the-call-failed/ (Raw MD: https://blayneaina.com/10.md)
+- Problem: A post-commit response error can hide an applied change and invite a duplicate write.
+- What It Proves: A durable proposal ID let the original worker recover an applied SQLite outcome after the submit response failed. The Room verified its same-session result and reply. A separately governed restore returned the field at version 16.
+- Lossless Verifiable Chunks (2 Chunks, <=12 KiB payload each): https://blayneaina.com/10/part-1.txt (11612B) | https://blayneaina.com/10/part-2.txt (9067B)

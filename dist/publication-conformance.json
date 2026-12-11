@@ -1,6 +1,6 @@
 {
   "schema": "aina.publication.conformance.v1",
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-11",
   "overall_status": "PASS",
   "gates_passed": "13/13",
   "gates": [
@@ -9,8 +9,8 @@
       "name": "All internal links and HTML #fragment anchors resolve",
       "status": "PASS",
       "detail": {
-        "checked_links": 6141,
-        "checked_anchors": 194
+        "checked_links": 6467,
+        "checked_anchors": 204
       }
     },
     {
@@ -18,7 +18,7 @@
       "name": "Article chunk counts agree identically across all generated surfaces",
       "status": "PASS",
       "detail": {
-        "total_article_chunks": 53,
+        "total_article_chunks": 55,
         "total_assurance_chunks": 3
       }
     },
@@ -28,8 +28,8 @@
       "status": "PASS",
       "detail": {
         "llms_orientation_bytes": 1590,
-        "ai_brief_txt_bytes": 12967,
-        "llms_txt_bytes": 13177,
+        "ai_brief_txt_bytes": 13993,
+        "llms_txt_bytes": 14252,
         "max_article_brief_bytes": 14840,
         "min_article_brief_unicode_chars": 10641,
         "max_article_brief_unicode_chars": 14733,
@@ -42,8 +42,8 @@
       "name": "Reassembling part-1..N.txt payloads from disk matches canonical source SHA-256 byte-for-byte",
       "status": "PASS",
       "detail": {
-        "verified_documents": 10,
-        "total_chunks_verified": 56
+        "verified_documents": 11,
+        "total_chunks_verified": 58
       }
     },
     {
@@ -51,7 +51,7 @@
       "name": "Zero empty, omitted, or duplicated bytes across segmented corpus",
       "status": "PASS",
       "detail": {
-        "total_article_utf8_bytes": 495582
+        "total_article_utf8_bytes": 516364
       }
     },
     {
@@ -100,15 +100,15 @@
       "name": "Zero control characters, personal PII leaks, false <6k brief claims, or ttps:// typos",
       "status": "PASS",
       "detail": {
-        "scanned_text_files": 344
+        "scanned_text_files": 360
       }
     },
     {
       "id": "PUB-11",
-      "name": "Sitemap contains strictly the 15 canonical indexable HTML pages with single H1",
+      "name": "Sitemap contains exactly the canonical indexable HTML pages with single H1",
       "status": "PASS",
       "detail": {
-        "canonical_sitemap_urls": 15
+        "canonical_sitemap_urls": 16
       }
     },
     {

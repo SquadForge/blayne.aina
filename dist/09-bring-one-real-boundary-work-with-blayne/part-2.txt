@@ -2,7 +2,7 @@ AINA CORPUS v1.1
 Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
 Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
 Chunk: 2 of 9
-Document Source SHA-256: e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7
+Document Source SHA-256: 47e8a5c08f5ae67d0b5deb873e46e880a1de63d575f0dd732c27eadac3a617f8
 Payload SHA-256: 4d0fd4901a7ca017794f80c8c625d84ca8dee19536945e08d7f4dbce025e944b
 Payload UTF-8 bytes: 7144
 Payload Unicode chars: 7089

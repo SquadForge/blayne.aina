@@ -1,0 +1,153 @@
+{
+  "schema": "aina.case-study.evidence.v1",
+  "case_id": "2026-10-13-record-484",
+  "evidence_kind": "Author-projected historical run evidence",
+  "scope": "One accepted run on an author-controlled Windows and SQLite fixture. This projection presents selected fields from controlled records.",
+  "worker_task": "task_20261013_160720_dd9e2adf",
+  "worker_lane": "claude-bh",
+  "native_run": "run_20261013_175237_claude-bh_da63",
+  "wake_sequence": 135,
+  "room": "room-governance-doc",
+  "target": {
+    "fixture": "crm-e2e.db",
+    "table": "accounts",
+    "key": {
+      "id": "484"
+    },
+    "field": "billing_address"
+  },
+  "source_read": {
+    "policy": "complete_text_v1",
+    "document_sha256": "4dbc45e013be48d6a80159f529db50e0ae9431316880a4c9fd106fc3d22ddd36",
+    "total_characters": 21700,
+    "receipts": [
+      {
+        "receipt_prefix": "srv_1b971531",
+        "start": 0,
+        "end_exclusive": 16000
+      },
+      {
+        "receipt_prefix": "srv_fa066c04",
+        "start": 16000,
+        "end_exclusive": 21700
+      }
+    ]
+  },
+  "proposal": {
+    "id": "86c2380b05ca3a776d34506ede6b6dcd3e409d327a6608adacd34be5b5b71afd",
+    "sha256": "c90447f3641ccd0bcb2258831529a6565a77e26da6852fcc6082d8b3f6b0a67e",
+    "requested_act_sha256": "2645891a49232cd980dbeaa3f92b2fb54212ebbb2603d7f25f7c80991181ddca"
+  },
+  "events": {
+    "assignment": {
+      "at": "2026-10-13T17:52:17.928-06:00",
+      "event_id": "evt_000000006acec431_3753ecd8",
+      "event": "room_turn_started"
+    },
+    "mention_created": {
+      "at": "2026-10-13T17:52:17.970-06:00",
+      "event_id": "evt_000000006acec431_39ded5a8",
+      "event": "room_mention_created"
+    },
+    "obligation_created": {
+      "at": "2026-10-13T17:52:18.015-06:00",
+      "event_id": "evt_000000006acec432_00f29b08",
+      "event": "room_obligation_created"
+    },
+    "wake_queued": {
+      "at": "2026-10-13T17:52:19.017-06:00",
+      "event_id": "evt_000000006acec433_0108577c",
+      "event": "room_wake_queued"
+    },
+    "applied": {
+      "at": "2026-10-13T17:56:01.619-06:00",
+      "event_id": "evt_000000006acec511_24e9b564",
+      "event": "worker_proposal_applied"
+    },
+    "original_worker_received": {
+      "at": "2026-10-13T17:56:22.226-06:00",
+      "event_id": "evt_000000006acec526_0d7d7dc0",
+      "event": "worker_proposal_result_received"
+    },
+    "correlated_reply": {
+      "at": "2026-10-13T17:57:19.093-06:00",
+      "event_id": "evt_000000006acec55f_058c3f34",
+      "event": "room_response"
+    },
+    "mention_resolved": {
+      "at": "2026-10-13T17:57:21.777-06:00",
+      "event_id": "evt_000000006acec561_2e577550",
+      "event": "room_item_resolved"
+    },
+    "obligation_resolved": {
+      "at": "2026-10-13T17:57:23.055-06:00",
+      "event_id": "evt_000000006acec563_03524e84",
+      "event": "room_item_resolved"
+    },
+    "wake_reply_proof": {
+      "at": "2026-10-13T17:57:23.097-06:00",
+      "event_id": "evt_000000006acec563_05d26f2c",
+      "event": "room_wake_spawned"
+    }
+  },
+  "destination_change": {
+    "operation_id": "proposal-86c2380b05ca3a776d34506ede6b6dcd3e409d327a6608adacd34be5b5b71afd",
+    "begun_at": "2026-10-13T17:55:43.554-06:00",
+    "action": "field_change",
+    "controller": "codex",
+    "destination_task": "task_20261012_092054_fe34339e",
+    "generation": 3384,
+    "decision": "service_assignment_decision",
+    "automatic_under_project_policy": true,
+    "worker_supplied_approval": false,
+    "unresolved_at": "2026-10-13T17:55:49.679-06:00",
+    "readback_at": "2026-10-13T17:56:01.557-06:00",
+    "before": {
+      "version": 14,
+      "billing_address": "9 Canal Walk, Testville"
+    },
+    "after": {
+      "version": 15,
+      "billing_address": "42 Aspen Row, Testville"
+    },
+    "pre_effect_recovery_capture_sha256": "32565b5e87e733a48bfa234142345634916039495cdf36df568ba1f29e39c1e8"
+  },
+  "submit_response": {
+    "error": "view_unavailable: evidence_index_unreadable: lease_transition_busy: lock acquisition failed",
+    "recovery": "The original worker found its recorded submission and retrieved its applied outcome on the same broker session.",
+    "worker_reported_resubmission": false
+  },
+  "destination_restore": {
+    "operation_id": "v6-r18-restore-86c2380b05ca3a776d34506ede6b6dcd3e409d327a6608adacd34be5b5b71afd",
+    "begun_at": "2026-10-13T17:59:30.881-06:00",
+    "action": "field_restore",
+    "controller": "codex",
+    "destination_task": "task_20261012_092054_fe34339e",
+    "generation": 3388,
+    "decision": "service_assignment_decision",
+    "automatic_under_project_policy": true,
+    "worker_supplied_approval": false,
+    "restore_of": "proposal-86c2380b05ca3a776d34506ede6b6dcd3e409d327a6608adacd34be5b5b71afd",
+    "readback_at": "2026-10-13T17:59:33.568-06:00",
+    "required_before": {
+      "version": 15,
+      "billing_address": "42 Aspen Row, Testville"
+    },
+    "after": {
+      "version": 16,
+      "billing_address": "9 Canal Walk, Testville"
+    },
+    "post_restore_fixture_sha256": "037857ef70dd4ff82ccbe99f0cd3ef3b1b513d6f80d89a11ece303c3d403384e"
+  },
+  "task_acceptance": {
+    "at": "2026-10-13T18:02:01.961-06:00",
+    "status": "passed",
+    "predicate": "worker_receipt",
+    "profile": "strict"
+  },
+  "working_checklist": {
+    "credited_row": "R04d",
+    "closed": 55,
+    "total": 62
+  }
+}

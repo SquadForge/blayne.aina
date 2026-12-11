@@ -19,6 +19,7 @@ https://blayneaina.com/corpus-manifest.json
 https://blayneaina.com/publication-conformance.json
 https://blayneaina.com/sitemap/
 https://blayneaina.com/sitemap.txt
+https://blayneaina.com/proof/case-studies/2026-10-13-record-484.json
 https://blayneaina.com/llms.txt
 https://blayneaina.com/llms-full.txt
 https://blayneaina.com/01/brief/
@@ -163,3 +164,11 @@ https://blayneaina.com/09/part-6.txt
 https://blayneaina.com/09/part-7.txt
 https://blayneaina.com/09/part-8.txt
 https://blayneaina.com/09/part-9.txt
+https://blayneaina.com/10/brief/
+https://blayneaina.com/10/brief.txt
+https://blayneaina.com/10.md
+https://blayneaina.com/10-the-write-landed-the-call-failed/
+https://blayneaina.com/10-the-write-landed-the-call-failed/part-1/
+https://blayneaina.com/10-the-write-landed-the-call-failed/part-2/
+https://blayneaina.com/10/part-1.txt
+https://blayneaina.com/10/part-2.txt

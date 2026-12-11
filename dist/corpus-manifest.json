@@ -1,6 +1,6 @@
 {
   "schema": "aina.corpus.manifest.v1",
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-11",
   "chunk_envelope_format": "AINA CORPUS v1.1 (--- BEGIN PAYLOAD --- / --- END PAYLOAD ---)",
   "reading_tiers": [
     {
@@ -33,7 +33,8 @@
         "/06/brief.txt",
         "/07/brief.txt",
         "/08/brief.txt",
-        "/09/brief.txt"
+        "/09/brief.txt",
+        "/10/brief.txt"
       ]
     },
     {
@@ -41,7 +42,7 @@
       "name": "Verifiable Lossless Chunks",
       "max_payload_utf8_bytes": 12288,
       "max_file_utf8_bytes": 13500,
-      "total_article_chunks": 53,
+      "total_article_chunks": 55,
       "total_assurance_chunks": 3
     },
     {
@@ -58,6 +59,7 @@
         "/07.md",
         "/08.md",
         "/09.md",
+        "/10.md",
         "/llms-full.txt"
       ]
     }
@@ -945,13 +947,13 @@
       "title": "Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation",
       "canonical_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/",
       "raw_md_url": "https://blayneaina.com/09.md",
-      "raw_md_utf8_bytes": 76903,
-      "raw_md_sha256": "468e53ce9eac394e55907a9fe561b7820b59e2b50dd1d76238144cc32dbfd5fb",
+      "raw_md_utf8_bytes": 77006,
+      "raw_md_sha256": "514613adc24d2fdd198382fd264dd4c74c2f7d2516c1f2fe423160f046a1b0f7",
       "brief_txt_url": "https://blayneaina.com/09/brief.txt",
-      "brief_utf8_bytes": 13734,
-      "source_utf8_bytes": 76670,
-      "source_unicode_chars": 76337,
-      "source_sha256": "e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7",
+      "brief_utf8_bytes": 13764,
+      "source_utf8_bytes": 76773,
+      "source_unicode_chars": 76438,
+      "source_sha256": "47e8a5c08f5ae67d0b5deb873e46e880a1de63d575f0dd732c27eadac3a617f8",
       "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
       "chunk_count": 9,
       "chunks": [
@@ -969,7 +971,7 @@
           "payload_unicode_chars": 5861,
           "payload_sha256": "39ccd32e49cf69f0494eb27207f5258ddba06f870d1a52f40c354176b4985719",
           "file_utf8_bytes": 6419,
-          "file_sha256": "56807ffd3f82657ddaa584320a18f02676d6405c5bed5df5a826ea6727d5c199"
+          "file_sha256": "b2c6a1a72081e24a2e57953298266544f901e6a918242e3661e014ef11672935"
         },
         {
           "chunk": 2,
@@ -983,7 +985,7 @@
           "payload_unicode_chars": 7089,
           "payload_sha256": "4d0fd4901a7ca017794f80c8c625d84ca8dee19536945e08d7f4dbce025e944b",
           "file_utf8_bytes": 7683,
-          "file_sha256": "6087e5063ac95406e13447bf424368cf031d93c39223253d138fb39ac10a1c56"
+          "file_sha256": "6d91cc177f69283d571c73a7058ca8cfeb4eedb1bc95ff8545521e9dbf4c95e5"
         },
         {
           "chunk": 3,
@@ -998,7 +1000,7 @@
           "payload_unicode_chars": 8666,
           "payload_sha256": "53762428ccfd0a4556967ee0daf06065b2be8e6684d3ac8074a5249e33bf090e",
           "file_utf8_bytes": 9223,
-          "file_sha256": "917acb156bf73576f1967f78ba153bde4b87dbcfa6a1ba2aade91ac35887757b"
+          "file_sha256": "6410c0129008b6c17282831f9497a36a017840b7a48e23b704d1fc26b56b6a4c"
         },
         {
           "chunk": 4,
@@ -1015,7 +1017,7 @@
           "payload_unicode_chars": 10036,
           "payload_sha256": "b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885",
           "file_utf8_bytes": 10627,
-          "file_sha256": "6b2f11855c8fe5b90c5d45dbce78ffb8243f165168279e28640316e8986013ea"
+          "file_sha256": "f77002cf57f38e20f2bc4836b86e77f53cbdfbdf6f350912c6ed60162e81a35a"
         },
         {
           "chunk": 5,
@@ -1029,7 +1031,7 @@
           "payload_unicode_chars": 6836,
           "payload_sha256": "c99e90af6e3afd750444143e456b2c9dcdbde5dd29658ce3a90f2b240ec7f39e",
           "file_utf8_bytes": 7384,
-          "file_sha256": "a70ff29cfb0a56b564189661825a168723c3736c62343217896a147cdbd569b5"
+          "file_sha256": "bc19ff4838bff553ced24112e2dbb7e7b3b2d0e990f0a0cd8f34d2eac417c45f"
         },
         {
           "chunk": 6,
@@ -1044,7 +1046,7 @@
           "payload_unicode_chars": 8637,
           "payload_sha256": "8208a1dfdfd5811a07ce7e7b2c1cff9668616500e1cdabca6eef509d9c572ee6",
           "file_utf8_bytes": 9244,
-          "file_sha256": "0d46ec9d4de73951b6e7aa69dfe4e1dd7940760bd8ddc7b01162234dda8a6c1e"
+          "file_sha256": "cff12de4d1de9cc29ca0db7618518972e7044d2698bbed956d141ce9df9df8d1"
         },
         {
           "chunk": 7,
@@ -1059,7 +1061,7 @@
           "payload_unicode_chars": 7539,
           "payload_sha256": "9bbe21fbd547b76d6772914216c09698f03c6508969315240bf2f81a3e9d3985",
           "file_utf8_bytes": 8106,
-          "file_sha256": "c96c42888afae2256db275e2c3cd5121e14da7e0d04ca03c16d2502233d93b23"
+          "file_sha256": "5c641dc0dc90214ca61ab56b23e1b4c1f0d8da412e67521142853532b0d7bb4e"
         },
         {
           "chunk": 8,
@@ -1073,7 +1075,7 @@
           "payload_unicode_chars": 11044,
           "payload_sha256": "4942c6ed06877b2c989c0f82b321678518504d9b91782c03dc1df9b3d3579c53",
           "file_utf8_bytes": 11619,
-          "file_sha256": "a01b2f7f87f873f01ab70a4931dd786f4bd666c3cadae3fbffc5692f4fb140b7"
+          "file_sha256": "c4da144bb65757ff7dc382a1c170a9778af789f8a346a90dfd77b7d38efd5f69"
         },
         {
           "chunk": 9,
@@ -1087,19 +1089,76 @@
             "Primary Framework and Regulatory References",
             "Publication Metadata"
           ],
-          "payload_utf8_bytes": 10681,
-          "payload_unicode_chars": 10629,
-          "payload_sha256": "93f67e444d2f603c57e13c9e2adb6b5f39bfac370b89aae5134ce0475f974bc3",
-          "file_utf8_bytes": 11212,
-          "file_sha256": "1353a4425d065a477b7c8bac834a819d0591fbaefbee23381aef0b0837eea33c"
+          "payload_utf8_bytes": 10784,
+          "payload_unicode_chars": 10730,
+          "payload_sha256": "694fab515f7dd978cc53b02c7b85725dfbdee007b24c4da6c6683de1891c9956",
+          "file_utf8_bytes": 11325,
+          "file_sha256": "a5a866f86820b654700f4fd18fcccf00c7a79daeb7a89540cf3394aa16bd752b"
+        }
+      ]
+    },
+    {
+      "num": "10",
+      "slug": "10-the-write-landed-the-call-failed",
+      "title": "The Write Landed. The Call Failed.",
+      "canonical_url": "https://blayneaina.com/10-the-write-landed-the-call-failed/",
+      "raw_md_url": "https://blayneaina.com/10.md",
+      "raw_md_utf8_bytes": 20857,
+      "raw_md_sha256": "619b7a3ddf320287898cb3628eb9a0013981b78f8e9c06f2b3931c5b2cf33d9b",
+      "brief_txt_url": "https://blayneaina.com/10/brief.txt",
+      "brief_utf8_bytes": 12575,
+      "source_utf8_bytes": 20679,
+      "source_unicode_chars": 20660,
+      "source_sha256": "9c48327a829afec81b025c3dcecd9e9d5e5d8654045af84fd81b2f9234501a6e",
+      "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
+      "chunk_count": 2,
+      "chunks": [
+        {
+          "chunk": 1,
+          "of": 2,
+          "txt_url": "https://blayneaina.com/10/part-1.txt",
+          "html_url": "https://blayneaina.com/10-the-write-landed-the-call-failed/part-1/",
+          "sections": [
+            "Introduction & Overview",
+            "Case 01 · October 13, 2026 · Account 484",
+            "1. Give the worker a task it can prove it read",
+            "2. The destination ledger and the RPC tell different parts of the story",
+            "3. Recover the result, then close the obligation",
+            "4. Restore the value and advance the version"
+          ],
+          "payload_utf8_bytes": 11612,
+          "payload_unicode_chars": 11598,
+          "payload_sha256": "c23df1484e828d7e602a226dd58bf589b9701791ae0f4a31e9100d49754d97cb",
+          "file_utf8_bytes": 12098,
+          "file_sha256": "230ae3fe2c88e7a8e1bc974092c9034ce56d437f43dad20eb50d7354572daeae"
+        },
+        {
+          "chunk": 2,
+          "of": 2,
+          "txt_url": "https://blayneaina.com/10/part-2.txt",
+          "html_url": "https://blayneaina.com/10-the-write-landed-the-call-failed/part-2/",
+          "sections": [
+            "5. The orchestration decision that made the run legible",
+            "6. Reconstruct the run by identity",
+            "7. The response contract this run exposed",
+            "8. Which evidence closes which part of the workflow",
+            "The Article 10 Claim Card",
+            "Frequently Asked Questions",
+            "Continue the Series"
+          ],
+          "payload_utf8_bytes": 9067,
+          "payload_unicode_chars": 9062,
+          "payload_sha256": "76ce4df4a37cf29fa1754a7d190c823d37a9266ff29220febb82aa1f16aa0cf3",
+          "file_utf8_bytes": 9541,
+          "file_sha256": "1d99e443ea85d1ba71c1f52ff82357e82368eac87b4d309f9850c1d13b24cda3"
         }
       ]
     }
   ],
   "research_assurance": {
     "canonical_url": "https://blayneaina.com/research-assurance/",
-    "source_utf8_bytes": 31246,
-    "source_sha256": "4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b",
+    "source_utf8_bytes": 31245,
+    "source_sha256": "7d33c2d78f37023ab40b7f901bdb281ecf64eca45a20d478cff23c13f1bc7735",
     "chunk_count": 3,
     "chunks": [
       {
@@ -1113,11 +1172,11 @@
           "1. The Specific Security Problem: Why Probabilistic Guardrails Cannot Govern Consequence",
           "2. The Authority-to-Effect (A2E) Architecture & Three Enforcement Layers"
         ],
-        "payload_utf8_bytes": 10558,
-        "payload_unicode_chars": 10461,
-        "payload_sha256": "e7498698db66d3a1ee98d40fafc4626cb282aaa1e9d7388b3bc600343fb45b89",
-        "file_utf8_bytes": 11049,
-        "file_sha256": "0a547c0cef6d04db2d8c925380be4094c3987a4065bcf22a725396d9920108d1"
+        "payload_utf8_bytes": 10557,
+        "payload_unicode_chars": 10460,
+        "payload_sha256": "10a3e0554d0674cf2b40c41ea9797a978c4bfdcfab7298f85680f0e0aea6ce94",
+        "file_utf8_bytes": 11048,
+        "file_sha256": "0cd446ac94673cbb3eb2578509bd740abd9f7defa85c246d7692b07f604b14ae"
       },
       {
         "chunk": 2,
@@ -1133,7 +1192,7 @@
         "payload_unicode_chars": 11892,
         "payload_sha256": "a296521cb0eecefd9c4c63416911a4f1af00d7f66d68a0d84783990f51a8b911",
         "file_utf8_bytes": 12445,
-        "file_sha256": "42ee559e5cebc6a2cd21df665bf16ff1d5c574595b5761c826c77bb37ebb7905"
+        "file_sha256": "ad80c72874c0fe52ad1f76617a2953525ad729bd1caec23fdcb0493208bc40cc"
       },
       {
         "chunk": 3,
@@ -1149,7 +1208,7 @@
         "payload_unicode_chars": 8730,
         "payload_sha256": "bafd6df10e17397534b119a04bb5d0342ac5b8d6972cb36834e2ba0f2853c404",
         "file_utf8_bytes": 9249,
-        "file_sha256": "92267e96856a7f7b56a624a90cc16fea27f37f7c5b541cbd096c3a3051bc35a5"
+        "file_sha256": "e632de9790ceb708369b3beea2d27673fa1113aba1d0ec3ab0e18e2b97c15d04"
       }
     ]
   }

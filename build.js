@@ -99,6 +99,14 @@ const ARTICLES = [
     shortTitle: "Bring One Real Boundary: Peer Review & R&D Evaluation",
     theme: "Technical Peer Review, Challenge Tracks & R&D Diligence",
     isCommercial: true
+  },
+  {
+    num: "10",
+    slug: "10-the-write-landed-the-call-failed",
+    file: "10-the-write-landed-the-call-failed.md",
+    shortTitle: "The Write Landed. The Call Failed.",
+    theme: "Recorded AI Execution Cases",
+    caseEvidence: "/proof/case-studies/2026-10-13-record-484.json"
   }
 ];
 
@@ -161,7 +169,13 @@ const EXECUTIVE_BRIEFS = {
     problem: "Writing code by hand is no longer the bottleneck. The bottleneck is formalizing the trust boundary, decomposing work across parallel AI agents without context collapse, catching plausible-but-wrong outputs, and proving that invalid transitions fail closed.",
     proof: "AINA is both a deterministic execution-governance runtime (squad.exe) and Exhibit A of a repeatable 9-IDE multi-agent engineering methodology grounded in 11+ years of production systems delivery.",
     commercial: "Independent Technical Peer Review · Research & Funding Due Diligence · Bounded Boundary Challenges.",
-    next: "Run the offline cryptographic verifier, submit an adversarial transition vector, or schedule a live 15–45 minute runtime evaluation session."
+    next: "Read the recorded SQLite case in Article 10, or bring a bounded transition for live evaluation."
+  },
+  "10-the-write-landed-the-call-failed": {
+    problem: "A post-commit response error can hide an applied change and invite a duplicate write.",
+    proof: "A durable proposal ID let the original worker recover an applied SQLite outcome after the submit response failed. The Room verified its same-session result and reply. A separately governed restore returned the field at version 16.",
+    commercial: "Read the sanitized case evidence alongside the destination, receipt and acceptance records described here.",
+    next: "Trace the event IDs in the evidence extract and compare §07's original-session return contract."
   },
   "refusal-proof": {
     problem: "A governance claim is more credible when the system can refuse a hostile mutation and prove the protected destination did not change.",
@@ -234,7 +248,7 @@ function parseFrontmatter(rawContent) {
 function stripStandaloneArticleHeader(markdown, title) {
   if (!markdown.startsWith(`# ${title}\n`)) return markdown;
   const stripped = markdown.replace(
-    /^# [^\n]+\n\n\*[^\n]+\*\n\n\*\*By Blayne Aina · Principal Systems Architect and creator of AINA · October 31, 2026\*\*\n\n---\n\n/,
+    /^# [^\n]+\n\n\*[^\n]+\*\n\n\*\*By Blayne Aina · Principal Systems Architect and creator of AINA · [A-Z][a-z]+ \d{1,2}, \d{4}\*\*\n\n---\n\n/,
     ''
   );
   if (stripped === markdown) {
@@ -273,7 +287,7 @@ const PORTABILITY_HTML = `
 const REFUSAL_EXHIBIT_HTML = `
 <section class="refusal-exhibit" id="refusal-cases" aria-labelledby="refusal-exhibit-title">
   <div class="proof-kicker">OPEN VERIFICATION · CASE C &amp; FOUR DETERMINISTIC REFUSALS — Zero-dependency offline check (<code>eisa_verifier.py</code> / <code>verify_refusal_proof.py</code>)</div>
-  <h2 id="refusal-exhibit-title">Start with the proof: four deterministic refusals, led by Case C.</h2>
+  <h2 id="refusal-exhibit-title">Four recorded refusals</h2>
   <p class="case-tabs" role="tablist" aria-label="Refusal cases"><button class="case-tab active" type="button" role="tab" id="tab-case-c" aria-controls="case-c" aria-selected="true" data-case="c">Case C: Act pinning (Lead)</button> <button class="case-tab" type="button" role="tab" id="tab-case-a" aria-controls="case-a" aria-selected="false" data-case="a">Case A: Citation selector</button> <button class="case-tab" type="button" role="tab" id="tab-case-b" aria-controls="case-b" aria-selected="false" data-case="b">Case B: Unleased write</button> <button class="case-tab" type="button" role="tab" id="tab-case-d" aria-controls="case-d" aria-selected="false" data-case="d">Case D: Stale generation</button></p>
   <div class="case-explorer" data-case-explorer>
     <p class="case-panel" id="case-c" role="tabpanel" aria-labelledby="tab-case-c" data-case-panel="c"><span class="console-top"><span>CASE C · APPROVAL-PARAMETER SUBSTITUTION</span><span class="console-status refusal">requested_act_mismatch</span></span> <strong>A plausible, schema-valid value cannot replace the controller-fixed act:</strong> Controller pins <code>Controller fixed value</code>; worker substitutes <code>Unrequested but valid value</code> on SQLite row. Aborted pre-cache. <strong>Effects/Calls:</strong> <code>0/0</code> · <strong>Row version:</strong> <code>1 → 1</code> · <strong>Bytes:</strong> <code>16,384/16,384</code> · SHA-256: <code>362088a107369e634cdc9c6c520fbca3e2393722860720d3aa2c2eb11b47d719</code> <button class="copy-btn" type="button" data-copy="362088a107369e634cdc9c6c520fbca3e2393722860720d3aa2c2eb11b47d719">COPY SHA-256</button> · <a href="/proof/refusal/act-pinning.json">Case C receipt →</a></p>
@@ -301,7 +315,7 @@ const GENUINE_INSIGHT_HTML = `
 `;
 
 // Generate base HTML layout
-function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, nextArticle, isHome = false, isFull = false, isPartPage = false, compactChrome = false, canonicalOverride = '', robotsContent = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1', pageHeroHtml = '', jsonLdHtml = '' }) {
+function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, nextArticle, isHome = false, isFull = false, isPartPage = false, compactChrome = false, canonicalOverride = '', publicationDate = 'October 31, 2026', robotsContent = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1', pageHeroHtml = '', jsonLdHtml = '' }) {
   const canonicalUrl = canonicalOverride
     ? canonicalOverride
     : isHome
@@ -313,8 +327,9 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   const metaDesc = subtitle || "The Route to Trusting AI: Architecture, Grounding, and Operational Invariants by Blayne Aina";
   const presentationPage = compactChrome || isHome || ["refusal-proof", "semantic-switch-proof", "articles", "sitemap"].includes(currentSlug);
 
-  const archArticles = ARTICLES.filter(a => !a.isCommercial);
-  const commercialArticles = ARTICLES.filter(a => a.isCommercial);
+  const currentArticle = ARTICLES.find(a => a.slug === currentSlug);
+  const archArticles = ARTICLES.filter(a => !a.isCommercial && !a.caseEvidence);
+  const reviewArticles = ARTICLES.filter(a => a.isCommercial || a.caseEvidence);
 
   const navLinks = archArticles.map((art) => {
     const isActive = art.slug === currentSlug;
@@ -325,19 +340,19 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
           <span class="nav-title">${art.shortTitle} (https://blayneaina.com/${art.slug}/)</span>
         </a>
       </li>
-    `;
+`;
   }).join('');
 
-  const commercialLinks = commercialArticles.map((art) => {
+  const commercialLinks = reviewArticles.map((art) => {
     const isActive = art.slug === currentSlug;
     return `
-      <li class="${isActive ? 'active' : ''} nav-commercial">
+      <li class="${isActive ? 'active' : ''}${art.isCommercial ? ' nav-commercial' : ''}">
         <a href="/${art.slug}/">
-          <span class="nav-num">→</span>
+          <span class="nav-num">${art.caseEvidence ? '§' + art.num : '→'}</span>
           <span class="nav-title">${art.shortTitle} (https://blayneaina.com/${art.slug}/)</span>
         </a>
       </li>
-    `;
+`;
   }).join('');
 
   const prevNextHtml = (!compactChrome && (prevArticle || nextArticle)) ? `
@@ -355,7 +370,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
         </a>
       ` : '<div class="pagination-empty"></div>'}
     </nav>
-  ` : '';
+  `.replace(/^[ \t]+$/gm, '') : '';
 
   const executiveBrief = EXECUTIVE_BRIEFS[currentSlug] || EXECUTIVE_BRIEFS.home;
   const executiveBriefHtml = (compactChrome || currentSlug === '' || isPartPage || ["articles", "sitemap"].includes(currentSlug)) ? '' : `
@@ -403,26 +418,16 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
     "07-defeating-approval-laundering-act-pinning-and-successor-grants",
     "08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate"
   ].includes(currentSlug)) ? PORTABILITY_HTML : '';
-  const subpagePurposeHtml = (!compactChrome && !isPartPage && [
-    "01-an-ai-output-is-not-an-act",
-    "02-zero-trust-document-ingestion-and-server-cut-evidence",
-    "03-eisa-four-gate-verdict-machine-and-entity-resolution",
-    "04-the-room-why-git-and-chat-are-not-coordination-planes",
-    "05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion",
-    "06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine",
-    "07-defeating-approval-laundering-act-pinning-and-successor-grants",
-    "08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate",
-    "09-bring-one-real-boundary-work-with-blayne"
-  ].includes(currentSlug)) ? `
+  const subpagePurposeHtml = (!isPartPage && currentArticle) ? `
     <div class="subpage-purpose">Bounded AI &amp; Direct Reading Tiers: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/${currentSlug.slice(0, 2)}/part-1.txt">Lossless Verifiable Chunks (<code>/${currentSlug.slice(0, 2)}/part-1.txt</code>.., all &le;12 KiB payload / &le;13.5 KB file)</a> · <a href="/${currentSlug.slice(0, 2)}/brief.txt">1-Call §${currentSlug.slice(0, 2)} Brief (<code>/${currentSlug.slice(0, 2)}/brief.txt</code>, 10k–15k chars)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/${currentSlug.slice(0, 2)}.md">Full Raw .md (unabridged)</a></div>
   ` : '';
 
   const headerChromeHtml = compactChrome
-    ? `<header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§09)</a> | <a href="/articles/">All 9 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>`
-    : `<header class="site-header"><div class="header-inner"><a href="/" class="brand"><span class="brand-name">BLAYNE AINA</span> <span class="brand-divider">/</span> <span class="brand-tagline">The Route to Trusting AI</span></a> <nav class="header-actions" aria-label="Primary site navigation"><a href="/ai-brief/" class="header-link">AI Brief (§01–§09)</a> <a href="/articles/" class="header-link">All 9 Articles</a> <a href="/research-assurance/" class="header-link">Assurance</a> <a href="/refusal-proof/" class="header-link">Proof</a> <a href="/claims/" class="header-link">Claims</a> <a href="/#about-blayne" class="header-link">About Blayne</a> <a href="https://github.com/SquadForge/blayne.aina" class="header-link" rel="noopener noreferrer">GitHub</a> <button type="button" class="header-link header-search" id="quickSearchBtn" aria-label="Search articles and proof artifacts">Search</button> <a href="/09-bring-one-real-boundary-work-with-blayne/" class="header-cta">Peer Review (§09)</a> <button id="themeToggle" class="theme-btn" aria-label="Toggle theme"><span class="theme-icon light">☀️</span><span class="theme-icon dark">🌙</span></button>${presentationPage ? '' : '<button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>'}</nav></div></header>
+    ? `<header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>`
+    : `<header class="site-header"><div class="header-inner"><a href="/" class="brand"><span class="brand-name">BLAYNE AINA</span> <span class="brand-divider">/</span> <span class="brand-tagline">The Route to Trusting AI</span></a> <nav class="header-actions" aria-label="Primary site navigation"><a href="/ai-brief/" class="header-link">AI Brief (§01–§10)</a> <a href="/articles/" class="header-link">All 10 Articles</a> <a href="/research-assurance/" class="header-link">Assurance</a> <a href="/refusal-proof/" class="header-link">Proof</a> <a href="/claims/" class="header-link">Claims</a> <a href="/#about-blayne" class="header-link">About Blayne</a> <a href="https://github.com/SquadForge/blayne.aina" class="header-link" rel="noopener noreferrer">GitHub</a> <button type="button" class="header-link header-search" id="quickSearchBtn" aria-label="Search articles and proof artifacts">Search</button> <a href="/09-bring-one-real-boundary-work-with-blayne/" class="header-cta">Peer Review (§09)</a> <button id="themeToggle" class="theme-btn" aria-label="Toggle theme"><span class="theme-icon light">☀️</span><span class="theme-icon dark">🌙</span></button>${presentationPage ? '' : '<button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>'}</nav></div></header>
   <div class="candidate-ribbon" role="region" aria-label="Peer review and structured brief navigation"><span class="candidate-identity"><strong>TECHNICAL REVIEW &amp; BRIEF INDEX:</strong></span> <nav class="candidate-links" aria-label="Evaluation paths"><a href="/ai-brief/">Master Brief</a> · <a href="/ai-brief.txt">Plain Text</a> · <a href="/claims/">Claim Registry</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/research-assurance/">Assurance</a> · <a href="/#about-blayne">About &amp; CV</a> · <a href="mailto:me@blayneaina.com" class="candidate-email">me@blayneaina.com</a></nav></div>`;
 
-  return `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -445,7 +450,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
   ${jsonLdHtml ? jsonLdHtml.trim() + '\n' : ''}
-  <link rel="stylesheet" href="/style.css?v=20261202-v2">
+  <link rel="stylesheet" href="/style.css?v=20261211">
 </head>
 <body>
   <div class="reading-progress-bar" id="progressBar"></div>
@@ -456,12 +461,12 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
       <article class="prose-wrapper ${presentationPage ? 'presentation-wrapper' : ''}">
 ${pageHeroHtml ? pageHeroHtml.trim() : (compactChrome
   ? `<header class="article-header compact-article-header"><h1 class="article-title">${escapeHtml(title)}</h1>${subtitle ? `<p class="article-subtitle">${escapeHtml(subtitle)}</p>` : ''}</header>`
-  : `<header class="article-header"><h1 class="article-title">${escapeHtml(title)}</h1>${subtitle ? `<p class="article-subtitle">${escapeHtml(subtitle)}</p>` : ''}<p class="article-meta"><span class="meta-item author">By Blayne Aina</span> · <span class="meta-item role">Principal Systems Architect and creator of AINA</span> · <span class="meta-item date">October 31, 2026</span> · <span class="meta-item tag">AINA Governance Specification</span></p></header>`)}
+  : `<header class="article-header"><h1 class="article-title">${escapeHtml(title)}</h1>${subtitle ? `<p class="article-subtitle">${escapeHtml(subtitle)}</p>` : ''}<p class="article-meta"><span class="meta-item author">By Blayne Aina</span> · <span class="meta-item role">Principal Systems Architect and creator of AINA</span> · <span class="meta-item date">${escapeHtml(publicationDate)}</span> · <span class="meta-item tag">${currentArticle?.caseEvidence ? 'AINA Recorded Execution Case' : 'AINA Governance Specification'}</span></p></header>`)}
 
         ${subpagePurposeHtml}
         ${executiveBriefHtml}
 
-        <div class="article-body">
+        <div class="article-body${currentArticle?.caseEvidence ? ' execution-case-body' : ''}">
           ${contentHtml}
         </div>
 
@@ -499,19 +504,19 @@ ${presentationPage ? '' : `    <aside class="site-sidebar" id="sidebar">
           <li>
             <a href="/ai-brief/">
               <span class="nav-num">AI</span>
-              <span class="nav-title">1-Page Master Brief (§01–§09) (https://blayneaina.com/ai-brief/)</span>
+              <span class="nav-title">1-Page Master Brief (§01–§10) (https://blayneaina.com/ai-brief/)</span>
             </a>
           </li>
           <li>
             <a href="/articles/">
               <span class="nav-num">ALL</span>
-              <span class="nav-title">All 9 Articles, Briefs &amp; Chunks (https://blayneaina.com/articles/)</span>
+              <span class="nav-title">All 10 Articles, Briefs &amp; Chunks (https://blayneaina.com/articles/)</span>
             </a>
           </li>
           ${navLinks}
         </ul>
         <div class="sidebar-section-divider">
-          <span class="sidebar-label">Peer Review &amp; Evaluate</span>
+          <span class="sidebar-label">Peer Review &amp; Recorded Cases</span>
         </div>
         <ul>
           ${commercialLinks}
@@ -543,14 +548,14 @@ ${presentationPage ? '' : `    <aside class="site-sidebar" id="sidebar">
   </div>
 
   ${compactChrome
-    ? `<footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 9 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>`
-    : `<footer class="site-footer"><p class="footer-inner"><span class="footer-left"><strong>blayneaina.com</strong> — Architectural invariants, verifiable execution, and production governance for autonomous systems. © 2026 Blayne Aina.</span> <span class="footer-series-nav" role="navigation" aria-label="Complete architecture series and verification index"><a href="/">Overview</a> · <a href="/ai-brief/">Master Brief (§01–§09)</a> · <a href="/ai-brief.txt">ai-brief.txt</a> · <a href="/articles/">All 9 Articles &amp; Chunks</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a> · <a href="/research-assurance/">Research &amp; Assurance</a> · <a href="/refusal-proof/">Refusal Proof</a> · <a href="/semantic-switch-proof/">Semantic Switch</a> · <a href="/sitemap/">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></span></p></footer>`}
+    ? `<footer class="site-footer compact-ai-footer"><p><strong>blayneaina.com</strong> — <a href="https://blayneaina.com/ai-brief/">Master Brief (https://blayneaina.com/ai-brief/)</a> · <a href="https://blayneaina.com/ai-brief.txt">Plain-Text Brief (https://blayneaina.com/ai-brief.txt)</a> · <a href="https://blayneaina.com/articles/">All 10 Articles &amp; Briefs (https://blayneaina.com/articles/)</a> · <a href="https://blayneaina.com/llms.txt">llms.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></p></footer>`
+    : `<footer class="site-footer"><p class="footer-inner"><span class="footer-left"><strong>blayneaina.com</strong> — Architectural invariants, verifiable execution, and production governance for autonomous systems. © 2026 Blayne Aina.</span> <span class="footer-series-nav" role="navigation" aria-label="Complete architecture series and verification index"><a href="/">Overview</a> · <a href="/ai-brief/">Master Brief (§01–§10)</a> · <a href="/ai-brief.txt">ai-brief.txt</a> · <a href="/articles/">All 10 Articles &amp; Chunks</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a> · <a href="/research-assurance/">Research &amp; Assurance</a> · <a href="/refusal-proof/">Refusal Proof</a> · <a href="/semantic-switch-proof/">Semantic Switch</a> · <a href="/sitemap/">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></span></p></footer>`}
 
 ${(presentationPage && !compactChrome && !isHome) ? `<nav class="quick-dock" aria-label="Quick evaluation links"><a href="/ai-brief/">AI Brief</a> <a href="/articles/">Articles</a> <a href="/refusal-proof/">Proof</a> <a href="/09-bring-one-real-boundary-work-with-blayne/">Evaluate</a></nav>` : ''}
 
 ${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, Semantic Switch…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">${JSON.stringify([
-    { href: '/ai-brief/', title: '1-Page Complete Master Brief (§01–§09)', sub: 'Single-page architecture compendium · zero truncation' },
-    { href: '/articles/', title: 'All 9 Articles, Briefs & Multi-Part Chunks Index', sub: 'Complete directory · 1-call briefs · zero-loss parts' },
+    { href: '/ai-brief/', title: '1-Page Complete Master Brief (§01–§10)', sub: 'Single-page architecture compendium · zero truncation' },
+    { href: '/articles/', title: 'All 10 Articles, Briefs & Multi-Part Chunks Index', sub: 'Complete directory · 1-call briefs · zero-loss parts' },
     { href: '/research-assurance/', title: 'Research & Assurance Due-Diligence Binder', sub: 'A2E · 3 provisionals · 5 PRJ work packages' },
     { href: '/refusal-proof/', title: 'Refusal & Unchanged-Destination Proof', sub: 'PCNA · EISA · verifier · SQLite · 45 cases' },
     { href: '/proof/conformance/conformance_45_manifest.json', title: '45-case conformance manifest', sub: 'release qualification · candidate results' },
@@ -563,6 +568,7 @@ ${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quick
   <script src="/script.js?v=20261109-s-tier"></script>
 </body>
 </html>`;
+  return currentArticle?.caseEvidence ? html.replace(/^[ \t]+$/gm, '') : html;
 }
 
 function escapeHtml(str) {
@@ -800,6 +806,10 @@ function extractSinglePageArticleBrief(art, prevArticle, nextArticle) {
 
   const sectionBulletsHtml = [];
   const sectionLinesTxt = [];
+  // Case briefs keep exact timeline and artifact joins alongside the prose.
+  const proseLimit = art.caseEvidence ? 520 : 280;
+  const tableLimit = art.caseEvidence ? 680 : 420;
+  const factLimit = art.caseEvidence ? 480 : 320;
 
   for (const blk of h2Blocks) {
     const partNum = findPartNum(blk.title);
@@ -855,15 +865,15 @@ function extractSinglePageArticleBrief(art, prevArticle, nextArticle) {
       pieces.push(`*Subtopics:* ${subheadings.join('; ')}`);
     }
     if (proseSentences.length > 0) {
-      const proseClean = truncateAtWordBoundary(proseSentences.join(' ').replace(/\s+/g, ' '), isClaim ? 420 : 280);
+      const proseClean = truncateAtWordBoundary(proseSentences.join(' ').replace(/\s+/g, ' '), isClaim ? 420 : proseLimit);
       pieces.push(proseClean);
     }
     if (flatTables.length > 0) {
-      const tableText = truncateAtWordBoundary(flatTables.join(' | '), isClaim ? 780 : 420);
+      const tableText = truncateAtWordBoundary(flatTables.join(' | '), isClaim ? 780 : tableLimit);
       pieces.push(`*Spec/Table:* ${tableText}`);
     }
     if (bulletFacts.length > 0) {
-      const factText = truncateAtWordBoundary(bulletFacts.join(' | '), isClaim ? 680 : 320);
+      const factText = truncateAtWordBoundary(bulletFacts.join(' | '), isClaim ? 680 : factLimit);
       pieces.push(`*Key Rules/Claims:* ${factText}`);
     }
 
@@ -889,7 +899,7 @@ function extractSinglePageArticleBrief(art, prevArticle, nextArticle) {
   const prevNextMd = [
     prevArticle ? `[← §${prevArticle.num} Brief](/${prevArticle.num}/brief/)` : '',
     nextArticle ? `[§${nextArticle.num} Brief →](/${nextArticle.num}/brief/)` : '',
-    `[All §01–§09 Master Brief](/ai-brief/)`,
+    `[All §01–§10 Master Brief](/ai-brief/)`,
     `[All Articles](/articles/)`,
     `[Raw Markdown](/${art.num}.md)`
   ].filter(Boolean).join(' · ');
@@ -898,15 +908,17 @@ function extractSinglePageArticleBrief(art, prevArticle, nextArticle) {
     `**Canonical URLs:** [Full §${art.num}](https://blayneaina.com/${art.slug}/) · [Raw Markdown](https://blayneaina.com/${art.num}.md) · [Plain-Text Brief](https://blayneaina.com/${art.num}/brief.txt) · ${prevNextMd}`,
     `**Executive Synthesis:** **Problem:** ${brief.problem || ''} — **Proves:** ${brief.proof || ''} — **Evaluation Scope:** ${brief.commercial || ''}`,
     `**Lossless Parts (${art.parts.length} total, 100% unabridged):** ${partLinksMd}`,
+    ...(art.caseEvidence ? [`**Case evidence:** [Sanitized JSON extract](${art.caseEvidence})`] : []),
     ...sectionBulletsHtml
   ].join('\n');
 
   const briefTxt = [
     `# AINA §${art.num} ONE-CALL TECHNICAL BRIEF — ${art.title}`,
-    `Canonical: https://blayneaina.com/${art.num}/brief/ | Full Article: https://blayneaina.com/${art.slug}/ | Raw Markdown: https://blayneaina.com/${art.num}.md | All §01–§09 Master Brief: https://blayneaina.com/ai-brief.txt`,
+    `Canonical: https://blayneaina.com/${art.num}/brief/ | Full Article: https://blayneaina.com/${art.slug}/ | Raw Markdown: https://blayneaina.com/${art.num}.md | All §01–§10 Master Brief: https://blayneaina.com/ai-brief.txt`,
     `Nav: ${prevArticle ? `PrevBrief=https://blayneaina.com/${prevArticle.num}/brief.txt | ` : ''}${nextArticle ? `NextBrief=https://blayneaina.com/${nextArticle.num}/brief.txt | ` : ''}Site=https://blayneaina.com/ | Repo=https://github.com/SquadForge/blayne.aina | Contact=me@blayneaina.com`,
     `Executive Summary: Problem: ${brief.problem || ''} | Proves: ${brief.proof || ''} | Scope: ${brief.commercial || ''}`,
     `Parts (${art.parts.length}): ${partLinksTxt}`,
+    ...(art.caseEvidence ? [`Case evidence: https://blayneaina.com${art.caseEvidence}`] : []),
     ...sectionLinesTxt
   ].join('\n');
 
@@ -914,7 +926,7 @@ function extractSinglePageArticleBrief(art, prevArticle, nextArticle) {
 }
 
 // 1. Process Articles
-console.log('Processing 9 articles...');
+console.log('Processing 10 articles...');
 ARTICLES.forEach((art, index) => {
   const filePath = path.join(ROOT_DIR, art.file);
   if (!fs.existsSync(filePath)) {
@@ -971,7 +983,7 @@ ARTICLES.forEach((art, index) => {
       <ul>
         ${art.parts.map(pt => `<li><a href="/${art.num}/part-${pt.partNum}.txt"><strong>Chunk ${pt.partNum}/${pt.totalParts} (.txt):</strong> <code>https://blayneaina.com/${art.num}/part-${pt.partNum}.txt</code></a> · <a href="${pt.relUrl}">HTML</a> (${pt.bytes.toLocaleString()} payload B / ${pt.chars.toLocaleString()} chars · <code>${pt.payloadSha256.slice(0, 12)}…</code>) — ${pt.sections.map(s => escapeHtml(s)).join(' · ')}</li>`).join('\n        ')}
       </ul>
-      <p class="panel-note"><strong>Series Navigation:</strong> <a href="/articles/">All 9 Articles (<code>/articles/</code>)</a> · <a href="/claims/">Claim Registry (<code>/claims/</code>)</a> · <a href="/act-lab/">Interactive Act Lab (<code>/act-lab/</code>)</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a>${prevArticle ? ` · Prev: <a href="/${prevArticle.slug}/">§${prevArticle.num}</a>` : ''}${nextArticle ? ` · Next: <a href="/${nextArticle.slug}/">§${nextArticle.num}</a>` : ''}.</p>
+      <p class="panel-note"><strong>Series Navigation:</strong> <a href="/articles/">All 10 Articles (<code>/articles/</code>)</a> · <a href="/claims/">Claim Registry (<code>/claims/</code>)</a> · <a href="/act-lab/">Interactive Act Lab (<code>/act-lab/</code>)</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a>${prevArticle ? ` · Prev: <a href="/${prevArticle.slug}/">§${prevArticle.num}</a>` : ''}${nextArticle ? ` · Next: <a href="/${nextArticle.slug}/">§${nextArticle.num}</a>` : ''}.</p>
     </section>
   `;
 
@@ -984,6 +996,10 @@ ARTICLES.forEach((art, index) => {
     currentSlug: art.slug,
     prevArticle,
     nextArticle,
+    publicationDate: frontmatter.datePublished
+      ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+          .format(new Date(frontmatter.datePublished.slice(0, 10)))
+      : undefined,
     jsonLdHtml: articleJsonLdHtml
   });
 
@@ -1018,7 +1034,7 @@ ARTICLES.forEach((art, index) => {
 
   const briefHtml = generateHtml({
     title: `§${art.num} One-Call Technical Brief: ${art.shortTitle}`,
-    subtitle: `${art.parts.length} lossless parts summarized from 01–09 source markdown · For full prose see /${art.num}.md`,
+    subtitle: `${art.parts.length} lossless parts summarized from the article source · For full prose see /${art.num}.md`,
     contentHtml: marked.parse(briefMd),
     currentSlug: art.slug,
     isPartPage: true,
@@ -1044,7 +1060,7 @@ ARTICLES.forEach((art, index) => {
     `;
 
     const partNavBottomHtml = `
-      <p class="part-compact-nav"><strong>END OF §${art.num} PART ${pt.partNum}/${pt.totalParts}</strong> — ${nextPart ? `Next: <a href="${nextPart.relUrl}"><code>${nextPart.url}</code></a>` : (nextArticle ? `Next Article: <a href="/${nextArticle.slug}/part-1/"><code>https://blayneaina.com/${nextArticle.slug}/part-1/</code></a>` : `<a href="/ai-brief/">Master Brief</a> · <a href="/articles/">All 9 Articles</a>`)} · <a href="/${art.num}/brief/">§${art.num} 1-Call Brief</a> · <a href="/${art.num}.md">Raw .md</a></p>
+      <p class="part-compact-nav"><strong>END OF §${art.num} PART ${pt.partNum}/${pt.totalParts}</strong> — ${nextPart ? `Next: <a href="${nextPart.relUrl}"><code>${nextPart.url}</code></a>` : (nextArticle ? `Next Article: <a href="/${nextArticle.slug}/part-1/"><code>https://blayneaina.com/${nextArticle.slug}/part-1/</code></a>` : `<a href="/ai-brief/">Master Brief</a> · <a href="/articles/">All 10 Articles</a>`)} · <a href="/${art.num}/brief/">§${art.num} 1-Call Brief</a> · <a href="/${art.num}.md">Raw .md</a></p>
     `;
 
     const partHtml = generateHtml({
@@ -1121,25 +1137,38 @@ function getArticleClaimSummaryFromMd(art) {
 // 2. Generate Index / Landing Page
 console.log('Generating Home Page (index.html)...');
 const homeHeroHtml = `
-<section class="page-hero" aria-labelledby="home-hero-title">
+<section class="page-hero home-hero" aria-labelledby="home-hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="hero-eyebrow">An AI output is not an act. It is a proposal. — Blayne Aina (Denver, CO · USMC Veteran · Principal Systems Architect &amp; Creator of AINA)</p>
-      <h1 class="hero-title-xl" id="home-hero-title">AI can propose. <span class="hero-serif">It cannot act.</span></h1>
-      <p class="hero-summary">An AI output cannot authorize its own execution. Valid JSON, OAuth credentials, model confidence, and <code>200 OK</code> do not prove a transition has standing to mutate protected state. <strong>AINA (Autonomous Intelligent Networked Architecture)</strong> compiles probabilistic AI output into bounded proposals, enforces evidence, authorization, and kernel leases at the commit boundary (Rust runtime <code>squad.exe</code>, minimal TypeScript glue), and records verifiable evidence when an attempted mutation is refused. <strong>Trust is not a prompt. It is a boundary.</strong></p>
-      <p class="hero-actions"><a href="/refusal-proof/" class="btn-primary">Inspect Case C &amp; 45 Cases</a> <a href="/act-lab/" class="btn-secondary">Interactive EISA &amp; Act Lab</a> <a href="/claims/" class="btn-secondary">Claim Registry</a> <a href="/#about-blayne" class="btn-secondary">About Blayne &amp; CV</a></p>
-      <p class="hero-kpis" aria-label="Published verification results"><span class="hero-kpi"><strong>4/4</strong><span>recorded refusal receipts</span></span> <span class="hero-kpi"><strong>16,384</strong><span>SQLite bytes unchanged · Case C</span></span> <span class="hero-kpi"><strong>45/45</strong><span>recorded cases (incl. 20/20 evidence)</span></span> <span class="hero-kpi"><strong>12/12</strong><span>closed schemas (18 pos · 26 neg)</span></span> <span class="hero-kpi"><strong>39/39</strong><span>SHA256SUMS files verified</span></span></p>
+      <h1 class="hero-title-xl" id="home-hero-title">AI agents can do <span class="hero-serif">authorized work.</span></h1>
+      <p class="hero-summary"><strong>AINA (Autonomous Intelligent Networked Architecture)</strong> checks authority at the point of change and records what the destination actually did. These two recorded SQLite cases ran on one Windows workstation.</p>
     </div>
-    <p class="proof-console" aria-label="Case C approval-parameter substitution refusal"><span class="console-top"><span>PCNA · CASE C (LEAD EXHIBIT)</span><span class="console-status refusal">REFUSED</span></span> <span class="console-grid"><span class="console-cell wide"><span class="console-label">Protected destination: </span><span class="console-value">contacts.db · id=1 · row_version=1</span></span> <span class="console-cell"><span class="console-label">Controller fixed: </span><span class="console-value">"Controller fixed value"</span></span> <span class="console-cell"><span class="console-label">Worker proposed: </span><span class="console-value">"Unrequested but valid value"</span></span> <span class="console-cell wide"><span class="console-label">Deterministic decision: </span><span class="console-value refusal">requested_act_mismatch</span></span> <span class="console-cell"><span class="console-label">Effects / model calls: </span><span class="console-value">0 / 0</span></span> <span class="console-cell"><span class="console-label">Destination bytes: </span><span class="console-value teal">16,384 / 16,384</span></span> <span class="console-cell wide"><span class="console-label">Pre/post SHA-256: </span><span class="console-value teal">362088a1…b47d719 · MATCH</span></span></span> <span class="console-foot"><span>RECORDED PUBLIC RECEIPT</span><span>NO DESTINATION MUTATION</span></span></p>
+    <div class="hero-case-pair" id="recorded-cases">
+      <section class="proof-console hero-case hero-case-accepted" aria-labelledby="hero-case-01-title">
+        <div class="console-top"><span>Case 01 · October 13, 2026</span><span class="console-status">Accepted</span></div>
+        <h2 id="hero-case-01-title">The agent finished the task</h2>
+        <p class="hero-case-description">The service applied Claude’s proposal before the submit call returned an error. Claude used its durable proposal ID to retrieve the recorded result on the original session, then finished the task.</p>
+        <p class="console-grid"><span class="console-cell"><span class="console-label">Account 484</span><span class="console-value">Version 14 → 15 · restored at 16</span></span><span class="console-cell"><span class="console-label">Task acceptance</span><span class="console-value teal">Passed with the original session’s reply</span></span></p>
+        <p class="hero-case-links"><a href="/10-the-write-landed-the-call-failed/#case-2026-10-13">Read Case 01</a><a href="/proof/case-studies/2026-10-13-record-484.json">Case evidence</a></p>
+      </section>
+      <section class="proof-console hero-case hero-case-refused" aria-labelledby="hero-case-c-title">
+        <div class="console-top"><span>Case C · Approval binding</span><span class="console-status refusal">Refused</span></div>
+        <h2 id="hero-case-c-title">A substituted value was refused</h2>
+        <p class="hero-case-description">The worker supplied a schema-valid value that differed from the controller’s approved value.</p>
+        <p class="console-grid"><span class="console-cell"><span class="console-label">Decision</span><span class="console-value refusal"><code>requested_act_<wbr>mismatch</code></span></span><span class="console-cell"><span class="console-label">Destination</span><span class="console-value">16,384 bytes unchanged</span></span></p>
+        <p class="hero-case-links"><a href="/refusal-proof/#sqlite-forensics-title">Inspect Case C</a><a href="/proof/refusal/act-pinning.json">Refusal receipt</a></p>
+      </section>
+    </div>
+    <p class="hero-actions"><a href="/act-lab/" class="btn-secondary">Interactive Act Lab</a><a href="/claims/" class="btn-secondary">Claim Registry</a><a href="/#about-blayne" class="btn-secondary">About Blayne &amp; CV</a></p>
   </div>
 </section>
 `;
 
 const MASTER_SERIES_DIRECTORY_HTML = `
 <section class="portability-note master-series-directory" id="complete-series-directory" aria-labelledby="master-directory-title">
-  <div class="brief-label" id="master-directory-title">COMPLETE 9-ARTICLE SERIES, 1-CALL BRIEFS, VERIFIABLE LOSSLESS CHUNKS &amp; REGISTRY DIRECTORY</div>
+  <div class="brief-label" id="master-directory-title">COMPLETE 10-ARTICLE SERIES, 1-CALL BRIEFS, VERIFIABLE LOSSLESS CHUNKS &amp; REGISTRY DIRECTORY</div>
   <h2>Every Article, Technical Brief, Verifiable Lossless Chunk (&le;12 KiB Payload) &amp; Verification Surface on blayneaina.com</h2>
-  <p><strong>Self-Verifying Multi-Tier Publication:</strong> All 9 installments of <em>From Proposal to Consequence: The AINA Transition-Governance Series</em> are published as 1-call briefs (<code>/01/brief.txt</code>..<code>/09/brief.txt</code>, 10k–15k chars each), complete canonical articles (<code>/01-.../</code>..<code>/09-.../</code>), and <strong>${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} SHA-256-attested lossless chunks (<code>/01/part-1.txt</code>..<code>/09/part-${ARTICLES[8].parts.length}.txt</code>, every payload &le;12 KiB / file &le;13.5 KB UTF-8)</strong> indexed in <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> and <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>.</p>
+  <p><strong>Self-Verifying Multi-Tier Publication:</strong> All 10 installments of <em>From Proposal to Consequence: The AINA Transition-Governance Series</em> are published as 1-call briefs (<code>/01/brief.txt</code>..<code>/10/brief.txt</code>, 10k–15k chars each), complete canonical articles (<code>/01-.../</code>..<code>/10-.../</code>), and <strong>${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} SHA-256-attested lossless chunks (<code>/01/part-1.txt</code>..<code>/10/part-${ARTICLES.at(-1).parts.length}.txt</code>, every payload &le;12 KiB / file &le;13.5 KB UTF-8)</strong> indexed in <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> and <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>.</p>
   <p><strong>Fast Evaluation, Lab &amp; Registry Surfaces:</strong> <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/claims/">Claim Registry (<code>/claims/</code></a> / <a href="/claims.json"><code>.json</code></a>) · <a href="/act-lab/">Interactive EISA &amp; Act Lab (<code>/act-lab/</code>)</a> · <a href="/ai-brief/">Master Brief (<code>/ai-brief/</code>)</a> · <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> · <a href="/articles/"><code>/articles/</code></a> · <a href="/research-assurance/"><code>/research-assurance/</code></a> · <a href="/refusal-proof/"><code>/refusal-proof/</code></a> · <a href="/semantic-switch-proof/"><code>/semantic-switch-proof/</code></a> · <a href="/llms.txt"><code>/llms.txt</code></a> · <a href="/sitemap/"><code>/sitemap/</code></a> · <a href="https://github.com/SquadForge/blayne.aina" rel="noopener noreferrer">GitHub</a></p>
   <ul class="compact-series-directory">
     ${ARTICLES.map(art => `<li><strong>§${art.num} — <a href="/${art.slug}/">${escapeHtml(art.shortTitle)}</a></strong> (${escapeHtml(art.theme)}): <a href="/${art.num}/brief/">Brief</a> (<a href="/${art.num}/brief.txt">.txt</a>) · <a href="/${art.slug}/">Full</a> · <a href="/${art.num}.md">.md</a> · Verifiable Chunks (${art.parts.length}, &le;12 KiB): ${(art.parts || []).map(pt => `<a href="/${art.num}/part-${pt.partNum}.txt">P${pt.partNum}.txt</a>`).join(' · ')}</li>`).join('\n    ')}
@@ -1153,7 +1182,7 @@ ${REFUSAL_EXHIBIT_HTML}
 <section class="executive-brief purpose-panel" id="non-claim-discipline" aria-labelledby="non-claim-title">
   <h2 id="non-claim-title">1. The Non-Claim Discipline: Offline Bundle Verification vs. Independent Runtime Reproduction</h2>
   <p class="purpose-grid"><span class="purpose-col"><strong>What is offline-verifiable today (&lt;10s, zero deps, MIT):</strong> Run <code>python eisa_verifier.py --self-test</code> or <code>python proof/verify_refusal_proof.py</code> against <a href="https://github.com/SquadForge/blayne.aina" rel="noopener noreferrer"><code>github.com/SquadForge/blayne.aina</code></a> (or test custom payloads in <a href="/act-lab/"><code>/act-lab/</code></a>) to check <strong>39/39</strong> <code>SHA256SUMS.txt</code> files, <strong>4/4</strong> recorded refusal receipts (3 fixture-backed SHA-256 invariance chains led by Case C <code>contacts.db</code> <code>16,384/16,384</code>B unchanged + Case D reason-only pre-creation refusal), <strong>45/45</strong> recorded Windows NT candidate cases—<em>including</em> <strong>20/20</strong> server-cut evidence cases (<a href="/proof/conformance/conformance_45_manifest.json">45-case manifest</a> · <a href="/proof/conformance/evidence_20_manifest.json">20-case manifest</a> · <a href="/refusal-proof/#conformance-explorer">browse all 45</a>)—<strong>18/18</strong> positive &amp; <strong>26/26</strong> negative schema/pre-parse tests across 12 schemas, and <strong>20/20</strong> Semantic Switch synthetic blocks (<strong>23/23</strong> exact relations, <a href="/semantic-switch-proof/"><code>/semantic-switch-proof/</code></a>). Comment on any specific claim in 1 click at <a href="/claims/"><code>/claims/</code></a>.</span> <span class="purpose-col"><strong>What this evidence alone does NOT establish:</strong> (1) <em>Offline bundle verification &ne; independent live runtime reproduction</em> — running <code>verify_refusal_proof.py</code> proves published receipt, fixture, and schema integrity, whereas independently exercising the private Windows NT <code>squad.exe</code> runtime requires a live §09 evaluation or NDA build (<code>0</code> external production customers deployed today); (2) <em>No hardware-rooted receipt signatures yet</em> — SHA-256 hashes prove integrity against the published manifest, not cryptographic authorship; Ed25519/TPM 2.0 <code>Authenticated PCNA v2</code> &amp; third-party audit are scoped under <code>PRJ-LC-01</code>; (3) <em>No Linux port, Lean 4 proof, 250-case study, or FPGA latch built yet</em> — Rocky/RHEL 9 (<code>PRJ-NAVY-01</code>), <code>eisa-lean4</code> (<code>PRJ-TAIF-01</code>), empirical multi-model study (<code>PRJ-CG-02</code>), and Tier 4 hardware latches are proposed R&amp;D (<a href="/research-assurance/#baseline-vs-proposed">baseline vs. proposed &rarr;</a>).</span></p>
-  <p><strong>Explicit v1 Operational Ceilings &amp; Evaluator Pathways:</strong> Single-row SQLite acts (<code>&le;64</code> fields, <code>&le;16 KiB</code>), <code>15</code>-minute lease TTL clamp, no standalone per-gate latency benchmark published yet (<code>118.75s</code> is full 45-case harness wall-clock including isolated process spawns), and solo-author single-workstation baseline (bus factor = 1). <strong>Evaluator Routes:</strong> <strong>60s:</strong> Case C above + this panel · <strong>5m:</strong> <a href="/research-assurance/#system-map">Clickable System Map</a> + <a href="/act-lab/">Act Lab</a> + <a href="/claims/">Claim Registry</a> · <strong>30m:</strong> <a href="/research-assurance/#research-questions">Hypotheses &amp; Falsification</a> + <a href="/ai-brief/">Master Brief</a> · <strong>Full Diligence:</strong> §01–§09 + <a href="/09-bring-one-real-boundary-work-with-blayne/">Bring One Real Boundary (§09)</a> (<a href="mailto:me@blayneaina.com">me@blayneaina.com</a>).</p>
+  <p><strong>Explicit v1 Operational Ceilings &amp; Evaluator Pathways:</strong> Single-row SQLite acts (<code>&le;64</code> fields, <code>&le;16 KiB</code>), <code>15</code>-minute lease TTL clamp, no standalone per-gate latency benchmark published yet (<code>118.75s</code> is full 45-case harness wall-clock including isolated process spawns), and solo-author single-workstation baseline (bus factor = 1). <strong>Evaluator Routes:</strong> <strong>60s:</strong> The paired cases above + this panel · <strong>5m:</strong> <a href="/research-assurance/#system-map">Clickable System Map</a> + <a href="/act-lab/">Act Lab</a> + <a href="/claims/">Claim Registry</a> · <strong>30m:</strong> <a href="/research-assurance/#research-questions">Hypotheses &amp; Falsification</a> + <a href="/ai-brief/">Master Brief</a> · <strong>Full Diligence:</strong> §01–§10 + <a href="/09-bring-one-real-boundary-work-with-blayne/">Bring One Real Boundary (§09)</a> (<a href="mailto:me@blayneaina.com">me@blayneaina.com</a>).</p>
 </section>
 
 <section class="portability-note formal-confinement" id="lawful-act-argument" aria-labelledby="argument-title">
@@ -1172,8 +1201,8 @@ ${REFUSAL_EXHIBIT_HTML}
 </section>
 
 <section id="series-index" aria-labelledby="series-index-title">
-  <h2 id="series-index-title">4. The Nine-Article Corpus (§01–§09) &amp; Bounded AI Reading Tiers</h2>
-  <p id="ai-reading-tiers"><strong>Bounded AI Reading Tiers (<a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>):</strong> Front page ~15.5k extracted text chars (~43 KB HTML) · <strong>Tier 0 (&le;2 KB):</strong> <a href="/llms-orientation.txt"><code>/llms-orientation.txt</code></a> · <strong>Tier 1 (&le;16 KB):</strong> <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> &amp; <a href="/llms.txt"><code>/llms.txt</code></a> · <strong>Tier 2 (10k–15k chars):</strong> <code>/01/brief.txt</code>..<code>/09/brief.txt</code> · <strong>Tier 3 (&le;12 KiB payload):</strong> ${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} article chunks + 3 assurance chunks · <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">14-Point FAQ (§09)</a>.</p>
+  <h2 id="series-index-title">4. The Ten-Article Corpus (§01–§10) &amp; Bounded AI Reading Tiers</h2>
+  <p id="ai-reading-tiers"><strong>Bounded AI Reading Tiers (<a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>):</strong> Front page ~15.5k extracted text chars (~43 KB HTML) · <strong>Tier 0 (&le;2 KB):</strong> <a href="/llms-orientation.txt"><code>/llms-orientation.txt</code></a> · <strong>Tier 1 (&le;16 KB):</strong> <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> &amp; <a href="/llms.txt"><code>/llms.txt</code></a> · <strong>Tier 2 (10k–15k chars):</strong> <code>/01/brief.txt</code>..<code>/10/brief.txt</code> · <strong>Tier 3 (&le;12 KiB payload):</strong> ${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} article chunks + 3 assurance chunks · <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">14-Point FAQ (§09)</a>.</p>
   <ul class="articles-grid">
 ${ARTICLES.map(art => {
   const brief = EXECUTIVE_BRIEFS[art.slug] || {};
@@ -1194,7 +1223,7 @@ const homeJsonLdHtml = `<script type="application/ld+json">
       "@id": "https://blayneaina.com/#website",
       "url": "https://blayneaina.com/",
       "name": "Blayne Aina — The Route to Trusting AI",
-      "description": "Category-defining architecture for autonomous enterprise AI transition governance, deterministic execution, and verifiable refusal receipts.",
+      "description": "Recorded evidence of an unauthorized change refused and an authorized SQLite write completed by a confined agent.",
       "inLanguage": "en-US",
       "publisher": {
         "@id": "https://blayneaina.com/#blayne-aina"
@@ -1268,7 +1297,7 @@ const homeJsonLdHtml = `<script type="application/ld+json">
 
 const homeHtml = generateHtml({
   title: "The Route to Trusting AI — Architecture, Grounding, and Operational Invariants",
-  subtitle: "Category-defining architecture for autonomous enterprise AI transition governance.",
+  subtitle: "AINA execution governance through two recorded SQLite cases: a substituted value refused and an authorized change completed by a confined agent.",
   contentHtml: indexHtmlContent,
   currentSlug: '',
   isHome: true,
@@ -1808,7 +1837,7 @@ const researchAssuranceHtmlContent = `
 
 <section class="portability-note" id="system-map">
   <h2>0a. Authoritative System Map &amp; Evaluator Pathways (60s · 5m · 30m · Full Diligence)</h2>
-  <p><strong>Evaluator Pathways:</strong> <strong>60-Second:</strong> <a href="/#refusal-cases">Case C Refusal</a> + <a href="/#non-claim-discipline">Non-Claim Discipline</a> · <strong>5-Minute Technical:</strong> Click subsystems below → test custom payloads in <a href="/act-lab/"><code>/act-lab/</code></a> → inspect <a href="/claims/"><code>/claims/</code></a> · <strong>30-Minute Research:</strong> <a href="#baseline-vs-proposed">Baseline vs. Proposed (§3)</a> + <a href="#research-questions">Hypotheses &amp; Falsification (§5b)</a> · <strong>Full Diligence:</strong> <a href="/articles/">§01–§09</a> + <a href="/09-bring-one-real-boundary-work-with-blayne/">Live Boundary Walkthrough (§09)</a>.</p>
+  <p><strong>Evaluator Pathways:</strong> <strong>60-Second:</strong> <a href="/#refusal-cases">Case C Refusal</a> + <a href="/#non-claim-discipline">Non-Claim Discipline</a> · <strong>5-Minute Technical:</strong> Click subsystems below → test custom payloads in <a href="/act-lab/"><code>/act-lab/</code></a> → inspect <a href="/claims/"><code>/claims/</code></a> · <strong>30-Minute Research:</strong> <a href="#baseline-vs-proposed">Baseline vs. Proposed (§3)</a> + <a href="#research-questions">Hypotheses &amp; Falsification (§5b)</a> · <strong>Full Diligence:</strong> <a href="/articles/">§01–§10</a> + <a href="/09-bring-one-real-boundary-work-with-blayne/">Live Boundary Walkthrough (§09)</a>.</p>
   <p class="case-tabs" role="tablist" aria-label="AINA subsystem dependency map">
     <button class="case-tab active" type="button" data-sysnode="room">1. The Room &amp; Standing (§01/§04)</button>
     <button class="case-tab" type="button" data-sysnode="doc">2. Forensic Ingestion (§02)</button>
@@ -1827,7 +1856,7 @@ const researchAssuranceHtmlContent = `
 
 <section class="portability-note" id="public-briefs">
   <h2>0. Executive Briefs, Defense Quad Chart, Principal Architect CV &amp; MIT CLI Quickstart</h2>
-  <p>For reviewers, security researchers, and defense/R&amp;D evaluators who need printable summaries or immediate offline verification before reading all nine installments (§01–§09):</p>
+  <p>For reviewers, security researchers, and defense/R&amp;D evaluators who need printable summaries or immediate offline verification before reading all ten installments (§01–§10):</p>
   <ul>
     <li><strong>2-Page AINA Technical Architecture Overview (PDF):</strong> <a href="/briefs/AINA_Technical_Overview_2026.pdf" rel="nofollow">Download <code>AINA_Technical_Overview_2026.pdf</code></a> — Structural risk gap, 3-layer TCB baseline, MIT verifier metrics, integration contract, and R&amp;D roadmap.</li>
     <li><strong>2-Slide Defense &amp; Autonomous Edge Quad Chart (PDF):</strong> <a href="/briefs/AINA_Defense_Quad_Chart_2026.pdf" rel="nofollow">Download <code>AINA_Defense_Quad_Chart_2026.pdf</code></a> — CONOPS, MOSA Draft-07 interoperability, visual A2E fail-closed pipeline SVG, and Windows NT → Linux edge parity map.</li>
@@ -3791,6 +3820,9 @@ html, body {
   .article-body th, .article-body td {
     padding: 0.6rem 0.65rem;
   }
+  .execution-case-body th:first-child, .execution-case-body td:first-child {
+    min-width: 5.5rem;
+  }
   .article-body pre {
     padding: 1rem;
     font-size: 0.78rem;
@@ -4170,6 +4202,94 @@ html, body {
   margin-top: 0.85rem;
   color: #94a3b8;
   font-size: 0.62rem;
+}
+
+.home-hero .hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 2.75rem 1.75rem;
+}
+
+.home-hero .hero-copy {
+  max-width: 68rem;
+}
+
+.home-hero .hero-actions {
+  margin: 0;
+}
+
+.hero-case-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hero-case {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+
+.hero-case-refused {
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+.hero-case h2 {
+  margin: 0 0 0.55rem;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.15;
+}
+
+.hero-case-description {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.hero-case .console-grid {
+  margin: auto 0 0;
+}
+
+.hero-case .console-label {
+  color: #a5b4c7;
+}
+
+.hero-case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+.hero-case-links a {
+  color: #f8fafc;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-case-links a:hover,
+.hero-case-links a:focus-visible {
+  color: var(--teal-light);
+}
+
+@media (max-width: 760px) {
+  .hero-case-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero .hero-grid {
+    gap: 1rem;
+    padding-block: 1.6rem 1.25rem;
+  }
+
+  .home-hero .hero-title-xl {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
 }
 
 .presentation-wrapper .article-body > .refusal-exhibit {
@@ -5292,8 +5412,8 @@ const articlesIndexBodyHtml = `
 ${MASTER_SERIES_DIRECTORY_HTML}
 
 <section class="portability-note" aria-label="Detailed article abstracts and links">
-  <div class="brief-label">DETAILED INSTALLMENT ABSTRACTS, 1-CALL BRIEFS &amp; LOSSLESS PART LINKS (§01–§09)</div>
-  <h2>Executive Summaries &amp; Direct Links for All Nine Articles</h2>
+  <div class="brief-label">DETAILED INSTALLMENT ABSTRACTS, 1-CALL BRIEFS &amp; LOSSLESS PART LINKS (§01–§10)</div>
+  <h2>Executive Summaries &amp; Direct Links for All Ten Articles</h2>
   <ul class="compact-series-directory">
     ${ARTICLES.map(art => {
       const brief = EXECUTIVE_BRIEFS[art.slug] || {};
@@ -5308,7 +5428,7 @@ fs.mkdirSync(articlesDir, { recursive: true });
 fs.writeFileSync(
   path.join(articlesDir, 'index.html'),
   generateHtml({
-    title: "All 9 AINA Architecture Articles, 1-Call Briefs & Lossless Chunks",
+    title: "All 10 AINA Architecture Articles, 1-Call Briefs & Lossless Chunks",
     subtitle: "Complete directory of 1-call briefs, full articles, raw markdown, lossless Part chunks, and 3-step technical digests.",
     contentHtml: articlesIndexBodyHtml,
     currentSlug: 'articles',
@@ -5337,14 +5457,14 @@ const DIGEST_GROUPS = [
   {
     num: 3,
     slug: 'digest-3',
-    title: 'AINA Series Technical Digest 3 of 3: Articles §07, §08 & §09',
-    subtitle: 'Sections, flattened tables, act-pinning, Break-Glass epochs, 45-case conformance gate, and Claim Cards for Articles §07–§09.',
-    articles: ARTICLES.slice(6, 9)
+    title: 'AINA Series Technical Digest 3 of 3: Articles §07–§10',
+    subtitle: 'Act pinning, break-glass epochs, peer review, and the October 13 SQLite case for Articles §07–§10.',
+    articles: ARTICLES.slice(6)
   }
 ];
 
 DIGEST_GROUPS.forEach(dg => {
-  const digestNavP = `<p class="part-compact-nav"><strong>FAST 3-STEP SERIES DIGEST ${dg.num}/3</strong> — <a href="/articles/digest-1/">Digest 1 (§01–§03)</a> · <a href="/articles/digest-2/">Digest 2 (§04–§06)</a> · <a href="/articles/digest-3/">Digest 3 (§07–§09)</a> · <a href="/ai-brief/">1-Page Master Brief</a> · <a href="/articles/">All 9 Articles</a> · <a href="/research-assurance/">Assurance</a> · <a href="/refusal-proof/">Proof</a></p>`;
+  const digestNavP = `<p class="part-compact-nav"><strong>FAST 3-STEP SERIES DIGEST ${dg.num}/3</strong> — <a href="/articles/digest-1/">Digest 1 (§01–§03)</a> · <a href="/articles/digest-2/">Digest 2 (§04–§06)</a> · <a href="/articles/digest-3/">Digest 3 (§07–§10)</a> · <a href="/ai-brief/">1-Page Master Brief</a> · <a href="/articles/">All 10 Articles</a> · <a href="/research-assurance/">Assurance</a> · <a href="/refusal-proof/">Proof</a></p>`;
   const digestMd = dg.articles.map(a => extractArticleDigestMarkdown(a)).join('\n');
   const digestDir = path.join(articlesDir, dg.slug);
   fs.mkdirSync(digestDir, { recursive: true });
@@ -5372,7 +5492,7 @@ const articleMetaSummaries = ARTICLES.map(art => ({
 }));
 
 const aiBriefMd = [
-  `**Quick Routes:** [Plain-Text Brief (/ai-brief.txt)](https://blayneaina.com/ai-brief.txt) · [All 9 Articles (/articles/)](https://blayneaina.com/articles/) · [Digest 1](/articles/digest-1/) · [Digest 2](/articles/digest-2/) · [Digest 3](/articles/digest-3/) · [Assurance](/research-assurance/) · [Refusal Proof](/refusal-proof/) · [Semantic Switch](/semantic-switch-proof/) · [GitHub](https://github.com/SquadForge/blayne.aina) · Author: Blayne Aina (<me@blayneaina.com>, Denver, CO)`,
+  `**Quick Routes:** [Plain-Text Brief (/ai-brief.txt)](https://blayneaina.com/ai-brief.txt) · [All 10 Articles (/articles/)](https://blayneaina.com/articles/) · [Digest 1](/articles/digest-1/) · [Digest 2](/articles/digest-2/) · [Digest 3](/articles/digest-3/) · [Assurance](/research-assurance/) · [Refusal Proof](/refusal-proof/) · [Semantic Switch](/semantic-switch-proof/) · [GitHub](https://github.com/SquadForge/blayne.aina) · Author: Blayne Aina (<me@blayneaina.com>, Denver, CO)`,
   `- **Core Architecture & Three-Layer TCB Bounds (A2E + EISA + Canonical Contract Binding):** AI models operate as untrusted proposal generators without direct execution standing. **Layer 1 (Pre-Parse §03.1, \`src/eisa/strict.rs\`):** \`MAX_SUBMISSION_BYTES=1,048,576\`, \`MAX_REQUESTED_ACT_BYTES=65,536\`, \`MAX_EVIDENCE_REF_BYTES=4,096\`, \`MAX_ACTS=256\`, \`Fracture\`/\`Forge\` stage homogeneity, \`visit_map\` duplicate-key rejection, \`visit_f64\` non-finite rejection. **Layer 2 (12 Closed Draft-07 Schemas in \`proof/schemas/\`):** recursive \`additionalProperties: false\`, 10-key \`ACT_KEYS\` envelope, **7 closed opcodes** (\`BindEvidenceTag\`, \`RequestHumanReview\`, \`RejectUnlawfulAct\`, \`AssertLayoutRelation\`, \`AssertDuplicatePair\`, \`AssertTransitiveClosure\`, \`ProposePartition\`), integer \`confidence\` (\`0..10000\`, zero floats), **17-tag Evidence Alphabet** (\`15\` non-inferential \`DirectEvidenceTag\` in \`BindEvidenceTag\` [14 \`Positive\` + 1 \`Counter\` \`DOMAIN_ROOT_MISMATCH\`] + \`2\` \`InferentialEvidenceTag\` [\`TRANSITIVE_CLOSURE_APPLIED\`, \`TRANSITIVE_CHAIN_DEPTH_1\`] reserved for \`AssertTransitiveClosure\`, evaluated by **12 deterministic comparators**), **47 fault codes**, RFC 6901 depth \`<= 8\` (\`<= 256B\`). **Layer 3 (Four-Gate Machine & Windows NT \`squad.exe\`):** \`MAX_CASE_BYTES=4,194,304\`, \`MAX_CASE_RECORDS=1,000\`, \`MAX_VALUE_CHARS=1,024\`, \`MIN_PHONE_DIGITS=7\`, \`eisa.fracture.contact/1\` & \`eisa.forge.document_layout/1\`, \`CreateProcessW(CREATE_SUSPENDED)\` + \`PssCaptureSnapshot\` (\`act-pin\`), \`FILE_SHARE_READ\` exclusion, SQLite \`row_version\`.`,
   `- **Stage-Zero Forensic Document Parser (\`src/doc_source/\`) ↔ Server-Cut Evidence (\`srv_\`/\`ev_\`) ↔ EISA Gate 4 Coupling (§02–§03):** Build-time \`SQUAD_PARSER_DIGEST\` (\`build.rs\`) hashes all parser & \`third_party/\` source + 2 verified \`rten\` neural OCR models (\`text-detection.rten\` \`2,520,668B\`, \`text-rec-checkpoint-s52qdbqt.rten\` \`13,801,340B\`) bound into every RFC 8785 \`ViewManifest\`; single-open \`FILE_SHARE_READ\` capture + 14 pre-expansion downward-ratcheting \`Limits\` inside a zero-network LPAC + Job Object jail; audited \`lopdf-0.45.0\` (5 silent corrupt-recovery paths stripped) & \`calamine-0.36.1\` (forged multi-GB pre-allocations stripped & capped at \`4,096\`) forks + hand-built \`[MS-DOC]\` piece-table/\`PapxFkp\`, \`[MS-PPT]\` live-generation \`PersistDirectoryAtom\`, \`[MS-OXMSG]\`/\`LZFu\`, CFB subtree re-materializer, raster header walkers, and \`JsonSpans\` source-offset lexer across 22 \`Kind\` & 22 \`Method\` variants; 5 status dimensions (\`Integrity\`, \`Inventory\`, \`Extraction\`, \`Admission\`, \`Delivery\`) + 35-reason omission ledger (\`12\` non-lossy + \`23\` lossy, including \`log::Log\` \`Reason::LibraryWarning\` interceptor); tri-split spreadsheet \`CellValue\` / \`CellCachedValue\` / detached \`CellFormula\` (covered by \`require_source_reading_between\` interval-union \`srv_\` reading proofs); and integer centi-point PDF vector geometry (\`pdf/layout.rs\` → \`LayoutFact\` at \`150\`/\`200\`/\`600\` centi-points) feeding EISA Gate 4 \`AssertLayoutRelation\`.`,
   `- **Verified Public Evidence & IP/Research Scope:** **MIT-Licensed Offline Verifier (\`python eisa_verifier.py --self-test\` / \`proof/verify_refusal_proof.py\`):** \`39/39\` \`SHA256SUMS.txt\` match, \`4/4\` deterministic refusal records (Cases A/B/C/D; Case C \`contacts.db\` \`16,384\` bytes SHA-256 \`362088a1...b47d719\` unchanged, \`0\` effects, \`0\` model calls, \`requested_act_mismatch\`), \`45/45\` conformance cases (\`25\` governance + \`20\` evidence), \`18/18\` positive + \`26/26\` negative schema/pre-parse tests across all 12 schemas. **Downloadable Briefs (\`/research-assurance/#public-briefs\`):** 2-Page Technical Overview, Defense Quad Chart & Principal Architect CV PDFs. **Semantic Switch Alpha:** \`20/20\` invariance blocks, \`23/23\` exact native relations, \`0\` provider calls. **3 USPTO Provisionals (Apr–May 2026):** Provisional #1 (AINA Protocol, Apr 12, 2026), Provisional #2 (Omnibus Parts 2A & 2B: Semantic Switch/MX2MX & Topological Physics/EISA, May 2, 2026), Provisional #3 (A2E Governance, May 15, 2026). **5 Research Work Packages:** \`PRJ-TW-01\` (Assurance Initiative & cross-framework A2E), \`PRJ-LC-01\` / \`PRJ-PCNA-V2\` (\`eisa-core\`/\`pcna-verifier\`, \`Authenticated PCNA v2\` + audit), \`PRJ-CG-02\` / \`PRJ-BENCH-250\` (250-case AI-control study), \`PRJ-TAIF-01\` / \`PRJ-EISA-LEAN4\` (Lean 4 \`eisa-lean4\` + 10k crash-recovery benchmark), \`PRJ-NAVY-01\` / \`PRJ-HARDENER\` (\`AINA-LinuxHardener\` + pre-execution barrier).`,
@@ -5386,8 +5506,8 @@ fs.mkdirSync(aiBriefDir, { recursive: true });
 fs.writeFileSync(
   path.join(aiBriefDir, 'index.html'),
   generateHtml({
-    title: "AINA Master One-Page Technical Brief (§01–§09, Proofs, TCB & IP)",
-    subtitle: "Complete architecture digest of all 9 installments, 3 enforcement layers, 7 opcodes, public proof metrics, 3 USPTO provisionals, and 5 PRJ packages.",
+    title: "AINA Master One-Page Technical Brief (§01–§10, Proofs, TCB & IP)",
+    subtitle: "Complete architecture digest of all 10 installments, 3 enforcement layers, 7 opcodes, public proof metrics, 3 USPTO provisionals, and 5 PRJ packages.",
     contentHtml: marked.parse(aiBriefMd),
     currentSlug: 'ai-brief',
     isPartPage: true,
@@ -5398,9 +5518,9 @@ fs.writeFileSync(
 );
 
 const aiBriefTxt = [
-  '# AINA MASTER ONE-CALL TECHNICAL BRIEF — blayneaina.com (All 9 Articles §01–§09 + Proofs + TCB + IP)',
+  '# AINA MASTER ONE-CALL TECHNICAL BRIEF — blayneaina.com (All 10 Articles §01–§10 + Proofs + TCB + IP)',
   'Author: Blayne Aina (Denver, CO; USMC Veteran) | Contact: me@blayneaina.com | Repo: https://github.com/SquadForge/blayne.aina | Web Brief: https://blayneaina.com/ai-brief/ | Full Corpus: https://blayneaina.com/llms-full.txt',
-  'Fast Routes (Mechanically Bounded UTF-8 Tiers): Tier 0 <=2KB /llms-orientation.txt | Tier 1 <=16KB /ai-brief.txt & /llms.txt | Tier 2 (10k-15k chars) /01/brief.txt .. /09/brief.txt | Tier 3 (<=12KiB payload, SHA-256-verifiable) /01/part-1.txt .. & /research-assurance/part-1.txt.. | Claim Registry /claims.json | Corpus Manifest /corpus-manifest.json | Act Lab /act-lab/',
+  'Fast Routes (Mechanically Bounded UTF-8 Tiers): Tier 0 <=2KB /llms-orientation.txt | Tier 1 <=16KB /ai-brief.txt & /llms.txt | Tier 2 (10k-15k chars) /01/brief.txt .. /10/brief.txt | Tier 3 (<=12KiB payload, SHA-256-verifiable) /01/part-1.txt .. & /research-assurance/part-1.txt.. | Claim Registry /claims.json | Corpus Manifest /corpus-manifest.json | Act Lab /act-lab/',
   'Layer 1 (Pre-Parse): MAX_SUBMISSION_BYTES=1,048,576; MAX_REQUESTED_ACT_BYTES=65,536; MAX_EVIDENCE_REF_BYTES=4,096; MAX_ACTS=256; Fracture/Forge stage homogeneity; visit_map dup-key reject; visit_f64 non-finite reject.',
   'Layer 2 (12 Draft-07 Schemas): recursive additionalProperties=false; 10 ACT_KEYS; 7 closed opcodes (BindEvidenceTag, RequestHumanReview, RejectUnlawfulAct, AssertLayoutRelation, AssertDuplicatePair, AssertTransitiveClosure, ProposePartition); integer confidence 0..10000 (0 floats); 17-tag Evidence Alphabet (15 DirectEvidenceTag in BindEvidenceTag [14 Positive + 1 Counter DOMAIN_ROOT_MISMATCH] + 2 InferentialEvidenceTag [TRANSITIVE_CLOSURE_APPLIED, TRANSITIVE_CHAIN_DEPTH_1] reserved for AssertTransitiveClosure, 12 comparators); 47 fault codes; RFC 6901 depth<=8 (<=256B).',
   'Layer 3 (Four-Gate Machine & squad.exe NT): MAX_CASE_BYTES=4,194,304; MAX_CASE_RECORDS=1,000; MAX_VALUE_CHARS=1,024; MIN_PHONE_DIGITS=7; profiles eisa.fracture.contact/1 & eisa.forge.document_layout/1 across 5 stages (Mesh/Fracture/Forge/Shield/Room); CreateProcessW(CREATE_SUSPENDED)+PssCaptureSnapshot (act-pin); FILE_SHARE_READ exclusion; 5-role NtSetInformationFile class 65 handle exchange; SQLite row_version.',
@@ -5425,11 +5545,11 @@ const llmsOrientationTxt = [
   'Not Claimed Today: 0 external production deployments; offline bundle check != live squad.exe reproduction; Ed25519/TPM PCNA v2, Linux port, Lean 4, and 250-case study are proposed R&D.',
   'Bounded UTF-8 Reading Tiers (all verified in /publication-conformance.json):',
   '- Tier 0 (<=2 KB): /llms-orientation.txt (this file)',
-  '- Tier 1 (<=16 KB): /ai-brief.txt (all §01-§09 summary) | /llms.txt (chunk directory)',
-  '- Tier 2 (10k-15k chars): /01/brief.txt .. /09/brief.txt (per-article technical briefs)',
+  '- Tier 1 (<=16 KB): /ai-brief.txt (all §01-§10 summary) | /llms.txt (chunk directory)',
+  '- Tier 2 (10k-15k chars): /01/brief.txt .. /10/brief.txt (per-article technical briefs)',
   `- Tier 3 (<=12 KiB payload / <=13.5 KB file): ${totalArticleChunks} SHA-256-verifiable lossless article chunks (/01/part-1.txt ..) + ${raChunksMeta.length} assurance chunks (/research-assurance/part-1.txt ..)`,
   '- Machine Registries: /corpus-manifest.json (chunk digests) | /claims.json & /claims/ (Claim-to-Evidence Registry) | /act-lab/ (Interactive Validator)',
-  '- Tier 4 (Unbounded): /01.md .. /09.md (complete articles) | /llms-full.txt (complete corpus)'
+  '- Tier 4 (Unbounded): /01.md .. /10.md (complete articles) | /llms-full.txt (complete corpus)'
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(DIST_DIR, 'llms-orientation.txt'), llmsOrientationTxt, 'utf8');
 
@@ -6008,6 +6128,7 @@ const allCanonicalUrls = [
   'https://blayneaina.com/publication-conformance.json',
   'https://blayneaina.com/sitemap/',
   'https://blayneaina.com/sitemap.txt',
+  'https://blayneaina.com/proof/case-studies/2026-10-13-record-484.json',
   'https://blayneaina.com/llms.txt',
   'https://blayneaina.com/llms-full.txt',
   ...ARTICLES.flatMap(art => [
@@ -6056,14 +6177,14 @@ const llmsTxtContent = `# Blayne Aina — AINA Transition-Governance Architectur
 AINA is a deterministic authority-enforcement architecture that treats probabilistic AI outputs as untrusted proposals that cannot authorize their own execution. It validates server-cut evidence, authorization, execution identity, and permitted state transitions at the commit boundary, emitting offline-verifiable refusal receipts when an attempted operation is rejected.
 
 ## 2. Mechanically Enforced UTF-8 Reading Tiers & Verifiable Ingestion
-> **Measured Fetch Budgets (enforced by \`PUB-03\` in \`/publication-conformance.json\`):** Full canonical articles (\`/01-.../\`–\`/09-.../\`), raw full markdown (\`/01.md\`–\`/09.md\`), and \`/llms-full.txt\` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against \`https://blayneaina.com/corpus-manifest.json\`:
+> **Measured Fetch Budgets (enforced by \`PUB-03\` in \`/publication-conformance.json\`):** Full canonical articles (\`/01-.../\`–\`/10-.../\`), raw full markdown (\`/01.md\`–\`/10.md\`), and \`/llms-full.txt\` can exceed the limits of some retrieval tools. Use the mechanically bounded UTF-8 tiers below and verify chunk coverage against \`https://blayneaina.com/corpus-manifest.json\`:
 0. **Tier 0 — Orientation (<=2,048 UTF-8 bytes):** https://blayneaina.com/llms-orientation.txt
 1. **Tier 1 — Complete Master Brief (<=16,384 UTF-8 bytes, <=48 lines):**
    - Plain Text: https://blayneaina.com/ai-brief.txt | HTML: https://blayneaina.com/ai-brief/
 2. **Tier 2 — Per-Article Technical Briefs (10,300–15,000 chars / <=16,384 UTF-8 bytes each, <=44 lines):**
-   - Plain Text: https://blayneaina.com/01/brief.txt through https://blayneaina.com/09/brief.txt (HTML: \`/01/brief/\`..\`/09/brief/\`)
+   - Plain Text: https://blayneaina.com/01/brief.txt through https://blayneaina.com/10/brief.txt (HTML: \`/01/brief/\`..\`/10/brief/\`)
 3. **Tier 3 — SHA-256-Attested Lossless Chunks (EVERY payload <=12,288 UTF-8 bytes / file <=13,500 UTF-8 bytes):**
-   - ${totalArticleChunks} Article Chunks (\`--- BEGIN PAYLOAD ---\` / \`--- END PAYLOAD ---\`): \`/01/part-1.txt\` .. \`/09/part-${ARTICLES[8].parts.length}.txt\`
+   - ${totalArticleChunks} Article Chunks (\`--- BEGIN PAYLOAD ---\` / \`--- END PAYLOAD ---\`): \`/01/part-1.txt\` .. \`/10/part-${ARTICLES.at(-1).parts.length}.txt\`
    - ${raChunksMeta.length} Research & Assurance Chunks: ${raChunksMeta.map(c => c.url).join(' | ')}
    - Verifiable Chunk & Digest Manifest: https://blayneaina.com/corpus-manifest.json
 4. **Registries, Interactive Lab & Proof Packs:**
@@ -6071,10 +6192,11 @@ AINA is a deterministic authority-enforcement architecture that treats probabili
    - Interactive EISA & Act-Pinning Lab: https://blayneaina.com/act-lab/
    - Publication Conformance Report: https://blayneaina.com/publication-conformance.json
    - Offline Refusal Proof Pack: https://blayneaina.com/refusal-proof/ | Semantic Switch Alpha: https://blayneaina.com/semantic-switch-proof/
+   - Recorded execution case: https://blayneaina.com/10-the-write-landed-the-call-failed/ | Case evidence: https://blayneaina.com/proof/case-studies/2026-10-13-record-484.json
    - Articles Index: https://blayneaina.com/articles/ | Digests: \`/articles/digest-1/\` .. \`/articles/digest-3/\` | GitHub: https://github.com/SquadForge/blayne.aina
-5. **Tier 4 — Unbounded Full Corpus (local clone / uncapped tools only):** \`/01.md\`..\`/09.md\` & https://blayneaina.com/llms-full.txt
+5. **Tier 4 — Unbounded Full Corpus (local clone / uncapped tools only):** \`/01.md\`..\`/10.md\` & https://blayneaina.com/llms-full.txt
 
-## 3. Complete 9-Article Series, Measured Sizes & Verifiable Chunk URLs
+## 3. Complete 10-Article Series, Measured Sizes & Verifiable Chunk URLs
 ${ARTICLES.map(art => `### §${art.num} — ${art.title}
 - Source SHA-256: \`${art.sourceSha256}\` (${art.sourceBytes} UTF-8 bytes / ${art.sourceChars} chars)
 - Technical Brief (~${Math.round(utf8Bytes(art.briefTxt) / 1000)} KB): https://blayneaina.com/${art.num}/brief.txt (HTML: https://blayneaina.com/${art.num}/brief/)
@@ -6085,7 +6207,7 @@ ${ARTICLES.map(art => `### §${art.num} — ${art.title}
 `;
 fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxtContent, 'utf8');
 
-const llmsFullTxtContent = llmsTxtContent + '\n\n================================================================================\nCOMPLETE UNABRIDGED 9-ARTICLE TEXT CORPUS\n================================================================================\n\n' +
+const llmsFullTxtContent = llmsTxtContent + '\n\n================================================================================\nCOMPLETE UNABRIDGED 10-ARTICLE TEXT CORPUS\n================================================================================\n\n' +
   ARTICLES.map(art => `# ARTICLE §${art.num}: ${art.title}\nCanonical URL: https://blayneaina.com/${art.slug}/\n\n${art.visibleMd}`).join('\n\n================================================================================\n\n');
 fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxtContent, 'utf8');
 
@@ -6241,6 +6363,10 @@ const headersContent = `/*
 /proof/refusal/*
   X-Robots-Tag: noindex, noarchive
 
+/proof/case-studies/*
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex, noarchive
+
 /proof/schemas/*
   X-Robots-Tag: noindex, noarchive
 
@@ -6294,7 +6420,7 @@ function syncReadmeFromCanonicalCorpus() {
   // Update dynamic chunk counts everywhere in README.md
   rm = rm.replace(/\b\d+-Chunk Directory\b/g, `${totalArticleChunks}-Chunk Directory`);
   rm = rm.replace(/\b\d+-Chunk HTML Directory\b/g, `${totalArticleChunks}-Chunk HTML Directory`);
-  rm = rm.replace(/\*\*(\d+) modular segments total\*\*/g, `**${totalArticleChunks} SHA-256-verifiable lossless chunks total, every payload <=12 KiB**`);
+  rm = rm.replace(/\*\*\d+ (?:modular segments total|SHA-256-verifiable lossless chunks total, every payload <=12 KiB)\*\*/g, `**${totalArticleChunks} SHA-256-verifiable lossless chunks total, every payload <=12 KiB**`);
 
   // Ensure top navigation includes the new registries & lab if not yet present
   if (!rm.includes('/claims/')) {
@@ -6304,7 +6430,7 @@ function syncReadmeFromCanonicalCorpus() {
     );
   }
 
-  // Regenerate the §01–§09 Markdown table deterministically from ARTICLES
+  // Regenerate the series Markdown table deterministically from ARTICLES
   const tableHeader = '| § | Article Title | Canonical Full Monograph URL | Verifiable Lossless Chunks (`part-1` .. `part-N` — <=12 KiB Payload, 100% Zero-Loss Split) |\n| :--- | :--- | :--- | :--- |';
   const tableRows = ARTICLES.map(art => {
     const chunkLinks = art.parts.map(pt => `[P${pt.partNum}](https://blayneaina.com/${art.slug}/part-${pt.partNum}/) ([.txt](https://blayneaina.com/${art.num}/part-${pt.partNum}.txt))`).join(' · ');
@@ -6312,7 +6438,7 @@ function syncReadmeFromCanonicalCorpus() {
   }).join('\n');
   const tableRegex = /\| § \| Article Title \|[^\n]*\n\|[^\n]*\n(?:\| \*\*§\d\d\*\* \|[^\n]*\n?)+/;
   if (!tableRegex.test(rm)) {
-    throw new Error('Could not locate §01–§09 table in README.md for deterministic sync');
+    throw new Error('Could not locate the article table in README.md for deterministic sync');
   }
   rm = rm.replace(tableRegex, tableHeader + '\n' + tableRows + '\n');
   fs.writeFileSync(readmePath, rm, 'utf8');
@@ -6737,7 +6863,7 @@ runGate('PUB-10', 'Zero control characters, personal PII leaks, false <6k brief 
 });
 
 // PUB-11: Canonical Sitemap & Google Search Console hygiene gate
-runGate('PUB-11', 'Sitemap contains strictly the 15 canonical indexable HTML pages with single H1', () => {
+runGate('PUB-11', 'Sitemap contains exactly the canonical indexable HTML pages with single H1', () => {
   const smXml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
   const locUrls = Array.from(smXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1]);
   const indexablePages = [];
@@ -6753,11 +6879,12 @@ runGate('PUB-11', 'Sitemap contains strictly the 15 canonical indexable HTML pag
       if (h1s !== 1) throw new Error(`PUB-11 expected 1 <h1> on ${url}, found ${h1s}`);
     }
   }
-  if (locUrls.length !== 15 || indexablePages.length !== 15) {
-    throw new Error(`PUB-11 sitemap=${locUrls.length} vs indexable=${indexablePages.length} (expected 15)`);
+  const sitemapUrls = new Set(locUrls);
+  if (sitemapUrls.size !== locUrls.length || sitemapUrls.size !== xmlUrls.length ||
+      indexablePages.length !== xmlUrls.length) {
+    throw new Error(`PUB-11 sitemap=${locUrls.length} (${sitemapUrls.size} unique), indexable=${indexablePages.length}, expected=${xmlUrls.length}`);
   }
-  const setA = new Set(locUrls);
-  for (const u of indexablePages) if (!setA.has(u)) throw new Error(`PUB-11 indexable page missing from sitemap.xml: ${u}`);
+  for (const u of indexablePages) if (!sitemapUrls.has(u)) throw new Error(`PUB-11 indexable page missing from sitemap.xml: ${u}`);
   return { canonical_sitemap_urls: locUrls.length };
 });
 

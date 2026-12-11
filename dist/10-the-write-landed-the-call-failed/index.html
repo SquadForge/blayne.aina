@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Write Landed. The Call Failed. | Blayne Aina</title>
+  <meta name="description" content="One confined AI worker, one protected SQLite change, and the evidence that kept a failed response from becoming a second write.">
+  <meta name="author" content="Blayne Aina">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://blayneaina.com/10-the-write-landed-the-call-failed/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Write Landed. The Call Failed.">
+  <meta property="og:description" content="One confined AI worker, one protected SQLite change, and the evidence that kept a failed response from becoming a second write.">
+  <meta property="og:url" content="https://blayneaina.com/10-the-write-landed-the-call-failed/">
+  <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Write Landed. The Call Failed.">
+  <meta name="twitter:description" content="One confined AI worker, one protected SQLite change, and the evidence that kept a failed response from becoming a second write.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The Write Landed. The Call Failed.",
+  "description": "A recorded AINA execution case tracing an exact SQLite change, a failed submit response, original-session reconciliation, strict acceptance, and a governed restore.",
+  "url": "https://blayneaina.com/10-the-write-landed-the-call-failed/",
+  "mainEntityOfPage": "https://blayneaina.com/10-the-write-landed-the-call-failed/",
+  "author": { "@type": "Person", "name": "Blayne Aina", "url": "https://blayneaina.com/#about-blayne" },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "position": 10,
+  "isPartOf": { "@type": "CreativeWorkSeries", "name": "From Proposal to Consequence: The AINA Transition-Governance Series", "url": "https://blayneaina.com/articles/" }
+}
+</script>
+
+  <link rel="stylesheet" href="/style.css?v=20261211">
+</head>
+<body>
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header"><div class="header-inner"><a href="/" class="brand"><span class="brand-name">BLAYNE AINA</span> <span class="brand-divider">/</span> <span class="brand-tagline">The Route to Trusting AI</span></a> <nav class="header-actions" aria-label="Primary site navigation"><a href="/ai-brief/" class="header-link">AI Brief (§01–§10)</a> <a href="/articles/" class="header-link">All 10 Articles</a> <a href="/research-assurance/" class="header-link">Assurance</a> <a href="/refusal-proof/" class="header-link">Proof</a> <a href="/claims/" class="header-link">Claims</a> <a href="/#about-blayne" class="header-link">About Blayne</a> <a href="https://github.com/SquadForge/blayne.aina" class="header-link" rel="noopener noreferrer">GitHub</a> <button type="button" class="header-link header-search" id="quickSearchBtn" aria-label="Search articles and proof artifacts">Search</button> <a href="/09-bring-one-real-boundary-work-with-blayne/" class="header-cta">Peer Review (§09)</a> <button id="themeToggle" class="theme-btn" aria-label="Toggle theme"><span class="theme-icon light">☀️</span><span class="theme-icon dark">🌙</span></button><button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button></nav></div></header>
+  <div class="candidate-ribbon" role="region" aria-label="Peer review and structured brief navigation"><span class="candidate-identity"><strong>TECHNICAL REVIEW &amp; BRIEF INDEX:</strong></span> <nav class="candidate-links" aria-label="Evaluation paths"><a href="/ai-brief/">Master Brief</a> · <a href="/ai-brief.txt">Plain Text</a> · <a href="/claims/">Claim Registry</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/research-assurance/">Assurance</a> · <a href="/#about-blayne">About &amp; CV</a> · <a href="mailto:me@blayneaina.com" class="candidate-email">me@blayneaina.com</a></nav></div>
+  <div class="layout-container ">
+    <main class="content-area">
+      <article class="prose-wrapper ">
+<header class="article-header"><h1 class="article-title">The Write Landed. The Call Failed.</h1><p class="article-subtitle">One confined AI worker, one protected SQLite change, and the evidence that kept a failed response from becoming a second write.</p><p class="article-meta"><span class="meta-item author">By Blayne Aina</span> · <span class="meta-item role">Principal Systems Architect and creator of AINA</span> · <span class="meta-item date">December 10, 2026</span> · <span class="meta-item tag">AINA Recorded Execution Case</span></p></header>
+
+
+    <div class="subpage-purpose">Bounded AI &amp; Direct Reading Tiers: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/10/part-1.txt">Lossless Verifiable Chunks (<code>/10/part-1.txt</code>.., all &le;12 KiB payload / &le;13.5 KB file)</a> · <a href="/10/brief.txt">1-Call §10 Brief (<code>/10/brief.txt</code>, 10k–15k chars)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/10.md">Full Raw .md (unabridged)</a></div>
+
+
+    <section class="executive-brief" aria-label="Executive reading guide">
+      <div class="brief-label">Executive reading guide · 60 seconds</div>
+      <dl class="brief-grid">
+        <div class="brief-item">
+          <dt>Problem</dt>
+          <dd>A post-commit response error can hide an applied change and invite a duplicate write.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>What it proves</dt>
+          <dd>A durable proposal ID let the original worker recover an applied SQLite outcome after the submit response failed. The Room verified its same-session result and reply. A separately governed restore returned the field at version 16.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Peer review &amp; diligence scope</dt>
+          <dd>Read the sanitized case evidence alongside the destination, receipt and acceptance records described here.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Next step</dt>
+          <dd>Trace the event IDs in the evidence extract and compare §07&#039;s original-session return contract.</dd>
+        </div>
+      </dl>
+    </section>
+
+
+        <div class="article-body execution-case-body">
+
+    <section class="portability-note part-directory" aria-label="AI brief and multi-part chunk directory">
+      <div class="brief-label">VERIFIABLE AI INGESTION &amp; LOSSLESS CHUNKS (2 PARTS · EVERY PAYLOAD &le;12 KiB / FILE &le;13.5 KB UTF-8)</div>
+      <p><strong>Bounded Reading Routes:</strong> Full article payload is 20,679 UTF-8 bytes (20,660 chars; SHA-256 <code>9c48327a829afec8…</code>). Fetch <a href="/llms-orientation.txt"><strong>2 KB Orientation</strong></a>, <a href="/10/brief.txt"><strong>§10 Technical Brief</strong> (<code>/10/brief.txt</code>, 10k–15k chars)</a>, or the SHA-256-attested lossless <code>.txt</code> chunks below (indexed in <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a>):</p>
+      <ul>
+        <li><a href="/10/part-1.txt"><strong>Chunk 1/2 (.txt):</strong> <code>https://blayneaina.com/10/part-1.txt</code></a> · <a href="/10-the-write-landed-the-call-failed/part-1/">HTML</a> (11,612 payload B / 11,598 chars · <code>c23df1484e82…</code>) — Introduction &amp; Overview · Case 01 · October 13, 2026 · Account 484 · 1. Give the worker a task it can prove it read · 2. The destination ledger and the RPC tell different parts of the story · 3. Recover the result, then close the obligation · 4. Restore the value and advance the version</li>
+        <li><a href="/10/part-2.txt"><strong>Chunk 2/2 (.txt):</strong> <code>https://blayneaina.com/10/part-2.txt</code></a> · <a href="/10-the-write-landed-the-call-failed/part-2/">HTML</a> (9,067 payload B / 9,062 chars · <code>76ce4df4a37c…</code>) — 5. The orchestration decision that made the run legible · 6. Reconstruct the run by identity · 7. The response contract this run exposed · 8. Which evidence closes which part of the workflow · The Article 10 Claim Card · Frequently Asked Questions · Continue the Series</li>
+      </ul>
+      <p class="panel-note"><strong>Series Navigation:</strong> <a href="/articles/">All 10 Articles (<code>/articles/</code>)</a> · <a href="/claims/">Claim Registry (<code>/claims/</code>)</a> · <a href="/act-lab/">Interactive Act Lab (<code>/act-lab/</code>)</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a> · Prev: <a href="/09-bring-one-real-boundary-work-with-blayne/">§09</a>.</p>
+    </section>
+
+<p>At <strong>17:56:01 on October 13, 2026</strong>, the destination ledger recorded an applied change to one SQLite row. Account <code>484</code> now held the approved billing address at version <code>15</code>.</p>
+<p>The worker got an error back from the submit call.</p>
+<p>It had been asked to make one proposal. Now it had to decide whether the error meant it should send another. It checked the submissions already recorded for its task and found one. Then it read the durable result on the original broker session.</p>
+<blockquote>
+<p>A submission exists despite the error. I&#39;ll read its result.</p>
+</blockquote>
+<p>The worker made a judgment call when it chose to check. By then, AINA had already given the proposal a durable identity. The worker could use that identity to ask the service for the recorded disposition on its original session. The error text alone could never answer that question.</p>
+<p><strong>Judgment stays probabilistic. Recovery stays deterministic.</strong> The lookup can report a pending, applied, held, or refused result. The worker gets the state the service can substantiate and can preserve any uncertainty that remains.</p>
+<p>By <strong>17:57:19</strong>, the worker had returned a correlated reply to the Room. The controller then restored the original address through a separate governed operation. The row ended at version <code>16</code>. The task passed strict acceptance.</p>
+<p>That is the first case in this article. It begins where a dashboard usually stops being informative: the client reports a failure, the destination has changed, and the next action could create a second effect. The records below show exactly what was known at each point. <a href="/proof/case-studies/2026-10-13-record-484.json" download>Download the sanitized evidence extract</a></p>
+<p><span id="case-2026-10-13"></span></p>
+<h2>Case 01 · October 13, 2026 · Account 484</h2>
+<p>The target was a disposable CRM fixture on one Windows workstation. AINA ran a real Claude Code session inside a confined <code>os_denied</code> worker environment and gave the worker a projected copy of the row. The protected database was reached through the controller&#39;s SQLite destination service. The recorded change is deliberately small enough to inspect in full.</p>
+<table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Table and key</td>
+<td><code>accounts.id = &quot;484&quot;</code></td>
+</tr>
+<tr>
+<td>Field</td>
+<td><code>billing_address</code></td>
+</tr>
+<tr>
+<td>Starting state</td>
+<td><code>9 Canal Walk, Testville</code> at row version <code>14</code></td>
+</tr>
+<tr>
+<td>Approved effect</td>
+<td><code>42 Aspen Row, Testville</code> at row version <code>15</code></td>
+</tr>
+<tr>
+<td>Governing source</td>
+<td>Six-page <em>Room Workflow Governance</em> PDF under <code>complete_text_v1</code></td>
+</tr>
+<tr>
+<td>Worker lane</td>
+<td><code>claude-bh</code> · Claude Code 2.1.296 · confined broker session</td>
+</tr>
+<tr>
+<td>Completion condition</td>
+<td>Strict <code>worker_receipt</code> with the exact actor, target, field and version delta, plus the original session&#39;s result read and correlated Room reply</td>
+</tr>
+</tbody></table>
+<p>The controller prepared the <code>RequestedAct</code> before the successful wake. That pinned the exact destination, key, field, value and expected version. The worker received enough data to read the assignment and submit the bounded proposal. The controller held destination authority, applied the project-assignment policy, and recorded the result separately from the conversation.</p>
+<p>The worker task and the controller&#39;s destination tenancy had different IDs. That distinction matters when reading the case. The worker&#39;s task identifies who owed the proposal and reply. The destination task identifies the controller&#39;s authority over account <code>484</code>. The proposal and its outcome link them. An operator reading the ledger can therefore attribute the write and the reply to the parties that actually produced them.</p>
+<h2>1. Give the worker a task it can prove it read</h2>
+<p>The Room opened a task-bound turn at <strong>17:52:17</strong>, recorded one mention and one obligation for the intended worker, and queued a sealed wake. The completed wake is sequence <code>135</code>, with native run <code>run_20261013_175237_claude-bh_da63</code>. The ledger retains earlier wake attempts under the same worker task. This case follows the completed wake and its single accepted submission.</p>
+<p>The successful worker read the governing PDF in two calls on the broker session later credited by strict acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Served interval</th>
+<th align="right">Characters</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[0, 16000)</code></td>
+<td align="right">16,000</td>
+<td><code>srv_1b971531…</code></td>
+</tr>
+<tr>
+<td><code>[16000, 21700)</code></td>
+<td align="right">5,700</td>
+<td><code>srv_fa066c04…</code></td>
+</tr>
+</tbody></table>
+<p>The intervals cover all <strong>21,700 characters</strong> of the registered text view. Each receipt identifies what was served through the broker. The task can therefore distinguish this worker&#39;s complete reading from a copy of the same PDF in another session, a briefing sent by an operator, or a model&#39;s statement that it read the source. Receipt coverage establishes delivery for the declared extraction profile. The worker&#39;s judgment about the text remains a separate question. <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">Server-cut evidence and bounded reading, §02</a></p>
+<p>A scoped assignment provides the room, worker and source. The controller-fixed act provides the exact write. Keeping those two bindings separate made it possible to inspect what the worker knew and what the executor had authority to do.</p>
+<h2>2. The destination ledger and the RPC tell different parts of the story</h2>
+<p>The protected executor had one mutation to consider. Its automatic project-assignment decision was recorded for the exact row and payload under the controller&#39;s current authority. The worker supplied the proposal. The approval record attributes the decision to the service. The record path checked the approved act and the row version inside the SQLite write transaction.</p>
+<p>At <strong>17:55:49</strong>, the destination ledger recorded the operation as unresolved, with a version <code>14</code> recovery capture for the affected field. At <strong>17:56:01</strong>, it recorded <code>resolved</code>, with a readback of version <code>15</code> and the requested value present. That is the destination&#39;s evidence of the change.</p>
+<p>The worker saw this from the submit call.</p>
+<pre><code class="language-text">view_unavailable: evidence_index_unreadable:
+lease_transition_busy: lock acquisition failed
+</code></pre>
+<p>The post-run source trace attributed the error to a response-side revalidation. After the executor applied the change, the broker rechecked the worker grant and governing-source access before returning the response. That check needed to read the evidence index through a transition guard and hit lock contention. The worker-facing response failed after the destination outcome was durable.</p>
+<p>This was a real defect. The client should have received a result that preserved the known disposition of the write and identified the response-side problem separately. In this run the durable outcome survived the response failure. That made it possible to recover the truth of the operation under the original identity while preserving the error in the record.</p>
+<h3>Exhibit 10.1 · One operation, two observations</h3>
+<table>
+<thead>
+<tr>
+<th>Recorded evidence</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Destination operation begun</td>
+<td>The executor recorded the intent for one exact write.</td>
+</tr>
+<tr>
+<td>Pre-effect recovery capture</td>
+<td>The old field value and version were preserved while the effect was still unresolved.</td>
+</tr>
+<tr>
+<td>Destination operation resolved</td>
+<td>Readback observed version <code>15</code> and the approved address.</td>
+</tr>
+<tr>
+<td>Submit response error</td>
+<td>The caller&#39;s response path could not finish its revalidation.</td>
+</tr>
+<tr>
+<td>Result read on the original session</td>
+<td>The worker recovered the recorded applied outcome for the same proposal.</td>
+</tr>
+</tbody></table>
+<p>The operation ID stayed fixed throughout. A new submission would have asked the executor to decide another request. The worker used its existing proposal identity to answer the question it actually had: <strong>what did the destination already do?</strong></p>
+<h2>3. Recover the result, then close the obligation</h2>
+<p>The worker queried <code>squad_current_work</code> and found one submission associated with its task. It passed that submission’s durable proposal ID to <code>squad_proposal_result</code>. The service returned the existing applied outcome and recorded its delivery to the original broker session. The worker reported that it had issued no second proposal or retry. The Room then correlated the reply from the native run with the original turn.</p>
+<h3>Exhibit 10.2 · The events that survive the failed response</h3>
+<p>All times are Mountain Daylight Time on October 13, 2026. The table shows whole seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Record</th>
+<th>Join</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17:52:17</td>
+<td>Room turn started</td>
+<td><code>evt_000000006acec431_3753ecd8</code></td>
+</tr>
+<tr>
+<td>17:56:01</td>
+<td>Applied outcome recorded</td>
+<td><code>evt_000000006acec511_24e9b564</code></td>
+</tr>
+<tr>
+<td>17:56:22</td>
+<td>Original worker received the applied result</td>
+<td><code>evt_000000006acec526_0d7d7dc0</code></td>
+</tr>
+<tr>
+<td>17:57:19</td>
+<td>Correlated worker reply</td>
+<td><code>evt_000000006acec55f_058c3f34</code></td>
+</tr>
+<tr>
+<td>17:57:23</td>
+<td>Addressed obligation resolved</td>
+<td><code>evt_000000006acec563_03524e84</code></td>
+</tr>
+<tr>
+<td>18:02:01</td>
+<td>Strict task acceptance passed</td>
+<td>Task <code>task_20261013_160720_dd9e2adf</code></td>
+</tr>
+</tbody></table>
+<p>The applied event and the worker receipt point back to the same Room turn. The receipt also identifies the applied event it returned. The wake proof binds the reply to that turn and to the native run. The engine checks both the mention and the obligation resolution before it credits the reply.</p>
+<p>Strict acceptance evaluated <code>worker_receipt</code> against the retained submission and outcome. It required one applied proposal with the declared worker, exact row and field, and a version delta of <code>+1</code>. It also required the original broker session to receive that result and return a correlated Room reply with all items addressed to it resolved. The passing predicate is the part that would have caught a successful write followed by the wrong session claiming completion. <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">Original-session and successor return contracts, §07</a></p>
+<h2>4. Restore the value and advance the version</h2>
+<p>The controller independently checked the committed row, then issued a separate <code>field_restore</code> against version <code>15</code>. The restore referenced the original change and required the intervening billing address still to be present. This protected the recovery from overwriting a newer change. The destination ledger then read back the original billing address at version <code>16</code>.</p>
+<pre><code class="language-text">v14  9 Canal Walk, Testville   baseline field value
+v15 42 Aspen Row, Testville   authorized field change
+v16  9 Canal Walk, Testville   separately authorized field restore
+</code></pre>
+<p>The restored field matches its initial value. The advanced version preserves the fact that two authorized operations occurred. Anyone holding the old version must obtain current authority before proposing a new change.</p>
+<ul>
+<li><strong>Application at generation 3384.</strong> The executor checked the exact row at version 14 using the controller&#39;s original destination tenancy. The readback confirmed the pinned billing address at version 15.</li>
+<li><strong>Restore at generation 3388.</strong> The controller held a fresh destination generation and submitted a separate operation with its own expected version and required current value. That operation read back version 16.</li>
+<li><strong>Acceptance after those observations.</strong> The worker&#39;s strict completion was evaluated against the first applied operation and the original return path. The restore carries its own decision record.</li>
+</ul>
+<p>The pre-effect recovery digest covers the captured row values. The following digest identifies the <strong>whole retained SQLite file after restoration</strong>. A fresh, read-only inspection of the retained fixture reproduced the recorded digest and found row <code>484</code> at version <code>16</code>.</p>
+<pre><code class="language-text">037857ef70dd4ff82ccbe99f0cd3ef3b1b513d6f80d89a11ece303c3d403384e
+</code></pre>
+<p>The public extract records both digests in their own fields. It carries selected values and event joins from the historical records. The underlying database, governing document, and raw worker transport remain in the controlled review corpus.</p>
+<h2>5. The orchestration decision that made the run legible</h2>
+<p>On a shared fleet, it is easy to let one model carry the task, the authority and the verdict in the same conversation. That makes it hard to find out what happened when the conversation, tool response and destination disagree. In this run, the owner set a task with one allowed effect. The worker read the source and proposed it. The controller executed and restored under bounded authority. A separate review lane inspected the launcher and Room evidence. Each role had an artifact the next role could check.</p>
+<p>The review lane challenged an awkward field in the result, <code>current_authority_consulted: false</code>. The source trace resolved the ambiguity. That field described the staged <code>RequestedAct</code> metadata. The executor had its own fresh authorization call inside the active SQLite transaction before the update. The same review surfaced the submit-response failure and kept it in the record alongside the successful effect. A reviewer could credit the outcome and still hold the response design to a higher bar.</p>
+<p>The working ledger credited <strong>R04d</strong>, the specific criterion for a typed proposal through the same confined environment with a bound result and reply. The internal checklist then stood at <strong>55 of 62</strong>, across work performed in multiple runs. The October 15 attempt to exercise the broader acceptance contract stopped in preflight. Case 01 establishes the specific October 13 chain on one fixture and one worker path. Its evidence is author-controlled and available for scoped technical review. <a href="/09-bring-one-real-boundary-work-with-blayne/">How to review a live boundary, §09</a></p>
+<h2>6. Reconstruct the run by identity</h2>
+<p>A useful audit starts with the joins, then uses timestamps to order the observations. Several attempts shared the same worker task that afternoon. A matching task ID is therefore the first check in a reconstruction. The sealed wake, its source event and the native run select the successful attempt. The proposal, destination operation and result receipt then locate the effect.</p>
+<table>
+<thead>
+<tr>
+<th>Follow this link</th>
+<th>Inspect this record</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Worker task to native run</td>
+<td>The completed wake binds sequence <code>135</code>, the task, the Room source event and the intended worker.</td>
+</tr>
+<tr>
+<td>Native run to accepted proposal</td>
+<td>The retained proposal identifies the worker and task. Strict acceptance identifies that proposal as the single applied submission for the successful run.</td>
+</tr>
+<tr>
+<td>Proposal to destination</td>
+<td>The destination operation uses the worker proposal ID and records a controller decision for the exact row, field, expected version and content.</td>
+</tr>
+<tr>
+<td>Destination to worker</td>
+<td>The worker result receipt names the applied event and binds the receipt to the original broker session.</td>
+</tr>
+<tr>
+<td>Worker to task closure</td>
+<td>The verified Room reply resolves the original addressed items. Engine acceptance records the test that passed.</td>
+</tr>
+</tbody></table>
+<p>A review that starts with an exit code risks crediting a launch that never owed the right reply. A review that starts with an address value risks attributing another operation&#39;s effect to this one. The effective result in Case 01 depends on a continuous identity across the records. The timeline lets a reviewer see where each identity was bound and how it was used.</p>
+<p>A final detail matters for reproducibility. The published JSON projects separate fields from several retained sources. The proposal digest names the retained proposal. The recovery digest covers the captured row values. The fixture digest covers the retained database file. Each digest has a different subject, and the evidence names the subject explicitly. A reader can compare the published extract to the article today and ask to follow any one of those joins during a scoped review.</p>
+<h2>7. The response contract this run exposed</h2>
+<p>A better response design follows from an ordinary requirement. After the service knows a destination outcome, a response-side check may still decide what the current caller may receive. The execution outcome needs to remain durable through that decision. A withheld, partial or failed response should leave the operation in a state an authorized reader can look up by identity.</p>
+<table>
+<thead>
+<tr>
+<th>Condition at return</th>
+<th>What a coordinator can safely conclude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Durable outcome says applied</td>
+<td>The service recorded the effect. A permitted caller can reconcile it against readback.</td>
+</tr>
+<tr>
+<td>Durable outcome says refused</td>
+<td>The service recorded a refusal for the exact proposal. The caller can inspect the refusal evidence before deciding what to do next.</td>
+</tr>
+<tr>
+<td>Effect is still unresolved</td>
+<td>Preserve the operation identity and inspect the destination under current authority before issuing another mutation.</td>
+</tr>
+<tr>
+<td>Result exists and delivery failed</td>
+<td>Preserve the effect disposition and the delivery failure as separate facts. An eligible session can recover the result.</td>
+</tr>
+<tr>
+<td>Result received and Room reply observed</td>
+<td>The task evaluator can test the original-session obligation and any remaining acceptance criteria.</td>
+</tr>
+</tbody></table>
+<p>This is a response-design lesson from the incident. The case records a failed response, a successful original-session lookup and one accepted proposal. A future fault test can hold the same response-side guard and evaluate the proposed contract directly by measuring the destination, recorded outcome, response disposition and number of admitted writes.</p>
+<p>The standard I want the operator to inherit is simple. An error may require investigation. The decision to repeat an effect requires evidence about the effect.</p>
+<h2>8. Which evidence closes which part of the workflow</h2>
+<p>The three panels of the governing document describe scoped work, intended-session delivery, and controlled change. Case 01 gives the positive path of each panel a concrete observation. This matters whenever an independent reviewer wants to tell a successful destination call from a successfully governed assignment.</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Evidence carried by this case</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scoped work</td>
+<td>A named task and acceptance rule, a confined worker, a projected row and two source-read receipts under the worker&#39;s credited session.</td>
+</tr>
+<tr>
+<td>Intended-session delivery</td>
+<td>A sealed wake tied to one source event, a verified native run and a correlated reply that resolved the addressed items.</td>
+</tr>
+<tr>
+<td>Controlled change</td>
+<td>A pinned act, a recovery capture, an automatic project-policy decision, a version-fenced effect and readback, plus a separate governed restore.</td>
+</tr>
+</tbody></table>
+<p>Those observations cover the selected positive workflow. A platform-level evaluation also exercises refusals on each declared route, including stale authority, an altered approved payload, an out-of-scope read, an ungated write and a cancelled task. Each has its own expected destination evidence and should be credited to the occurrence that actually exercised it. <a href="/refusal-proof/">See the recorded refusal exhibits</a></p>
+<h2>The Article 10 Claim Card</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Claim</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mechanism</td>
+<td>Controller-fixed <code>RequestedAct</code>, SQLite recovery capture and version fence, durable proposal outcome, original-session receipt and strict Room acceptance</td>
+</tr>
+<tr>
+<td>Failure observed</td>
+<td>The submit response returned a revalidation error after the approved mutation was durably recorded.</td>
+</tr>
+<tr>
+<td>Accepted chain</td>
+<td>Full source served in the worker session, one admitted proposal, one observed effect, result recovered in that session, correlated reply, and strict task acceptance</td>
+</tr>
+<tr>
+<td>Recovery observation</td>
+<td>A separately governed restore returned the address at version <code>16</code>, with a matching retained database digest.</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>One author-controlled Windows and SQLite fixture run with a named worker lane and exact claim boundary</td>
+</tr>
+</tbody></table>
+<h2>Frequently Asked Questions</h2>
+<h3>Why did the worker look up the result before doing anything else?</h3>
+<p>The response could no longer answer whether the destination committed. The worker had a durable proposal already associated with the task. Its read-only result lookup resolved the uncertainty under the same broker session before the worker took another action.</p>
+<h3>How can the task pass when a tool call failed?</h3>
+<p>The acceptance contract measured the applied proposal, destination version, original-session receipt, correlated reply and obligation resolution. Those observations satisfied the configured predicate. The failed response remains a defect in its own right, preserved in the run&#39;s audit record.</p>
+<h3>Why does the restored row have a newer version?</h3>
+<p>The service executed a new transition authorized against version <code>15</code>. Restoring the address at version <code>16</code> preserves mutation history and gives future writes a current version to test.</p>
+<h2>Continue the Series</h2>
+<ul>
+<li><a href="/01-an-ai-output-is-not-an-act/">Read the architectural contract, §01</a></li>
+<li><a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Inspect live coordination and task acceptance, §04</a></li>
+<li><a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">Read act pinning and original-session continuity, §07</a></li>
+<li><a href="/09-bring-one-real-boundary-work-with-blayne/">Bring a boundary for technical review, §09</a></li>
+<li><a href="/articles/">Browse the complete series</a></li>
+</ul>
+
+        </div>
+
+
+
+
+
+
+
+    <nav class="article-pagination" aria-label="Article navigation">
+
+        <a href="/09-bring-one-real-boundary-work-with-blayne/" class="pagination-link prev">
+          <span class="pagination-sub">← Previous (https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)</span>
+          <span class="pagination-title">Bring One Real Boundary: Peer Review & R&D Evaluation</span>
+        </a>
+
+      <div class="pagination-empty"></div>
+    </nav>
+
+
+        <footer class="article-footer-cta">
+          <h3>Peer Feedback (1 Sentence) or Scoped Boundary Evaluation (§09)</h3>
+          <p>Spotted a missing reference, edge case, or questionable assumption on this page? Send a single sentence—no formal intake needed. For deeper technical due diligence, grant evaluation, or a live walkthrough of the existing implementation against one bounded transition, see §09.</p>
+          <div class="cta-actions">
+            <a href="mailto:me@blayneaina.com?subject=%5BNOTE%5D%20Peer%20Feedback%20on%2010-the-write-landed-the-call-failed&amp;body=Page%3A%20https%3A%2F%2Fblayneaina.com%2F10-the-write-landed-the-call-failed%2F%0A%0AObservation%20%2F%20missing%20reference%20%2F%20assumption%20question%3A%0A" class="btn-primary">Send 1-Sentence Critique</a>
+            <a href="/09-bring-one-real-boundary-work-with-blayne/" class="btn-secondary">Scoped Evaluation &amp; Challenge (§09)</a>
+            <a href="/claims/" class="btn-secondary">Claim Registry (/claims/)</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <aside class="site-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Architecture Series</span>
+        <span class="sidebar-date">October 2026</span>
+      </div>
+      <nav class="series-nav">
+        <ul>
+          <li class="">
+            <a href="/">
+              <span class="nav-num">§00</span>
+              <span class="nav-title">Series Overview &amp; Thesis (https://blayneaina.com/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/ai-brief/">
+              <span class="nav-num">AI</span>
+              <span class="nav-title">1-Page Master Brief (§01–§10) (https://blayneaina.com/ai-brief/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/articles/">
+              <span class="nav-num">ALL</span>
+              <span class="nav-title">All 10 Articles, Briefs &amp; Chunks (https://blayneaina.com/articles/)</span>
+            </a>
+          </li>
+
+      <li class="">
+        <a href="/01-an-ai-output-is-not-an-act/">
+          <span class="nav-num">§01</span>
+          <span class="nav-title">An AI Output Is Not an Act (https://blayneaina.com/01-an-ai-output-is-not-an-act/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/02-zero-trust-document-ingestion-and-server-cut-evidence/">
+          <span class="nav-num">§02</span>
+          <span class="nav-title">Zero-Trust Document Ingestion (https://blayneaina.com/02-zero-trust-document-ingestion-and-server-cut-evidence/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">
+          <span class="nav-num">§03</span>
+          <span class="nav-title">Semantic Switch & EISA (https://blayneaina.com/03-eisa-four-gate-verdict-machine-and-entity-resolution/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">
+          <span class="nav-num">§04</span>
+          <span class="nav-title">The Room Coordination Plane (https://blayneaina.com/04-the-room-why-git-and-chat-are-not-coordination-planes/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/">
+          <span class="nav-num">§05</span>
+          <span class="nav-title">Expiry Is Not Fencing (https://blayneaina.com/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/">
+          <span class="nav-num">§06</span>
+          <span class="nav-title">Rollback Is Not Erasure (https://blayneaina.com/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">
+          <span class="nav-num">§07</span>
+          <span class="nav-title">Defeating Approval Laundering (https://blayneaina.com/07-defeating-approval-laundering-act-pinning-and-successor-grants/)</span>
+        </a>
+      </li>
+
+      <li class="">
+        <a href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">
+          <span class="nav-num">§08</span>
+          <span class="nav-title">The Sovereign Kill Switch (https://blayneaina.com/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/)</span>
+        </a>
+      </li>
+
+        </ul>
+        <div class="sidebar-section-divider">
+          <span class="sidebar-label">Peer Review &amp; Recorded Cases</span>
+        </div>
+        <ul>
+
+      <li class=" nav-commercial">
+        <a href="/09-bring-one-real-boundary-work-with-blayne/">
+          <span class="nav-num">→</span>
+          <span class="nav-title">Bring One Real Boundary: Peer Review & R&D Evaluation (https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/)</span>
+        </a>
+      </li>
+
+      <li class="active">
+        <a href="/10-the-write-landed-the-call-failed/">
+          <span class="nav-num">§10</span>
+          <span class="nav-title">The Write Landed. The Call Failed. (https://blayneaina.com/10-the-write-landed-the-call-failed/)</span>
+        </a>
+      </li>
+
+          <li>
+            <a href="/research-assurance/">
+              <span class="nav-num">↗</span>
+              <span class="nav-title">Research &amp; Assurance Binder (https://blayneaina.com/research-assurance/)</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:me@blayneaina.com?subject=[RESEARCH]%20Independent%20Technical%20Evaluation">
+              <span class="nav-num">↗</span>
+              <span class="nav-title">Independent Evaluation [RESEARCH]</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <div class="author-name">Blayne Aina</div>
+          <div class="author-bio">By Blayne Aina · Principal Systems Architect and creator of AINA · October 31, 2026 · AINA Governance Specification</div>
+          <div class="author-bio">Principal Systems Architect · 11+ Years Enterprise Systems Delivery · USMC Veteran</div>
+          <a href="mailto:me@blayneaina.com" class="author-email">me@blayneaina.com</a>
+          <div class="author-contact">Blayne Aina · Denver, CO · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div>
+          <a href="https://github.com/SquadForge/blayne.aina" class="author-contact" rel="noopener noreferrer">GitHub Repo (https://github.com/SquadForge/blayne.aina)</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer"><p class="footer-inner"><span class="footer-left"><strong>blayneaina.com</strong> — Architectural invariants, verifiable execution, and production governance for autonomous systems. © 2026 Blayne Aina.</span> <span class="footer-series-nav" role="navigation" aria-label="Complete architecture series and verification index"><a href="/">Overview</a> · <a href="/ai-brief/">Master Brief (§01–§10)</a> · <a href="/ai-brief.txt">ai-brief.txt</a> · <a href="/articles/">All 10 Articles &amp; Chunks</a> · <a href="/articles/digest-1/">Digest 1</a> · <a href="/articles/digest-2/">Digest 2</a> · <a href="/articles/digest-3/">Digest 3</a> · <a href="/research-assurance/">Research &amp; Assurance</a> · <a href="/refusal-proof/">Refusal Proof</a> · <a href="/semantic-switch-proof/">Semantic Switch</a> · <a href="/sitemap/">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></span></p></footer>
+
+
+
+  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, Semantic Switch…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch proof","sub":"AKO · Lampson confinement · relation isomorphism"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · Semantic Switch & EISA","sub":"Protected Computation & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
+
+  <script src="/script.js?v=20261109-s-tier"></script>
+</body>
+</html>

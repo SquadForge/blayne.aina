@@ -2,7 +2,7 @@ AINA CORPUS v1.1
 Document: Research & Assurance Binder — AINA Research & Assurance Programme
 Canonical URL: https://blayneaina.com/research-assurance/
 Chunk: 3 of 3
-Document Source SHA-256: 4c532a72ee24b9951b85ffce923e6ae5fdbf835c408baf20a6d21e7750038d0b
+Document Source SHA-256: 7d33c2d78f37023ab40b7f901bdb281ecf64eca45a20d478cff23c13f1bc7735
 Payload SHA-256: bafd6df10e17397534b119a04bb5d0342ac5b8d6972cb36834e2ba0f2853c404
 Payload UTF-8 bytes: 8760
 Payload Unicode chars: 8730

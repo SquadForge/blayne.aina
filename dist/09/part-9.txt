@@ -2,12 +2,12 @@ AINA CORPUS v1.1
 Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
 Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
 Chunk: 9 of 9
-Document Source SHA-256: e205af407b6c89b91f00306b8c95f9a3d3d9e114ef2b1956b97673a08c76e6a7
-Payload SHA-256: 93f67e444d2f603c57e13c9e2adb6b5f39bfac370b89aae5134ce0475f974bc3
-Payload UTF-8 bytes: 10681
-Payload Unicode chars: 10629
+Document Source SHA-256: 47e8a5c08f5ae67d0b5deb873e46e880a1de63d575f0dd732c27eadac3a617f8
+Payload SHA-256: 694fab515f7dd978cc53b02c7b85725dfbdee007b24c4da6c6683de1891c9956
+Payload UTF-8 bytes: 10784
+Payload Unicode chars: 10730
 Previous: /09/part-8.txt
-Next: none
+Next: /10/part-1.txt
 
 --- BEGIN PAYLOAD ---
 <details class="faq-item" id="faq-q11">
@@ -81,6 +81,7 @@ No. They identify technical evidence that may support an organization's obligati
 
 - **Series index:** [From Proposal to Consequence: The AINA Transition-Governance Series](/)
 - **Previous:** [Article 08 — The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate](/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/)
+- **Next:** [Article 10 — The Write Landed. The Call Failed.](/10-the-write-landed-the-call-failed/)
 - **Start at the doctrine:** [Article 01 — An AI Output Is Not an Act](/01-an-ai-output-is-not-an-act/)
 - **Independent evaluation:** [Email me@blayneaina.com](mailto:me@blayneaina.com?subject=%5BRESEARCH%5D%20Independent%20Technical%20Evaluation) (`[RESEARCH]` Independent Technical Evaluation); adverse findings remain publishable and payment is never required.
 
