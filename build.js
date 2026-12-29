@@ -3,6 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { marked } = require('marked');
+const HOMEPAGE = require('./homepage_stage_b.js');
 
 function sha256Hex(bufOrStr) {
   return crypto.createHash('sha256').update(bufOrStr).digest('hex');
@@ -432,7 +433,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
     <div class="subpage-purpose">Bounded AI &amp; Direct Reading Tiers: <a href="/llms-orientation.txt">2 KB Orientation (<code>/llms-orientation.txt</code>)</a> · <a href="/${currentSlug.slice(0, 2)}/part-1.txt">Lossless Verifiable Chunks (<code>/${currentSlug.slice(0, 2)}/part-1.txt</code>.., all &le;12 KiB payload / &le;13.5 KB file)</a> · <a href="/${currentSlug.slice(0, 2)}/brief.txt">1-Call §${currentSlug.slice(0, 2)} Brief (<code>/${currentSlug.slice(0, 2)}/brief.txt</code>, 10k–15k chars)</a> · <a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/${currentSlug.slice(0, 2)}.md">Full Raw .md (unabridged)</a></div>
   ` : '';
 
-  const headerChromeHtml = compactChrome
+  const headerChromeHtml = isHome ? HOMEPAGE.header : compactChrome
     ? `<header class="site-header compact-ai-header"><div class="header-inner compact-ai-nav"><a href="/" class="brand"><strong>BLAYNE AINA</strong></a> | <a href="/ai-brief/">1-Page Master Brief (§01–§10)</a> | <a href="/articles/">All 10 Articles &amp; Briefs</a> | <a href="/research-assurance/">Assurance</a> | <a href="/refusal-proof/">Proof</a> | <a href="/claims/">Claims</a> | <a href="/#about-blayne">About Blayne</a> | <a href="/llms.txt">llms.txt</a> | <a href="mailto:me@blayneaina.com">me@blayneaina.com</a></div></header>`
     : `<header class="site-header"><div class="header-inner"><a href="/" class="brand"><span class="brand-name">BLAYNE AINA</span> <span class="brand-divider">/</span> <span class="brand-tagline">The Route to Trusting AI</span></a> <nav class="header-actions" aria-label="Primary site navigation"><a href="/ai-brief/" class="header-link">AI Brief (§01–§10)</a> <a href="/articles/" class="header-link">All 10 Articles</a> <a href="/research-assurance/" class="header-link">Assurance</a> <a href="/refusal-proof/" class="header-link">Proof</a> <a href="/claims/" class="header-link">Claims</a> <a href="/#about-blayne" class="header-link">About Blayne</a> <a href="https://github.com/SquadForge/blayne.aina" class="header-link" rel="noopener noreferrer">GitHub</a> <button type="button" class="header-link header-search" id="quickSearchBtn" aria-label="Search articles and proof artifacts">Search</button> <a href="/09-bring-one-real-boundary-work-with-blayne/" class="header-cta">Peer Review (§09)</a> <button id="themeToggle" class="theme-btn" aria-label="Toggle theme"><span class="theme-icon light">☀️</span><span class="theme-icon dark">🌙</span></button>${presentationPage ? '' : '<button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>'}</nav></div></header>
   <div class="candidate-ribbon" role="region" aria-label="Peer review and structured brief navigation"><span class="candidate-identity"><strong>TECHNICAL REVIEW &amp; BRIEF INDEX:</strong></span> <nav class="candidate-links" aria-label="Evaluation paths"><a href="/ai-brief/">Master Brief</a> · <a href="/ai-brief.txt">Plain Text</a> · <a href="/claims/">Claim Registry</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/research-assurance/">Assurance</a> · <a href="/#about-blayne">About &amp; CV</a> · <a href="mailto:me@blayneaina.com" class="candidate-email">me@blayneaina.com</a></nav></div>`;
@@ -1168,33 +1169,7 @@ function getArticleClaimSummaryFromMd(art) {
 
 // 2. Generate Index / Landing Page
 console.log('Generating Home Page (index.html)...');
-const homeHeroHtml = `
-<section class="page-hero home-hero" aria-labelledby="home-hero-title">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <h1 class="hero-title-xl" id="home-hero-title">AI agents can do <span class="hero-serif">authorized work.</span></h1>
-      <p class="hero-summary"><strong>AINA (Autonomous Intelligent Networked Architecture)</strong> checks authority at the point of change and records what the destination actually did. These two recorded SQLite cases ran on one Windows workstation.</p>
-    </div>
-    <div class="hero-case-pair" id="recorded-cases">
-      <section class="proof-console hero-case hero-case-accepted" aria-labelledby="hero-case-01-title">
-        <div class="console-top"><span>Case 01 · October 13, 2026</span><span class="console-status">Accepted</span></div>
-        <h2 id="hero-case-01-title">The agent finished the task</h2>
-        <p class="hero-case-description">The service applied Claude’s proposal before the submit call returned an error. Claude used its durable proposal ID to retrieve the recorded result on the original session, then finished the task.</p>
-        <p class="console-grid"><span class="console-cell"><span class="console-label">Account 484</span><span class="console-value">Version 14 → 15 · restored at 16</span></span><span class="console-cell"><span class="console-label">Task acceptance</span><span class="console-value teal">Passed with the original session’s reply</span></span></p>
-        <p class="hero-case-links"><a href="/10-the-write-landed-the-call-failed/#case-2026-10-13">Read Case 01</a><a href="/proof/case-studies/2026-10-13-record-484.json">Case evidence</a></p>
-      </section>
-      <section class="proof-console hero-case hero-case-refused" aria-labelledby="hero-case-c-title">
-        <div class="console-top"><span>Case C · Approval binding</span><span class="console-status refusal">Refused</span></div>
-        <h2 id="hero-case-c-title">A substituted value was refused</h2>
-        <p class="hero-case-description">The worker supplied a schema-valid value that differed from the controller’s approved value.</p>
-        <p class="console-grid"><span class="console-cell"><span class="console-label">Decision</span><span class="console-value refusal"><code>requested_act_<wbr>mismatch</code></span></span><span class="console-cell"><span class="console-label">Destination</span><span class="console-value">16,384 bytes unchanged</span></span></p>
-        <p class="hero-case-links"><a href="/refusal-proof/#sqlite-forensics-title">Inspect Case C</a><a href="/proof/refusal/act-pinning.json">Refusal receipt</a></p>
-      </section>
-    </div>
-    <p class="hero-actions"><a href="/act-lab/" class="btn-secondary">Interactive Act Lab</a><a href="/claims/" class="btn-secondary">Claim Registry</a><a href="/#about-blayne" class="btn-secondary">About Blayne &amp; CV</a></p>
-  </div>
-</section>
-`;
+const homeHeroHtml = HOMEPAGE.hero;
 
 const MASTER_SERIES_DIRECTORY_HTML = `
 <section class="portability-note master-series-directory" id="complete-series-directory" aria-labelledby="master-directory-title">
@@ -1234,7 +1209,7 @@ ${REFUSAL_EXHIBIT_HTML}
 
 <section id="series-index" aria-labelledby="series-index-title">
   <h2 id="series-index-title">4. The Ten-Article Corpus (§01–§10) &amp; Bounded AI Reading Tiers</h2>
-  <p id="ai-reading-tiers"><strong>Bounded AI Reading Tiers (<a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>):</strong> Front page ~15.5k extracted text chars (~43 KB HTML) · <strong>Tier 0 (&le;2 KB):</strong> <a href="/llms-orientation.txt"><code>/llms-orientation.txt</code></a> · <strong>Tier 1 (&le;16 KB):</strong> <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> &amp; <a href="/llms.txt"><code>/llms.txt</code></a> · <strong>Tier 2 (10k–15k chars):</strong> <code>/01/brief.txt</code>..<code>/10/brief.txt</code> · <strong>Tier 3 (&le;12 KiB payload):</strong> ${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} article chunks + 3 assurance chunks · <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">14-Point FAQ (§09)</a>.</p>
+  <p id="ai-reading-tiers"><strong>Bounded AI Reading Tiers (<a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>):</strong> <strong>Tier 0 (&le;2 KB):</strong> <a href="/llms-orientation.txt"><code>/llms-orientation.txt</code></a> · <strong>Tier 1 (&le;16 KB):</strong> <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> &amp; <a href="/llms.txt"><code>/llms.txt</code></a> · <strong>Tier 2 (10k–15k chars):</strong> <code>/01/brief.txt</code>..<code>/10/brief.txt</code> · <strong>Tier 3 (&le;12 KiB payload):</strong> ${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} article chunks + 3 assurance chunks · <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">14-Point FAQ (§09)</a>.</p>
   <ul class="articles-grid">
 ${ARTICLES.map(art => {
   const brief = EXECUTIVE_BRIEFS[art.slug] || {};
@@ -5153,7 +5128,7 @@ footer.site-footer .footer-series-nav {
 .header-actions { flex-wrap: wrap; gap: .35rem; white-space: normal; justify-content: flex-end; }
 @media (max-width: 767px) { .career-inline-grid { grid-template-columns: 1fr; } }
 `;
-fs.writeFileSync(path.join(DIST_DIR, 'style.css'), cssContent, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'style.css'), cssContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b.css'), 'utf8'), 'utf8');
 console.log('✓ Built Stylesheet (dist/style.css)');
 
 // 5. Generate JS (script.js)
@@ -5377,7 +5352,7 @@ if (quickDock) {
   window.addEventListener('scroll', updateDock, { passive: true });
 }
 `;
-fs.writeFileSync(path.join(DIST_DIR, 'script.js'), jsContent, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'script.js'), jsContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b_client.js'), 'utf8'), 'utf8');
 console.log('✓ Built Script (dist/script.js)');
 
 // 5b. Generate Favicon (dist/favicon.svg and dist/favicon.ico)
@@ -5847,6 +5822,14 @@ const CLAIM_REGISTRY = [
     not_established: 'None of these foreground milestones are claimed as built, deployed, or verified today.'
   }
 ];
+
+// Presentation bindings must resolve to the authoritative registry and article list.
+for (const contract of [HOMEPAGE.meta.STANDING_SIMULATION_CONTRACT, HOMEPAGE.meta.ACCOUNT_484_HISTORY_CONTRACT]) {
+  for (const id of contract.claimIds) if (!CLAIM_REGISTRY.some(claim => claim.id === id)) throw new Error(`Unknown homepage claim: ${id}`);
+}
+for (const zone of HOMEPAGE.meta.ARCHITECTURE_QUESTIONS_MAP) {
+  for (const article of zone.articles) if (!ARTICLES.some(canonical => canonical.slug === article.slug)) throw new Error(`Unknown homepage article: ${article.slug}`);
+}
 
 const claimsJsonPayload = {
   schema: 'aina.claims.registry.v1',
