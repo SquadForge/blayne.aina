@@ -55,19 +55,6 @@ if (progressBar) {
   });
 }
 
-const sysmapExplorer = document.getElementById('sysmap-explorer');
-if (sysmapExplorer) {
-  const sysBtns = Array.from(document.querySelectorAll('[data-sysnode]'));
-  const sysPanels = Array.from(sysmapExplorer.querySelectorAll('[data-syspanel]'));
-  sysBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.sysnode;
-      sysBtns.forEach(b => b.classList.toggle('active', b === btn));
-      sysPanels.forEach(p => { p.hidden = p.dataset.syspanel !== key; });
-    });
-  });
-}
-
 const caseExplorer = document.querySelector('[data-case-explorer]');
 if (caseExplorer) {
   const tabs = Array.from(document.querySelectorAll('.case-tab[data-case]'));

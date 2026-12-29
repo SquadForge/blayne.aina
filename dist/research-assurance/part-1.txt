@@ -2,36 +2,36 @@ AINA CORPUS v1.1
 Document: Research & Assurance Binder — AINA Research & Assurance Programme
 Canonical URL: https://blayneaina.com/research-assurance/
 Chunk: 1 of 3
-Document Source SHA-256: 2b71864b2073877341a18021eff90702ef3754eb7bbbc998541a27e9a3a7c8be
-Payload SHA-256: c29516c9dc204e1a7c2606ab12615fa6a863a2048520e843081358f039cb6b12
-Payload UTF-8 bytes: 11193
-Payload Unicode chars: 11096
+Document Source SHA-256: 6149ee56c4d784d106dee15332291a3d7dd8bbf453982cf719a560c6b92efc6f
+Payload SHA-256: 52904d1f98cea620e3053de55a5ee2b334125a8fd77eb5baf495bbb949665459
+Payload UTF-8 bytes: 10320
+Payload Unicode chars: 10234
 Previous: none
 Next: /research-assurance/part-2.txt
 
 --- BEGIN PAYLOAD ---
 Verifiable AI Chunks & Registries: 2 KB Orientation (/llms-orientation.txt) · Assurance Chunks (/research-assurance/part-1.txt.., all <=12 KiB payload) · Claim Registry (/claims/ / .json) · Interactive EISA & Act Lab (/act-lab/) · /corpus-manifest.json
 
- 
-## 0a. Authoritative System Map & Evaluator Pathways (60s · 5m · 30m · Full Diligence)
+## 0a. Authoritative System Map & Evaluator Pathways
 
- 
-Evaluator Pathways: 60-Second: Case C Refusal + Non-Claim Discipline · 5-Minute Technical: Click subsystems below → test custom payloads in /act-lab/ → inspect /claims/ · 30-Minute Research: Baseline vs. Proposed (§3) + Hypotheses & Falsification (§5b) · Full Diligence: §01–§10 + Live Boundary Walkthrough (§09).
- 
-
- 1. The Room & Standing (§01/§04)
- 2. Forensic Ingestion (§02)
- 3. EISA Verdict Machine (§03)
- 4. Leases & Vaults (§05/§06)
- 5. Act-Pinning & Stop (§07/§08)
- 
- 
- 1. Owner / Controller -> The Room Coordination Plane & ACK Subsystem (§01, §04) · [Implemented & Author-Tested]: Replaces Git worktrees and advisory reservations with 192-bit project pinning, fail-closed tool policy (VERB_PROBE alias closure + monotonic tier clamping), procedural ACK receipts strictly separated from comprehension/approval, recursive causal-parent Work Gate, visibility-closed squad.room_memory.v1 (with semantic vectors isolated from the admission gate), build-captain dist exclusion, and 18-field deadline-consuming wake permits. Dependencies: Local controller TCB. Fails closed on: split-brain state trees, unconfirmed causal parents, expired wake deadlines, unauthenticated MCP sessions, and pulled external history (federation_pull_refused). Evidence: §01 · §04 · AINA-CLAIM-ROOM-004.
- 2. Stage-Zero Forensic Document Ingestion & Server-Cut Provenance (§02) · [Implemented, Author-Tested & Offline-Verifiable Receipt]: Zero-network LPAC worker with build-pinned SQUAD_PARSER_DIGEST, 14 downward-ratcheting budgets, 35-reason omission ledger, in-process millipixel CPU OCR, and srv_/ev_ byte-offset spans. Dependencies: Windows LPAC + Job Object. Fails closed on: out-of-bounds selectors (Case A selector_out_of_bounds), unacknowledged lossy omissions on bounded absence claims, forged paths (not_a_path). Evidence: §02 · Case A receipt · AINA-CLAIM-EPIST-002.
- 3. EISA Four-Gate Verdict Machine (§03) · [Implemented, Offline-Verifiable Schema]: Closed 10-key envelope, 7 opcodes across 4 DAG layers, 17-tag alphabet, 12 comparators, 47 fault codes, integer confidence (0..10000 bps, ignored by admission gates), and mandatory counterevidence surfacing (counterevidence_suppressed). Dependencies: Sealed eisacase_<32hex> & §02 ev_ spans. Evidence: §03 · Act schema · Interactive Act Lab · AINA-CLAIM-EISA-003.
- 4. Typed Leases, Mandatory NT Kernel Write Exclusion & Dual-Tier Vaults (§05, §06) · [Implemented, Author-Tested & Offline-Verifiable Receipts]: Pairs workspace-wide monotonic generations, atomic dist/build-input exclusion, and task-scoped release fencing with mandatory Windows NT FILE_SHARE_READ exclusion (contrasted with POSIX advisory locking), 5-role handle replacement, certified Primary baselines, append-oriented Amber Quarantine with non-destructive integrity self-repair, and provenance-checked 3-phase crash-journaled console rescue. Explicit ceiling: Pre-existing handles/mappings are not retroactively revoked; short-lived CLI leases are advisory; mtime sentinel is a heuristic while release verification uses SHA-256. Evidence: §05 · §06 · Case B & Case D.
- 5. Act-Pinning Across Spawn, Break-Glass Stop & PCNA Receipts (§07, §08) · [Implemented, Author-Tested & Offline-Verifiable Case C]: Binds controller-fixed RequestedAct across CreateProcessW(CREATE_SUSPENDED) + PssCaptureSnapshot handle/PEB audit and SQLite row_version checks; asymmetric latch-first Break-Glass stop whose console-recovery sovereignty structurally depends on §07 AppContainer/LPAC worker confinement. Evidence: §07 · §08 · Case C receipt.
- 
+Explore the same six zones and ten questions as the homepage architecture map. The evaluation track is separate from the runtime lifecycle; recovery and containment cut across it.
+60 seconds: Recorded refusals and claim boundaries · 5 minutes: Act Lab and claim registry · 30 minutes: baseline vs. proposed and research questions.I · FOUNDATION
+Why valid syntax, active credentials, and 94% model confidence do not establish permission to act.
+* §01 · What gives an AI the right to act? / An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing · 1-Call Brief · Homepage explanationII · EVIDENCE
+Accounting for unreadable contract pages, echoed citations, spreadsheet formulas, and suppressed contradictions.
+* §02 · What did the AI actually read? / Zero-Trust Document Ingestion and Server-Cut Evidence · 1-Call Brief · Homepage explanation
+* §03 · Can an AI conceal evidence against its own conclusion? / EISA Four-Gate Verdict Machine & Entity Resolution · 1-Call Brief · Homepage explanationIII · COORDINATION & AUTHORITY
+Preventing nine concurrent workers, weekend pauses, or post-approval drift from corrupting shared state.
+* §04 · How do nine AI workers collaborate without losing control? / The Room: Why Git and Chat Are Not Coordination Planes · 1-Call Brief · Homepage explanation
+* §05 · What stops a worker whose permission has expired? / Expiry Is Not Fencing: Typed Leases and Kernel Write Exclusion · 1-Call Brief · Homepage explanation
+* §07 · What prevents an AI from changing the action we approved? / Defeating Approval Laundering: Act Pinning and Successor Grants · 1-Call Brief · Homepage explanationIV · EXECUTION & OUTCOME
+Handling the gap when a destination write durably lands and the response call fails afterward.
+* §10 · What happens when an operation succeeds but the AI receives an error? / The Write Landed. The Call Failed. · 1-Call Brief · Homepage explanationV · CROSS-CUTTING RECOVERY & CONTAINMENT
+Recovering baselines without destroying forensic evidence, and stopping active work without letting agents clear the stop.
+* §06 · Can we undo a mistake without erasing its history? / Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine · 1-Call Brief · Homepage explanation
+* §08 · Who can stop the system, and who can restart it? / The Sovereign Kill Switch: Break-Glass Epochs and the Conformance Gate · 1-Call Brief · Homepage explanationVI · INDEPENDENT CHALLENGE
+Challenging existing claims with reviewer-chosen inputs or scoping foreground research and architectural work.
+* §09 · How can someone challenge or extend this work? / Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation · 1-Call Brief · Homepage explanation
 
  
 ## 0. Executive Briefs, Defense Quad Chart, Principal Architect CV & MIT CLI Quickstart

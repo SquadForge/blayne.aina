@@ -1,0 +1,56 @@
+/* Beat 3: the same six zones remain readable as lists and disclosures without scripts. */
+.architecture-home .architecture-intro h3,.architecture-home .architecture-zone h3,.architecture-home .question-node h4,.architecture-home .assurance-continuum h3 { color:var(--lab-ink); }
+.architecture-home .architecture-intro { margin-top:2rem; }
+.architecture-home .lifecycle-layers { display:grid; gap:1px; margin:1.5rem 0; background:var(--lab-line); border:1px solid var(--lab-line); }
+.architecture-home .lifecycle-layer,.architecture-home .lifecycle-controls { background:var(--lab-card); padding:1.25rem; }
+.architecture-home .lifecycle-layer h3,.architecture-home .lifecycle-controls h3 { margin:0; font-size:1.05rem; }
+.architecture-home .lifecycle-layer p,.architecture-home .lifecycle-controls p { margin:.3rem 0 1rem; }
+.architecture-home .lifecycle-layer ol { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:.5rem; margin:0; padding:0; list-style:none; counter-reset:lifecycle; }
+.architecture-home .lifecycle-layer li { counter-increment:lifecycle; display:flex; align-items:center; gap:.5rem; padding:.8rem; border:1px solid var(--lab-line); color:var(--lab-ink); font-weight:650; }
+.architecture-home .lifecycle-layer li::before { content:counter(lifecycle,decimal-leading-zero); color:var(--lab-accent); font-size:.75rem; }
+.architecture-home .lifecycle-controls ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem 1.5rem; padding-left:1.2rem; color:var(--lab-muted); }
+.architecture-home .lifecycle-caption { max-width:none; padding:1rem; border-left:3px solid var(--lab-accent); background:var(--lab-card); }
+.architecture-home .architecture-map { margin-top:3rem; }
+.architecture-home .architecture-zone { padding:2rem 0; border-top:1px solid var(--lab-line); }
+.architecture-home .zone-intro h3 { margin:.3rem 0; font:1.55rem Georgia,serif; letter-spacing:.01em; }
+.architecture-home .zone-intro p { margin:.4rem 0 1rem; }
+.architecture-home .zone-nodes { display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.architecture-home .zone-count-1 { grid-template-columns:minmax(0,1fr); }
+.architecture-home .zone-count-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.architecture-home .question-node { min-width:0; display:flex; flex-direction:column; padding:1.3rem; border:1px solid var(--lab-line); background:var(--lab-card); }
+.architecture-home .node-header { display:flex; justify-content:space-between; gap:1rem; align-items:start; }
+.architecture-home .node-header .card-num { color:var(--lab-accent); }
+.architecture-home .node-maturity { color:var(--lab-muted); font-size:.72rem; text-align:right; }
+.architecture-home .node-question { font-size:1.22rem; line-height:1.25; margin:1rem 0 .5rem; }
+.architecture-home .node-question a { color:var(--lab-ink); text-decoration:none; }
+.architecture-home .node-question a:hover { text-decoration:underline; }
+.architecture-home .node-canonical-title { font-size:.84rem; font-weight:650; }
+.architecture-home .node-short-answer { font-size:.95rem; }
+.architecture-home .node-disclosure { margin:1rem 0; }
+.architecture-home .node-disclosure summary { padding:.7rem; font-size:.9rem; }
+.architecture-home .node-disclosure dl { margin:.9rem 0; }
+.architecture-home .node-disclosure dt { font-weight:700; color:var(--lab-ink); margin-top:.75rem; }
+.architecture-home .node-disclosure dd { margin:.25rem 0; color:var(--lab-muted); overflow-wrap:anywhere; }
+.architecture-home .node-claims { font-size:.75rem; overflow-wrap:anywhere; }
+.architecture-home .node-links { display:flex; flex-wrap:wrap; gap:.7rem 1rem; margin-top:auto; padding-top:1rem; border-top:1px solid var(--lab-line); font-size:.85rem; }
+.architecture-home .node-links a { font-weight:650; }
+.architecture-home .zone-cross-cutting { border:1px solid var(--lab-line); padding:1.5rem; background:var(--lab-card); }
+.architecture-home .zone-evaluation { border-left:4px solid var(--lab-accent); padding-left:1.3rem; margin-top:1.5rem; }
+.architecture-home .assurance-continuum { margin-top:3rem; padding-top:2rem; border-top:1px solid var(--lab-line); }
+.architecture-home .assurance-tier-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; }
+.architecture-home .assurance-tier-grid article { padding:1rem; background:#0b2545; color:#f8fafc; }
+.architecture-home .assurance-tier-grid article strong { color:#f8fafc; }
+.architecture-home .assurance-tier-grid article p { color:#cbd5e1; font-size:.85rem; }
+.assurance-system-map .assurance-map-zones { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+.assurance-system-map .assurance-zone { min-width:0; padding:1rem; border:1px solid var(--border); background:var(--bg-surface); }
+.assurance-system-map .assurance-zone h3 { margin:0 0 .5rem; }
+.assurance-system-map .assurance-zone li { margin:.75rem 0; overflow-wrap:anywhere; }
+.assurance-system-map .zone-cross-cutting,.assurance-system-map .zone-evaluation { grid-column:1/-1; }
+[data-theme="dark"] .assurance-system-map a { color:#5eead4; }
+@media(max-width:1000px) { .architecture-home .zone-count-3 { grid-template-columns:1fr; } .architecture-home .assurance-tier-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px) { .architecture-home .lifecycle-layer ol,.architecture-home .lifecycle-controls ul,.architecture-home .zone-nodes,.architecture-home .assurance-tier-grid,.assurance-system-map .assurance-map-zones { grid-template-columns:1fr; grid-auto-flow:row; } .assurance-system-map .zone-cross-cutting,.assurance-system-map .zone-evaluation { grid-column:auto; } .architecture-home .zone-cross-cutting { padding:1rem; } }
+
+@media (min-width:768px) {
+  .architecture-home .lifecycle-layer li { position:relative; }
+  .architecture-home .lifecycle-layer li:not(:last-child)::after { content:"→"; position:absolute; right:-.6rem; top:50%; transform:translateY(-50%); color:var(--lab-accent); background:var(--lab-card); z-index:1; }
+}

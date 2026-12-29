@@ -1183,8 +1183,8 @@
   ],
   "research_assurance": {
     "canonical_url": "https://blayneaina.com/research-assurance/",
-    "source_utf8_bytes": 32303,
-    "source_sha256": "2b71864b2073877341a18021eff90702ef3754eb7bbbc998541a27e9a3a7c8be",
+    "source_utf8_bytes": 31430,
+    "source_sha256": "6149ee56c4d784d106dee15332291a3d7dd8bbf453982cf719a560c6b92efc6f",
     "chunk_count": 3,
     "chunks": [
       {
@@ -1193,16 +1193,16 @@
         "txt_url": "https://blayneaina.com/research-assurance/part-1.txt",
         "sections": [
           "Introduction & Overview",
-          "0a. Authoritative System Map & Evaluator Pathways (60s · 5m · 30m · Full Diligence)",
+          "0a. Authoritative System Map & Evaluator Pathways",
           "0. Executive Briefs, Defense Quad Chart, Principal Architect CV & MIT CLI Quickstart",
           "1. The Specific Security Problem: Why Probabilistic Guardrails Cannot Govern Consequence",
           "2. The Authority-to-Effect (A2E) Architecture & Three Enforcement Layers"
         ],
-        "payload_utf8_bytes": 11193,
-        "payload_unicode_chars": 11096,
-        "payload_sha256": "c29516c9dc204e1a7c2606ab12615fa6a863a2048520e843081358f039cb6b12",
-        "file_utf8_bytes": 11684,
-        "file_sha256": "ebdd9903fc0dce71b19f567b76fb946c75ef49e5f1c7e2b3a2caecd121f60224"
+        "payload_utf8_bytes": 10320,
+        "payload_unicode_chars": 10234,
+        "payload_sha256": "52904d1f98cea620e3053de55a5ee2b334125a8fd77eb5baf495bbb949665459",
+        "file_utf8_bytes": 10811,
+        "file_sha256": "55f2851ee1c96632a2990051f69cdee4630e55b04a701fccf2c12ce6ab7aaca1"
       },
       {
         "chunk": 2,
@@ -1217,7 +1217,7 @@
         "payload_unicode_chars": 10137,
         "payload_sha256": "60ea077349bad54c2b8f794d226977be3b2e31df0c809a827d8d794339891054",
         "file_utf8_bytes": 10681,
-        "file_sha256": "b37c5cb12b93817c5dd929e3586bc361d78e2656bd0cbbd19488ebc4ba83a699"
+        "file_sha256": "b48d4dc023d9937fba44802c85d477c28e48b68c3870fbf47f2a478c46181f43"
       },
       {
         "chunk": 3,
@@ -1234,7 +1234,7 @@
         "payload_unicode_chars": 10907,
         "payload_sha256": "48d7e160ed50bd2a639a88d7636320c8be00fe7fdf85c40bac357ab8f588a4db",
         "file_utf8_bytes": 11437,
-        "file_sha256": "6c7cde4e9974d10506e71d8d5440bf3140a8c4cd9953f7792aae4b83078aee2a"
+        "file_sha256": "c811ff5c5c317dc734547c01e14709cb95ee370ed55946cdb7d6fc40c7c1d13f"
       }
     ]
   }
