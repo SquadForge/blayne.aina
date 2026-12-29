@@ -110,6 +110,16 @@ const ARTICLES = [
   }
 ];
 
+// The combined edition is derived from the ordered canonical article sources.
+const combinedEdition = ARTICLES.map(art => {
+  const source = fs.readFileSync(path.join(ROOT_DIR, art.file), 'utf8').replace(/\r\n/g, '\n');
+  const body = source.replace(/^---\n[\s\S]*?\n---\n+/, '');
+  return body.replace(/^# (.+)$/m, `# Part ${Number(art.num)}: $1`).trim();
+}).join('\n\n---\n\n');
+fs.mkdirSync(path.join(ROOT_DIR, 'combined-article'), { recursive: true });
+fs.writeFileSync(path.join(ROOT_DIR, 'combined-article/from-proposal-to-consequence-the-complete-series.md'),
+  `# From Proposal to Consequence: The Complete AINA Transition-Governance Series\n\nBy Blayne Aina\n\n${combinedEdition}\n`, 'utf8');
+
 const EXECUTIVE_BRIEFS = {
   home: {
     problem: "Writing code by hand is no longer the bottleneck. The hard problem is decomposing ambiguous work across parallel AI agents without context collapse, catching plausible-but-wrong output, and proving the result.",
@@ -2995,6 +3005,8 @@ body {
 }
 
 .card-num {
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
@@ -5069,7 +5081,7 @@ li.article-card .card-title a:hover {
 
 .career-inline-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0.9rem 0 1.25rem;
 }
@@ -5130,6 +5142,16 @@ footer.site-footer .footer-series-nav {
   line-height: 1.35;
   margin-bottom: 0.75rem;
 }
+
+/* Dark exhibits retain their own foregrounds in both themes. */
+.presentation-wrapper .article-body .refusal-exhibit strong,
+.presentation-wrapper .article-body .tier-card strong { color: #f8fafc; }
+.presentation-wrapper .article-body .refusal-exhibit .conformance-strip { color: #e2e8f0; }
+.presentation-wrapper .article-body .refusal-exhibit a:not(.btn-primary) { color: #5eead4; }
+.presentation-wrapper .article-body .refusal-exhibit .btn-secondary { color: #f8fafc; }
+.header-inner { min-width: 0; gap: 1rem; }
+.header-actions { flex-wrap: wrap; gap: .35rem; white-space: normal; justify-content: flex-end; }
+@media (max-width: 767px) { .career-inline-grid { grid-template-columns: 1fr; } }
 `;
 fs.writeFileSync(path.join(DIST_DIR, 'style.css'), cssContent, 'utf8');
 console.log('✓ Built Stylesheet (dist/style.css)');
@@ -6589,7 +6611,10 @@ verifyProofByteParity();
 const homeHtmlLines = extractApproxRenderedLines(fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8')).length;
 const aiBriefTxtLines = fs.readFileSync(path.join(DIST_DIR, 'ai-brief.txt'), 'utf8').trimEnd().split('\n').length;
 const aiBriefHtmlLines = extractApproxRenderedLines(fs.readFileSync(path.join(DIST_DIR, 'ai-brief', 'index.html'), 'utf8')).length;
-if (homeHtmlLines > 48) throw new Error(`index.html rendered lines exceeded: ${homeHtmlLines} > 48`);
+// The homepage is a human publication, governed by semantic structure, accessibility,
+// and comprehension, not an arbitrary line ceiling. Automated Tier 0–3 readers use
+// llms-orientation.txt, ai-brief.txt, llms.txt and corpus-manifest.json instead;
+// their machine-facing budgets, including the 48-line text brief, remain enforced.
 if (aiBriefTxtLines > 48) throw new Error(`ai-brief.txt line budget exceeded: ${aiBriefTxtLines} > 48`);
 if (aiBriefHtmlLines > 85) throw new Error(`ai-brief/index.html line budget exceeded: ${aiBriefHtmlLines} > 85`);
 

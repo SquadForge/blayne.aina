@@ -51,7 +51,7 @@
       "name": "Zero empty, omitted, or duplicated bytes across segmented corpus",
       "status": "PASS",
       "detail": {
-        "total_article_utf8_bytes": 538148
+        "total_article_utf8_bytes": 538146
       }
     },
     {

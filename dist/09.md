@@ -625,7 +625,7 @@ The unified AINA reference runtime, Room coordinator, and 45-case gate were buil
 
 <details class="faq-item" id="faq-q12">
   <summary><strong>12. How do §05 kernel write exclusion, §06 ungated-write quarantine, and §08 interactive-console recovery depend on each other structurally?</strong></summary>
-  <p>The nine articles describe layered boundaries with explicit cross-article dependencies rather than independent silver bullets:</p>
+  <p>The ten articles describe layered boundaries with explicit cross-article dependencies rather than independent silver bullets:</p>
   <ul>
     <li><strong>§05 exclusion vs. §06 ungated writes:</strong> On Windows, §05 <code>FILE_SHARE_READ</code> prevents <em>later</em> incompatible opens while a long-lived server holds the lease. Out-of-band writes can still occur on advisory short-lived CLI leases (where process exit drops handles), through pre-existing handles/mappings opened before checkout, between leases, or by privileged host processes. §06 layers SHA-256 release verification and Amber Quarantine behind §05 specifically to preserve evidence when those uncovered routes fire.</li>
     <li><strong>§08 sovereign stop vs. §07 confinement:</strong> Rust's <code>IsTerminal</code> / Win32 <code>GetConsoleMode</code> stops redirected scripts and MCP sessions from invoking recovery, but a same-user process can allocate a ConPTY/pseudo-console. Kill-switch sovereignty against a hostile worker therefore <strong>structurally depends on §07 AppContainer/LPAC worker confinement</strong> preventing workers from spawning same-user consoles.</li>

@@ -148,7 +148,7 @@ CoreBreak proves that **shape is not origin**. Approval laundering proves that *
 
 ## The Unified Trust Machine
 
-Across this nine-part series, we examine one continuous machine from three complementary angles:
+Across this ten-part series, we examine one continuous machine from three complementary angles:
 
 1. **Four Levels of Trust** explain why each subsystem exists in the sequence: **Epistemic → Constitutional → Coordination → Execution**.
 2. **Five Transitions of Authority** trace how a candidate action moves through time: **Protected Reality → Recognized Act → Standing → Bounded Execution Authority → Observed Effect → Terminal Evidence**.

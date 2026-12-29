@@ -71,13 +71,13 @@
       "title": "An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing",
       "canonical_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/",
       "raw_md_url": "https://blayneaina.com/01.md",
-      "raw_md_utf8_bytes": 62344,
-      "raw_md_sha256": "863c3d76c0c5f567bc1a8fd54ba932d996a0e906ed4c3eb3368c9b95e899f5fb",
+      "raw_md_utf8_bytes": 62343,
+      "raw_md_sha256": "69d8584f56da17cf32497789bf31e52decb518e1da8647d990c50edbfb2a7c26",
       "brief_txt_url": "https://blayneaina.com/01/brief.txt",
-      "brief_utf8_bytes": 13157,
-      "source_utf8_bytes": 62136,
-      "source_unicode_chars": 61852,
-      "source_sha256": "065127d6f94681ca218a6ad6be0f59dbbf747f64d68509a7502e27ce58724060",
+      "brief_utf8_bytes": 13174,
+      "source_utf8_bytes": 62135,
+      "source_unicode_chars": 61851,
+      "source_sha256": "6b187b4abf1daf7045f7b37621c0e6e23ccafdb282f1a470efb21de8e194117e",
       "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
       "chunk_count": 6,
       "chunks": [
@@ -97,7 +97,7 @@
           "payload_unicode_chars": 10613,
           "payload_sha256": "07ad8c87536a14ba548298920da57253487b0acfcb7c4c2a154c6f1992c8d843",
           "file_utf8_bytes": 11175,
-          "file_sha256": "1d2a3fd0ddda1864627a904f7f3361fa49b7d1162a9a30ba3f92e8449cc5615a"
+          "file_sha256": "753be0b7cf7e7fe768e83156026eeb448fc053435574aad7a644eb4268aca92a"
         },
         {
           "chunk": 2,
@@ -107,11 +107,11 @@
           "sections": [
             "The Unified Trust Machine"
           ],
-          "payload_utf8_bytes": 7807,
-          "payload_unicode_chars": 7749,
-          "payload_sha256": "6aed0adc26601e5b669ca6f4033df72271a96cbb6ce0e5eca7c2ea5988ed1104",
-          "file_utf8_bytes": 8321,
-          "file_sha256": "af004ab991c0255a9623003a0c356c34754de84ba7ebb3a160cfb05c69de63b4"
+          "payload_utf8_bytes": 7806,
+          "payload_unicode_chars": 7748,
+          "payload_sha256": "7ebc35fa991a89302db8b06e67a201e7dc8145ee71aefd96fe3094571d688a3f",
+          "file_utf8_bytes": 8320,
+          "file_sha256": "11ea6fd68fa6d39faea23ef2a1424fbb6af76319252ccd0e3e5007131aa5bae8"
         },
         {
           "chunk": 3,
@@ -126,7 +126,7 @@
           "payload_unicode_chars": 12026,
           "payload_sha256": "39f0cfaa4dfd2fa1cd27490fdf7687137014963a4951320a717ffbaaf31f38d3",
           "file_utf8_bytes": 12562,
-          "file_sha256": "fa2f836c25ba4077331846e3bfcb4cc4687f43585edce70e415a244c41c967c4"
+          "file_sha256": "fc33b14b2cc6e5057acf62b5a58ea6002f6bf560eb7dc7c3357bb7f2e20cf37c"
         },
         {
           "chunk": 4,
@@ -141,7 +141,7 @@
           "payload_unicode_chars": 11974,
           "payload_sha256": "7ff1e72b1825d183c6b956a76ffe1131d74dbff33b58a8c91a14e39f0cf25745",
           "file_utf8_bytes": 12542,
-          "file_sha256": "961d586e45dc013bf8f0294066d9d3f29bc46571ab87e6263e08c52d7b6fee27"
+          "file_sha256": "6b00fc3d5fce85233a7fe7f1333e305bda8dd9b09413af8a28f055475c809443"
         },
         {
           "chunk": 5,
@@ -157,7 +157,7 @@
           "payload_unicode_chars": 9747,
           "payload_sha256": "fdd494b88a96cb33c3e8ff29d9ad5f8340c0db23b196ab643db1c20d26166577",
           "file_utf8_bytes": 10330,
-          "file_sha256": "4db6a50496923b80088331659c967f8f0806a889484c8340c4cf14c80d230339"
+          "file_sha256": "222cfc314bda9341b8d0abae03772bc3aa85a5f19cf2bc3c96b5f4c87c364ad4"
         },
         {
           "chunk": 6,
@@ -175,7 +175,7 @@
           "payload_unicode_chars": 9743,
           "payload_sha256": "53f13e9502f85ec13711c4ec7a356ca0d5dcac3d7d180b96185e66138b2a3f16",
           "file_utf8_bytes": 10286,
-          "file_sha256": "fba86b2b7d3e501e47c5a9fde7a712e4c4473f2547727ec035dc72f2207aa417"
+          "file_sha256": "eb676e14c596663d67a3ad22a1cc8f2c1a2d5804075f947020a28acd730f7032"
         }
       ]
     },
@@ -973,13 +973,13 @@
       "title": "Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation",
       "canonical_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/",
       "raw_md_url": "https://blayneaina.com/09.md",
-      "raw_md_utf8_bytes": 76862,
-      "raw_md_sha256": "17404cbd22885413feccf23919c6d4d4d4bcd9cd04e1e051167056ff16e1844d",
+      "raw_md_utf8_bytes": 76861,
+      "raw_md_sha256": "f109948aa8600e555ea9eeb9b46becb704a1324066b3c5119deffeddaac61d07",
       "brief_txt_url": "https://blayneaina.com/09/brief.txt",
       "brief_utf8_bytes": 13714,
-      "source_utf8_bytes": 76629,
-      "source_unicode_chars": 76290,
-      "source_sha256": "564030386ac664592cc03de377fd01de8955cffa6522c181a25b9062689053f6",
+      "source_utf8_bytes": 76628,
+      "source_unicode_chars": 76289,
+      "source_sha256": "eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a",
       "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
       "chunk_count": 9,
       "chunks": [
@@ -997,7 +997,7 @@
           "payload_unicode_chars": 5861,
           "payload_sha256": "39ccd32e49cf69f0494eb27207f5258ddba06f870d1a52f40c354176b4985719",
           "file_utf8_bytes": 6419,
-          "file_sha256": "e200e24312da2b255d2841e6a4190592600d9525a267bb567c963e87a296231c"
+          "file_sha256": "0fe42b6fd77f8429b4abcd53582c3fd3e4200607a8c6d1675d9abbed3b92c149"
         },
         {
           "chunk": 2,
@@ -1011,7 +1011,7 @@
           "payload_unicode_chars": 6552,
           "payload_sha256": "5e8bb2be53035665b441a34f67c069940d76986eeeb6299df4b14075e234c2b0",
           "file_utf8_bytes": 7144,
-          "file_sha256": "f978e6e9b7ab6bf58806e181ee7afdb696b67cbb49c13b7abc3617f57a979cd8"
+          "file_sha256": "b646d2365de96cc25fafc8d4b1dcf45ed6ca4a2b603638a5f0e2b578c0ee2a90"
         },
         {
           "chunk": 3,
@@ -1026,7 +1026,7 @@
           "payload_unicode_chars": 8666,
           "payload_sha256": "53762428ccfd0a4556967ee0daf06065b2be8e6684d3ac8074a5249e33bf090e",
           "file_utf8_bytes": 9223,
-          "file_sha256": "b59e7181715d84a26b85be34240cad5d1412029ad799bb35798a2822b78ffc2d"
+          "file_sha256": "b2bcec58c2fc38d338d341625adf28b695c3bd66f64258636169a2e05a807fe3"
         },
         {
           "chunk": 4,
@@ -1043,7 +1043,7 @@
           "payload_unicode_chars": 10036,
           "payload_sha256": "b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885",
           "file_utf8_bytes": 10627,
-          "file_sha256": "d79b861f8cbc2704de0406ee598c5591e55f6f90411bcb726c74217e4f48388d"
+          "file_sha256": "10cfd8899e7a3ae7d934aaf18d327e9cb4aa08d6fc56445f4f0127f06a41649b"
         },
         {
           "chunk": 5,
@@ -1057,7 +1057,7 @@
           "payload_unicode_chars": 6836,
           "payload_sha256": "c99e90af6e3afd750444143e456b2c9dcdbde5dd29658ce3a90f2b240ec7f39e",
           "file_utf8_bytes": 7384,
-          "file_sha256": "d3b2e3355f98ade28d8fc901c39d4a57d633008ffa07c1d8f5d8b9600d2f23e1"
+          "file_sha256": "91e6b6a9d6808df0e20f40e60c39c5bfe62954e56ad3aacd327d8c24675a6f12"
         },
         {
           "chunk": 6,
@@ -1072,7 +1072,7 @@
           "payload_unicode_chars": 8637,
           "payload_sha256": "8208a1dfdfd5811a07ce7e7b2c1cff9668616500e1cdabca6eef509d9c572ee6",
           "file_utf8_bytes": 9244,
-          "file_sha256": "4f5a67e184144c190b9e88a131f4218e9415f779c6fbe243a7c2541138497e14"
+          "file_sha256": "e5c10a51a2a42a1bcbc1cce35f98a9bf70794abd3f72acd4188ee147483e8bda"
         },
         {
           "chunk": 7,
@@ -1087,7 +1087,7 @@
           "payload_unicode_chars": 7922,
           "payload_sha256": "ba52ceae4dc6d1e471117963ddd14f2359a74f6ad35883cadbd4877d4eb2c31a",
           "file_utf8_bytes": 8491,
-          "file_sha256": "fa24dff132c590a3d72fb4ee24d0b38ff42b08f219e68013682134f84c15ac6b"
+          "file_sha256": "6dc90b89611a94018164cfa75d18038396148f38c2e5d273e21f8865bbe1ce4c"
         },
         {
           "chunk": 8,
@@ -1101,7 +1101,7 @@
           "payload_unicode_chars": 10953,
           "payload_sha256": "c777d1ae0d70e730a96c42e5644b33484ec696ad8eed0b70885b5b8d6434e5ee",
           "file_utf8_bytes": 11532,
-          "file_sha256": "31d985af0c0081e4c6616b1208e0361ba69311fe7b31481a713d53d995f2e631"
+          "file_sha256": "67b3acca7c49658dba944e422056f80a8b840815efc4910590a6c35f93d77189"
         },
         {
           "chunk": 9,
@@ -1115,11 +1115,11 @@
             "Primary Framework and Regulatory References",
             "Publication Metadata"
           ],
-          "payload_utf8_bytes": 10881,
-          "payload_unicode_chars": 10827,
-          "payload_sha256": "ad4d0454cf81ae92a01865a5486343d23eee5de4f2a5613ffaa918954b56e314",
-          "file_utf8_bytes": 11422,
-          "file_sha256": "0e3939cc47af04df8efe6ed13d48e0cbb778e87ff5fbe0c38b392668fbd1d7ec"
+          "payload_utf8_bytes": 10880,
+          "payload_unicode_chars": 10826,
+          "payload_sha256": "c7dc56e0b6a5c2e7652422f61e45dd0bb4db41b75ba13ccc8b1147af67509339",
+          "file_utf8_bytes": 11421,
+          "file_sha256": "4481b48730293baf0ffc8b0bcc49486d99ee8d1c52fdac89d8a89dc1431916fa"
         }
       ]
     },
