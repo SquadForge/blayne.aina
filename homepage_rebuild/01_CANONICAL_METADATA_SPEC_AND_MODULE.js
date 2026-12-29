@@ -600,8 +600,8 @@ const EVIDENCE_EXHIBITS = Object.freeze({
       claimIds: ['AINA-CLAIM-EPIST-002'],
       label: 'Exhibit A · Citation Selector Fabrication (`evidence_bad_selector_refused`)',
       faultCode: 'selector_out_of_bounds',
-      claim: 'Out-of-bounds citation byte coordinates are refused before evidence serving without mutating source material.',
-      mechanism: 'Controller-cut `srv_`/`ev_` byte-span validation against the committed view.',
+      claim: 'Out-of-bounds Unicode-scalar citation selector coordinates are refused before evidence serving without mutating source material.',
+      mechanism: 'Controller-cut `srv_`/`ev_` evidence and Unicode-scalar selector bounds validation against the committed view.',
       observation: 'Requested span `0..9999` on a 26-character node in `er-repeat.txt` refused; all 65 source bytes unchanged (`bf15f863…caa2f8c`).',
       artifact: { label: 'proof/refusal/evidence-selector.json', href: '/proof/refusal/evidence-selector.json', fixtureNote: 'Paired with `refusal/fixtures/er-repeat.txt` (65 B)' },
       boundary: 'Verifies recorded span refusal and 65-byte fixture invariance offline; does not re-execute the private LPAC document extractor.'

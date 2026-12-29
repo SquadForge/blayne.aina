@@ -5,6 +5,7 @@ const { execFileSync } = require('child_process');
 const { marked } = require('marked');
 const HOMEPAGE = require('./homepage_stage_b.js');
 const HOMEPAGE_C = require('./homepage_stage_c.js');
+const HOMEPAGE_D = require('./homepage_stage_d.js');
 
 function sha256Hex(bufOrStr) {
   return crypto.createHash('sha256').update(bufOrStr).digest('hex');
@@ -1186,25 +1187,7 @@ const MASTER_SERIES_DIRECTORY_HTML = `
 
 const indexHtmlContent = `
 ${HOMEPAGE_C.home}
-${REFUSAL_EXHIBIT_HTML}
-
-<section class="executive-brief purpose-panel" id="non-claim-discipline" aria-labelledby="non-claim-title">
-  <h2 id="non-claim-title">1. The Non-Claim Discipline: Offline Bundle Verification vs. Independent Runtime Reproduction</h2>
-  <p class="purpose-grid"><span class="purpose-col"><strong>What is offline-verifiable today (&lt;10s, zero deps, MIT):</strong> Run <code>python eisa_verifier.py --self-test</code> or <code>python proof/verify_refusal_proof.py</code> against <a href="https://github.com/SquadForge/blayne.aina" rel="noopener noreferrer"><code>github.com/SquadForge/blayne.aina</code></a> (or test custom payloads in <a href="/act-lab/"><code>/act-lab/</code></a>) to check <strong>39/39</strong> <code>SHA256SUMS.txt</code> files, <strong>4/4</strong> recorded refusal receipts (3 fixture-backed SHA-256 invariance chains led by Case C <code>contacts.db</code> <code>16,384/16,384</code>B unchanged + Case D reason-only pre-creation refusal), <strong>45/45</strong> recorded Windows NT candidate cases—<em>including</em> <strong>20/20</strong> server-cut evidence cases (<a href="/proof/conformance/conformance_45_manifest.json">45-case manifest</a> · <a href="/proof/conformance/evidence_20_manifest.json">20-case manifest</a> · <a href="/refusal-proof/#conformance-explorer">browse all 45</a>)—<strong>18/18</strong> positive &amp; <strong>26/26</strong> negative schema/pre-parse tests across 12 schemas, and <strong>20/20</strong> Semantic Switch synthetic blocks (<strong>23/23</strong> exact relations, <a href="/semantic-switch-proof/"><code>/semantic-switch-proof/</code></a>). Comment on any specific claim in 1 click at <a href="/claims/"><code>/claims/</code></a>.</span> <span class="purpose-col"><strong>What this evidence alone does NOT establish:</strong> (1) <em>Offline bundle verification &ne; independent live runtime reproduction</em> — running <code>verify_refusal_proof.py</code> proves published receipt, fixture, and schema integrity, whereas independently exercising the private Windows NT <code>squad.exe</code> runtime requires a live §09 evaluation or NDA build (<code>0</code> external production customers deployed today); (2) <em>No hardware-rooted receipt signatures yet</em> — SHA-256 hashes prove integrity against the published manifest, not cryptographic authorship; Ed25519/TPM 2.0 <code>Authenticated PCNA v2</code> &amp; third-party audit are scoped under <code>PRJ-LC-01</code>; (3) <em>No Linux port, Lean 4 proof, 250-case study, or FPGA latch built yet</em> — Rocky/RHEL 9 (<code>PRJ-NAVY-01</code>), <code>eisa-lean4</code> (<code>PRJ-TAIF-01</code>), empirical multi-model study (<code>PRJ-CG-02</code>), and Tier 4 hardware latches are proposed R&amp;D (<a href="/research-assurance/#baseline-vs-proposed">baseline vs. proposed &rarr;</a>).</span></p>
-  <p><strong>Explicit v1 Operational Ceilings &amp; Evaluator Pathways:</strong> Single-row SQLite acts (<code>&le;64</code> fields, <code>&le;16 KiB</code>), <code>15</code>-minute lease TTL clamp, no standalone per-gate latency benchmark published yet (<code>118.75s</code> is full 45-case harness wall-clock including isolated process spawns), and solo-author single-workstation baseline (bus factor = 1). <strong>Evaluator Routes:</strong> <strong>60s:</strong> The paired cases above + this panel · <strong>5m:</strong> <a href="/research-assurance/#system-map">Clickable System Map</a> + <a href="/act-lab/">Act Lab</a> + <a href="/claims/">Claim Registry</a> · <strong>30m:</strong> <a href="/research-assurance/#research-questions">Hypotheses &amp; Falsification</a> + <a href="/ai-brief/">Master Brief</a> · <strong>Full Diligence:</strong> §01–§10 + <a href="/09-bring-one-real-boundary-work-with-blayne/">Bring One Real Boundary (§09)</a> (<a href="mailto:me@blayneaina.com">me@blayneaina.com</a>).</p>
-</section>
-
-<section class="career-snapshot" id="about-blayne" aria-labelledby="about-blayne-title">
-  <span id="career-snapshot"></span>
-  <h2 id="about-blayne-title">3. About Blayne Aina: Directing a 9-IDE Fleet &amp; 11+ Years of Enterprise Systems Architecture</h2>
-  <p><strong>Architect Responsibility &amp; Conformance-Gated Fleet Orchestration:</strong> Blayne Aina (Denver, CO · U.S. Marine Corps Veteran) designed and directed AINA solo over 14 months by orchestrating <strong>9 concurrent AI IDE lanes</strong> on one Windows workstation under the architecture's own rules (<a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">detailed in §04</a>): holding the master state machine and boundary invariants personally, decomposing ambiguous problems into strictly typed slices, routing frontier reasoning lanes to state-machine edge cases and fast lanes to tracing/fixtures, and accepting zero agent output on prose plausibility or compilation alone—requiring schema closure, pre/post SHA-256 invariance, and the 45-case conformance gate. <a href="/briefs/Blayne_Aina_CV_2026.pdf" rel="nofollow"><strong>Download Principal Architect CV (PDF) &rarr;</strong></a> · <a href="mailto:me@blayneaina.com?subject=%5BNOTE%5D%20Peer%20Feedback%20or%20Scoped%20Inquiry"><strong>me@blayneaina.com</strong></a></p>
-  <p class="career-inline-grid" role="region" aria-label="Enterprise delivery snapshot"><span class="career-row"><strong>2025–2026 (14 Mos) · AINA Architecture (Unfunded Solo · 9-IDE AI Fleet):</strong> Principal Systems Architect — 55-module Rust runtime (<code>squad.exe</code>), 15 forensic extractors, 45/45 recorded conformance gate, MIT verifier, 3 solo USPTO provisionals.</span> <span class="career-row"><strong>2022–2025 · Agile Education Marketing:</strong> Enterprise CRM &amp; Integration Architect — HubSpot/Salesforce boundaries, automated identity deduplication, hardened ETL pipelines.</span> <span class="career-row"><strong>2019–2022 · DrayMaster Enterprise &amp; Advisory (Photector):</strong> Production data migrations &amp; rate-engine cutovers across 7 entities and 800+ freight carriers; deterministic workflow state-machine design.</span> <span class="career-row"><strong>2015–2018 · Jacuzzi Colorado:</strong> Multi-location 6-store infrastructure cutover and 15,000+ SKU ERP/POS synchronization.</span></p>
-</section>
-
-<section class="portability-note machine-directory" aria-label="Machine-readable research directory">
-  <p id="ai-reading-tiers"><strong>Bounded AI Reading Tiers (<a href="/corpus-manifest.json"><code>/corpus-manifest.json</code></a> · <a href="/publication-conformance.json"><code>/publication-conformance.json</code></a>):</strong> <strong>Tier 0 (&le;2 KB):</strong> <a href="/llms-orientation.txt"><code>/llms-orientation.txt</code></a> · <strong>Tier 1 (&le;16 KB):</strong> <a href="/ai-brief.txt"><code>/ai-brief.txt</code></a> &amp; <a href="/llms.txt"><code>/llms.txt</code></a> · <strong>Tier 2 (10k–15k chars):</strong> <code>/01/brief.txt</code>..<code>/10/brief.txt</code> · <strong>Tier 3 (&le;12 KiB payload):</strong> ${ARTICLES.reduce((acc, a) => acc + (a.parts ? a.parts.length : 0), 0)} article chunks + 3 assurance chunks · <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">14-Point FAQ (§09)</a>.</p>
-</section>
-
+${HOMEPAGE_D.render(ARTICLES)}
 `;
 
 const homeJsonLdHtml = `<script type="application/ld+json">
@@ -5097,7 +5080,7 @@ footer.site-footer .footer-series-nav {
 .header-actions { flex-wrap: wrap; gap: .35rem; white-space: normal; justify-content: flex-end; }
 @media (max-width: 767px) { .career-inline-grid { grid-template-columns: 1fr; } }
 `;
-fs.writeFileSync(path.join(DIST_DIR, 'style.css'), cssContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_c.css'), 'utf8'), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'style.css'), cssContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_c.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_d.css'), 'utf8'), 'utf8');
 console.log('✓ Built Stylesheet (dist/style.css)');
 
 // 5. Generate JS (script.js)
@@ -5788,6 +5771,9 @@ if (mappedArticles.length !== ARTICLES.length || new Set(mappedArticles.map(arti
 for (const article of mappedArticles) {
   if (!ARTICLES.some(canonical => canonical.slug === article.slug && canonical.num === article.num)) throw new Error(`Unknown homepage article: ${article.slug}`);
   for (const id of article.claimIds) if (!CLAIM_REGISTRY.some(claim => claim.id === id)) throw new Error(`Unknown homepage map claim: ${id}`);
+}
+for (const exhibit of HOMEPAGE_D.evidence.exhibits) {
+  for (const id of exhibit.claimIds) if (!CLAIM_REGISTRY.some(claim => claim.id === id)) throw new Error(`Unknown homepage exhibit claim: ${id}`);
 }
 
 const claimsJsonPayload = {

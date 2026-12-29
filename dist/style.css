@@ -3155,3 +3155,46 @@ footer.site-footer .footer-series-nav {
   .architecture-home .lifecycle-layer li { position:relative; }
   .architecture-home .lifecycle-layer li:not(:last-child)::after { content:"→"; position:absolute; right:-.6rem; top:50%; transform:translateY(-50%); color:var(--lab-accent); background:var(--lab-card); z-index:1; }
 }
+
+/* Evidence, architect, pathways and ingestion directory: editorial surfaces in both themes. */
+.stage-d .lab-section h3,.stage-d .lab-section strong,.stage-d .lab-section th,.stage-d .lab-section dt { color:var(--lab-ink); }
+.stage-d .lab-section { overflow-wrap:anywhere; }
+.stage-d .evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
+.stage-d .evidence-card,.stage-d .verifier-panel,.stage-d .architect-principles>div,.stage-d .delivery-grid>article,.stage-d .pathway-card { min-width:0; padding:1.35rem; border:1px solid var(--lab-line); background:var(--lab-card); }
+.stage-d .evidence-card h3 { font-size:1.15rem; line-height:1.35; margin:.5rem 0 1.2rem; }
+.stage-d .evidence-card dl>div { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:.8rem; border-top:1px solid var(--lab-line); padding:.8rem 0; }
+.stage-d .evidence-card dt { color:var(--lab-accent)!important; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.stage-d .evidence-card dd { margin:0; color:var(--lab-muted); line-height:1.6; }
+.stage-d .evidence-card dd p { margin:.6rem 0 0; }
+.stage-d .evidence-claims { font-size:.75rem; }
+.stage-d .evidence-copy { min-height:44px; border:1px solid var(--lab-accent); padding:.55rem .8rem; color:var(--lab-ink); background:var(--lab-card); cursor:pointer; font:inherit; font-size:.8rem; font-weight:700; }
+.stage-d .verifier-panel { margin-top:2rem; }
+.stage-d .verifier-panel h3 { margin:0 0 1rem; }
+.stage-d .verifier-panel pre { max-width:100%; overflow-x:auto; padding:1rem; background:#0b2545; color:#f8fafc; white-space:pre-wrap; overflow-wrap:anywhere; }
+.stage-d .verifier-panel pre code { color:#f8fafc; background:transparent; }
+.stage-d .maturity-table-scroll { overflow-x:auto; margin:1.5rem 0; }
+.stage-d table { width:100%; border-collapse:collapse; background:var(--lab-card); }
+.stage-d table th,.stage-d table td { text-align:left; vertical-align:top; border:1px solid var(--lab-line); padding:.8rem; line-height:1.55; }
+.stage-d table td { color:var(--lab-muted); }
+.stage-d .architect-principles,.stage-d .pathways-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
+.stage-d .architect-principles h3,.stage-d .delivery-grid h3,.stage-d .pathway-card h3 { margin:.2rem 0 .7rem; font-size:1.08rem; line-height:1.35; }
+.stage-d .delivery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
+.stage-d .brief-links,.stage-d .pathway-links { display:flex; flex-wrap:wrap; gap:.8rem 1.2rem; }
+.stage-d .brief-links a,.stage-d .pathway-links a { font-weight:650; }
+.stage-d .pathway-card { display:flex; flex-direction:column; }
+.stage-d .pathway-links { margin-top:auto; padding-top:1rem; border-top:1px solid var(--lab-line); }
+.stage-d .pathways-section blockquote { border-left:4px solid var(--lab-accent); padding:0 0 0 1.3rem; max-width:32ch; }
+.stage-d .machine-directory-stage-d h2 { font-size:clamp(1.5rem,2.4vw,2.2rem); }
+.stage-d .machine-directory-stage-d ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 2rem; margin:1.5rem 0; padding-left:1.2rem; }
+.stage-d .machine-directory-stage-d li { overflow-wrap:anywhere; }
+@media(max-width:900px) { .stage-d .architect-principles,.stage-d .pathways-grid { grid-template-columns:1fr; } }
+@media(max-width:767px) {
+ .stage-d .evidence-grid,.stage-d .delivery-grid,.stage-d .machine-directory-stage-d ul { grid-template-columns:1fr; }
+ .stage-d .evidence-card dl>div { grid-template-columns:1fr; gap:.25rem; }
+ .stage-d .maturity-table-scroll { overflow:visible; }
+ .stage-d table,.stage-d table tbody,.stage-d table tr,.stage-d table th,.stage-d table td { display:block; width:100%; }
+ .stage-d table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .stage-d table tr { margin-bottom:1rem; border:1px solid var(--lab-line); }
+ .stage-d table th,.stage-d table td { border:0; border-bottom:1px solid var(--lab-line); }
+ .stage-d table td::before { content:attr(data-label); display:block; color:var(--lab-accent); font-size:.7rem; font-weight:700; text-transform:uppercase; }
+}
