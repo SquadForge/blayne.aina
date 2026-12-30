@@ -1,141 +1,24 @@
 /* ==========================================================================
-   AINA Homepage — Beats 4, 5, 6: Forensic Receipts, CLI Verifier, Maturity
-   Matrix, Architect Ownership & Developer Ingestion Directory
+   AINA Homepage — Beats 4, 5, 6: Forensic Band, Editorial Monograph Profile,
+   Expansive 3-Column Audience Showcase & Categorized Directory
    ========================================================================== */
 
 .stage-d .lab-section h3,
 .stage-d .lab-section strong,
 .stage-d .lab-section th,
-.stage-d .lab-section dt {
-  color: var(--lab-ink);
+.stage-d .lab-section dt { color: var(--lab-ink); }
+
+/* Beat 4 Band: Forensic Dark Slate */
+.ox-band-forensic {
+  background: var(--ox-band-forensic);
+  border-top: 1px solid var(--ox-border-subtle);
+  border-bottom: 1px solid var(--ox-border-subtle);
 }
 
-/* Beat 4: 2x2 Forensic Refusal Receipt Cards */
-.stage-d .evidence-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-.stage-d .evidence-card,
-.stage-d .architect-principles > div,
-.stage-d .delivery-grid > article,
-.stage-d .pathway-card {
-  min-width: 0;
-  padding: 1.25rem;
-  border-radius: 10px;
-  border: 1px solid var(--ox-border-subtle);
-  background: var(--lab-card);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-.stage-d .ox-ev-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.65rem;
-}
-.stage-d .ox-fault-code {
-  font-family: var(--ox-mono);
-  font-size: 0.75rem !important;
-  font-weight: 600;
-  color: #fca5a5 !important;
-  background: rgba(239, 68, 68, 0.1) !important;
-  border: 1px solid rgba(248, 113, 113, 0.25);
-  padding: 0.16rem 0.5rem !important;
-  border-radius: 5px;
-}
-html[data-theme="light"] .stage-d .ox-fault-code {
-  color: #991b1b !important;
-  background: #fef2f2 !important;
-}
-.stage-d .evidence-card h3 {
-  font-size: 1.05rem !important;
-  font-weight: 700;
-  line-height: 1.32;
-  margin: 0 0 0.9rem 0 !important;
-}
-.stage-d .evidence-card dl {
-  margin: 0;
-}
-.stage-d .evidence-card dl > div {
-  display: grid;
-  grid-template-columns: 6.2rem minmax(0, 1fr);
-  gap: 0.75rem;
-  border-top: 1px solid var(--ox-border-subtle);
-  padding: 0.62rem 0;
-  align-items: baseline;
-}
-.stage-d .evidence-card dt {
-  color: var(--lab-accent) !important;
-  font-family: var(--ox-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.stage-d .evidence-card dd {
-  margin: 0;
-  font-size: 0.83rem;
-  color: var(--lab-muted);
-  line-height: 1.52;
-  overflow-wrap: break-word;
-}
-.stage-d .digest-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.45rem;
-  font-family: var(--ox-mono);
-  font-size: 0.74rem;
-}
-.stage-d .ox-artifact-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-.stage-d .ox-absent-note {
-  font-size: 0.78rem;
-  color: #94a3b8;
-}
-.stage-d .evidence-claims {
-  margin-top: 0.65rem !important;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--ox-border-subtle);
-  font-family: var(--ox-mono);
-  font-size: 0.71rem;
-  color: #94a3b8;
-}
-.stage-d .evidence-claims a {
-  color: var(--lab-link);
-  text-decoration: none;
-}
-.stage-d .evidence-claims a:hover {
-  text-decoration: underline;
-}
-.stage-d .evidence-copy {
-  padding: 0.3rem 0.65rem;
-  border-radius: 5px;
-  border: 1px solid var(--ox-border-strong);
-  background: var(--ox-surface-recess);
-  color: var(--lab-ink);
-  font-family: var(--ox-mono);
-  font-size: 0.71rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 0.14s ease;
-}
-.stage-d .evidence-copy:hover {
-  border-color: var(--lab-accent);
-}
-
-/* Stripe-Style 2-Column Offline CLI Verifier Console (retains PUB-17 pre rule) */
+/* Spotlight 2-Column Offline CLI Verifier Console (retains PUB-17 pre rule) */
 .stage-d .verifier-panel {
-  margin-top: 1.5rem;
-  border-radius: 12px;
+  margin: 0 0 3.75rem 0;
+  border-radius: 14px;
   border: 1px solid var(--ox-border-strong);
   background: var(--lab-card);
   box-shadow: var(--ox-shadow);
@@ -143,55 +26,59 @@ html[data-theme="light"] .stage-d .ox-fault-code {
 }
 .stage-d .ox-verifier-body {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 1.5rem;
-  padding: 1.35rem;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2.5rem;
+  padding: 2rem;
   align-items: start;
 }
 .stage-d .ox-verifier-copy h3 {
-  margin: 0 0 0.6rem 0 !important;
-  font-size: 1.18rem !important;
+  margin: 0 0 0.75rem 0 !important;
+  font-family: var(--ox-display) !important;
+  font-size: 1.55rem !important;
   font-weight: 720;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 .stage-d .ox-verifier-copy p {
-  font-size: 0.88rem;
-  line-height: 1.58;
-  color: var(--lab-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ox-ink-soft);
 }
 .stage-d .ox-metrics-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
 }
 .stage-d .ox-metric-badge {
   display: block;
   width: 100%;
-  padding: 0.55rem 0.75rem;
-  border-radius: 7px;
+  padding: 0.7rem 0.95rem;
+  border-radius: 8px;
   border: 1px solid var(--ox-border-subtle);
   background: var(--ox-surface-recess);
-  font-size: 0.79rem;
-  color: var(--lab-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ox-ink-soft);
 }
 .stage-d .ox-term-label {
-  font-family: var(--ox-mono);
-  font-size: 0.72rem;
+  font-family: var(--ox-sans);
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #94a3b8;
-  margin-bottom: 0.45rem !important;
+  color: var(--ox-ink-meta);
+  margin-bottom: 0.5rem !important;
 }
 .stage-d .verifier-panel pre {
   max-width: 100%;
   overflow-x: auto;
-  margin: 0 0 0.8rem 0 !important;
-  padding: 0.95rem 1.05rem;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  margin: 0 0 1rem 0 !important;
+  padding: 1.15rem 1.25rem;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
   background:#0b2545; color:#f8fafc;
   font-family: var(--ox-mono);
-  font-size: 0.76rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
@@ -200,17 +87,108 @@ html[data-theme="light"] .stage-d .ox-fault-code {
   background: transparent !important;
   padding: 0 !important;
 }
-.stage-d .ox-term-actions {
+.stage-d .ox-term-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Open Hairline-Ruled 2x2 Forensic Refusal Ledger (NO dense nested rounded boxes!) */
+.stage-d .evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 3.75rem;
+  margin: 1.5rem 0 0;
+}
+.stage-d .evidence-card {
+  min-width: 0;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 2px solid rgba(248, 113, 113, 0.45);
+  background: transparent;
+}
+.stage-d .ox-ev-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
 }
+.stage-d .ox-fault-code {
+  font-family: var(--ox-mono);
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+  padding: 0.18rem 0.52rem !important;
+  border-radius: 5px;
+}
+html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; background: #fef2f2 !important; }
+.stage-d .evidence-card h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.24rem !important;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.05rem 0 !important;
+}
+.stage-d .evidence-card dl { margin: 0; }
+.stage-d .evidence-card dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.85rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  padding: 0.72rem 0;
+  align-items: baseline;
+}
+.stage-d .evidence-card dt {
+  color: var(--ox-ink-meta) !important;
+  font-family: var(--ox-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.stage-d .evidence-card dd {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ox-ink-soft);
+  line-height: 1.56;
+  overflow-wrap: break-word;
+}
+.stage-d .digest-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+  font-family: var(--ox-mono);
+  font-size: 0.78rem;
+}
+.stage-d .ox-artifact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.stage-d .ox-absent-note { font-size: 0.88rem; color: var(--ox-ink-meta); }
+.stage-d .evidence-claims {
+  margin-top: 0.7rem !important;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  font-family: var(--ox-mono);
+  font-size: 0.76rem;
+  color: var(--ox-ink-meta);
+}
+.stage-d .evidence-claims a { color: var(--lab-link); text-decoration: none; }
+.stage-d .evidence-claims a:hover { text-decoration: underline; }
+.stage-d .evidence-copy {
+  padding: 0.34rem 0.68rem;
+  border-radius: 5px;
+  border: 1px solid var(--ox-border-strong);
+  background: var(--ox-surface-recess);
+  color: var(--lab-ink);
+  font-family: var(--ox-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.stage-d .evidence-copy:hover { border-color: var(--lab-accent); }
 
-/* Maturity Matrix Table — crisp non-wrapping status pills (ZERO mid-word breaks!) */
+/* Research Maturity Matrix (refined spacing & crisp 15.5px readability) */
+.stage-d .ox-maturity-section { padding-top: 1.5rem !important; }
 .stage-d .maturity-table-scroll {
   overflow-x: auto;
-  margin: 1.25rem 0;
-  border-radius: 10px;
+  margin: 1.75rem 0 1.5rem;
+  border-radius: 12px;
   border: 1px solid var(--ox-border-subtle);
   background: var(--lab-card);
 }
@@ -218,49 +196,38 @@ html[data-theme="light"] .stage-d .ox-fault-code {
   width: 100%;
   border-collapse: collapse;
   margin: 0 !important;
-  font-size: 0.85rem;
+  font-size: 0.96rem;
 }
 .stage-d .ox-maturity-table th,
 .stage-d .ox-maturity-table td {
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--ox-border-subtle);
-  padding: 0.8rem 1rem;
-  line-height: 1.52;
+  padding: 1.05rem 1.25rem;
+  line-height: 1.56;
   word-break: normal;
   overflow-wrap: normal;
 }
 .stage-d .ox-maturity-table thead th {
   background: var(--ox-surface-recess);
-  font-family: var(--ox-mono);
-  font-size: 0.72rem;
+  font-family: var(--ox-sans);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--lab-ink);
+  color: var(--ox-ink-meta);
 }
-.stage-d .ox-maturity-table tbody th[scope="row"] {
-  white-space: nowrap;
-  width: 1%;
-}
+.stage-d .ox-maturity-table tbody th[scope="row"] { white-space: nowrap; width: 1%; }
 .stage-d .ox-maturity-table tbody tr:last-child th,
-.stage-d .ox-maturity-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-.stage-d .ox-maturity-table td {
-  color: var(--lab-muted);
-}
-.stage-d .ox-maturity-table td code {
-  overflow-wrap: break-word;
-}
+.stage-d .ox-maturity-table tbody tr:last-child td { border-bottom: 0; }
+.stage-d .ox-maturity-table td { color: var(--ox-ink-soft); }
+.stage-d .ox-maturity-table td code { overflow-wrap: break-word; }
 .stage-d .ox-ceiling-bar {
-  padding: 0.8rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--ox-border-subtle);
-  border-left: 3px solid #f59e0b;
-  background: var(--lab-card);
-  font-size: 0.83rem;
-  color: var(--lab-muted);
+  padding: 1rem 0 0 0;
+  border-top: 1px solid var(--ox-border-subtle);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ox-ink-meta);
 }
 .stage-d .ox-ceiling-bar a,
 .stage-d .ox-defect-callout a {
@@ -269,213 +236,402 @@ html[data-theme="light"] .stage-d .ox-fault-code {
   font-weight: 600;
 }
 .stage-d .ox-ceiling-bar a:hover,
-.stage-d .ox-defect-callout a:hover {
-  text-decoration: underline;
-}
+.stage-d .ox-defect-callout a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Beat 5: Meet the Architect — 3 Pillars + 2x2 Enterprise Delivery Grid */
-.stage-d .architect-principles,
-.stage-d .pathways-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 1.25rem 0;
+/* ==========================================================================
+   Beat 5: Distinct Editorial Monograph Band — The Architect (Human Profile)
+   Warm charcoal tone, Newsreader/Instrument Serif, understated champagne rule
+   ========================================================================== */
+.ox-band-architect {
+  background: var(--ox-band-architect);
+  border-bottom: 1px solid var(--ox-border-subtle);
 }
-.stage-d .ox-pillar-card h3,
-.stage-d .ox-career-card h3,
-.stage-d .pathway-card h3 {
-  margin: 0.45rem 0 0.5rem 0 !important;
-  font-size: 1.04rem !important;
+.ox-architect-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+  gap: 4.5rem;
+  align-items: start;
+}
+.ox-architect-identity {
+  position: sticky;
+  top: 5.5rem;
+  padding-top: 0.25rem;
+}
+.ox-monogram {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--ox-architect-accent);
+  background: rgba(217, 182, 122, 0.08);
+  color: var(--ox-architect-accent);
+  font-family: var(--ox-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.ox-architect-kicker {
+  font-family: var(--ox-sans);
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.32;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ox-architect-accent) !important;
+  margin-bottom: 0.65rem !important;
 }
-.stage-d .ox-pillar-card p,
-.stage-d .ox-career-card p,
-.stage-d .pathway-card p {
-  font-size: 0.85rem;
-  line-height: 1.56;
-  color: var(--lab-muted);
+.ox-architect-name {
+  font-family: var(--ox-serif);
+  font-size: 2.35rem;
+  line-height: 1.1;
+  color: var(--lab-ink) !important;
+  margin-bottom: 0.35rem !important;
 }
-.stage-d .ox-defect-callout {
-  padding: 0.85rem 1.05rem;
-  border-radius: 8px;
-  border: 1px solid var(--ox-border-subtle);
-  background: var(--ox-surface-recess);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--lab-muted);
+.ox-architect-role {
+  font-size: 0.94rem;
+  color: var(--ox-ink-meta) !important;
+  margin-bottom: 1.25rem !important;
 }
-.stage-d .delivery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 1.15rem 0 1.35rem;
+.ox-architect-bio {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ox-ink-soft) !important;
+  margin-bottom: 1.75rem !important;
 }
 .stage-d .brief-links {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--ox-border-hairline);
+}
+body.home-oxide .stage-d a.ox-brief-link {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.65rem;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--ox-border-subtle);
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--lab-ink) !important;
+  text-decoration: none !important;
+  transition: color 0.14s ease;
+}
+body.home-oxide .stage-d a.ox-brief-link span {
+  font-family: var(--ox-mono);
+  font-size: 0.74rem;
+  color: var(--ox-architect-accent);
+  white-space: nowrap;
+}
+body.home-oxide .stage-d a.ox-brief-link:hover { color: var(--ox-architect-accent) !important; }
+body.home-oxide .stage-d a.ox-brief-mail {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: var(--ox-mono);
+  font-size: 0.85rem;
+  color: var(--ox-architect-accent) !important;
+  text-decoration: none !important;
 }
 
-/* Beat 6: Pathways + CAD Closing Quote + Compact Machine-Readable SDK Endpoints */
+.ox-architect-content h2 {
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(2rem, 2.9vw, 2.65rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em !important;
+  margin-bottom: 2.25rem !important;
+}
+.stage-d .architect-principles {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 0 2rem 0;
+}
+.ox-pillar-item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  align-items: baseline;
+}
+.ox-pillar-num {
+  font-family: var(--ox-serif);
+  font-size: 1.45rem;
+  color: var(--ox-architect-accent);
+}
+.ox-pillar-item h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0 !important;
+}
+.ox-pillar-item p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ox-ink-soft);
+}
+.stage-d .ox-defect-callout {
+  padding: 1.1rem 1.3rem;
+  margin: 0 0 2.5rem 0 !important;
+  border-left: 2px solid var(--ox-architect-accent);
+  background: rgba(217, 182, 122, 0.05);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ox-ink-soft);
+}
+.ox-career-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ox-ink-meta);
+  margin-bottom: 0.75rem;
+}
+/* Museum-grade Hairline Career Ledger (preserves 4 direct <article> children!) */
+.stage-d .delivery-grid {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--ox-border-hairline);
+}
+.stage-d .ox-career-row {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--ox-border-subtle);
+  align-items: baseline;
+}
+.ox-career-period {
+  font-family: var(--ox-mono);
+  font-size: 0.78rem;
+  color: var(--ox-architect-accent) !important;
+  line-height: 1.45;
+}
+.ox-career-detail h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.12rem !important;
+  font-weight: 700;
+  margin: 0 0 0.4rem 0 !important;
+}
+.ox-career-detail p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ox-ink-soft);
+}
+
+/* ==========================================================================
+   Beat 6: Expansive 3-Column Audience Showcase + Monumental Closing Statement
+   ========================================================================== */
+.ox-band-horizon {
+  background-color: var(--lab-bg);
+  background-image: radial-gradient(900px 460px at 50% 42%, rgba(16, 185, 129, 0.07), transparent 72%);
+}
+.stage-d .pathways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0 0;
+}
 .stage-d .pathway-card {
   display: flex;
   flex-direction: column;
+  padding: 2.25rem 2rem;
+  border-radius: 14px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--lab-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
-.stage-d .pathway-card.pathway-evaluate {
-  border-top: 3px solid #38bdf8;
+.stage-d .pathway-card.pathway-evaluate { border-top: 3px solid #38bdf8; }
+.stage-d .pathway-card.pathway-collaborate { border-top: 3px solid #34d399; }
+.stage-d .pathway-card.pathway-engage { border-top: 3px solid #f59e0b; }
+.ox-pathway-audience {
+  font-family: var(--ox-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ox-ink-meta) !important;
+  margin-bottom: 0.85rem !important;
 }
-.stage-d .pathway-card.pathway-collaborate {
-  border-top: 3px solid #34d399;
+.stage-d .pathway-card h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.55rem !important;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin: 0 0 0.9rem 0 !important;
 }
-.stage-d .pathway-card.pathway-engage {
-  border-top: 3px solid #f59e0b;
+.stage-d .pathway-card p {
+  font-size: 1rem;
+  line-height: 1.64;
+  color: var(--ox-ink-soft);
 }
 .stage-d .pathway-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  flex-direction: column;
+  gap: 0.55rem;
   margin-top: auto;
-  padding-top: 0.9rem;
+  padding-top: 1.65rem;
+}
+body.home-oxide .stage-d a.ox-pathway-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: 7px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--ox-border-hairline);
+  color: var(--lab-ink) !important;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+body.home-oxide .stage-d a.ox-pathway-primary:hover {
+  border-color: var(--lab-accent);
+  background: rgba(52, 211, 153, 0.1);
+}
+body.home-oxide .stage-d a.ox-pathway-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.34rem 0.1rem;
+  font-size: 0.88rem;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--lab-link) !important;
+  text-decoration: none !important;
+}
+body.home-oxide .stage-d a.ox-pathway-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+
+/* Monumental Full-Bleed Closing Editorial Statement */
+.ox-closing-statement {
+  max-width: 1000px;
+  margin: 5.5rem auto 1rem;
+  padding: 3.5rem 0 1.5rem;
+  text-align: center;
   border-top: 1px solid var(--ox-border-subtle);
 }
-body.home-oxide .stage-d blockquote.ox-closing-quote {
-  margin: 1.5rem 0 0 0;
-  padding: 1.15rem 1.4rem;
-  border-radius: 10px;
-  border: 1px solid var(--ox-border-strong);
-  border-left: 4px solid var(--lab-accent);
-  background: var(--lab-card);
+body.home-oxide .ox-closing-statement blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--ox-serif);
   font-style: normal;
-  font-size: 1.2rem;
-  font-weight: 720;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--lab-ink);
-  max-width: none;
 }
 
-/* Compact 5x2 Developer / Automated Ingestion Footer Directory */
+/* Categorized 3-Column Machine-Readable Directory */
 .stage-d .machine-directory-stage-d {
-  padding-top: 2.25rem;
-  padding-bottom: 2.5rem;
+  padding-top: 3.5rem !important;
+  padding-bottom: 4.5rem !important;
+  border-top: 1px solid var(--ox-border-subtle);
 }
 .stage-d .ox-dir-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: end;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
 }
-.stage-d .machine-directory-stage-d h2 {
-  font-size: 1.25rem !important;
-}
+.stage-d .machine-directory-stage-d h2 { font-size: 1.5rem !important; margin: 0 !important; }
 .stage-d .ox-dir-head > p {
-  font-size: 0.82rem;
-  color: var(--lab-muted);
-  max-width: 58ch;
+  font-size: 0.92rem;
+  color: var(--ox-ink-meta);
+  max-width: 54ch;
+}
+.ox-dir-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+.ox-dir-col h3 {
+  font-family: var(--ox-sans) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ox-ink-meta) !important;
+  margin: 0 0 0.75rem 0 !important;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--ox-border-hairline);
 }
 .stage-d ul.ox-sdk-endpoints {
   list-style: none;
   padding: 0;
   margin: 0 !important;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.55rem;
+  gap: 0.25rem;
 }
 .stage-d ul.ox-sdk-endpoints li a {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.3rem;
-  height: 100%;
-  padding: 0.65rem 0.78rem;
-  border-radius: 7px;
-  border: 1px solid var(--ox-border-subtle);
-  background: var(--lab-card);
+  gap: 0.12rem;
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--ox-border-subtle);
   text-decoration: none !important;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
+  transition: color 0.14s ease;
 }
-.stage-d ul.ox-sdk-endpoints li a:hover {
-  border-color: var(--lab-link);
-  background: var(--ox-surface-elev);
-}
-.stage-d .ox-dir-label {
-  font-size: 0.77rem;
-  font-weight: 640;
-  color: var(--lab-ink);
-  line-height: 1.3;
-}
+.stage-d ul.ox-sdk-endpoints li a:hover .ox-dir-label { color: var(--lab-accent); }
+.stage-d .ox-dir-label { font-size: 0.92rem; font-weight: 560; color: var(--lab-ink); }
 .stage-d ul.ox-sdk-endpoints li code {
-  font-size: 0.69rem;
+  font-size: 0.76rem;
   color: var(--lab-link) !important;
   background: transparent !important;
   padding: 0 !important;
 }
 
 @media (max-width: 1100px) {
-  .stage-d .ox-verifier-body {
+  .stage-d .ox-verifier-body,
+  .ox-architect-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
-  .stage-d ul.ox-sdk-endpoints {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .stage-d .architect-principles,
-  .stage-d .pathways-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .ox-architect-identity { position: static; }
+  .stage-d .pathways-grid { grid-template-columns: minmax(0, 1fr); }
+  .ox-dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
   .stage-d .evidence-grid,
-  .stage-d .delivery-grid,
-  .stage-d ul.ox-sdk-endpoints {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .ox-dir-groups { grid-template-columns: minmax(0, 1fr); }
+  .stage-d .ox-career-row,
   .stage-d .evidence-card dl > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
+    gap: 0.25rem;
   }
-  .stage-d .maturity-table-scroll {
-    overflow: visible;
-    border: 0;
-    background: transparent;
-  }
+  .stage-d .maturity-table-scroll { overflow: visible; border: 0; background: transparent; }
   .stage-d .ox-maturity-table,
   .stage-d .ox-maturity-table tbody,
   .stage-d .ox-maturity-table tr,
   .stage-d .ox-maturity-table th,
-  .stage-d .ox-maturity-table td {
-    display: block;
-    width: 100%;
-  }
-  .stage-d .ox-maturity-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+  .stage-d .ox-maturity-table td { display: block; width: 100%; }
+  .stage-d .ox-maturity-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stage-d .ox-maturity-table tr {
-    margin-bottom: 0.75rem;
-    border-radius: 8px;
+    margin-bottom: 0.85rem;
+    border-radius: 9px;
     border: 1px solid var(--ox-border-subtle);
     background: var(--lab-card);
   }
-  .stage-d .ox-maturity-table tbody th[scope="row"] {
-    width: 100%;
-  }
+  .stage-d .ox-maturity-table tbody th[scope="row"] { width: 100%; }
   .stage-d .ox-maturity-table td::before {
     content: attr(data-label);
     display: block;
     margin-bottom: 0.2rem;
     color: var(--lab-accent);
-    font-family: var(--ox-mono);
-    font-size: 0.68rem;
+    font-family: var(--ox-sans);
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
   }
