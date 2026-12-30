@@ -2,7 +2,7 @@ AINA CORPUS v1.1
 Document: Article §01 — An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing
 Canonical URL: https://blayneaina.com/01-an-ai-output-is-not-an-act/
 Chunk: 5 of 6
-Document Source SHA-256: 6b187b4abf1daf7045f7b37621c0e6e23ccafdb282f1a470efb21de8e194117e
+Document Source SHA-256: 5f049b47818efcddc64f9540bd97c5490f8b12775b809ff107e692ea5ca905e1
 Payload SHA-256: fdd494b88a96cb33c3e8ff29d9ad5f8340c0db23b196ab643db1c20d26166577
 Payload UTF-8 bytes: 9816
 Payload Unicode chars: 9747

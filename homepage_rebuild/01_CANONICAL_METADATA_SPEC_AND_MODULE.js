@@ -594,7 +594,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
   sectionEyebrow: '04 / INSPECT THE EVIDENCE',
   heading: 'What can you establish for yourself?',
   intro:
-    'Every research claim distinguishes claim, mechanism, observation, artifact, and boundary. Inspecting published evidence, verifying recorded artifacts offline, observing the private runtime under controlled review, independently reproducing the runtime, establishing commercial production performance, and formally verifying the architecture are six distinct things. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.',
+    'You can inspect the recorded results, examine the underlying fixtures, and run the public verification tools yourself. Independently reproducing the complete runtime is a separate undertaking — the material below identifies what each artifact establishes and where the evidence ends.',
   verifiedCliCommand: 'python proof/verify_refusal_proof.py',
   verifiedAltCliCommand: 'python eisa_verifier.py --self-test',
   verifiedCurlOneLiner:
@@ -664,7 +664,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
         summary: 'The mechanism handled the authorized succession of changes, but the acceptance criterion I wrote incorrectly required mutually exclusive values to remain current in the same field simultaneously.',
         outcome: 'The completion test failed. The failure was preserved.',
         linkLabel: 'Read §01 (P04 record)',
-        href: '/01-an-ai-output-is-not-an-act/'
+        href: '/01-an-ai-output-is-not-an-act/#record-p04'
       },
       {
         date: 'October 13',
@@ -672,7 +672,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
         summary: 'The configured Account 484 assignment passed strict acceptance, while a genuine post-commit lock defect in my broker’s response path remained documented.',
         outcome: 'The successful assignment and the software defect coexist in the record.',
         linkLabel: 'Read §10 case study',
-        href: '/10-the-write-landed-the-call-failed/'
+        href: '/10-the-write-landed-the-call-failed/#case-2026-10-13'
       },
       {
         date: 'Semantic Switch',
@@ -778,8 +778,9 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
       audience: 'For CTOs, Engineering Leaders & Enterprise Teams',
       title: 'Scope an architectural engagement',
       description:
-        'Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture. For full-time Principal Systems Architect roles, use the direct invitation in the section above.',
+        'Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture.',
       links: [
+        { label: 'Full-time Principal Architect roles', href: '#employment-invitation' },
         { label: 'Advisory & Engagement Scope (§09)', href: '/09-bring-one-real-boundary-work-with-blayne/' },
         { label: 'Principal Systems Architect CV (PDF)', href: '/briefs/Blayne_Aina_CV_2026.pdf' },
         { label: 'Email me@blayneaina.com', href: 'mailto:me@blayneaina.com?subject=%5BENGAGEMENT%5D%20Architectural%20Boundary%20Inquiry' }

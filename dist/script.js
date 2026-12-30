@@ -143,36 +143,110 @@ if (searchDialog && searchInput) {
       }
     } catch {}
   };
-  const openSearch = () => {
+  let selectedSearchIdx = -1;
+  const visibleSearchItems = () => Array.from(searchDialog.querySelectorAll('[data-search-item]:not([hidden])'));
+  const setSearchSelection = idx => {
+    const items = visibleSearchItems();
+    items.forEach(el => el.classList.remove('is-selected'));
+    if (!items.length) { selectedSearchIdx = -1; return; }
+    selectedSearchIdx = (idx + items.length) % items.length;
+    const active = items[selectedSearchIdx];
+    active.classList.add('is-selected');
+    active.scrollIntoView({ block: 'nearest' });
+  };
+  let ignoreSlashOnce = false;
+  const openSearch = (fromSlash = false) => {
     ensureSearchHydrated();
     if (typeof searchDialog.showModal === 'function') searchDialog.showModal();
     else searchDialog.setAttribute('open', '');
     searchInput.value = '';
-    searchDialog.querySelectorAll('[data-search-item]').forEach(item => { item.hidden = false; });
+    searchDialog.querySelectorAll('[data-search-item]').forEach(item => {
+      item.hidden = false;
+      item.classList.remove('is-selected');
+    });
+    selectedSearchIdx = -1;
+    if (fromSlash) {
+      ignoreSlashOnce = true;
+      setTimeout(() => { ignoreSlashOnce = false; }, 120);
+      setTimeout(() => {
+        if (searchInput.value === '/') {
+          searchInput.value = '';
+          searchDialog.querySelectorAll('[data-search-item]').forEach(item => { item.hidden = false; });
+        }
+      }, 0);
+    }
     searchInput.focus();
   };
   const closeSearch = () => {
     if (typeof searchDialog.close === 'function') searchDialog.close();
     else searchDialog.removeAttribute('open');
   };
-  if (searchButton) searchButton.addEventListener('click', openSearch);
+  if (searchButton) searchButton.addEventListener('click', () => openSearch(false));
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   searchDialog.addEventListener('click', event => {
     if (event.target === searchDialog) closeSearch();
+    else if (event.target.closest('[data-search-item]')) closeSearch();
   });
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      searchDialog.open ? closeSearch() : openSearch();
+      searchDialog.open ? closeSearch() : openSearch(false);
+      return;
+    }
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !searchDialog.open) {
+      const ae = document.activeElement;
+      const tag = ae && ae.tagName ? ae.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+      event.preventDefault();
+      openSearch(true);
+    }
+  });
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeSearch();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setSearchSelection(selectedSearchIdx + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSearchSelection(selectedSearchIdx <= 0 ? visibleSearchItems().length - 1 : selectedSearchIdx - 1);
+    } else if (event.key === 'Enter' && selectedSearchIdx >= 0) {
+      const items = visibleSearchItems();
+      if (items[selectedSearchIdx]) {
+        event.preventDefault();
+        const href = items[selectedSearchIdx].getAttribute('href');
+        closeSearch();
+        if (href) window.location.href = href;
+      }
     }
   });
   searchInput.addEventListener('input', () => {
+    if (ignoreSlashOnce && searchInput.value === '/') {
+      ignoreSlashOnce = false;
+      searchInput.value = '';
+    }
     const query = searchInput.value.trim().toLowerCase();
     searchDialog.querySelectorAll('[data-search-item]').forEach(item => {
       item.hidden = query.length > 0 && !item.textContent.toLowerCase().includes(query);
+      item.classList.remove('is-selected');
     });
+    selectedSearchIdx = -1;
   });
 }
+
+// Keep table-row deep links (e.g. /01-.../#record-p04) cleanly framed below wrapped subpage sticky headers
+const frameTargetedTableRow = () => {
+  if (!window.location.hash) return;
+  const target = document.getElementById(window.location.hash.slice(1));
+  const row = target && target.closest ? target.closest('.article-body tr') : null;
+  if (row) {
+    window.requestAnimationFrame(() => row.scrollIntoView({ block: 'center', behavior: 'auto' }));
+  }
+};
+window.addEventListener('hashchange', frameTargetedTableRow);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', frameTargetedTableRow);
+else frameTargetedTableRow();
 
 document.querySelectorAll('[data-domain]').forEach(button => {
   button.addEventListener('click', () => {
@@ -298,6 +372,7 @@ if (standingForm) {
     { id: 'why-i-built-this', label: 'Why I Built This', navHref: '' },
     { id: 'series-index', label: 'Architecture', navHref: '#series-index' },
     { id: 'refusal-cases', label: 'Evidence', navHref: '#refusal-cases' },
+    { id: 'research-judgment', label: 'Judgment', navHref: '' },
     { id: 'about-blayne', label: 'About Blayne', navHref: '#about-blayne' },
     { id: 'bring-one-boundary', label: 'Engagement', navHref: '#bring-one-boundary' }
   ];

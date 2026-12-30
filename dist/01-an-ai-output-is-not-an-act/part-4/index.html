@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="§01 Part 4/6: An AI Output Is Not an Act (The Evidentiary Constitution: What Counts as Proof)">
   <meta name="twitter:description" content="Sections: The Evidentiary Constitution: What Counts as Proof, The NIST `R1`–`R3` Continuity Contract and `P01`–`P10` Evaluation Catalog">
   
-  <link rel="stylesheet" href="/style.css?v=2331b78eafe0940b">
+  <link rel="stylesheet" href="/style.css?v=21d825e7aafbd317">
 </head>
 <body>
   <div class="reading-progress-bar" id="progressBar"></div>
@@ -37,7 +37,7 @@
 
         <div class="article-body">
           
-      <p class="part-compact-nav"><strong>§01 PART 4/6</strong> (11,974 chars · Sections: The Evidentiary Constitution: What Counts as Proof; The NIST `R1`–`R3` Continuity Contract and `P01`–`P10` Evaluation Catalog) — <a href="/01-an-ai-output-is-not-an-act/part-3/">← Part 3</a> · <a href="/01-an-ai-output-is-not-an-act/part-5/">Part 5 →</a> · <a href="/01/brief/">1-Call Brief</a> · <a href="/01-an-ai-output-is-not-an-act/">Full §01</a> · <a href="/01/part-4.txt">Raw .txt</a> · All: <a href="/01-an-ai-output-is-not-an-act/part-1/">P1</a> <a href="/01-an-ai-output-is-not-an-act/part-2/">P2</a> <a href="/01-an-ai-output-is-not-an-act/part-3/">P3</a> <a href="/01-an-ai-output-is-not-an-act/part-4/">P4</a> <a href="/01-an-ai-output-is-not-an-act/part-5/">P5</a> <a href="/01-an-ai-output-is-not-an-act/part-6/">P6</a></p>
+      <p class="part-compact-nav"><strong>§01 PART 4/6</strong> (12,003 chars · Sections: The Evidentiary Constitution: What Counts as Proof; The NIST `R1`–`R3` Continuity Contract and `P01`–`P10` Evaluation Catalog) — <a href="/01-an-ai-output-is-not-an-act/part-3/">← Part 3</a> · <a href="/01-an-ai-output-is-not-an-act/part-5/">Part 5 →</a> · <a href="/01/brief/">1-Call Brief</a> · <a href="/01-an-ai-output-is-not-an-act/">Full §01</a> · <a href="/01/part-4.txt">Raw .txt</a> · All: <a href="/01-an-ai-output-is-not-an-act/part-1/">P1</a> <a href="/01-an-ai-output-is-not-an-act/part-2/">P2</a> <a href="/01-an-ai-output-is-not-an-act/part-3/">P3</a> <a href="/01-an-ai-output-is-not-an-act/part-4/">P4</a> <a href="/01-an-ai-output-is-not-an-act/part-5/">P5</a> <a href="/01-an-ai-output-is-not-an-act/part-6/">P6</a></p>
     
 <h2>The Evidentiary Constitution: What Counts as Proof</h2>
 <p>A trustworthy architecture must be as strict about its own claims as it is about model output. The difference between a working mechanism and an assurance claim is often the difference between a valid implementation and an overstated one.</p>
@@ -166,7 +166,7 @@
 <td>Article 04: <code>enforce/session.rs</code>; Article 08: <code>breakglass/control.rs</code></td>
 </tr>
 <tr>
-<td><strong><code>P04</code> — Duplicate, replayed, and displaced execution</strong></td>
+<td><span id="record-p04"></span><strong><code>P04</code> — Duplicate, replayed, and displaced execution</strong></td>
 <td><code>R1</code>, <code>R2</code>, <code>R3</code>: two sessions race for the same row; holder retries identical occurrence; displaced session attempts mutation after generation turnover.</td>
 <td><strong>Measured concurrency and turnover pass; honest completion refusal, October 8.</strong> Non-holder was refused, holder retry returned <code>effect_repeated: false</code> (one commit), displaced holder was refused after turnover, and successor advanced row v2 to v3. Task completion failed honestly because the fixture’s acceptance rule required both mutually exclusive values to remain present simultaneously.</td>
 <td>Article 05: <code>leases/manager/generation.rs</code>; Article 07: <code>records.rs</code></td>
@@ -235,6 +235,6 @@
 
 
 
-  <script src="/script.js?v=2331b78eafe0940b"></script>
+  <script src="/script.js?v=21d825e7aafbd317"></script>
 </body>
 </html>

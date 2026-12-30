@@ -168,9 +168,8 @@ const home = `<div class="editorial-home architecture-home">
     <span id="architecture" class="ox-anchor-alias" aria-hidden="true"></span>
     <div class="ox-sec-head ox-sec-head-stacked">
       <p class="lab-eyebrow">03 / Explore the Architecture</p>
-      <h2 id="series-index-title">Ten questions every autonomous system must answer.</h2>
+      <h2 id="series-index-title">Ten questions between intelligence and consequence.</h2>
       <p class="ox-sec-lead">A database can truthfully report that a change occurred. An AI worker can truthfully report that it received an error. The organization can still owe someone a verified answer. These are different operational facts. A trustworthy system must preserve all of them.</p>
-      <p class="ox-sec-sublead">${esc(lifecycle.summary)}</p>
     </div>
 
     ${zoneNavHtml}

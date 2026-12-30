@@ -71,13 +71,13 @@
       "title": "An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing",
       "canonical_url": "https://blayneaina.com/01-an-ai-output-is-not-an-act/",
       "raw_md_url": "https://blayneaina.com/01.md",
-      "raw_md_utf8_bytes": 62343,
-      "raw_md_sha256": "69d8584f56da17cf32497789bf31e52decb518e1da8647d990c50edbfb2a7c26",
+      "raw_md_utf8_bytes": 62372,
+      "raw_md_sha256": "b718a680ca2103e4c82d39294d36147db8659b212bd21a2107c09370b0894cf5",
       "brief_txt_url": "https://blayneaina.com/01/brief.txt",
       "brief_utf8_bytes": 13174,
-      "source_utf8_bytes": 62135,
-      "source_unicode_chars": 61851,
-      "source_sha256": "6b187b4abf1daf7045f7b37621c0e6e23ccafdb282f1a470efb21de8e194117e",
+      "source_utf8_bytes": 62164,
+      "source_unicode_chars": 61880,
+      "source_sha256": "5f049b47818efcddc64f9540bd97c5490f8b12775b809ff107e692ea5ca905e1",
       "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
       "chunk_count": 6,
       "chunks": [
@@ -97,7 +97,7 @@
           "payload_unicode_chars": 10613,
           "payload_sha256": "07ad8c87536a14ba548298920da57253487b0acfcb7c4c2a154c6f1992c8d843",
           "file_utf8_bytes": 11175,
-          "file_sha256": "753be0b7cf7e7fe768e83156026eeb448fc053435574aad7a644eb4268aca92a"
+          "file_sha256": "32260ad7dbc1f3d7fa7e89e2cf49ad4b84c00ae5099e1c0b1e2f01ac663253b5"
         },
         {
           "chunk": 2,
@@ -111,7 +111,7 @@
           "payload_unicode_chars": 7748,
           "payload_sha256": "7ebc35fa991a89302db8b06e67a201e7dc8145ee71aefd96fe3094571d688a3f",
           "file_utf8_bytes": 8320,
-          "file_sha256": "11ea6fd68fa6d39faea23ef2a1424fbb6af76319252ccd0e3e5007131aa5bae8"
+          "file_sha256": "5ae50a37f2d77abcb0504f68594a654f84cd7b4855396b9bfe6f0e156fa5d428"
         },
         {
           "chunk": 3,
@@ -126,7 +126,7 @@
           "payload_unicode_chars": 12026,
           "payload_sha256": "39f0cfaa4dfd2fa1cd27490fdf7687137014963a4951320a717ffbaaf31f38d3",
           "file_utf8_bytes": 12562,
-          "file_sha256": "fc33b14b2cc6e5057acf62b5a58ea6002f6bf560eb7dc7c3357bb7f2e20cf37c"
+          "file_sha256": "7a2a2fb2af7a8af2bc15e0ee653936971da018434dcd5930ec21ab5c2049b9ab"
         },
         {
           "chunk": 4,
@@ -137,11 +137,11 @@
             "The Evidentiary Constitution: What Counts as Proof",
             "The NIST `R1`–`R3` Continuity Contract and `P01`–`P10` Evaluation Catalog"
           ],
-          "payload_utf8_bytes": 12026,
-          "payload_unicode_chars": 11974,
-          "payload_sha256": "7ff1e72b1825d183c6b956a76ffe1131d74dbff33b58a8c91a14e39f0cf25745",
-          "file_utf8_bytes": 12542,
-          "file_sha256": "6b00fc3d5fce85233a7fe7f1333e305bda8dd9b09413af8a28f055475c809443"
+          "payload_utf8_bytes": 12055,
+          "payload_unicode_chars": 12003,
+          "payload_sha256": "73f587750f304c51300c5295b45cc261eb53f18753a66437dbca95fb78d6e2dd",
+          "file_utf8_bytes": 12571,
+          "file_sha256": "7e68767dc1f307085507f4d0952411a398cffaad4f58c0daa0474aa1354295a2"
         },
         {
           "chunk": 5,
@@ -157,7 +157,7 @@
           "payload_unicode_chars": 9747,
           "payload_sha256": "fdd494b88a96cb33c3e8ff29d9ad5f8340c0db23b196ab643db1c20d26166577",
           "file_utf8_bytes": 10330,
-          "file_sha256": "222cfc314bda9341b8d0abae03772bc3aa85a5f19cf2bc3c96b5f4c87c364ad4"
+          "file_sha256": "71dd2fbe790208a7c36c62bf78af0f68e21a56f9e2569a8952059c5e70fa70b0"
         },
         {
           "chunk": 6,
@@ -175,7 +175,7 @@
           "payload_unicode_chars": 9743,
           "payload_sha256": "53f13e9502f85ec13711c4ec7a356ca0d5dcac3d7d180b96185e66138b2a3f16",
           "file_utf8_bytes": 10286,
-          "file_sha256": "eb676e14c596663d67a3ad22a1cc8f2c1a2d5804075f947020a28acd730f7032"
+          "file_sha256": "c0babcd0a978d515273a55b4e6415e67282dc5a167a258c1c86a9385d8acc8a5"
         }
       ]
     },

@@ -238,10 +238,26 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
 .stage-d .ox-ceiling-bar a:hover,
 .stage-d .ox-defect-callout a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+.ox-ev-jump {
+  margin-top: 0.9rem !important;
+  font-family: var(--ox-sans);
+  font-size: 0.92rem;
+  color: var(--ox-ink-meta);
+}
+.ox-ev-jump a {
+  color: var(--lab-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ox-ev-jump a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Research Judgment — "What the experiments taught me." */
 .stage-d .ox-judgment-section {
-  padding-top: 2.5rem !important;
-  padding-bottom: 5.5rem !important;
+  padding-top: 2rem !important;
+  padding-bottom: 4.25rem !important;
   border-top: 1px solid var(--ox-border-subtle);
 }
 .ox-judgment-grid {
@@ -316,8 +332,8 @@ body.home-oxide .stage-d a.ox-judgment-link:hover {
   border-bottom: 1px solid var(--ox-border-subtle);
 }
 .ox-band-architect .architect-section {
-  padding-top: 6.25rem !important;
-  padding-bottom: 6.25rem !important;
+  padding-top: 5.25rem !important;
+  padding-bottom: 5.25rem !important;
 }
 .ox-architect-layout {
   display: grid;
@@ -464,15 +480,15 @@ body.home-oxide .stage-d a.ox-brief-mail:hover {
 
 /* Three Numbered Chapters */
 .ox-arch-chapters {
-  margin: 3.75rem 0 4rem;
+  margin: 2.85rem 0 3.1rem;
   display: grid;
-  gap: 3.25rem;
+  gap: 2.4rem;
 }
 .ox-arch-chapter {
   display: grid;
   grid-template-columns: 3.1rem minmax(0, 1fr);
   gap: 0.75rem 1rem;
-  padding-top: 2rem;
+  padding-top: 1.65rem;
   border-top: 1px solid var(--ox-border-hairline);
   align-items: start;
 }
@@ -537,8 +553,8 @@ body.home-oxide .stage-d .ox-arch-cv-link a:hover {
 
 /* Selected Professional Experience — Vertical Timeline */
 .ox-arch-experience {
-  margin: 4.5rem 0 0;
-  padding-top: 2.5rem;
+  margin: 3.35rem 0 0;
+  padding-top: 2.1rem;
   border-top: 1px solid var(--ox-border-hairline);
 }
 .ox-arch-subhead {
@@ -604,8 +620,8 @@ body.home-oxide .stage-d .ox-arch-cv-link a:hover {
 
 /* What I Would Bring + Closing Question + Employment CTAs */
 .ox-arch-bring {
-  margin: 4.5rem 0 0;
-  padding-top: 2.75rem;
+  margin: 3.35rem 0 0;
+  padding-top: 2.25rem;
   border-top: 1px solid var(--ox-architect-accent);
 }
 .ox-arch-bring > p strong {
@@ -741,8 +757,8 @@ body.home-oxide .stage-d a.ox-pathway-link:hover { text-decoration: underline !i
 /* Monumental Full-Bleed Closing Editorial Statement */
 .ox-closing-statement {
   max-width: 1000px;
-  margin: 5.5rem auto 1rem;
-  padding: 3.5rem 0 1.5rem;
+  margin: 4rem auto 0.5rem;
+  padding: 2.85rem 0 1rem;
   text-align: center;
   border-top: 1px solid var(--ox-border-subtle);
 }

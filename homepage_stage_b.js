@@ -40,6 +40,8 @@ const header = `<header class="site-header lab-header" id="oxSiteHeader">
       <nav aria-label="Mobile navigation">
         ${id.navItems.map(x => `<a href="${esc(x.href)}">${esc(x.label)}</a>`).join('')}
         <a href="${esc(id.navCta.href)}" class="ox-mobile-cta">${esc(id.navCta.label)} →</a>
+        <a href="#why-i-built-this">Why I built this</a>
+        <a href="#research-judgment">What the experiments taught me</a>
         <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV (PDF) ↓</a>
         <a href="/research-assurance/">Research &amp; Assurance</a>
       </nav>
@@ -55,6 +57,7 @@ const header = `<header class="site-header lab-header" id="oxSiteHeader">
     <a href="#why-i-built-this" data-toc-target="why-i-built-this"><span>—</span> Why I Built This</a>
     <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
     <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
+    <a href="#research-judgment" data-toc-target="research-judgment"><span>—</span> Judgment</a>
     <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> About Blayne</a>
     <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
   </nav>
@@ -204,13 +207,12 @@ const hero = `<div class="editorial-home">
         <div class="lab-actions">
           <a href="${esc(id.primaryCta.href)}" class="ox-btn-primary">${esc(id.primaryCta.label)} →</a>
           <a href="${esc(id.secondaryCta.href)}" class="ox-btn-secondary">${esc(id.secondaryCta.label)}</a>
-          <a href="${esc(id.tertiaryCta.href)}" class="ox-btn-ghost ox-hero-tertiary">${esc(id.tertiaryCta.label)}</a>
         </div>
         <a href="#standing-simulation" class="ox-mobile-sim-jump">Try the interactive example ↓</a>
 
         <div class="ox-hero-byline">
           <p class="ox-byline-id">${esc(id.professionalByline)}</p>
-          <p class="ox-byline-links"><a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
+          <p class="ox-byline-links"><a href="#why-i-built-this">Why I built this</a> <span aria-hidden="true">·</span> <a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="${esc(id.tertiaryCta.href)}">Evidence</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
         </div>
 
         <aside class="maturity" aria-label="Current research maturity">

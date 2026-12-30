@@ -177,6 +177,7 @@ function render(articles) {
         <p class="lab-eyebrow">${esc(evidence.sectionEyebrow)}</p>
         <h2 id="refusal-exhibit-title">${esc(evidence.heading)}</h2>
         <p class="ox-sec-lead">${esc(evidence.intro)}</p>
+        <p class="ox-ev-jump">See also: <a href="#research-judgment">What the experiments taught me →</a> (October 8, October 13, and Semantic Switch)</p>
       </div>
 
       <section class="verifier-panel" aria-labelledby="verifier-title">
@@ -242,7 +243,7 @@ function render(articles) {
           <div class="brief-links">
             <a class="ox-brief-link is-primary-row" href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV <span aria-hidden="true">↓</span></a>
             <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">Technical Overview <span aria-hidden="true">↓</span></a>
-            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Get in touch <span aria-hidden="true">→</span></a>
             <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com</a>
           </div>
         </aside>
@@ -299,8 +300,8 @@ function render(articles) {
                   <p>I want that characteristic in the people I work with, too.</p>
                 </div>
                 <p class="ox-arch-inline-links">
-                  <a href="/01-an-ai-output-is-not-an-act/">Examine the experimental record →</a>
-                  <a href="/10-the-write-landed-the-call-failed/">Read the October 13 case study →</a>
+                  <a href="/01-an-ai-output-is-not-an-act/#record-p04">Examine the experimental record →</a>
+                  <a href="/10-the-write-landed-the-call-failed/#case-2026-10-13">Read the October 13 case study →</a>
                 </p>
               </div>
             </section>
@@ -348,7 +349,7 @@ function render(articles) {
             <p class="ox-arch-cv-link"><a href="/briefs/Blayne_Aina_CV_2026.pdf">View complete professional history and technical qualifications ↓</a></p>
           </div>
 
-          <div class="ox-arch-bring">
+          <div class="ox-arch-bring" id="employment-invitation">
             <h2 class="ox-arch-subhead">What I would bring to your organization</h2>
             <p>If you already have an experienced engineering department, an established technology stack, and several years invested in your existing infrastructure, the first thing I would want to do is understand what you&#39;ve built.</p>
             <p>You may already have many of the mechanisms I&#39;ve spent the last year investigating. You may have solved some of these problems considerably better than I have.</p>

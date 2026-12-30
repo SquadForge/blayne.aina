@@ -575,7 +575,7 @@ ${presentationPage ? '' : `    <aside class="site-sidebar" id="sidebar">
 
 ${(presentationPage && !compactChrome && !isHome) ? `<nav class="quick-dock" aria-label="Quick evaluation links"><a href="/ai-brief/">AI Brief</a> <a href="/articles/">Articles</a> <a href="/refusal-proof/">Proof</a> <a href="/09-bring-one-real-boundary-work-with-blayne/">Evaluate</a></nav>` : ''}
 
-${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">${JSON.stringify([
+${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Esc</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">${JSON.stringify([
     { href: '/ai-brief/', title: '1-Page Complete Master Brief (§01–§10)', sub: 'Single-page architecture compendium · zero truncation' },
     { href: '/articles/', title: 'All 10 Articles, Briefs & Multi-Part Chunks Index', sub: 'Complete directory · 1-call briefs · zero-loss parts' },
     { href: '/research-assurance/', title: 'Research & Assurance Due-Diligence Binder', sub: 'A2E · 3 provisionals · 5 PRJ work packages' },
@@ -583,7 +583,11 @@ ${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quick
     { href: '/proof/conformance/conformance_45_manifest.json', title: '45-case conformance manifest', sub: 'release qualification · candidate results' },
     { href: '/semantic-switch-proof/', title: 'Semantic Switch (Parked Alpha Testbed)', sub: 'archived synthetic transport isomorphism · linkage limits' },
     { href: '/#formal-confinement', title: 'Formal confinement and A2E', sub: 'bounded TCB · finiteness · three provisionals' },
+    { href: '/#account-484-history', title: 'Account 484 — Same address. Different history.', sub: 'Recorded October 6 vs. October 13 SQLite experiment & 5:58 PM window' },
     { href: '/#why-i-built-this', title: 'Why I built this — From photojournalism to AI governance', sub: 'Author essay · evidence, exception queues & authority' },
+    { href: '/#research-judgment', title: 'What the experiments taught me', sub: 'October 8 P04, October 13 broker defect & Semantic Switch limits' },
+    { href: '/#employment-invitation', title: 'Work with Blayne — Principal Systems Architect roles', sub: 'What I would bring to your organization · Direct employment invitation & CV' },
+    { href: '/01-an-ai-output-is-not-an-act/#record-p04', title: 'P04 — October 8 impossible acceptance rule (§01)', sub: 'Direct record anchor · Duplicate, replayed & displaced execution' },
     { href: '/#career-snapshot', title: 'Enterprise delivery snapshot', sub: '2015–2026 · CRM · migrations · production cutovers' },
     ...ARTICLES.map(art => ({ href: `/${art.slug}/`, title: `§${art.num} · ${art.shortTitle}`, sub: art.theme }))
   ])}</script>`}
@@ -2673,6 +2677,44 @@ body {
   color: inherit;
 }
 
+.article-body [id] {
+  scroll-margin-top: 150px;
+}
+
+.article-body td > span[id] {
+  display: block;
+  height: 0;
+  scroll-margin-top: 150px;
+}
+
+.article-body tr:has(:target) {
+  background: rgba(16, 185, 129, 0.11);
+  box-shadow: inset 3px 0 0 #059669;
+  scroll-margin-top: 150px;
+}
+
+[data-theme="dark"] .article-body tr:has(:target) {
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: inset 3px 0 0 #34d399;
+}
+
+.article-body [id]:target:not(span) {
+  border-left: 3px solid #059669;
+  padding-left: 0.65rem;
+}
+
+[data-theme="dark"] .article-body [id]:target:not(span) {
+  border-left-color: #34d399;
+}
+
+@media (min-width: 768px) {
+  .article-body td:first-child {
+    min-width: 11.5rem;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+}
+
 .article-body table {
   width: 100%;
   border-collapse: collapse;
@@ -4593,6 +4635,7 @@ html, body {
 .quick-search {
   width: min(680px, calc(100vw - 2rem));
   max-height: min(760px, calc(100vh - 3rem));
+  margin: auto;
   padding: 1.25rem;
   color: var(--text-main);
   background: var(--bg-surface);
@@ -5240,36 +5283,110 @@ if (searchDialog && searchInput) {
       }
     } catch {}
   };
-  const openSearch = () => {
+  let selectedSearchIdx = -1;
+  const visibleSearchItems = () => Array.from(searchDialog.querySelectorAll('[data-search-item]:not([hidden])'));
+  const setSearchSelection = idx => {
+    const items = visibleSearchItems();
+    items.forEach(el => el.classList.remove('is-selected'));
+    if (!items.length) { selectedSearchIdx = -1; return; }
+    selectedSearchIdx = (idx + items.length) % items.length;
+    const active = items[selectedSearchIdx];
+    active.classList.add('is-selected');
+    active.scrollIntoView({ block: 'nearest' });
+  };
+  let ignoreSlashOnce = false;
+  const openSearch = (fromSlash = false) => {
     ensureSearchHydrated();
     if (typeof searchDialog.showModal === 'function') searchDialog.showModal();
     else searchDialog.setAttribute('open', '');
     searchInput.value = '';
-    searchDialog.querySelectorAll('[data-search-item]').forEach(item => { item.hidden = false; });
+    searchDialog.querySelectorAll('[data-search-item]').forEach(item => {
+      item.hidden = false;
+      item.classList.remove('is-selected');
+    });
+    selectedSearchIdx = -1;
+    if (fromSlash) {
+      ignoreSlashOnce = true;
+      setTimeout(() => { ignoreSlashOnce = false; }, 120);
+      setTimeout(() => {
+        if (searchInput.value === '/') {
+          searchInput.value = '';
+          searchDialog.querySelectorAll('[data-search-item]').forEach(item => { item.hidden = false; });
+        }
+      }, 0);
+    }
     searchInput.focus();
   };
   const closeSearch = () => {
     if (typeof searchDialog.close === 'function') searchDialog.close();
     else searchDialog.removeAttribute('open');
   };
-  if (searchButton) searchButton.addEventListener('click', openSearch);
+  if (searchButton) searchButton.addEventListener('click', () => openSearch(false));
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   searchDialog.addEventListener('click', event => {
     if (event.target === searchDialog) closeSearch();
+    else if (event.target.closest('[data-search-item]')) closeSearch();
   });
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      searchDialog.open ? closeSearch() : openSearch();
+      searchDialog.open ? closeSearch() : openSearch(false);
+      return;
+    }
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !searchDialog.open) {
+      const ae = document.activeElement;
+      const tag = ae && ae.tagName ? ae.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+      event.preventDefault();
+      openSearch(true);
+    }
+  });
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeSearch();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setSearchSelection(selectedSearchIdx + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSearchSelection(selectedSearchIdx <= 0 ? visibleSearchItems().length - 1 : selectedSearchIdx - 1);
+    } else if (event.key === 'Enter' && selectedSearchIdx >= 0) {
+      const items = visibleSearchItems();
+      if (items[selectedSearchIdx]) {
+        event.preventDefault();
+        const href = items[selectedSearchIdx].getAttribute('href');
+        closeSearch();
+        if (href) window.location.href = href;
+      }
     }
   });
   searchInput.addEventListener('input', () => {
+    if (ignoreSlashOnce && searchInput.value === '/') {
+      ignoreSlashOnce = false;
+      searchInput.value = '';
+    }
     const query = searchInput.value.trim().toLowerCase();
     searchDialog.querySelectorAll('[data-search-item]').forEach(item => {
       item.hidden = query.length > 0 && !item.textContent.toLowerCase().includes(query);
+      item.classList.remove('is-selected');
     });
+    selectedSearchIdx = -1;
   });
 }
+
+// Keep table-row deep links (e.g. /01-.../#record-p04) cleanly framed below wrapped subpage sticky headers
+const frameTargetedTableRow = () => {
+  if (!window.location.hash) return;
+  const target = document.getElementById(window.location.hash.slice(1));
+  const row = target && target.closest ? target.closest('.article-body tr') : null;
+  if (row) {
+    window.requestAnimationFrame(() => row.scrollIntoView({ block: 'center', behavior: 'auto' }));
+  }
+};
+window.addEventListener('hashchange', frameTargetedTableRow);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', frameTargetedTableRow);
+else frameTargetedTableRow();
 
 document.querySelectorAll('[data-domain]').forEach(button => {
   button.addEventListener('click', () => {

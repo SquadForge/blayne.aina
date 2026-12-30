@@ -76,6 +76,7 @@ if (standingForm) {
     { id: 'why-i-built-this', label: 'Why I Built This', navHref: '' },
     { id: 'series-index', label: 'Architecture', navHref: '#series-index' },
     { id: 'refusal-cases', label: 'Evidence', navHref: '#refusal-cases' },
+    { id: 'research-judgment', label: 'Judgment', navHref: '' },
     { id: 'about-blayne', label: 'About Blayne', navHref: '#about-blayne' },
     { id: 'bring-one-boundary', label: 'Engagement', navHref: '#bring-one-boundary' }
   ];

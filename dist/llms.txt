@@ -28,12 +28,12 @@ AINA is a deterministic authority-enforcement architecture that treats probabili
 
 ## 3. Complete 10-Article Series, Measured Sizes & Verifiable Chunk URLs
 ### §01 — An AI Output Is Not an Act: The Lawful-Act Defect and Machine Standing
-- Source SHA-256: `6b187b4abf1daf7045f7b37621c0e6e23ccafdb282f1a470efb21de8e194117e` (62135 UTF-8 bytes / 61851 chars)
+- Source SHA-256: `5f049b47818efcddc64f9540bd97c5490f8b12775b809ff107e692ea5ca905e1` (62164 UTF-8 bytes / 61880 chars)
 - Technical Brief (~13 KB): https://blayneaina.com/01/brief.txt (HTML: https://blayneaina.com/01/brief/)
 - Canonical Full Page: https://blayneaina.com/01-an-ai-output-is-not-an-act/ (Raw MD: https://blayneaina.com/01.md)
 - Problem: Valid JSON, credentials, confidence, and a green tool result can make an AI proposal look authorized when it is not.
 - What It Proves: Machine standing binds the exact act, actor, evidence, target, execution, time, and terminal disposition before consequence.
-- Lossless Verifiable Chunks (6 Chunks, <=12 KiB payload each): https://blayneaina.com/01/part-1.txt (10669B) | https://blayneaina.com/01/part-2.txt (7806B) | https://blayneaina.com/01/part-3.txt (12046B) | https://blayneaina.com/01/part-4.txt (12026B) | https://blayneaina.com/01/part-5.txt (9816B) | https://blayneaina.com/01/part-6.txt (9772B)
+- Lossless Verifiable Chunks (6 Chunks, <=12 KiB payload each): https://blayneaina.com/01/part-1.txt (10669B) | https://blayneaina.com/01/part-2.txt (7806B) | https://blayneaina.com/01/part-3.txt (12046B) | https://blayneaina.com/01/part-4.txt (12055B) | https://blayneaina.com/01/part-5.txt (9816B) | https://blayneaina.com/01/part-6.txt (9772B)
 
 ### §02 — Zero-Trust Document Ingestion and Server-Cut Evidence
 - Source SHA-256: `ba64857ad2bdbba7315e91bc2048b8a57607f480645c7cfc0f390b3303fca6c6` (63160 UTF-8 bytes / 62876 chars)

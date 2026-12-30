@@ -104,7 +104,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="/style.css?v=2331b78eafe0940b">
+  <link rel="stylesheet" href="/style.css?v=21d825e7aafbd317">
 </head>
 <body class="home-oxide">
   <div class="reading-progress-bar" id="progressBar"></div>
@@ -129,6 +129,8 @@
       <nav aria-label="Mobile navigation">
         <a href="#account-484-history">Experiment</a><a href="#series-index">Architecture (§01–§10)</a><a href="#refusal-cases">Evidence &amp; Claims</a><a href="/act-lab/">Act Lab</a><a href="#about-blayne">About Blayne</a>
         <a href="#bring-one-boundary" class="ox-mobile-cta">Bring One Boundary →</a>
+        <a href="#why-i-built-this">Why I built this</a>
+        <a href="#research-judgment">What the experiments taught me</a>
         <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV (PDF) ↓</a>
         <a href="/research-assurance/">Research &amp; Assurance</a>
       </nav>
@@ -144,6 +146,7 @@
     <a href="#why-i-built-this" data-toc-target="why-i-built-this"><span>—</span> Why I Built This</a>
     <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
     <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
+    <a href="#research-judgment" data-toc-target="research-judgment"><span>—</span> Judgment</a>
     <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> About Blayne</a>
     <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
   </nav>
@@ -164,13 +167,12 @@
         <div class="lab-actions">
           <a href="#account-484-history" class="ox-btn-primary">Explore the Account 484 experiment →</a>
           <a href="#series-index" class="ox-btn-secondary">Explore the architecture</a>
-          <a href="#refusal-cases" class="ox-btn-ghost ox-hero-tertiary">Inspect recorded evidence</a>
         </div>
         <a href="#standing-simulation" class="ox-mobile-sim-jump">Try the interactive example ↓</a>
 
         <div class="ox-hero-byline">
           <p class="ox-byline-id">Blayne Aina · Principal Systems Architect · Enterprise AI &amp; Governance</p>
-          <p class="ox-byline-links"><a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
+          <p class="ox-byline-links"><a href="#why-i-built-this">Why I built this</a> <span aria-hidden="true">·</span> <a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="#refusal-cases">Evidence</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
         </div>
 
         <aside class="maturity" aria-label="Current research maturity">
@@ -623,9 +625,8 @@
     <span id="architecture" class="ox-anchor-alias" aria-hidden="true"></span>
     <div class="ox-sec-head ox-sec-head-stacked">
       <p class="lab-eyebrow">03 / Explore the Architecture</p>
-      <h2 id="series-index-title">Ten questions every autonomous system must answer.</h2>
+      <h2 id="series-index-title">Ten questions between intelligence and consequence.</h2>
       <p class="ox-sec-lead">A database can truthfully report that a change occurred. An AI worker can truthfully report that it received an error. The organization can still owe someone a verified answer. These are different operational facts. A trustworthy system must preserve all of them.</p>
-      <p class="ox-sec-sublead">A committed write does not automatically close the obligation that requested it. On October 13 at 5:56:01 PM, authorization was admitted and the destination effect was committed while result delivery had failed, the assignment remained open, and reconciliation was required.</p>
     </div>
 
     <nav class="ox-zone-nav" aria-label="Architecture zones">
@@ -1113,7 +1114,8 @@
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">04 / INSPECT THE EVIDENCE</p>
         <h2 id="refusal-exhibit-title">What can you establish for yourself?</h2>
-        <p class="ox-sec-lead">Every research claim distinguishes claim, mechanism, observation, artifact, and boundary. Inspecting published evidence, verifying recorded artifacts offline, observing the private runtime under controlled review, independently reproducing the runtime, establishing commercial production performance, and formally verifying the architecture are six distinct things. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.</p>
+        <p class="ox-sec-lead">You can inspect the recorded results, examine the underlying fixtures, and run the public verification tools yourself. Independently reproducing the complete runtime is a separate undertaking — the material below identifies what each artifact establishes and where the evidence ends.</p>
+        <p class="ox-ev-jump">See also: <a href="#research-judgment">What the experiments taught me →</a> (October 8, October 13, and Semantic Switch)</p>
       </div>
 
       <section class="verifier-panel" aria-labelledby="verifier-title">
@@ -1261,13 +1263,13 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
           <h3>An impossible acceptance rule</h3>
           <p class="ox-judgment-summary">The mechanism handled the authorized succession of changes, but the acceptance criterion I wrote incorrectly required mutually exclusive values to remain current in the same field simultaneously.</p>
           <p class="ox-judgment-outcome">The completion test failed. The failure was preserved.</p>
-          <a class="ox-judgment-link" href="/01-an-ai-output-is-not-an-act/">Read §01 (P04 record) →</a>
+          <a class="ox-judgment-link" href="/01-an-ai-output-is-not-an-act/#record-p04">Read §01 (P04 record) →</a>
         </article><article class="ox-judgment-item">
           <p class="ox-judgment-date">October 13</p>
           <h3>A passing run with a real defect</h3>
           <p class="ox-judgment-summary">The configured Account 484 assignment passed strict acceptance, while a genuine post-commit lock defect in my broker’s response path remained documented.</p>
           <p class="ox-judgment-outcome">The successful assignment and the software defect coexist in the record.</p>
-          <a class="ox-judgment-link" href="/10-the-write-landed-the-call-failed/">Read §10 case study →</a>
+          <a class="ox-judgment-link" href="/10-the-write-landed-the-call-failed/#case-2026-10-13">Read §10 case study →</a>
         </article><article class="ox-judgment-item">
           <p class="ox-judgment-date">Semantic Switch</p>
           <h3>A finding that stopped a claim</h3>
@@ -1294,7 +1296,7 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
           <div class="brief-links">
             <a class="ox-brief-link is-primary-row" href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV <span aria-hidden="true">↓</span></a>
             <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">Technical Overview <span aria-hidden="true">↓</span></a>
-            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Get in touch <span aria-hidden="true">→</span></a>
             <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com</a>
           </div>
         </aside>
@@ -1351,8 +1353,8 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
                   <p>I want that characteristic in the people I work with, too.</p>
                 </div>
                 <p class="ox-arch-inline-links">
-                  <a href="/01-an-ai-output-is-not-an-act/">Examine the experimental record →</a>
-                  <a href="/10-the-write-landed-the-call-failed/">Read the October 13 case study →</a>
+                  <a href="/01-an-ai-output-is-not-an-act/#record-p04">Examine the experimental record →</a>
+                  <a href="/10-the-write-landed-the-call-failed/#case-2026-10-13">Read the October 13 case study →</a>
                 </p>
               </div>
             </section>
@@ -1400,7 +1402,7 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
             <p class="ox-arch-cv-link"><a href="/briefs/Blayne_Aina_CV_2026.pdf">View complete professional history and technical qualifications ↓</a></p>
           </div>
 
-          <div class="ox-arch-bring">
+          <div class="ox-arch-bring" id="employment-invitation">
             <h2 class="ox-arch-subhead">What I would bring to your organization</h2>
             <p>If you already have an experienced engineering department, an established technology stack, and several years invested in your existing infrastructure, the first thing I would want to do is understand what you&#39;ve built.</p>
             <p>You may already have many of the mechanisms I&#39;ve spent the last year investigating. You may have solved some of these problems considerably better than I have.</p>
@@ -1446,8 +1448,8 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
   </article><article class="pathway-card pathway-engage" id="pathway-engage">
     <p class="ox-pathway-audience">For CTOs, Engineering Leaders &amp; Enterprise Teams</p>
     <h3>Scope an architectural engagement</h3>
-    <p>Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture. For full-time Principal Systems Architect roles, use the direct invitation in the section above.</p>
-    <div class="pathway-links"><a class="ox-pathway-primary" href="/09-bring-one-real-boundary-work-with-blayne/"><span>Advisory &amp; Scope (§09)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/briefs/Blayne_Aina_CV_2026.pdf"><span>Principal Systems Architect CV (PDF)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="mailto:me@blayneaina.com?subject=%5BENGAGEMENT%5D%20Architectural%20Boundary%20Inquiry"><span>Email me@blayneaina.com</span><span aria-hidden="true">→</span></a></div>
+    <p>Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture.</p>
+    <div class="pathway-links"><a class="ox-pathway-primary" href="#employment-invitation"><span>Full-time Principal Architect roles</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/09-bring-one-real-boundary-work-with-blayne/"><span>Advisory &amp; Scope (§09)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/briefs/Blayne_Aina_CV_2026.pdf"><span>Principal Systems Architect CV (PDF)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="mailto:me@blayneaina.com?subject=%5BENGAGEMENT%5D%20Architectural%20Boundary%20Inquiry"><span>Email me@blayneaina.com</span><span aria-hidden="true">→</span></a></div>
   </article></div>
       <div class="ox-closing-statement">
         <blockquote>Intelligence determines what AI can imagine doing. Governance determines what civilization can safely allow it to do.</blockquote>
@@ -1495,8 +1497,8 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
 
 
 
-  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch (Parked Alpha Testbed)","sub":"archived synthetic transport isomorphism · linkage limits"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#why-i-built-this","title":"Why I built this — From photojournalism to AI governance","sub":"Author essay · evidence, exception queues & authority"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · EISA Four-Gate Verdict Machine","sub":"Deterministic Acts & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
+  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Esc</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch (Parked Alpha Testbed)","sub":"archived synthetic transport isomorphism · linkage limits"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#account-484-history","title":"Account 484 — Same address. Different history.","sub":"Recorded October 6 vs. October 13 SQLite experiment & 5:58 PM window"},{"href":"/#why-i-built-this","title":"Why I built this — From photojournalism to AI governance","sub":"Author essay · evidence, exception queues & authority"},{"href":"/#research-judgment","title":"What the experiments taught me","sub":"October 8 P04, October 13 broker defect & Semantic Switch limits"},{"href":"/#employment-invitation","title":"Work with Blayne — Principal Systems Architect roles","sub":"What I would bring to your organization · Direct employment invitation & CV"},{"href":"/01-an-ai-output-is-not-an-act/#record-p04","title":"P04 — October 8 impossible acceptance rule (§01)","sub":"Direct record anchor · Duplicate, replayed & displaced execution"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · EISA Four-Gate Verdict Machine","sub":"Deterministic Acts & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
 
-  <script src="/script.js?v=2331b78eafe0940b"></script>
+  <script src="/script.js?v=21d825e7aafbd317"></script>
 </body>
 </html>
