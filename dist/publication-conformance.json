@@ -1,8 +1,8 @@
 {
   "schema": "aina.publication.conformance.v1",
-  "generated_on": "2026-12-29",
+  "generated_on": "2026-12-30",
   "overall_status": "PASS",
-  "gates_passed": "13/13",
+  "gates_passed": "18/18",
   "gates": [
     {
       "id": "PUB-01",
@@ -129,6 +129,64 @@
         "claim_feedback_links": 10,
         "evidence_20_subset_of_45": true,
         "explorer_cases_rendered": 45
+      }
+    },
+    {
+      "id": "PUB-14",
+      "name": "Standing simulator evaluates all eight combinations with bounded outcomes",
+      "status": "PASS",
+      "detail": {
+        "tuples_checked": 8,
+        "invalid_choice_refused": true,
+        "rendered_contract_matches": true
+      }
+    },
+    {
+      "id": "PUB-15",
+      "name": "Canonical articles, map, registry bindings and published counts agree",
+      "status": "PASS",
+      "detail": {
+        "articles": 10,
+        "article_chunks": 57,
+        "proof_counts": {
+          "conformance": 45,
+          "evidence": 20,
+          "schemas": 12,
+          "manifestFiles": 39
+        },
+        "mapped_claim_bindings": 21,
+        "scanned_text_files": 368
+      }
+    },
+    {
+      "id": "PUB-16",
+      "name": "Static homepage links, disclosures and machine directory work without scripts",
+      "status": "PASS",
+      "detail": {
+        "static_destinations": 32,
+        "directory_links": 10,
+        "article_disclosures": 10
+      }
+    },
+    {
+      "id": "PUB-17",
+      "name": "Editorial color tokens, dark panels and focus indicators meet declared contrast thresholds",
+      "status": "PASS",
+      "detail": {
+        "token_pairs": 16,
+        "minimum_ratio": 6.89,
+        "panel_and_focus_pairs": 5,
+        "scope": "declared CSS tokens; rendered WCAG requires browser review"
+      }
+    },
+    {
+      "id": "PUB-18",
+      "name": "Homepage maturity declaration and bounded claims avoid forbidden overclaims",
+      "status": "PASS",
+      "detail": {
+        "maturity_declaration": true,
+        "forbidden_overclaims": 0,
+        "bounded_claims": 10
       }
     }
   ]

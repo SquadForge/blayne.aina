@@ -6,6 +6,7 @@ const { marked } = require('marked');
 const HOMEPAGE = require('./homepage_stage_b.js');
 const HOMEPAGE_C = require('./homepage_stage_c.js');
 const HOMEPAGE_D = require('./homepage_stage_d.js');
+const HOMEPAGE_ACCEPTANCE = require('./homepage_acceptance.js');
 
 function sha256Hex(bufOrStr) {
   return crypto.createHash('sha256').update(bufOrStr).digest('hex');
@@ -22,6 +23,12 @@ marked.setOptions({
 
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+// Fingerprint every source that produces the shared CSS and browser script so a
+// new build never pairs updated HTML with an older cached asset.
+const ASSET_VERSION = sha256Hex([
+  'build.js', 'homepage_stage_b.css', 'homepage_stage_c.css', 'homepage_stage_d.css',
+  'homepage_stage_b_client.js', 'standing_evaluator.js'
+].map(name => name + '\0' + fs.readFileSync(path.join(ROOT_DIR, name), 'utf8').replace(/\r\n/g, '\n')).join('\0')).slice(0, 16);
 const TIER_ONE_MAX_BYTES = 16384;
 const CHUNK_FILE_MAX_BYTES = 13500;
 // Pin release metadata for reproducible rebuilds when SOURCE_DATE_EPOCH is set.
@@ -463,7 +470,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
   ${jsonLdHtml ? jsonLdHtml.trim() + '\n' : ''}
-  <link rel="stylesheet" href="/style.css?v=20261211">
+  <link rel="stylesheet" href="/style.css?v=${ASSET_VERSION}">
 </head>
 <body>
   <div class="reading-progress-bar" id="progressBar"></div>
@@ -578,7 +585,7 @@ ${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quick
     ...ARTICLES.map(art => ({ href: `/${art.slug}/`, title: `§${art.num} · ${art.shortTitle}`, sub: art.theme }))
   ])}</script>`}
 
-  <script src="/script.js?v=20261109-s-tier"></script>
+  <script src="/script.js?v=${ASSET_VERSION}"></script>
 </body>
 </html>`;
   return currentArticle?.caseEvidence ? html.replace(/^[ \t]+$/gm, '') : html;
@@ -5291,7 +5298,7 @@ if (quickDock) {
   window.addEventListener('scroll', updateDock, { passive: true });
 }
 `;
-fs.writeFileSync(path.join(DIST_DIR, 'script.js'), jsContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b_client.js'), 'utf8'), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'script.js'), jsContent + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'standing_evaluator.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT_DIR, 'homepage_stage_b_client.js'), 'utf8'), 'utf8');
 console.log('✓ Built Script (dist/script.js)');
 
 // 5b. Generate Favicon (dist/favicon.svg and dist/favicon.ico)
@@ -6461,7 +6468,7 @@ const redirectsContent = [
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8');
 
-// 8. Deterministic README.md Synchronization & Publication Conformance Gate (PUB-01..PUB-13)
+// 8. Deterministic README.md Synchronization & Publication Conformance Gate (PUB-01..PUB-18)
 function syncReadmeFromCanonicalCorpus() {
   const readmePath = path.join(ROOT_DIR, 'README.md');
   if (!fs.existsSync(readmePath)) return;
@@ -6562,7 +6569,7 @@ for (const dg of DIGEST_GROUPS) {
   if (dHtml > 140) throw new Error(`${dg.slug} rendered lines ${dHtml} > 140`);
 }
 
-// Execute Deterministic Publication Conformance Suite (PUB-01 .. PUB-13)
+// Execute Deterministic Publication Conformance Suite (PUB-01 .. PUB-18)
 const pubGates = [];
 function runGate(id, name, fn) {
   const detail = fn();
@@ -6993,6 +7000,31 @@ runGate('PUB-13', 'Clickable feedback links, 20-subset-of-45 manifest proof, and
   }
   return { claim_feedback_links: feedbackLinks, evidence_20_subset_of_45: true, explorer_cases_rendered: 45 };
 });
+
+// PUB-14..PUB-18: homepage contract, discoverability and evidence checks.
+const homepageHtmlForGates = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+runGate('PUB-14', 'Standing simulator evaluates all eight combinations with bounded outcomes', () => HOMEPAGE_ACCEPTANCE.checkSimulator({
+  meta:HOMEPAGE.meta, home:homepageHtmlForGates, clientJs:fs.readFileSync(path.join(DIST_DIR, 'script.js'), 'utf8')
+}));
+runGate('PUB-15', 'Canonical articles, map, registry bindings and published counts agree', () => HOMEPAGE_ACCEPTANCE.checkCanonical({
+  articles:ARTICLES, meta:HOMEPAGE.meta, home:homepageHtmlForGates,
+  assurance:fs.readFileSync(path.join(DIST_DIR, 'research-assurance', 'index.html'), 'utf8'),
+  files:[...walkFiles(DIST_DIR).filter(f=>TEXT_EXTS.has(path.extname(f).toLowerCase())).map(f=>({name:path.relative(DIST_DIR,f),text:fs.readFileSync(f,'utf8')})), {name:'README.md',text:fs.readFileSync(path.join(ROOT_DIR,'README.md'),'utf8')}],
+  claims:CLAIM_REGISTRY, manifest:JSON.parse(fs.readFileSync(path.join(DIST_DIR,'corpus-manifest.json'),'utf8')),
+  proofCounts:{conformance:JSON.parse(fs.readFileSync(path.join(DIST_DIR,'proof/conformance/conformance_45_manifest.json'),'utf8')).cases.length,
+    evidence:JSON.parse(fs.readFileSync(path.join(DIST_DIR,'proof/conformance/evidence_20_manifest.json'),'utf8')).cases.length,
+    schemas:fs.readdirSync(path.join(DIST_DIR,'proof/schemas')).filter(f=>f.endsWith('.json')).length,
+    manifestFiles:fs.readFileSync(path.join(DIST_DIR,'proof/SHA256SUMS.txt'),'utf8').split(/\r?\n/).filter(Boolean).length}
+}));
+runGate('PUB-16', 'Static homepage links, disclosures and machine directory work without scripts', () => HOMEPAGE_ACCEPTANCE.checkNoJs({
+  articles:ARTICLES, meta:HOMEPAGE.meta, home:homepageHtmlForGates, resolve:resolveDistRoute
+}));
+runGate('PUB-17', 'Editorial color tokens, dark panels and focus indicators meet declared contrast thresholds', () => HOMEPAGE_ACCEPTANCE.checkContrast({
+  css:fs.readFileSync(path.join(DIST_DIR,'style.css'),'utf8')
+}));
+runGate('PUB-18', 'Homepage maturity declaration and bounded claims avoid forbidden overclaims', () => HOMEPAGE_ACCEPTANCE.checkClaims({
+  meta:HOMEPAGE.meta, home:homepageHtmlForGates, claims:CLAIM_REGISTRY
+}));
 
 const pubConformanceReport = {
   schema: 'aina.publication.conformance.v1',

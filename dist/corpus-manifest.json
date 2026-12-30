@@ -1,6 +1,6 @@
 {
   "schema": "aina.corpus.manifest.v1",
-  "generated_on": "2026-12-29",
+  "generated_on": "2026-12-30",
   "chunk_envelope_format": "AINA CORPUS v1.1 (--- BEGIN PAYLOAD --- / --- END PAYLOAD ---)",
   "reading_tiers": [
     {

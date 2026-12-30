@@ -1,6 +1,6 @@
 {
   "schema": "aina.claims.registry.v1",
-  "generated_on": "2026-12-29",
+  "generated_on": "2026-12-30",
   "total_claims": 10,
   "status_definitions": {
     "Specified": "Defined in the public §01–§09 specification.",
