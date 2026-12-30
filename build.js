@@ -583,6 +583,7 @@ ${(isPartPage || compactChrome) ? '' : `  <dialog class="quick-search" id="quick
     { href: '/proof/conformance/conformance_45_manifest.json', title: '45-case conformance manifest', sub: 'release qualification · candidate results' },
     { href: '/semantic-switch-proof/', title: 'Semantic Switch (Parked Alpha Testbed)', sub: 'archived synthetic transport isomorphism · linkage limits' },
     { href: '/#formal-confinement', title: 'Formal confinement and A2E', sub: 'bounded TCB · finiteness · three provisionals' },
+    { href: '/#why-i-built-this', title: 'Why I built this — From photojournalism to AI governance', sub: 'Author essay · evidence, exception queues & authority' },
     { href: '/#career-snapshot', title: 'Enterprise delivery snapshot', sub: '2015–2026 · CRM · migrations · production cutovers' },
     ...ARTICLES.map(art => ({ href: `/${art.slug}/`, title: `§${art.num} · ${art.shortTitle}`, sub: art.theme }))
   ])}</script>`}

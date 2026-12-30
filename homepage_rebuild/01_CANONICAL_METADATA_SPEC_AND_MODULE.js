@@ -25,8 +25,9 @@ const SITE_IDENTITY = Object.freeze({
   headlineQuestion: 'What gives it the right to do it?',
   supportingParagraphs: [
     'As artificial intelligence moves from answering questions to operating financial systems, customer databases, clinical records, and physical infrastructure, intelligence alone is not enough.',
-    'AINA (Autonomous Intelligent Networked Architecture) is an independent systems architecture directed by Blayne Aina investigating how to make consequential machine operations authorized, enforceable, traceable, and recoverable where recovery is possible.'
+    'I’m Blayne Aina, a systems architect with a background in enterprise data integration and operational systems. I built AINA (Autonomous Intelligent Networked Architecture) to investigate what must be established before an AI can make a consequential change, and what an organization must be able to account for afterward.'
   ],
+  professionalByline: 'Blayne Aina · Principal Systems Architect · Enterprise AI & Governance',
   humanContextNote:
     'Ask the person working a company’s Tuesday exception queue why an AI agent’s 94%-confident recommendation to merge two accounts can still break Thursday’s billing run — or what happens when page twelve of a contract is an unreadable scan. Better reasoning helps an agent propose better actions. It does not establish permission to carry them out.',
   coreDistinctions: [
@@ -36,10 +37,14 @@ const SITE_IDENTITY = Object.freeze({
     'Restoration does not necessarily reverse consequences.'
   ],
   primaryCta: {
+    label: 'Explore the Account 484 experiment',
+    href: '#account-484-history'
+  },
+  secondaryCta: {
     label: 'Explore the architecture',
     href: '#series-index'
   },
-  secondaryCta: {
+  tertiaryCta: {
     label: 'Inspect recorded evidence',
     href: '#refusal-cases'
   },
@@ -193,6 +198,8 @@ const STANDING_SIMULATION_CONTRACT = Object.freeze({
     definition:
       'The conditions under which one specific actor may make one exact change to an expected version of a destination, through an enforcing route, right now — with outcome accounting committed before release.'
   },
+  contextualObservation:
+    'An address can be valid, a session can be authorized, and a proposed change can still be impermissible.',
   deepLinks: [
     { label: 'Inspect the technical Act Lab', href: '/act-lab/' },
     { label: 'Recorded SQLite refusal receipt (Case C)', href: '/proof/refusal/act-pinning.json' },
@@ -287,6 +294,15 @@ const ACCOUNT_484_HISTORY_CONTRACT = Object.freeze({
     }
   ],
   closingPrinciple: 'The same final state does not establish the same operational history.',
+  authorityBridge:
+    'Notice the address 31 Quay Street. In the illustrative simulation above, it was an unauthorized substitution. In an earlier recorded experiment on October 6, that same address was the authorized change. The value itself did not determine whether the operation could proceed. The authority surrounding it did.',
+  fiveFiftyEightCallout: {
+    heading: 'What would your organization have known at 5:58 PM?',
+    recordedParagraph:
+      'By 5:58 PM (MDT) on October 13, the original worker had recovered the committed result (5:56:22 PM), returned its correlated reply (5:57:19 PM), and resolved the addressed obligation (5:57:23 PM). The changed billing address (“42 Aspen Row, Testville” at v15) was still the last confirmed destination state. Separately authorized restoration to v16 would not be confirmed until 5:59:33 PM.',
+    hypotheticalParagraph:
+      'Hypothetical downstream exposure: Imagine a billing process consuming that address during this interval. No actual invoice was mailed in the experiment — but in production, who would be responsible for identifying and reconciling the downstream consequence after a green restoration screen?'
+  },
   workflowNuanceNote:
     'Operational scope note: October 6 received partial credit under an acceptance rule that specifically tested same-session return. Other legitimate production workflows may formally reassign and discharge open obligations via a successor — provided the system records the handoff rather than inventing history.',
   links: [
@@ -576,9 +592,9 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
  */
 const EVIDENCE_EXHIBITS = Object.freeze({
   sectionEyebrow: '04 / INSPECT THE EVIDENCE',
-  heading: 'Every research claim distinguishes mechanism, recorded observation, inspectable artifact, and boundary.',
+  heading: 'What can you establish for yourself?',
   intro:
-    'Inspecting retained artifacts offline and independently reproducing a private runtime are distinct evidentiary claims. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.',
+    'Every research claim distinguishes claim, mechanism, observation, artifact, and boundary. Inspecting published evidence, verifying recorded artifacts offline, observing the private runtime under controlled review, independently reproducing the runtime, establishing commercial production performance, and formally verifying the architecture are six distinct things. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.',
   verifiedCliCommand: 'python proof/verify_refusal_proof.py',
   verifiedAltCliCommand: 'python eisa_verifier.py --self-test',
   verifiedCurlOneLiner:
@@ -637,7 +653,38 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     { status: 'Independently Reproduced', meaning: 'Complete private runtime built and exercised by an unaffiliated third party.', currentScope: 'Not yet established (`false` across all `/claims/` entries).' },
     { status: 'Formally Verified', meaning: 'Machine-checked mathematical proof of termination and invariants.', currentScope: 'Not yet established (Lean 4 mechanization scoped under `PRJ-TAIF-01`).' },
     { status: 'Proposed Research', meaning: 'Scoped foreground engineering explicitly excluded from built baseline claims.', currentScope: 'Linux `clone3`/Landlock parity (`PRJ-NAVY-01`), Ed25519/TPM `PCNA v2` (`PRJ-LC-01`), 250-case study (`PRJ-CG-02`), Tier 4 FPGA latch (`AINA-CLAIM-RD-010`).' }
-  ]
+  ],
+  researchJudgment: {
+    eyebrow: 'Research Judgment · Recorded Limits',
+    heading: 'What the experiments taught me.',
+    items: [
+      {
+        date: 'October 8',
+        title: 'An impossible acceptance rule',
+        summary: 'The mechanism handled the authorized succession of changes, but the acceptance criterion I wrote incorrectly required mutually exclusive values to remain current in the same field simultaneously.',
+        outcome: 'The completion test failed. The failure was preserved.',
+        linkLabel: 'Read §01 (P04 record)',
+        href: '/01-an-ai-output-is-not-an-act/'
+      },
+      {
+        date: 'October 13',
+        title: 'A passing run with a real defect',
+        summary: 'The configured Account 484 assignment passed strict acceptance, while a genuine post-commit lock defect in my broker’s response path remained documented.',
+        outcome: 'The successful assignment and the software defect coexist in the record.',
+        linkLabel: 'Read §10 case study',
+        href: '/10-the-write-landed-the-call-failed/'
+      },
+      {
+        date: 'Semantic Switch',
+        title: 'A finding that stopped a claim',
+        summary: 'The experimental module passed its declared synthetic relationship-preservation tests (20/20 relabeling invariance, 23/23 exact edit relations). Subsequent Weisfeiler–Lehman structural probes showed 80%+ cross-release linkage, preventing promotion as a general privacy solution.',
+        outcome: 'It remains an experimental research component outside the active commercial claim base.',
+        linkLabel: 'Inspect archived alpha testbed',
+        href: '/semantic-switch-proof/'
+      }
+    ],
+    conclusion: 'A failed evaluation can expose a faulty test. A passing evaluation can coexist with a software defect. A promising research result can still fall short of the claim a product would need to make.'
+  }
 });
 
 /**
@@ -685,9 +732,8 @@ const ARCHITECT_PROFILE = Object.freeze({
     }
   ],
   printableBriefs: [
-    { label: '2-Page Technical Overview (PDF)', href: '/briefs/AINA_Technical_Overview_2026.pdf' },
-    { label: 'Defense / Assured Autonomy Quad Chart (PDF)', href: '/briefs/AINA_Defense_Quad_Chart_2026.pdf' },
-    { label: 'Principal Systems Architect CV (PDF)', href: '/briefs/Blayne_Aina_CV_2026.pdf' }
+    { label: 'Professional CV', href: '/briefs/Blayne_Aina_CV_2026.pdf' },
+    { label: 'Technical Overview', href: '/briefs/AINA_Technical_Overview_2026.pdf' }
   ]
 });
 
@@ -723,6 +769,7 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
       links: [
         { label: 'Research & Assurance Binder', href: '/research-assurance/' },
         { label: '2-Page Technical Overview (PDF)', href: '/briefs/AINA_Technical_Overview_2026.pdf' },
+        { label: 'Defense / Assured Autonomy Quad Chart (PDF)', href: '/briefs/AINA_Defense_Quad_Chart_2026.pdf' },
         { label: 'Research Collaboration Inquiry', href: 'mailto:me@blayneaina.com?subject=%5BR%26D%5D%20AINA%20Research%20Collaboration' }
       ]
     },

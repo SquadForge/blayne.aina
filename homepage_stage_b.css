@@ -74,7 +74,11 @@ body.home-oxide .prose-wrapper.presentation-wrapper {
   margin: 0;
   padding: 0;
 }
-body.home-oxide .article-body {
+body.home-oxide .article-body,
+body.home-oxide .presentation-wrapper .article-body {
+  max-width: none;
+  margin: 0;
+  padding: 0;
   font-family: var(--ox-sans);
   font-size: 1rem;
   line-height: 1.65;
@@ -110,9 +114,11 @@ body.home-oxide section[id],
 body.home-oxide article[id],
 body.home-oxide #home-hero,
 body.home-oxide #account-484-history,
+body.home-oxide #why-i-built-this,
 body.home-oxide #series-index,
 body.home-oxide #refusal-cases,
 body.home-oxide #non-claim-discipline,
+body.home-oxide #research-judgment,
 body.home-oxide #about-blayne,
 body.home-oxide #bring-one-boundary,
 body.home-oxide #ai-reading-tiers {
@@ -673,8 +679,60 @@ body.home-oxide .editorial-home code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
-  margin: 1.6rem 0 1.45rem;
+  gap: 0.75rem 0.9rem;
+  margin: 1.55rem 0 1.15rem;
+}
+.ox-hero-tertiary {
+  padding-inline: 0.25rem !important;
+  font-size: 0.9rem !important;
+}
+.ox-mobile-sim-jump {
+  display: none;
+}
+.ox-hero-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.82rem 0 0.88rem;
+  margin-bottom: 0.1rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  max-width: 54ch;
+}
+.ox-byline-id {
+  font-family: var(--ox-sans);
+  font-size: 0.86rem;
+  font-weight: 560;
+  color: var(--lab-ink);
+}
+.ox-byline-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--ox-sans);
+  font-size: 0.84rem;
+  color: var(--ox-ink-meta);
+}
+.ox-byline-links a {
+  color: var(--lab-link);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ox-byline-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ox-sim-insight {
+  font-family: var(--ox-sans);
+  font-size: 0.87rem;
+  font-weight: 560;
+  line-height: 1.5;
+  color: var(--lab-ink) !important;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ox-border-subtle);
+  margin-bottom: 0.2rem !important;
 }
 .maturity {
   padding: 0.85rem 0 0 0;
@@ -1238,6 +1296,235 @@ body.home-oxide .ox-interlude-inner blockquote {
   gap: 1.1rem;
 }
 
+/* Account 484 Authority Bridge, Mobile Vertical Timeline, 5:58 PM Callout & Conclusion */
+.ox-authority-bridge {
+  margin-top: 1.25rem !important;
+  padding: 0.9rem 0 0.9rem 1.25rem;
+  border-left: 2px solid var(--ox-accent);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ox-ink-soft);
+  max-width: 60ch;
+}
+.ox-mobile-timeline,
+.ox-mobile-svg-toggle {
+  display: none;
+}
+.ox-desktop-svg {
+  display: block;
+}
+.ox-callout-558 {
+  margin: 2.75rem 0 0;
+  padding: 1.75rem 2rem;
+  border-radius: 10px;
+  border: 1px solid var(--ox-border-hairline);
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.05);
+  max-width: 68ch;
+}
+html[data-theme="light"] .ox-callout-558 {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #b45309;
+}
+.ox-callout-558 h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.38rem !important;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--lab-ink) !important;
+  margin: 0.15rem 0 0.85rem 0 !important;
+}
+.ox-callout-558 p {
+  font-size: 0.98rem;
+  line-height: 1.64;
+  color: var(--ox-ink-soft);
+}
+.ox-callout-558 .ox-callout-hyp {
+  margin-top: 0.9rem !important;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  color: var(--lab-ink);
+}
+.ox-account-conclusion {
+  max-width: 920px;
+  margin: 3.75rem auto 0;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  text-align: center;
+}
+body.home-oxide .ox-account-conclusion blockquote {
+  margin: 0 auto 1.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--ox-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--lab-ink);
+  max-width: 24ch;
+}
+
+/* ==========================================================================
+   NEW — "Why I built this." Editorial Companion Essay (#why-i-built-this)
+   Warm charcoal / warm paper, Newsreader serif, restrained champagne gold
+   ========================================================================== */
+.ox-band-essay {
+  background: var(--ox-band-architect);
+  border-top: 1px solid var(--ox-border-subtle);
+  border-bottom: 1px solid var(--ox-border-subtle);
+  position: relative;
+}
+.ox-essay-layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 6.75rem 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+  gap: 3.5rem 5.5rem;
+  align-items: start;
+}
+.ox-essay-rail {
+  padding-top: 0.35rem;
+}
+@media (min-width: 1024px) and (min-height: 620px) {
+  .ox-essay-rail {
+    position: sticky;
+    top: 6.25rem;
+  }
+}
+.ox-essay-eyebrow {
+  font-family: var(--ox-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ox-architect-accent) !important;
+  margin: 0 0 1rem 0 !important;
+}
+body.home-oxide .ox-essay-rail h2 {
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(2.85rem, 4.3vw, 4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--lab-ink) !important;
+  margin: 0 0 1.85rem 0 !important;
+}
+.ox-gold-rule {
+  width: 56px;
+  height: 1px;
+  background: var(--ox-architect-accent);
+  opacity: 0.85;
+  margin: 0 0 1.85rem 0;
+}
+.ox-gold-rule-wide {
+  width: 72px;
+  margin: 0 0 1.85rem 0;
+}
+.ox-monogram-sm {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ox-architect-accent);
+  background: rgba(217, 182, 122, 0.07);
+  color: var(--ox-architect-accent);
+  font-family: var(--ox-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+html[data-theme="light"] .ox-monogram-sm {
+  background: rgba(138, 90, 24, 0.06);
+}
+.ox-essay-prose {
+  max-width: 64ch;
+  font-family: var(--ox-sans);
+  font-size: clamp(1.09rem, 1.32vw, 1.22rem);
+  line-height: 1.72;
+  color: var(--ox-ink-soft);
+}
+body.home-oxide .ox-essay-prose p {
+  margin: 0 0 1.45rem 0;
+}
+.ox-essay-prose > p:first-child {
+  color: var(--lab-ink);
+  font-size: clamp(1.14rem, 1.38vw, 1.28rem);
+}
+.ox-essay-prose p.ox-essay-moment-1 {
+  margin: 2rem 0 !important;
+  color: var(--lab-ink);
+  font-weight: 520;
+}
+.ox-essay-prose p.ox-essay-moment-2 {
+  margin: 2rem 0 !important;
+  color: var(--lab-ink);
+  font-weight: 620;
+}
+.ox-essay-closing-wrap {
+  margin: 3.1rem 0 2.25rem;
+  padding-top: 0.25rem;
+}
+body.home-oxide .ox-essay-closing {
+  margin: 0 !important;
+  font-family: var(--ox-serif);
+  font-size: clamp(1.55rem, 2.2vw, 1.98rem);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: var(--lab-ink);
+  max-width: 42ch;
+}
+body.home-oxide .ox-essay-closing strong {
+  font-weight: 400;
+  color: inherit;
+}
+.ox-essay-attribution {
+  margin: 2.1rem 0 0;
+}
+body.home-oxide .ox-essay-author {
+  margin: 0 0 0.22rem 0 !important;
+  font-family: var(--ox-serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: var(--lab-ink);
+}
+body.home-oxide .ox-essay-role {
+  margin: 0 !important;
+  font-family: var(--ox-sans);
+  font-size: 0.94rem;
+  color: var(--ox-ink-meta);
+}
+.ox-essay-role em {
+  font-style: italic;
+}
+.ox-essay-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ox-border-subtle);
+}
+body.home-oxide .ox-essay-links a {
+  font-family: var(--ox-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lab-link) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+body.home-oxide .ox-essay-links a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
 /* Homepage Clean 4-Column Categorized Footer */
 body.home-oxide .site-footer.ox-site-footer {
   background: var(--ox-band-deep);
@@ -1305,22 +1592,137 @@ body.home-oxide .site-footer.ox-site-footer {
   .ox-hero-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
-    padding: 3rem 1.75rem 2.75rem;
+    padding: 2.75rem 1.75rem 2.5rem;
+  }
+  .ox-mobile-sim-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.1rem 0 1.25rem;
+    font-family: var(--ox-sans);
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--lab-accent) !important;
+    text-decoration: none !important;
+  }
+  .ox-mobile-sim-jump:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
   }
   .ox-invariants-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.75rem 2rem;
   }
   .ox-runs-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .ox-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ox-essay-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding: 4.75rem 1.75rem;
+  }
+  .ox-essay-rail { position: static; }
+  body.home-oxide .ox-essay-rail h2 br { display: none; }
 }
 
 @media (max-width: 767px) {
   .lab-header-inner { padding: 0.68rem 1rem; }
   .ox-hero-grid,
   .editorial-home .lab-section,
-  .ox-interlude-inner { padding: 3rem 1.15rem; }
-  .ox-invariants-inner { padding: 1.75rem 1.15rem; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .ox-interlude-inner { padding: 2.65rem 1.15rem; }
+  .ox-essay-layout { padding: 3.75rem 1.15rem; gap: 1.75rem; }
+  body.home-oxide .ox-essay-rail h2 {
+    font-size: clamp(2.25rem, 8.8vw, 2.75rem) !important;
+    margin-bottom: 1.2rem !important;
+  }
+  .ox-essay-rail .ox-gold-rule { margin-bottom: 0; }
+  .ox-essay-rail .ox-monogram-sm { display: none; }
+  .ox-essay-prose {
+    font-size: 1.0625rem;
+    line-height: 1.68;
+  }
+  body.home-oxide .ox-essay-closing {
+    font-size: clamp(1.44rem, 5.8vw, 1.7rem);
+  }
+  .ox-desktop-svg { display: none; }
+  .ox-mobile-timeline {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 1.75rem 0 1rem !important;
+    padding: 0 0 0 1.25rem;
+    border-left: 1.5px solid var(--ox-border-hairline);
+  }
+  .ox-mobile-timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 0.6rem;
+  }
+  .ox-mobile-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -1.62rem;
+    top: 0.34rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94a3b8;
+    border: 2px solid var(--ox-band-midnight);
+  }
+  .ox-mobile-timeline li.is-warn::before { background: #f59e0b; }
+  .ox-mobile-timeline li.is-ok::before { background: #34d399; }
+  .ox-mobile-timeline li.is-hyp::before { background: #f87171; }
+  .ox-mt-tag {
+    display: block;
+    font-family: var(--ox-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ox-ink-meta);
+    margin-bottom: 0.18rem;
+  }
+  .ox-mobile-timeline li.is-warn .ox-mt-tag { color: #fcd34d; }
+  .ox-mobile-timeline li.is-ok .ox-mt-tag { color: #6ee7b7; }
+  .ox-mobile-timeline li.is-hyp .ox-mt-tag { color: #fca5a5; }
+  html[data-theme="light"] .ox-mobile-timeline li.is-warn .ox-mt-tag { color: #92400e; }
+  html[data-theme="light"] .ox-mobile-timeline li.is-ok .ox-mt-tag { color: #065f46; }
+  html[data-theme="light"] .ox-mobile-timeline li.is-hyp .ox-mt-tag { color: #991b1b; }
+  .ox-mobile-timeline strong {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--lab-ink);
+    margin-bottom: 0.2rem;
+  }
+  .ox-mobile-timeline p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ox-ink-soft);
+  }
+  .ox-mobile-svg-toggle {
+    display: block;
+    margin: 0.5rem 0 1.5rem;
+  }
+  .ox-mobile-svg-toggle > summary {
+    font-size: 0.86rem;
+    color: var(--lab-link);
+  }
+  .ox-mobile-svg-toggle .ox-schematic-frame {
+    margin: 0.85rem 0 0;
+  }
+  .ox-callout-558 { padding: 1.35rem 1.25rem; }
+  .ox-hero-byline {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .ox-invariants-inner {
+    padding: 1.75rem 1.15rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .ox-invariant-item {
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--ox-border-subtle);
+  }
+  .ox-invariant-item:first-child { border-top: 0; padding-top: 0.25rem; }
+  .ox-invariant-item:last-child { padding-bottom: 0.25rem; }
   .ox-seg-track,
   .record-strip,
   .ox-snapshots-row,

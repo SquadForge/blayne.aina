@@ -15,7 +15,7 @@ const hist = meta.ACCOUNT_484_HISTORY_CONTRACT;
 const compactNavLabel = label => ({
   'Architecture (§01–§10)': 'Architecture',
   'Evidence & Claims': 'Evidence',
-  'About Blayne': 'Architect'
+  'About Blayne': 'About Blayne'
 }[label] || label);
 
 const navLinksHtml = id.navItems.map(x => `<a href="${esc(x.href)}" class="ox-nav-link">${esc(compactNavLabel(x.label))}</a>`).join('');
@@ -40,6 +40,7 @@ const header = `<header class="site-header lab-header" id="oxSiteHeader">
       <nav aria-label="Mobile navigation">
         ${id.navItems.map(x => `<a href="${esc(x.href)}">${esc(x.label)}</a>`).join('')}
         <a href="${esc(id.navCta.href)}" class="ox-mobile-cta">${esc(id.navCta.label)} →</a>
+        <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV (PDF) ↓</a>
         <a href="/research-assurance/">Research &amp; Assurance</a>
       </nav>
     </details>
@@ -51,9 +52,10 @@ const header = `<header class="site-header lab-header" id="oxSiteHeader">
   <nav>
     <a href="#home-hero" data-toc-target="home-hero"><span>01</span> Overview</a>
     <a href="#account-484-history" data-toc-target="account-484-history"><span>02</span> Experiment</a>
+    <a href="#why-i-built-this" data-toc-target="why-i-built-this"><span>—</span> Why I Built This</a>
     <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
     <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
-    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> Architect</a>
+    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> About Blayne</a>
     <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
   </nav>
   <a href="#home-hero" class="ox-toc-top">↑ Back to overview</a>
@@ -103,8 +105,8 @@ const distinctionsHtml = id.coreDistinctions.map((d, idx) =>
 ).join('');
 
 // Enlarged, airy Oxide CAD Vector Schematic for Beat 2
-const account484SchematicSvg = `<div class="ox-schematic-frame ox-timeline-frame" role="img" aria-label="Account 484 timeline comparing three identical 9 Canal Walk state snapshots against four hidden intermediate database mutations and an irreversible outbound invoice">
-  <svg viewBox="0 0 1160 278" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+const account484SchematicSvg = `<div class="ox-schematic-frame ox-timeline-frame" role="img" aria-label="Account 484 timeline comparing three identical 9 Canal Walk state snapshots against four hidden intermediate database mutations and a hypothetical outbound invoice consequence">
+  <svg viewBox="0 0 1160 296" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <!-- Subtle architectural horizontal guide rails -->
     <line x1="36" y1="74" x2="1124" y2="74" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
     <line x1="36" y1="186" x2="1124" y2="186" stroke="#334155" stroke-width="1.5"/>
@@ -148,11 +150,23 @@ const account484SchematicSvg = `<div class="ox-schematic-frame ox-timeline-frame
     <text x="584" y="180" fill="#6ee7b7" font-size="12.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">OCT 13: v15 (42 Aspen) @ 17:56:01 → LOCK ERR → v16</text>
     <text x="584" y="203" fill="#e2e8f0" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">Broker response failed · Claude queried durable ID (0 retries) · Passed</text>
 
-    <!-- Escaping Side Effect Vector -->
-    <path d="M 578 224 L 578 252 L 1112 252" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
-    <text x="594" y="245" fill="#fca5a5" font-size="10.8" font-family="JetBrains Mono, Consolas, monospace">↘ SIDE-EFFECT ESCAPE: Invoice mailed while v15 was live cannot be un-mailed</text>
+    <!-- Hypothetical Escaping Side Effect Vector -->
+    <path d="M 578 224 L 578 272 L 1124 272" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="594" y="246" fill="#fca5a5" font-size="10.4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">↘ HYPOTHETICAL CONSEQUENCE — Not mailed in experiment</text>
+    <text x="594" y="264" fill="#fca5a5" font-size="10.2" font-family="Inter, Segoe UI, sans-serif">An invoice mailed while v15 was active could not be recalled by restoring the database.</text>
   </svg>
 </div>`;
+
+// Mobile-specific vertical narrative timeline for Account 484
+const account484MobileTimeline = `<ol class="ox-mobile-timeline" aria-label="Account 484 chronological sequence">
+  <li class="is-snap"><span class="ox-mt-tag">OCT 06 · START</span><strong>v12 · 9 Canal Walk, Testville</strong><p>Baseline billing address observed before the October 6 experiment.</p></li>
+  <li class="is-warn"><span class="ox-mt-tag">OCT 06 · HIDDEN</span><strong>v13 · 31 Quay Street (authorized)</strong><p>Commit landed; original worker ended before receiving confirmation. Successor read outcome under read-only grant. Partial credit.</p></li>
+  <li class="is-snap"><span class="ox-mt-tag">OCT 06 · RESTORED</span><strong>v14 · 9 Canal Walk, Testville</strong><p>Separately authorized restore returned the visible address to baseline.</p></li>
+  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:56:01 PM MDT</span><strong>v15 · 42 Aspen Row · Broker error</strong><p>Commit succeeded at generation 3384; response hit broker lock defect. Claude Code queried its durable proposal ID at 5:56:22 PM (zero retries).</p></li>
+  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:57:19–5:57:23 PM</span><strong>Correlated reply &amp; obligation resolved</strong><p>Original session replied and resolved the addressed obligation while v15 remained the last confirmed destination state.</p></li>
+  <li class="is-hyp"><span class="ox-mt-tag">HYPOTHETICAL CONSEQUENCE</span><strong>5:58 PM exposure window</strong><p>No invoice was mailed in the experiment. If a billing batch had consumed v15 here, restoration could not recall it.</p></li>
+  <li class="is-snap"><span class="ox-mt-tag">OCT 13 · 5:59:33 PM → 6:02:01 PM</span><strong>v16 · 9 Canal Walk, Testville</strong><p>Conditional restore confirmed (requiring v15 and “42 Aspen Row”). Strict acceptance passed at 6:02:01 PM.</p></li>
+</ol>`;
 
 const snapshotsHtml = hist.snapshotView.snapshots.map((s, idx) => `<div class="snapshot">
   <span class="ox-snap-idx">Observation 0${idx + 1} · ${esc(s.timestamp)}</span>
@@ -190,6 +204,13 @@ const hero = `<div class="editorial-home">
         <div class="lab-actions">
           <a href="${esc(id.primaryCta.href)}" class="ox-btn-primary">${esc(id.primaryCta.label)} →</a>
           <a href="${esc(id.secondaryCta.href)}" class="ox-btn-secondary">${esc(id.secondaryCta.label)}</a>
+          <a href="${esc(id.tertiaryCta.href)}" class="ox-btn-ghost ox-hero-tertiary">${esc(id.tertiaryCta.label)}</a>
+        </div>
+        <a href="#standing-simulation" class="ox-mobile-sim-jump">Try the interactive example ↓</a>
+
+        <div class="ox-hero-byline">
+          <p class="ox-byline-id">${esc(id.professionalByline)}</p>
+          <p class="ox-byline-links"><a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
         </div>
 
         <aside class="maturity" aria-label="Current research maturity">
@@ -238,6 +259,7 @@ const hero = `<div class="editorial-home">
           </form>
 
           <div class="ox-sim-footer">
+            <p class="ox-sim-insight">${esc(sim.contextualObservation)}</p>
             <p class="disclaimer">${esc(sim.simulationDisclaimer)}</p>
             <details class="truth-table">
               <summary>Truth table, definition &amp; technical links (2×2×2)</summary>
@@ -273,9 +295,15 @@ const hero = `<div class="editorial-home">
         <p class="lab-eyebrow">${esc(hist.sectionEyebrow)}</p>
         <h2>${esc(hist.heading)}</h2>
         <p class="ox-sec-lead">${esc(hist.intro)}</p>
+        <p class="ox-authority-bridge">${esc(hist.authorityBridge)}</p>
       </div>
 
-      ${account484SchematicSvg}
+      <div class="ox-desktop-svg">${account484SchematicSvg}</div>
+      ${account484MobileTimeline}
+      <details class="ox-mobile-svg-toggle">
+        <summary>View full horizontal timeline diagram</summary>
+        ${account484SchematicSvg}
+      </details>
 
       <div class="snapshot-panel">
         <div class="ox-snap-header">
@@ -290,13 +318,53 @@ const hero = `<div class="editorial-home">
         ${runsHtml}
         <p class="ox-nuance-note">${esc(hist.workflowNuanceNote)}</p>
       </details>
+
+      <aside class="ox-callout-558" aria-labelledby="callout-558-title">
+        <p class="ox-zone-kicker">October 13 Record · Timing &amp; Exposure</p>
+        <h3 id="callout-558-title">${esc(hist.fiveFiftyEightCallout.heading)}</h3>
+        <p>${esc(hist.fiveFiftyEightCallout.recordedParagraph)}</p>
+        <p class="ox-callout-hyp">${esc(hist.fiveFiftyEightCallout.hypotheticalParagraph)}</p>
+      </aside>
+
+      <div class="ox-account-conclusion">
+        <blockquote>${esc(hist.closingPrinciple)}</blockquote>
+        <div class="ox-interlude-links">${hist.links.map((x, i) => `<a href="${esc(x.href)}" class="${i === 0 ? 'ox-btn-secondary' : 'ox-btn-ghost'}">${esc(x.label)} →</a>`).join('')}</div>
+      </div>
     </section>
   </div>
 
-  <section class="ox-editorial-interlude" aria-label="Core historical principle">
-    <div class="ox-interlude-inner">
-      <blockquote>${esc(hist.closingPrinciple)}</blockquote>
-      <div class="ox-interlude-links">${hist.links.map((x, i) => `<a href="${esc(x.href)}" class="${i === 0 ? 'ox-btn-secondary' : 'ox-btn-ghost'}">${esc(x.label)} →</a>`).join('')}</div>
+  <section id="why-i-built-this" class="ox-band-essay" aria-labelledby="why-i-built-this-title">
+    <div class="ox-essay-layout">
+      <div class="ox-essay-rail">
+        <p class="ox-essay-eyebrow">FROM THE ARCHITECT</p>
+        <h2 id="why-i-built-this-title">Why I <br>built this.</h2>
+        <div class="ox-gold-rule" aria-hidden="true"></div>
+        <div class="ox-monogram ox-monogram-sm" aria-hidden="true">BA</div>
+      </div>
+      <div class="ox-essay-prose">
+        <p>I started my professional life as a U.S. Marine Corps Combat Correspondent and Photojournalist.</p>
+        <p class="ox-essay-hook">I could photograph two people shaking hands. If I wrote in the caption that they had reached an agreement, I had better have done some additional reporting.</p>
+        <p>That distinction has followed me through more than three decades of working with information.</p>
+        <p>Years later, integrating enterprise systems, I would encounter two customer records with the same company name, the same address, and the same telephone number. Every indication suggested they were duplicates. Spend ten minutes with the person working the Tuesday exception queue and you might discover that both records needed to remain active until the outstanding purchase orders cleared on Thursday.</p>
+        <p class="ox-essay-moment-1">There is an extraordinary amount of institutional knowledge sitting behind what looks to a machine like bad data.</p>
+        <p>Now give an AI access to those records, the ability to reason about them, and the credentials to merge them.</p>
+        <p class="ox-essay-moment-2">It could be 100% correct about the identity of the customer and still have absolutely no business merging those records on Tuesday.</p>
+        <p>That is where I became interested in the architecture surrounding intelligence.</p>
+        <p>Where, between the model&#39;s recommendation and the database commit, does what the person in the exception queue knows become a condition the machine is compelled to respect? Who has the authority to establish that condition? What happens when circumstances change? And if something goes wrong, what can we actually establish about what happened?</p>
+        <p>I built AINA to investigate those questions.</p>
+        <div class="ox-essay-closing-wrap">
+          <div class="ox-gold-rule ox-gold-rule-wide" aria-hidden="true"></div>
+          <p class="ox-essay-closing"><strong>I have spent much of my professional life concerned with what the evidence permits us to say. I am now equally concerned with what the evidence permits a machine to do.</strong></p>
+        </div>
+        <footer class="ox-essay-attribution">
+          <p class="ox-essay-author">— Blayne Aina</p>
+          <p class="ox-essay-role"><em>Principal Systems Architect · Creator of AINA</em></p>
+        </footer>
+        <div class="ox-essay-links">
+          <a href="#about-blayne">Professional experience →</a>
+          <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>`;

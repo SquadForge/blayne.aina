@@ -9,8 +9,8 @@
       "name": "All internal links and HTML #fragment anchors resolve",
       "status": "PASS",
       "detail": {
-        "checked_links": 6628,
-        "checked_anchors": 247
+        "checked_links": 6641,
+        "checked_anchors": 252
       }
     },
     {
@@ -163,7 +163,7 @@
       "name": "Static homepage links, disclosures and machine directory work without scripts",
       "status": "PASS",
       "detail": {
-        "static_destinations": 32,
+        "static_destinations": 31,
         "directory_links": 10,
         "article_disclosures": 10
       }

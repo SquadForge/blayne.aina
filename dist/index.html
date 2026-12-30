@@ -104,7 +104,7 @@
 }
 </script>
 
-  <link rel="stylesheet" href="/style.css?v=4fff82ceb6630401">
+  <link rel="stylesheet" href="/style.css?v=2331b78eafe0940b">
 </head>
 <body class="home-oxide">
   <div class="reading-progress-bar" id="progressBar"></div>
@@ -117,7 +117,7 @@
     </a>
     <span id="oxMobileSection" class="ox-mobile-section" aria-live="polite">Overview</span>
     <nav class="lab-desktop-nav" aria-label="Primary navigation">
-      <a href="#account-484-history" class="ox-nav-link">Experiment</a><a href="#series-index" class="ox-nav-link">Architecture</a><a href="#refusal-cases" class="ox-nav-link">Evidence</a><a href="/act-lab/" class="ox-nav-link">Act Lab</a><a href="#about-blayne" class="ox-nav-link">Architect</a>
+      <a href="#account-484-history" class="ox-nav-link">Experiment</a><a href="#series-index" class="ox-nav-link">Architecture</a><a href="#refusal-cases" class="ox-nav-link">Evidence</a><a href="/act-lab/" class="ox-nav-link">Act Lab</a><a href="#about-blayne" class="ox-nav-link">About Blayne</a>
       <button type="button" id="quickSearchBtn" class="lab-search" aria-label="Search architecture and evidence">
         <span>Search</span><kbd aria-hidden="true">/</kbd>
       </button>
@@ -129,6 +129,7 @@
       <nav aria-label="Mobile navigation">
         <a href="#account-484-history">Experiment</a><a href="#series-index">Architecture (§01–§10)</a><a href="#refusal-cases">Evidence &amp; Claims</a><a href="/act-lab/">Act Lab</a><a href="#about-blayne">About Blayne</a>
         <a href="#bring-one-boundary" class="ox-mobile-cta">Bring One Boundary →</a>
+        <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV (PDF) ↓</a>
         <a href="/research-assurance/">Research &amp; Assurance</a>
       </nav>
     </details>
@@ -140,9 +141,10 @@
   <nav>
     <a href="#home-hero" data-toc-target="home-hero"><span>01</span> Overview</a>
     <a href="#account-484-history" data-toc-target="account-484-history"><span>02</span> Experiment</a>
+    <a href="#why-i-built-this" data-toc-target="why-i-built-this"><span>—</span> Why I Built This</a>
     <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
     <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
-    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> Architect</a>
+    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> About Blayne</a>
     <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
   </nav>
   <a href="#home-hero" class="ox-toc-top">↑ Back to overview</a>
@@ -157,11 +159,18 @@
         <p class="lab-eyebrow"><span class="ox-pulse-dot" aria-hidden="true"></span>THE INFRASTRUCTURE AROUND INTELLIGENCE</p>
         <h1 id="home-hero-title">AI can decide what to do. <span>What gives it the right to do it?</span></h1>
         <p class="ox-hero-lead">As artificial intelligence moves from answering questions to operating financial systems, customer databases, clinical records, and physical infrastructure, intelligence alone is not enough.</p>
-        <p class="ox-hero-sub">AINA (Autonomous Intelligent Networked Architecture) is an independent systems architecture directed by Blayne Aina investigating how to make consequential machine operations authorized, enforceable, traceable, and recoverable where recovery is possible.</p>
+        <p class="ox-hero-sub">I’m Blayne Aina, a systems architect with a background in enterprise data integration and operational systems. I built AINA (Autonomous Intelligent Networked Architecture) to investigate what must be established before an AI can make a consequential change, and what an organization must be able to account for afterward.</p>
 
         <div class="lab-actions">
-          <a href="#series-index" class="ox-btn-primary">Explore the architecture →</a>
-          <a href="#refusal-cases" class="ox-btn-secondary">Inspect recorded evidence</a>
+          <a href="#account-484-history" class="ox-btn-primary">Explore the Account 484 experiment →</a>
+          <a href="#series-index" class="ox-btn-secondary">Explore the architecture</a>
+          <a href="#refusal-cases" class="ox-btn-ghost ox-hero-tertiary">Inspect recorded evidence</a>
+        </div>
+        <a href="#standing-simulation" class="ox-mobile-sim-jump">Try the interactive example ↓</a>
+
+        <div class="ox-hero-byline">
+          <p class="ox-byline-id">Blayne Aina · Principal Systems Architect · Enterprise AI &amp; Governance</p>
+          <p class="ox-byline-links"><a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
         </div>
 
         <aside class="maturity" aria-label="Current research maturity">
@@ -267,6 +276,7 @@
           </form>
 
           <div class="ox-sim-footer">
+            <p class="ox-sim-insight">An address can be valid, a session can be authorized, and a proposed change can still be impermissible.</p>
             <p class="disclaimer">Illustrative browser scenario using Account 484 — not a replay of the October 13 experiment and not execution of the private Windows runtime.</p>
             <details class="truth-table">
               <summary>Truth table, definition &amp; technical links (2×2×2)</summary>
@@ -342,10 +352,11 @@
         <p class="lab-eyebrow">02 / WHAT ACTUALLY HAPPENED</p>
         <h2>Same address. Different history.</h2>
         <p class="ox-sec-lead">Two AI experiments changed the same customer record on a Windows test database. Both restored its original billing address afterward. Only one satisfied the full configured completion requirements — and if a billing batch had mailed an invoice while the address read 42 Aspen Row, a green restoration screen would not recall the envelope from the mail.</p>
+        <p class="ox-authority-bridge">Notice the address 31 Quay Street. In the illustrative simulation above, it was an unauthorized substitution. In an earlier recorded experiment on October 6, that same address was the authorized change. The value itself did not determine whether the operation could proceed. The authority surrounding it did.</p>
       </div>
 
-      <div class="ox-schematic-frame ox-timeline-frame" role="img" aria-label="Account 484 timeline comparing three identical 9 Canal Walk state snapshots against four hidden intermediate database mutations and an irreversible outbound invoice">
-  <svg viewBox="0 0 1160 278" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <div class="ox-desktop-svg"><div class="ox-schematic-frame ox-timeline-frame" role="img" aria-label="Account 484 timeline comparing three identical 9 Canal Walk state snapshots against four hidden intermediate database mutations and a hypothetical outbound invoice consequence">
+  <svg viewBox="0 0 1160 296" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <!-- Subtle architectural horizontal guide rails -->
     <line x1="36" y1="74" x2="1124" y2="74" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
     <line x1="36" y1="186" x2="1124" y2="186" stroke="#334155" stroke-width="1.5"/>
@@ -389,11 +400,75 @@
     <text x="584" y="180" fill="#6ee7b7" font-size="12.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">OCT 13: v15 (42 Aspen) @ 17:56:01 → LOCK ERR → v16</text>
     <text x="584" y="203" fill="#e2e8f0" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">Broker response failed · Claude queried durable ID (0 retries) · Passed</text>
 
-    <!-- Escaping Side Effect Vector -->
-    <path d="M 578 224 L 578 252 L 1112 252" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
-    <text x="594" y="245" fill="#fca5a5" font-size="10.8" font-family="JetBrains Mono, Consolas, monospace">↘ SIDE-EFFECT ESCAPE: Invoice mailed while v15 was live cannot be un-mailed</text>
+    <!-- Hypothetical Escaping Side Effect Vector -->
+    <path d="M 578 224 L 578 272 L 1124 272" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="594" y="246" fill="#fca5a5" font-size="10.4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">↘ HYPOTHETICAL CONSEQUENCE — Not mailed in experiment</text>
+    <text x="594" y="264" fill="#fca5a5" font-size="10.2" font-family="Inter, Segoe UI, sans-serif">An invoice mailed while v15 was active could not be recalled by restoring the database.</text>
+  </svg>
+</div></div>
+      <ol class="ox-mobile-timeline" aria-label="Account 484 chronological sequence">
+  <li class="is-snap"><span class="ox-mt-tag">OCT 06 · START</span><strong>v12 · 9 Canal Walk, Testville</strong><p>Baseline billing address observed before the October 6 experiment.</p></li>
+  <li class="is-warn"><span class="ox-mt-tag">OCT 06 · HIDDEN</span><strong>v13 · 31 Quay Street (authorized)</strong><p>Commit landed; original worker ended before receiving confirmation. Successor read outcome under read-only grant. Partial credit.</p></li>
+  <li class="is-snap"><span class="ox-mt-tag">OCT 06 · RESTORED</span><strong>v14 · 9 Canal Walk, Testville</strong><p>Separately authorized restore returned the visible address to baseline.</p></li>
+  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:56:01 PM MDT</span><strong>v15 · 42 Aspen Row · Broker error</strong><p>Commit succeeded at generation 3384; response hit broker lock defect. Claude Code queried its durable proposal ID at 5:56:22 PM (zero retries).</p></li>
+  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:57:19–5:57:23 PM</span><strong>Correlated reply &amp; obligation resolved</strong><p>Original session replied and resolved the addressed obligation while v15 remained the last confirmed destination state.</p></li>
+  <li class="is-hyp"><span class="ox-mt-tag">HYPOTHETICAL CONSEQUENCE</span><strong>5:58 PM exposure window</strong><p>No invoice was mailed in the experiment. If a billing batch had consumed v15 here, restoration could not recall it.</p></li>
+  <li class="is-snap"><span class="ox-mt-tag">OCT 13 · 5:59:33 PM → 6:02:01 PM</span><strong>v16 · 9 Canal Walk, Testville</strong><p>Conditional restore confirmed (requiring v15 and “42 Aspen Row”). Strict acceptance passed at 6:02:01 PM.</p></li>
+</ol>
+      <details class="ox-mobile-svg-toggle">
+        <summary>View full horizontal timeline diagram</summary>
+        <div class="ox-schematic-frame ox-timeline-frame" role="img" aria-label="Account 484 timeline comparing three identical 9 Canal Walk state snapshots against four hidden intermediate database mutations and a hypothetical outbound invoice consequence">
+  <svg viewBox="0 0 1160 296" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Subtle architectural horizontal guide rails -->
+    <line x1="36" y1="74" x2="1124" y2="74" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="36" y1="186" x2="1124" y2="186" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Top Rail Label -->
+    <text x="36" y="30" fill="#a8b6c8" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.4">STATE SNAPSHOTS // WHAT ORDINARY DATABASE INSPECTION OBSERVES</text>
+
+    <!-- Snapshot 1: v12 -->
+    <rect x="36" y="46" width="256" height="58" rx="8" fill="#0d1526" stroke="#334155" stroke-width="1.3"/>
+    <circle cx="58" cy="75" r="4.5" fill="#94a3b8"/>
+    <text x="74" y="70" fill="#f8fafc" font-size="14" font-weight="700" font-family="Inter, Segoe UI, sans-serif">v12 · 9 Canal Walk</text>
+    <text x="74" y="90" fill="#a8b6c8" font-size="11" font-family="JetBrains Mono, Consolas, monospace">OCT 06 · STARTING STATE</text>
+
+    <!-- Snapshot 2: v14 -->
+    <rect x="452" y="46" width="256" height="58" rx="8" fill="#0d1526" stroke="#334155" stroke-width="1.3"/>
+    <circle cx="474" cy="75" r="4.5" fill="#94a3b8"/>
+    <text x="490" y="70" fill="#f8fafc" font-size="14" font-weight="700" font-family="Inter, Segoe UI, sans-serif">v14 · 9 Canal Walk</text>
+    <text x="490" y="90" fill="#a8b6c8" font-size="11" font-family="JetBrains Mono, Consolas, monospace">OCT 06 · RESTORED STATE</text>
+
+    <!-- Snapshot 3: v16 -->
+    <rect x="868" y="46" width="256" height="58" rx="8" fill="#0d1526" stroke="#334155" stroke-width="1.3"/>
+    <circle cx="890" cy="75" r="4.5" fill="#94a3b8"/>
+    <text x="906" y="70" fill="#f8fafc" font-size="14" font-weight="700" font-family="Inter, Segoe UI, sans-serif">v16 · 9 Canal Walk</text>
+    <text x="906" y="90" fill="#a8b6c8" font-size="11" font-family="JetBrains Mono, Consolas, monospace">OCT 13 · RESTORED STATE</text>
+
+    <!-- Vertical Drop Connectors -->
+    <path d="M 164 104 L 164 148 M 540 104 L 540 148 M 620 104 L 620 148 M 996 104 L 996 148" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+    <!-- Bottom Rail Label -->
+    <text x="36" y="136" fill="#5eead4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.4">FLIGHT-RECORDER LEDGER // 4 HIDDEN MUTATIONS &amp; DELIVERY DIVERGENCE</text>
+
+    <!-- Gap 1 Box: Oct 6 -->
+    <rect x="108" y="150" width="388" height="74" rx="8" fill="#17140b" stroke="#f59e0b" stroke-opacity="0.62" stroke-width="1.3"/>
+    <circle cx="130" cy="176" r="4.5" fill="#f59e0b"/>
+    <text x="146" y="180" fill="#fcd34d" font-size="12.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">OCT 06: v13 (31 Quay St) → v14</text>
+    <text x="146" y="203" fill="#e2e8f0" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">Worker died pre-commit · Successor readback · Partial Credit</text>
+
+    <!-- Gap 2 Box: Oct 13 -->
+    <rect x="546" y="150" width="522" height="74" rx="8" fill="#071b19" stroke="#34d399" stroke-opacity="0.68" stroke-width="1.4"/>
+    <circle cx="568" cy="176" r="4.5" fill="#34d399"/>
+    <text x="584" y="180" fill="#6ee7b7" font-size="12.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">OCT 13: v15 (42 Aspen) @ 17:56:01 → LOCK ERR → v16</text>
+    <text x="584" y="203" fill="#e2e8f0" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">Broker response failed · Claude queried durable ID (0 retries) · Passed</text>
+
+    <!-- Hypothetical Escaping Side Effect Vector -->
+    <path d="M 578 224 L 578 272 L 1124 272" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="594" y="246" fill="#fca5a5" font-size="10.4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">↘ HYPOTHETICAL CONSEQUENCE — Not mailed in experiment</text>
+    <text x="594" y="264" fill="#fca5a5" font-size="10.2" font-family="Inter, Segoe UI, sans-serif">An invoice mailed while v15 was active could not be recalled by restoring the database.</text>
   </svg>
 </div>
+      </details>
 
       <div class="snapshot-panel">
         <div class="ox-snap-header">
@@ -487,13 +562,53 @@
 </section></div>
         <p class="ox-nuance-note">Operational scope note: October 6 received partial credit under an acceptance rule that specifically tested same-session return. Other legitimate production workflows may formally reassign and discharge open obligations via a successor — provided the system records the handoff rather than inventing history.</p>
       </details>
+
+      <aside class="ox-callout-558" aria-labelledby="callout-558-title">
+        <p class="ox-zone-kicker">October 13 Record · Timing &amp; Exposure</p>
+        <h3 id="callout-558-title">What would your organization have known at 5:58 PM?</h3>
+        <p>By 5:58 PM (MDT) on October 13, the original worker had recovered the committed result (5:56:22 PM), returned its correlated reply (5:57:19 PM), and resolved the addressed obligation (5:57:23 PM). The changed billing address (“42 Aspen Row, Testville” at v15) was still the last confirmed destination state. Separately authorized restoration to v16 would not be confirmed until 5:59:33 PM.</p>
+        <p class="ox-callout-hyp">Hypothetical downstream exposure: Imagine a billing process consuming that address during this interval. No actual invoice was mailed in the experiment — but in production, who would be responsible for identifying and reconciling the downstream consequence after a green restoration screen?</p>
+      </aside>
+
+      <div class="ox-account-conclusion">
+        <blockquote>The same final state does not establish the same operational history.</blockquote>
+        <div class="ox-interlude-links"><a href="/10-the-write-landed-the-call-failed/" class="ox-btn-secondary">Read the complete October 13 case study (§10) →</a><a href="/proof/case-studies/2026-10-13-record-484.json" class="ox-btn-ghost">Inspect sanitized JSON evidence extract →</a></div>
+      </div>
     </section>
   </div>
 
-  <section class="ox-editorial-interlude" aria-label="Core historical principle">
-    <div class="ox-interlude-inner">
-      <blockquote>The same final state does not establish the same operational history.</blockquote>
-      <div class="ox-interlude-links"><a href="/10-the-write-landed-the-call-failed/" class="ox-btn-secondary">Read the complete October 13 case study (§10) →</a><a href="/proof/case-studies/2026-10-13-record-484.json" class="ox-btn-ghost">Inspect sanitized JSON evidence extract →</a></div>
+  <section id="why-i-built-this" class="ox-band-essay" aria-labelledby="why-i-built-this-title">
+    <div class="ox-essay-layout">
+      <div class="ox-essay-rail">
+        <p class="ox-essay-eyebrow">FROM THE ARCHITECT</p>
+        <h2 id="why-i-built-this-title">Why I <br>built this.</h2>
+        <div class="ox-gold-rule" aria-hidden="true"></div>
+        <div class="ox-monogram ox-monogram-sm" aria-hidden="true">BA</div>
+      </div>
+      <div class="ox-essay-prose">
+        <p>I started my professional life as a U.S. Marine Corps Combat Correspondent and Photojournalist.</p>
+        <p class="ox-essay-hook">I could photograph two people shaking hands. If I wrote in the caption that they had reached an agreement, I had better have done some additional reporting.</p>
+        <p>That distinction has followed me through more than three decades of working with information.</p>
+        <p>Years later, integrating enterprise systems, I would encounter two customer records with the same company name, the same address, and the same telephone number. Every indication suggested they were duplicates. Spend ten minutes with the person working the Tuesday exception queue and you might discover that both records needed to remain active until the outstanding purchase orders cleared on Thursday.</p>
+        <p class="ox-essay-moment-1">There is an extraordinary amount of institutional knowledge sitting behind what looks to a machine like bad data.</p>
+        <p>Now give an AI access to those records, the ability to reason about them, and the credentials to merge them.</p>
+        <p class="ox-essay-moment-2">It could be 100% correct about the identity of the customer and still have absolutely no business merging those records on Tuesday.</p>
+        <p>That is where I became interested in the architecture surrounding intelligence.</p>
+        <p>Where, between the model&#39;s recommendation and the database commit, does what the person in the exception queue knows become a condition the machine is compelled to respect? Who has the authority to establish that condition? What happens when circumstances change? And if something goes wrong, what can we actually establish about what happened?</p>
+        <p>I built AINA to investigate those questions.</p>
+        <div class="ox-essay-closing-wrap">
+          <div class="ox-gold-rule ox-gold-rule-wide" aria-hidden="true"></div>
+          <p class="ox-essay-closing"><strong>I have spent much of my professional life concerned with what the evidence permits us to say. I am now equally concerned with what the evidence permits a machine to do.</strong></p>
+        </div>
+        <footer class="ox-essay-attribution">
+          <p class="ox-essay-author">— Blayne Aina</p>
+          <p class="ox-essay-role"><em>Principal Systems Architect · Creator of AINA</em></p>
+        </footer>
+        <div class="ox-essay-links">
+          <a href="#about-blayne">Professional experience →</a>
+          <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -508,8 +623,9 @@
     <span id="architecture" class="ox-anchor-alias" aria-hidden="true"></span>
     <div class="ox-sec-head ox-sec-head-stacked">
       <p class="lab-eyebrow">03 / Explore the Architecture</p>
-      <h2 id="series-index-title">Ten human questions across two concurrent layers.</h2>
-      <p class="ox-sec-lead">A committed write does not automatically close the obligation that requested it. On October 13 at 5:56:01 PM, authorization was admitted and the destination effect was committed while result delivery had failed, the assignment remained open, and reconciliation was required.</p>
+      <h2 id="series-index-title">Ten questions every autonomous system must answer.</h2>
+      <p class="ox-sec-lead">A database can truthfully report that a change occurred. An AI worker can truthfully report that it received an error. The organization can still owe someone a verified answer. These are different operational facts. A trustworthy system must preserve all of them.</p>
+      <p class="ox-sec-sublead">A committed write does not automatically close the obligation that requested it. On October 13 at 5:56:01 PM, authorization was admitted and the destination effect was committed while result delivery had failed, the assignment remained open, and reconciliation was required.</p>
     </div>
 
     <nav class="ox-zone-nav" aria-label="Architecture zones">
@@ -518,7 +634,80 @@
 
     <div id="lawful-act-argument" class="architecture-intro">
       <h3 id="argument-title" class="ox-subhead">Two concurrent layers separate database execution from assignment completion</h3>
-      <div class="ox-schematic-frame ox-dual-bus-frame" role="img" aria-label="AINA Dual-Layer Execution Architecture: Untrusted AI Proposal enters the Reference Monitor Gate, splitting into the physical Operation Bus and the organizational Responsibility Bus, spanned by Forensic Recovery Vaults and Sovereign Break-Glass Latches">
+      <div class="ox-desktop-svg"><div class="ox-schematic-frame ox-dual-bus-frame" role="img" aria-label="AINA Dual-Layer Execution Architecture: Untrusted AI Proposal enters the Reference Monitor Gate, splitting into the physical Operation Bus and the organizational Responsibility Bus, spanned by Forensic Recovery Vaults and Sovereign Break-Glass Latches">
+  <svg viewBox="0 0 1180 326" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Left Untrusted Planner Node -->
+    <rect x="12" y="28" width="212" height="202" rx="10" fill="#0c1322" stroke="#475569" stroke-width="1.4"/>
+    <text x="30" y="60" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">PHASE 1 // UNTRUSTED</text>
+    <text x="30" y="92" fill="#f8fafc" font-size="17" font-weight="700" font-family="Inter, Segoe UI, sans-serif">AI Model / Planner</text>
+    <text x="30" y="126" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Free cognitive latitude</text>
+    <text x="30" y="152" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Emits typed proposals</text>
+    <text x="30" y="184" fill="#fca5a5" font-size="12" font-family="JetBrains Mono, Consolas, monospace">0 write credentials</text>
+    <text x="30" y="209" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace">srv_ / ev_ refs required</text>
+
+    <!-- Connector into Reference Monitor Gate -->
+    <line x1="224" y1="129" x2="270" y2="129" stroke="#5eead4" stroke-width="2.2"/>
+    <polygon points="270,129 260,123 260,135" fill="#5eead4"/>
+
+    <!-- Center Double-Walled Reference Monitor Gate -->
+    <rect x="272" y="16" width="242" height="224" rx="10" fill="#071a18" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="280" y="24" width="226" height="208" rx="6" fill="none" stroke="#34d399" stroke-opacity="0.32" stroke-width="1"/>
+    <circle cx="298" cy="50" r="4.5" fill="#34d399"/>
+    <text x="312" y="54" fill="#6ee7b7" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.1">REFERENCE MONITOR</text>
+    <text x="296" y="86" fill="#f8fafc" font-size="16.5" font-weight="700" font-family="Inter, Segoe UI, sans-serif">Machine Standing Gate</text>
+    <text x="296" y="118" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">1. Closed 7-opcode EISA</text>
+    <text x="296" y="143" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">2. Pinned RequestedAct</text>
+    <text x="296" y="168" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">3. CREATE_SUSPENDED</text>
+    <text x="296" y="193" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">4. Gen + SQLite v-lock</text>
+    <text x="296" y="218" fill="#5eead4" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">model_calls: 0 at gate</text>
+
+    <!-- Branching Buses out of Gate -->
+    <path d="M 514 78 L 552 78" stroke="#34d399" stroke-width="2.2"/>
+    <path d="M 514 184 L 552 184" stroke="#38bdf8" stroke-width="2.2"/>
+
+    <!-- Upper Bus: Operation Layer -->
+    <rect x="552" y="28" width="616" height="94" rx="9" fill="#0b1526" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.3"/>
+    <text x="572" y="53" fill="#6ee7b7" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">UPPER BUS // OPERATION LAYER (PHYSICAL DESTINATION &amp; RECEIPTS)</text>
+    <rect x="572" y="66" width="131" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="586" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Proposal</text>
+    <line x1="703" y1="87" x2="720" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="720" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="734" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Admission</text>
+    <line x1="852" y1="87" x2="869" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="869" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="883" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Execution</text>
+    <line x1="1001" y1="87" x2="1018" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="1018" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="1032" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Effect Log</text>
+
+    <!-- Lower Bus: Responsibility Layer -->
+    <rect x="552" y="134" width="616" height="94" rx="9" fill="#0b1526" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.3"/>
+    <text x="572" y="159" fill="#7dd3fc" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">LOWER BUS // RESPONSIBILITY LAYER (CUSTODY, DELIVERY &amp; COMPLETION)</text>
+    <rect x="572" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="583" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Assign</text>
+    <line x1="678" y1="193" x2="690" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="690" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="701" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Deliver</text>
+    <line x1="796" y1="193" x2="808" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="808" y="172" width="108" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="818" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Custody</text>
+    <line x1="916" y1="193" x2="928" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="928" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="939" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Return</text>
+    <line x1="1034" y1="193" x2="1046" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="1046" y="172" width="104" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="1057" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">05 Accept</text>
+
+    <!-- Full-Span Cross-Cutting Chassis Rail -->
+    <rect x="12" y="258" width="1156" height="50" rx="8" fill="#17140b" stroke="#f59e0b" stroke-opacity="0.54" stroke-width="1.3"/>
+    <circle cx="34" cy="283" r="4.5" fill="#f59e0b"/>
+    <text x="50" y="287" fill="#fcd34d" font-size="11.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CROSS-CUTTING //</text>
+    <text x="200" y="287" fill="#f1f5f9" font-size="13" font-family="Inter, Segoe UI, sans-serif">LPAC Parser Jails &amp; 35-Reason Omissions (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
+  </svg>
+</div></div>
+      <details class="ox-mobile-svg-toggle">
+        <summary>View full dual-layer architecture diagram</summary>
+        <div class="ox-schematic-frame ox-dual-bus-frame" role="img" aria-label="AINA Dual-Layer Execution Architecture: Untrusted AI Proposal enters the Reference Monitor Gate, splitting into the physical Operation Bus and the organizational Responsibility Bus, spanned by Forensic Recovery Vaults and Sovereign Break-Glass Latches">
   <svg viewBox="0 0 1180 326" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <!-- Left Untrusted Planner Node -->
     <rect x="12" y="28" width="212" height="202" rx="10" fill="#0c1322" stroke="#475569" stroke-width="1.4"/>
@@ -589,6 +778,7 @@
     <text x="200" y="287" fill="#f1f5f9" font-size="13" font-family="Inter, Segoe UI, sans-serif">LPAC Parser Jails &amp; 35-Reason Omissions (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
   </svg>
 </div>
+      </details>
       <div class="lifecycle-layers" role="region" aria-label="Two-layer operation and responsibility model">
         <section class="lifecycle-layer">
   <div class="ox-layer-meta"><h3>Operation Layer</h3><p>What happens at the enforcement gate and destination</p></div>
@@ -614,6 +804,7 @@
     </div>
     <p class="ox-zone-desc">Why valid syntax, active credentials, and 94% model confidence do not establish permission to act.</p>
   </div>
+  
   <div class="zone-nodes zone-count-1"><article class="question-node" id="map-node-01" data-claim-ids="AINA-CLAIM-STAGE0-001">
   <div class="ox-node-top">
     <div class="node-header">
@@ -646,6 +837,12 @@
     </div>
     <p class="ox-zone-desc">Accounting for unreadable contract pages, echoed citations, spreadsheet formulas, and suppressed contradictions.</p>
   </div>
+  <aside class="ox-epistemic-callout" aria-labelledby="epistemic-callout-title">
+  <p class="ox-zone-kicker">Epistemic Boundary · Omissions, Formulas &amp; Origin Lineage</p>
+  <h4 id="epistemic-callout-title">What does the machine know it has not seen?</h4>
+  <p>An unreadable contract page is part of the evidence problem. So is a spreadsheet formula hidden behind a cached number, or a conclusion repeated by three agents who inherited it from one original observation — three prints from the same negative.</p>
+  <p>A trustworthy system needs a way to preserve the limits of its knowledge, particularly when an answer will be used to justify an action.</p>
+</aside>
   <div class="zone-nodes zone-count-2"><article class="question-node" id="map-node-02" data-claim-ids="AINA-CLAIM-EPIST-002">
   <div class="ox-node-top">
     <div class="node-header">
@@ -701,6 +898,7 @@
     </div>
     <p class="ox-zone-desc">Preventing nine concurrent workers, weekend pauses, or post-approval drift from corrupting shared state.</p>
   </div>
+  
   <div class="zone-nodes zone-count-3"><article class="question-node" id="map-node-04" data-claim-ids="AINA-CLAIM-ROOM-004">
   <div class="ox-node-top">
     <div class="node-header">
@@ -779,6 +977,7 @@
     </div>
     <p class="ox-zone-desc">Handling the gap when a destination write durably lands and the response call fails afterward.</p>
   </div>
+  
   <div class="zone-nodes zone-count-1"><article class="question-node" id="map-node-10" data-claim-ids="AINA-CLAIM-STAGE0-001 AINA-CLAIM-ACTPIN-007">
   <div class="ox-node-top">
     <div class="node-header">
@@ -811,6 +1010,7 @@
     </div>
     <p class="ox-zone-desc">Recovering baselines without destroying forensic evidence, and stopping active work without letting agents clear the stop.</p>
   </div>
+  
   <div class="zone-nodes zone-count-2"><article class="question-node" id="map-node-06" data-claim-ids="AINA-CLAIM-VAULT-006">
   <div class="ox-node-top">
     <div class="node-header">
@@ -866,6 +1066,7 @@
     </div>
     <p class="ox-zone-desc">Challenging existing claims with reviewer-chosen inputs or scoping foreground research and architectural work.</p>
   </div>
+  
   <div class="zone-nodes zone-count-1"><article class="question-node" id="map-node-09" data-claim-ids="AINA-CLAIM-RD-010">
   <div class="ox-node-top">
     <div class="node-header">
@@ -911,8 +1112,8 @@
       <span id="evidence" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">04 / INSPECT THE EVIDENCE</p>
-        <h2 id="refusal-exhibit-title">Every research claim distinguishes mechanism, recorded observation, inspectable artifact, and boundary.</h2>
-        <p class="ox-sec-lead">Inspecting retained artifacts offline and independently reproducing a private runtime are distinct evidentiary claims. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.</p>
+        <h2 id="refusal-exhibit-title">What can you establish for yourself?</h2>
+        <p class="ox-sec-lead">Every research claim distinguishes claim, mechanism, observation, artifact, and boundary. Inspecting published evidence, verifying recorded artifacts offline, observing the private runtime under controlled review, independently reproducing the runtime, establishing commercial production performance, and formally verifying the architecture are six distinct things. The MIT-licensed offline verifier uses only the Python 3 standard library to check manifest digests, closed Draft-07 schemas, and recorded refusal receipts in under ten seconds — without claiming to execute the private Windows runtime.</p>
       </div>
 
       <section class="verifier-panel" aria-labelledby="verifier-title">
@@ -1048,6 +1249,35 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
       </div>
       <p class="ox-ceiling-bar"><strong>v1 operational ceiling:</strong> Single-row SQLite acts (<code>&le; 64</code> fields, <code>&le; 16 KiB</code>), 15-minute lease TTL clamp, and solo-author single-workstation Windows NT baseline (no standalone per-gate latency benchmark published yet). <a href="/research-assurance/#baseline-vs-proposed">Baseline vs. Proposed R&amp;D →</a></p>
     </section>
+
+    <section id="research-judgment" class="lab-section ox-judgment-section" aria-labelledby="research-judgment-title">
+      <div class="ox-sec-head ox-sec-head-stacked">
+        <p class="lab-eyebrow">Research Judgment · Recorded Limits</p>
+        <h2 id="research-judgment-title">What the experiments taught me.</h2>
+      </div>
+      <div class="ox-judgment-grid">
+        <article class="ox-judgment-item">
+          <p class="ox-judgment-date">October 8</p>
+          <h3>An impossible acceptance rule</h3>
+          <p class="ox-judgment-summary">The mechanism handled the authorized succession of changes, but the acceptance criterion I wrote incorrectly required mutually exclusive values to remain current in the same field simultaneously.</p>
+          <p class="ox-judgment-outcome">The completion test failed. The failure was preserved.</p>
+          <a class="ox-judgment-link" href="/01-an-ai-output-is-not-an-act/">Read §01 (P04 record) →</a>
+        </article><article class="ox-judgment-item">
+          <p class="ox-judgment-date">October 13</p>
+          <h3>A passing run with a real defect</h3>
+          <p class="ox-judgment-summary">The configured Account 484 assignment passed strict acceptance, while a genuine post-commit lock defect in my broker’s response path remained documented.</p>
+          <p class="ox-judgment-outcome">The successful assignment and the software defect coexist in the record.</p>
+          <a class="ox-judgment-link" href="/10-the-write-landed-the-call-failed/">Read §10 case study →</a>
+        </article><article class="ox-judgment-item">
+          <p class="ox-judgment-date">Semantic Switch</p>
+          <h3>A finding that stopped a claim</h3>
+          <p class="ox-judgment-summary">The experimental module passed its declared synthetic relationship-preservation tests (20/20 relabeling invariance, 23/23 exact edit relations). Subsequent Weisfeiler–Lehman structural probes showed 80%+ cross-release linkage, preventing promotion as a general privacy solution.</p>
+          <p class="ox-judgment-outcome">It remains an experimental research component outside the active commercial claim base.</p>
+          <a class="ox-judgment-link" href="/semantic-switch-proof/">Inspect archived alpha testbed →</a>
+        </article>
+      </div>
+      <p class="ox-judgment-conclusion">A failed evaluation can expose a faulty test. A passing evaluation can coexist with a software defect. A promising research result can still fall short of the claim a product would need to make.</p>
+    </section>
   </div>
 
   <div class="ox-band-architect">
@@ -1058,62 +1288,138 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
           <div class="ox-monogram" aria-hidden="true">BA</div>
           <p class="ox-architect-kicker">05 / THE ARCHITECT</p>
           <p class="ox-architect-name">Blayne Aina</p>
-          <p class="ox-architect-role">Principal Systems Architect · USMC Veteran · <span class="ox-nowrap">Denver, CO</span></p>
-          <p class="ox-architect-bio">AINA is an independent architectural research program designed and directed by Blayne Aina — a Principal Systems Architect, enterprise data-integration specialist, and U.S. Marine Corps Combat Correspondent / Photojournalist based in Colorado.</p>
+          <p class="ox-architect-title">Principal Systems Architect</p>
+          <p class="ox-architect-specs">Enterprise Systems Integration · AI Governance · Autonomous Systems</p>
+          <p class="ox-architect-meta">U.S. Marine Corps Veteran · <span class="ox-nowrap">Denver, Colorado</span></p>
           <div class="brief-links">
-            <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">2-Page Technical Overview (PDF) <span>PDF ↓</span></a><a class="ox-brief-link" href="/briefs/AINA_Defense_Quad_Chart_2026.pdf">Defense / Assured Autonomy Quad Chart (PDF) <span>PDF ↓</span></a><a class="ox-brief-link" href="/briefs/Blayne_Aina_CV_2026.pdf">Principal Systems Architect CV (PDF) <span>PDF ↓</span></a>
-            <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com →</a>
+            <a class="ox-brief-link is-primary-row" href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV <span aria-hidden="true">↓</span></a>
+            <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">Technical Overview <span aria-hidden="true">↓</span></a>
+            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com</a>
           </div>
         </aside>
 
         <div class="ox-architect-content">
-          <h2 id="about-blayne-title">Directed by one systems architect using nine concurrent AI coding environments to build the machinery governing them.</h2>
-          <div class="architect-principles"><div class="ox-pillar-item">
-    <span class="ox-pillar-num">01</span>
-    <div>
-      <h3>Architectural &amp; boundary responsibility</h3>
-      <p>Held personal responsibility for the state machines, schema contracts, OS confinement boundaries, work decomposition across nine concurrent AI coding sessions, and every public technical claim.</p>
-    </div>
-  </div><div class="ox-pillar-item">
-    <span class="ox-pillar-num">02</span>
-    <div>
-      <h3>Preserving inconvenient evidence</h3>
-      <p>Retained both the October 8 impossible acceptance test (where the author asked a single final row to prove two mutually exclusive values at once) and the October 13 post-commit broker lock defect in the published record rather than editing mistakes out of the story.</p>
-    </div>
-  </div><div class="ox-pillar-item">
-    <span class="ox-pillar-num">03</span>
-    <div>
-      <h3>Shaped by real enterprise exception queues</h3>
-      <p>Built on two decades inside production CRMs, ERPs, freight-carrier migrations, and nightly sync pipelines where apparent data quirks keep businesses running and an HTTP <code>200 OK</code> is barely the beginning of accountability.</p>
-    </div>
-  </div></div>
-          <p class="ox-defect-callout">Territory leases, transition contracts, and non-chat acceptance rules governed the nine-session fleet building AINA itself (<a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">read §04</a>) — while preserving both the <a href="/01-an-ai-output-is-not-an-act/">October 8 P04 test bug</a> and the <a href="/10-the-write-landed-the-call-failed/">October 13 broker lock defect</a> in the permanent record.</p>
-          <div class="ox-career-heading">Enterprise delivery record</div>
-          <div id="career-snapshot" class="delivery-grid" role="region" aria-label="Enterprise delivery snapshot"><article class="ox-career-row">
-    <p class="ox-career-period">2025–2026 · Independent R&amp;D</p>
-    <div class="ox-career-detail">
-      <h3>Creator &amp; Principal Systems Architect — AINA</h3>
-      <p>Unfunded solo architecture &amp; reference implementation: 55-module Windows NT Rust runtime (<code>squad.exe</code>), confined document ingestion, EISA recognizer, The Room coordination plane, 45-case qualification gate, MIT offline verifier, and three solo U.S. provisional patent applications (filed Apr 12, May 2, and May 15, 2026).</p>
-    </div>
-  </article><article class="ox-career-row">
-    <p class="ox-career-period">2022–2025 · Agile Education Marketing</p>
-    <div class="ox-career-detail">
-      <h3>Integrations Specialist / Data Engineer</h3>
-      <p>Enterprise entity resolution, hierarchy mapping, deduplication, and inbound/outbound pipeline governance across roughly 300 education-technology organizations (~5M personnel records) spanning HubSpot, Salesforce, NetSuite, Microsoft Dynamics, and SQL.</p>
-    </div>
-  </article><article class="ox-career-row">
-    <p class="ox-career-period">2019–2022 · TCompanies / DrayMaster</p>
-    <div class="ox-career-detail">
-      <h3>Director, Marketing Automation Systems</h3>
-      <p>Consolidated six years of operating history across seven logistics businesses into CRM and carrier-onboarding state machines supporting 8,000+ freight-carrier records.</p>
-    </div>
-  </article><article class="ox-career-row">
-    <p class="ox-career-period">1989–2018 · Retail ERP Modernization &amp; USMC Service</p>
-    <div class="ox-career-detail">
-      <h3>Multi-Location Systems Cutovers &amp; USMC Combat Correspondent</h3>
-      <p>Modernized POS, inventory, and customer systems across six retail/distribution locations (15,000+ products) following service in the U.S. Marine Corps (1989–1995) as a Combat Correspondent, Photojournalist, and Northern Bureau Chief.</p>
-    </div>
-  </article></div>
+          <div class="ox-arch-opening">
+            <h2 id="about-blayne-title">I like to get the people who built the system and the people who have to live with it in the same room.</h2>
+            <p>Give us a whiteboard, a couple of hours, and one reasonably complicated business process.</p>
+            <p>Somewhere during that conversation, somebody from operations is going to get up, take the marker out of my hand, and explain why what I just drew on the board won&#39;t work on the last Friday of the month.</p>
+            <p class="ox-arch-beat">That&#39;s the person I wanted in the meeting.</p>
+            <p>I have spent a considerable portion of my career working across the boundaries of engineering, business operations, data management, and executive decision-making. I am comfortable discussing the implications of an architectural decision with a CEO in the morning and spending the afternoon investigating why two systems disagree about the state of a single record.</p>
+            <p>I enjoy both conversations. Frequently, they&#39;re about the same problem.</p>
+          </div>
+
+          <div class="ox-arch-chapters">
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-01">
+              <span class="ox-arch-ch-num">01</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-01">Understanding the business the software is supposed to serve</h3>
+                <p>I have worked with six-location retail operations, seven affiliated logistics companies, thousands of freight-carrier records, and education datasets containing millions of personnel records across hundreds of organizations.</p>
+                <p>These environments have very different definitions of identity, ownership, completion, and acceptable risk.</p>
+                <p>Before I design an integration, I want to know who owns the information, who depends on it, what decisions are being made with it, what happens when it arrives late, and who gets the phone call when it&#39;s wrong.</p>
+                <p>The answers have a considerable influence on the architecture.</p>
+              </div>
+            </section>
+
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-02">
+              <span class="ox-arch-ch-num">02</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-02">Directing nine concurrent AI engineering environments</h3>
+                <p>Building AINA gave me an opportunity to investigate a question that I suspect a great many engineering organizations are going to have to answer.</p>
+                <p class="ox-arch-pull-q">What happens to the responsibilities of the systems architect when the cost of producing code drops dramatically?</p>
+                <p>At one point I had nine concurrent AI coding environments working on different portions of the same architecture, in the same repository, on the same workstation.</p>
+                <p>I could assign one environment the implementation of a document parser, another the mechanics of a Windows file lock, and a third the development of tests intended to break both.</p>
+                <p>Somebody still had to understand what a change in the parser&#39;s treatment of missing evidence would mean to a decision being made several components downstream.</p>
+                <p class="ox-arch-beat">That was my responsibility.</p>
+                <p>I retained ownership of the system architecture, state machines, interface contracts, engineering decomposition, acceptance criteria, and the technical claims I was prepared to publish.</p>
+                <p>An interesting consequence of building AINA this way was that I became one of the first people who needed the machinery I was building.</p>
+                <p class="ox-arch-inline-links"><a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Read §04 — The Room: Why Git and Chat Are Not Coordination Planes →</a></p>
+              </div>
+            </section>
+
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-03">
+              <span class="ox-arch-ch-num">03</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-03">Knowing when the architect is wrong</h3>
+                <p>On October 8, I wrote an acceptance test that was impossible to satisfy.</p>
+                <p>I had authorized two successive changes to a database record and then asked the system to establish that both values were still present in the same field at the same time.</p>
+                <p>It refused to certify completion.</p>
+                <p>Five days later, a different experiment satisfied its acceptance criteria while exposing a genuine defect in my own broker.</p>
+                <p>I published both results.</p>
+                <div class="ox-arch-disagree">
+                  <p>One of the more useful characteristics of a well-designed engineering environment is its ability to disagree with the person who designed it.</p>
+                  <p>I want that characteristic in the people I work with, too.</p>
+                </div>
+                <p class="ox-arch-inline-links">
+                  <a href="/01-an-ai-output-is-not-an-act/">Examine the experimental record →</a>
+                  <a href="/10-the-write-landed-the-call-failed/">Read the October 13 case study →</a>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="ox-arch-experience">
+            <h2 class="ox-arch-subhead">Selected professional experience</h2>
+            <div id="career-snapshot" class="ox-arch-timeline" role="region" aria-label="Selected professional experience">
+              <article class="ox-career-row">
+                <p class="ox-career-period">2025–Present · Independent Research &amp; Engineering</p>
+                <div class="ox-career-detail">
+                  <h3>Creator &amp; Principal Systems Architect — AINA</h3>
+                  <p>Designed and directed the development of an independent AI execution-governance architecture, including a Windows Rust reference implementation, multi-agent coordination environment, document evidence infrastructure, deterministic proposal evaluation, governed execution, recovery mechanisms, and publicly inspectable verification materials.</p>
+                  <p>Three independently authored U.S. provisional patent applications filed in 2026.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2022–2025 · Agile Education Marketing</p>
+                <div class="ox-career-detail">
+                  <h3>Integrations Specialist / Data Engineer</h3>
+                  <p>Worked across an education technology ecosystem of approximately 300 organizations and five million personnel records. Designed and maintained enterprise data integrations, entity-resolution processes, organizational hierarchies, deduplication workflows, and synchronization pipelines spanning Salesforce, HubSpot, Microsoft Dynamics, NetSuite, and SQL.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2019–2022 · TCompanies / DrayMaster</p>
+                <div class="ox-career-detail">
+                  <h3>Director, Marketing Automation Systems</h3>
+                  <p>Consolidated six years of operational history across seven affiliated logistics businesses. Developed CRM infrastructure and conditional onboarding workflows supporting more than 8,000 freight-carrier records. Facilitated operational scenario development and workflow design for photographic-evidence systems.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2015–2018 · Jacuzzi Colorado / Spa Palace</p>
+                <div class="ox-career-detail">
+                  <h3>Marketing &amp; Technology Director</h3>
+                  <p>Modernized interconnected retail, inventory, communications, customer management, and e-commerce systems across six locations, including the migration of more than 15,000 products.</p>
+                </div>
+              </article>
+              <div class="ox-career-row ox-career-earlier">
+                <p class="ox-career-period">Earlier career · Enterprise Technology, Independent Consulting &amp; Military Service</p>
+                <div class="ox-career-detail">
+                  <p>Founded and operated technology consulting businesses, delivered hundreds of custom software and database systems, trained technical and marketing teams across 13 states, and served in the United States Marine Corps as a Combat Correspondent, Photojournalist, and Northern Bureau Chief.</p>
+                </div>
+              </div>
+            </div>
+            <p class="ox-arch-cv-link"><a href="/briefs/Blayne_Aina_CV_2026.pdf">View complete professional history and technical qualifications ↓</a></p>
+          </div>
+
+          <div class="ox-arch-bring">
+            <h2 class="ox-arch-subhead">What I would bring to your organization</h2>
+            <p>If you already have an experienced engineering department, an established technology stack, and several years invested in your existing infrastructure, the first thing I would want to do is understand what you&#39;ve built.</p>
+            <p>You may already have many of the mechanisms I&#39;ve spent the last year investigating. You may have solved some of these problems considerably better than I have.</p>
+            <p class="ox-arch-beat">I&#39;d like to find out.</p>
+            <p>I&#39;m particularly interested in working with organizations that are moving AI into consequential enterprise operations and are prepared to think seriously about the engineering responsibilities that accompany that decision.</p>
+            <p>I welcome conversations about principal-level architecture, engineering leadership, enterprise AI integration, and applied AI governance roles.</p>
+            <p><strong>You don&#39;t have to be interested in adopting AINA to be interested in employing me.</strong> The research is an opportunity for you to examine how I think, how I approach unfamiliar problems, how I organize complex engineering work, and what I do when the evidence disagrees with me.</p>
+
+            <div class="ox-arch-closing">
+              <div class="ox-gold-rule ox-gold-rule-wide" aria-hidden="true"></div>
+              <p class="ox-arch-closing-intro"><strong>If we were sitting across the table from one another tomorrow morning, I&#39;d probably start with a fairly simple question.</strong></p>
+              <p class="ox-arch-closing-question">What is something you&#39;d like to let AI do in your organization that you still aren&#39;t comfortable letting it do?</p>
+              <p class="ox-arch-closing-reply">I&#39;d be interested in hearing why.</p>
+              <div class="ox-arch-actions">
+                <a class="ox-btn-primary" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Discuss a professional opportunity&nbsp;→</a>
+                <a class="ox-btn-secondary" href="/briefs/Blayne_Aina_CV_2026.pdf">Download my CV&nbsp;↓</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1136,7 +1442,7 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
     <p class="ox-pathway-audience">For Research Organizations, Assurance Programs &amp; Technical Partners</p>
     <h3>Collaborate on the research</h3>
     <p>Examine the implemented Windows NT baseline alongside the five scoped foreground research tracks — open Rust crates &amp; hardware-signed PCNA v2 (<code>PRJ-LC-01</code>), Linux pre-execution parity (<code>PRJ-NAVY-01</code>), Lean 4 mechanization (<code>PRJ-TAIF-01</code>), and the 250-case empirical control benchmark (<code>PRJ-CG-02</code>).</p>
-    <div class="pathway-links"><a class="ox-pathway-primary" href="/research-assurance/"><span>Research &amp; Assurance Binder</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/briefs/AINA_Technical_Overview_2026.pdf"><span>2-Page Technical Overview (PDF)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="mailto:me@blayneaina.com?subject=%5BR%26D%5D%20AINA%20Research%20Collaboration"><span>Research Collaboration Inquiry</span><span aria-hidden="true">→</span></a></div>
+    <div class="pathway-links"><a class="ox-pathway-primary" href="/research-assurance/"><span>Research &amp; Assurance Binder</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/briefs/AINA_Technical_Overview_2026.pdf"><span>2-Page Technical Overview (PDF)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="/briefs/AINA_Defense_Quad_Chart_2026.pdf"><span>Defense / Assured Autonomy Quad Chart (PDF)</span><span aria-hidden="true">→</span></a><a class="ox-pathway-link" href="mailto:me@blayneaina.com?subject=%5BR%26D%5D%20AINA%20Research%20Collaboration"><span>Research Collaboration Inquiry</span><span aria-hidden="true">→</span></a></div>
   </article><article class="pathway-card pathway-engage" id="pathway-engage">
     <p class="ox-pathway-audience">For CTOs, Engineering Leaders &amp; Hiring Decision-Makers</p>
     <h3>Work with the architect</h3>
@@ -1189,8 +1495,8 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
 
 
 
-  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch (Parked Alpha Testbed)","sub":"archived synthetic transport isomorphism · linkage limits"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · EISA Four-Gate Verdict Machine","sub":"Deterministic Acts & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
+  <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch (Parked Alpha Testbed)","sub":"archived synthetic transport isomorphism · linkage limits"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#why-i-built-this","title":"Why I built this — From photojournalism to AI governance","sub":"Author essay · evidence, exception queues & authority"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · EISA Four-Gate Verdict Machine","sub":"Deterministic Acts & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
 
-  <script src="/script.js?v=4fff82ceb6630401"></script>
+  <script src="/script.js?v=2331b78eafe0940b"></script>
 </body>
 </html>

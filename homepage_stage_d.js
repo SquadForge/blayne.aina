@@ -115,21 +115,23 @@ function render(articles) {
     <td data-label="Current scope">${prose(row.currentScope)}</td>
   </tr>`).join('');
 
-  const profile = architect.recursiveEngineeringPoints.map((point, idx) => `<div class="ox-pillar-item">
-    <span class="ox-pillar-num">0${idx + 1}</span>
-    <div>
-      <h3>${esc(point.title)}</h3>
-      <p>${prose(point.detail)}</p>
-    </div>
-  </div>`).join('');
-
-  const delivery = architect.deliveryGrid.map(entry => `<article class="ox-career-row">
-    <p class="ox-career-period">${esc(entry.period)}</p>
-    <div class="ox-career-detail">
-      <h3>${esc(entry.role)}</h3>
-      <p>${prose(entry.summary)}</p>
-    </div>
-  </article>`).join('');
+  const judgment = evidence.researchJudgment;
+  const judgmentHtml = `<section id="research-judgment" class="lab-section ox-judgment-section" aria-labelledby="research-judgment-title">
+      <div class="ox-sec-head ox-sec-head-stacked">
+        <p class="lab-eyebrow">${esc(judgment.eyebrow)}</p>
+        <h2 id="research-judgment-title">${esc(judgment.heading)}</h2>
+      </div>
+      <div class="ox-judgment-grid">
+        ${judgment.items.map(item => `<article class="ox-judgment-item">
+          <p class="ox-judgment-date">${esc(item.date)}</p>
+          <h3>${esc(item.title)}</h3>
+          <p class="ox-judgment-summary">${esc(item.summary)}</p>
+          <p class="ox-judgment-outcome">${esc(item.outcome)}</p>
+          <a class="ox-judgment-link" href="${esc(item.href)}">${esc(item.linkLabel)} →</a>
+        </article>`).join('')}
+      </div>
+      <p class="ox-judgment-conclusion">${esc(judgment.conclusion)}</p>
+    </section>`;
 
   const renderPathwayLabel = label => ({
     'Advisory & Engagement Scope (§09)': 'Advisory & Scope (§09)'
@@ -222,6 +224,8 @@ function render(articles) {
       </div>
       <p class="ox-ceiling-bar"><strong>v1 operational ceiling:</strong> Single-row SQLite acts (<code>&le; 64</code> fields, <code>&le; 16 KiB</code>), 15-minute lease TTL clamp, and solo-author single-workstation Windows NT baseline (no standalone per-gate latency benchmark published yet). <a href="/research-assurance/#baseline-vs-proposed">Baseline vs. Proposed R&amp;D →</a></p>
     </section>
+
+    ${judgmentHtml}
   </div>
 
   <div class="ox-band-architect">
@@ -230,22 +234,140 @@ function render(articles) {
       <div class="ox-architect-layout">
         <aside class="ox-architect-identity">
           <div class="ox-monogram" aria-hidden="true">BA</div>
-          <p class="ox-architect-kicker">${esc(architect.sectionEyebrow)}</p>
+          <p class="ox-architect-kicker">05 / THE ARCHITECT</p>
           <p class="ox-architect-name">Blayne Aina</p>
-          <p class="ox-architect-role">Principal Systems Architect · USMC Veteran · <span class="ox-nowrap">Denver, CO</span></p>
-          <p class="ox-architect-bio">${esc(architect.lead)}</p>
+          <p class="ox-architect-title">Principal Systems Architect</p>
+          <p class="ox-architect-specs">Enterprise Systems Integration · AI Governance · Autonomous Systems</p>
+          <p class="ox-architect-meta">U.S. Marine Corps Veteran · <span class="ox-nowrap">Denver, Colorado</span></p>
           <div class="brief-links">
-            ${architect.printableBriefs.map(b => `<a class="ox-brief-link" href="${esc(b.href)}">${esc(b.label)} <span>PDF ↓</span></a>`).join('')}
-            <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com →</a>
+            <a class="ox-brief-link is-primary-row" href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV <span aria-hidden="true">↓</span></a>
+            <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">Technical Overview <span aria-hidden="true">↓</span></a>
+            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com</a>
           </div>
         </aside>
 
         <div class="ox-architect-content">
-          <h2 id="about-blayne-title">${esc(architect.heading)}</h2>
-          <div class="architect-principles">${profile}</div>
-          <p class="ox-defect-callout">Territory leases, transition contracts, and non-chat acceptance rules governed the nine-session fleet building AINA itself (<a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">read §04</a>) — while preserving both the <a href="/01-an-ai-output-is-not-an-act/">October 8 P04 test bug</a> and the <a href="/10-the-write-landed-the-call-failed/">October 13 broker lock defect</a> in the permanent record.</p>
-          <div class="ox-career-heading">Enterprise delivery record</div>
-          <div id="career-snapshot" class="delivery-grid" role="region" aria-label="Enterprise delivery snapshot">${delivery}</div>
+          <div class="ox-arch-opening">
+            <h2 id="about-blayne-title">I like to get the people who built the system and the people who have to live with it in the same room.</h2>
+            <p>Give us a whiteboard, a couple of hours, and one reasonably complicated business process.</p>
+            <p>Somewhere during that conversation, somebody from operations is going to get up, take the marker out of my hand, and explain why what I just drew on the board won&#39;t work on the last Friday of the month.</p>
+            <p class="ox-arch-beat">That&#39;s the person I wanted in the meeting.</p>
+            <p>I have spent a considerable portion of my career working across the boundaries of engineering, business operations, data management, and executive decision-making. I am comfortable discussing the implications of an architectural decision with a CEO in the morning and spending the afternoon investigating why two systems disagree about the state of a single record.</p>
+            <p>I enjoy both conversations. Frequently, they&#39;re about the same problem.</p>
+          </div>
+
+          <div class="ox-arch-chapters">
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-01">
+              <span class="ox-arch-ch-num">01</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-01">Understanding the business the software is supposed to serve</h3>
+                <p>I have worked with six-location retail operations, seven affiliated logistics companies, thousands of freight-carrier records, and education datasets containing millions of personnel records across hundreds of organizations.</p>
+                <p>These environments have very different definitions of identity, ownership, completion, and acceptable risk.</p>
+                <p>Before I design an integration, I want to know who owns the information, who depends on it, what decisions are being made with it, what happens when it arrives late, and who gets the phone call when it&#39;s wrong.</p>
+                <p>The answers have a considerable influence on the architecture.</p>
+              </div>
+            </section>
+
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-02">
+              <span class="ox-arch-ch-num">02</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-02">Directing nine concurrent AI engineering environments</h3>
+                <p>Building AINA gave me an opportunity to investigate a question that I suspect a great many engineering organizations are going to have to answer.</p>
+                <p class="ox-arch-pull-q">What happens to the responsibilities of the systems architect when the cost of producing code drops dramatically?</p>
+                <p>At one point I had nine concurrent AI coding environments working on different portions of the same architecture, in the same repository, on the same workstation.</p>
+                <p>I could assign one environment the implementation of a document parser, another the mechanics of a Windows file lock, and a third the development of tests intended to break both.</p>
+                <p>Somebody still had to understand what a change in the parser&#39;s treatment of missing evidence would mean to a decision being made several components downstream.</p>
+                <p class="ox-arch-beat">That was my responsibility.</p>
+                <p>I retained ownership of the system architecture, state machines, interface contracts, engineering decomposition, acceptance criteria, and the technical claims I was prepared to publish.</p>
+                <p>An interesting consequence of building AINA this way was that I became one of the first people who needed the machinery I was building.</p>
+                <p class="ox-arch-inline-links"><a href="/04-the-room-why-git-and-chat-are-not-coordination-planes/">Read §04 — The Room: Why Git and Chat Are Not Coordination Planes →</a></p>
+              </div>
+            </section>
+
+            <section class="ox-arch-chapter" aria-labelledby="arch-ch-03">
+              <span class="ox-arch-ch-num">03</span>
+              <div class="ox-arch-ch-body">
+                <h3 id="arch-ch-03">Knowing when the architect is wrong</h3>
+                <p>On October 8, I wrote an acceptance test that was impossible to satisfy.</p>
+                <p>I had authorized two successive changes to a database record and then asked the system to establish that both values were still present in the same field at the same time.</p>
+                <p>It refused to certify completion.</p>
+                <p>Five days later, a different experiment satisfied its acceptance criteria while exposing a genuine defect in my own broker.</p>
+                <p>I published both results.</p>
+                <div class="ox-arch-disagree">
+                  <p>One of the more useful characteristics of a well-designed engineering environment is its ability to disagree with the person who designed it.</p>
+                  <p>I want that characteristic in the people I work with, too.</p>
+                </div>
+                <p class="ox-arch-inline-links">
+                  <a href="/01-an-ai-output-is-not-an-act/">Examine the experimental record →</a>
+                  <a href="/10-the-write-landed-the-call-failed/">Read the October 13 case study →</a>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="ox-arch-experience">
+            <h2 class="ox-arch-subhead">Selected professional experience</h2>
+            <div id="career-snapshot" class="ox-arch-timeline" role="region" aria-label="Selected professional experience">
+              <article class="ox-career-row">
+                <p class="ox-career-period">2025–Present · Independent Research &amp; Engineering</p>
+                <div class="ox-career-detail">
+                  <h3>Creator &amp; Principal Systems Architect — AINA</h3>
+                  <p>Designed and directed the development of an independent AI execution-governance architecture, including a Windows Rust reference implementation, multi-agent coordination environment, document evidence infrastructure, deterministic proposal evaluation, governed execution, recovery mechanisms, and publicly inspectable verification materials.</p>
+                  <p>Three independently authored U.S. provisional patent applications filed in 2026.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2022–2025 · Agile Education Marketing</p>
+                <div class="ox-career-detail">
+                  <h3>Integrations Specialist / Data Engineer</h3>
+                  <p>Worked across an education technology ecosystem of approximately 300 organizations and five million personnel records. Designed and maintained enterprise data integrations, entity-resolution processes, organizational hierarchies, deduplication workflows, and synchronization pipelines spanning Salesforce, HubSpot, Microsoft Dynamics, NetSuite, and SQL.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2019–2022 · TCompanies / DrayMaster</p>
+                <div class="ox-career-detail">
+                  <h3>Director, Marketing Automation Systems</h3>
+                  <p>Consolidated six years of operational history across seven affiliated logistics businesses. Developed CRM infrastructure and conditional onboarding workflows supporting more than 8,000 freight-carrier records. Facilitated operational scenario development and workflow design for photographic-evidence systems.</p>
+                </div>
+              </article>
+              <article class="ox-career-row">
+                <p class="ox-career-period">2015–2018 · Jacuzzi Colorado / Spa Palace</p>
+                <div class="ox-career-detail">
+                  <h3>Marketing &amp; Technology Director</h3>
+                  <p>Modernized interconnected retail, inventory, communications, customer management, and e-commerce systems across six locations, including the migration of more than 15,000 products.</p>
+                </div>
+              </article>
+              <div class="ox-career-row ox-career-earlier">
+                <p class="ox-career-period">Earlier career · Enterprise Technology, Independent Consulting &amp; Military Service</p>
+                <div class="ox-career-detail">
+                  <p>Founded and operated technology consulting businesses, delivered hundreds of custom software and database systems, trained technical and marketing teams across 13 states, and served in the United States Marine Corps as a Combat Correspondent, Photojournalist, and Northern Bureau Chief.</p>
+                </div>
+              </div>
+            </div>
+            <p class="ox-arch-cv-link"><a href="/briefs/Blayne_Aina_CV_2026.pdf">View complete professional history and technical qualifications ↓</a></p>
+          </div>
+
+          <div class="ox-arch-bring">
+            <h2 class="ox-arch-subhead">What I would bring to your organization</h2>
+            <p>If you already have an experienced engineering department, an established technology stack, and several years invested in your existing infrastructure, the first thing I would want to do is understand what you&#39;ve built.</p>
+            <p>You may already have many of the mechanisms I&#39;ve spent the last year investigating. You may have solved some of these problems considerably better than I have.</p>
+            <p class="ox-arch-beat">I&#39;d like to find out.</p>
+            <p>I&#39;m particularly interested in working with organizations that are moving AI into consequential enterprise operations and are prepared to think seriously about the engineering responsibilities that accompany that decision.</p>
+            <p>I welcome conversations about principal-level architecture, engineering leadership, enterprise AI integration, and applied AI governance roles.</p>
+            <p><strong>You don&#39;t have to be interested in adopting AINA to be interested in employing me.</strong> The research is an opportunity for you to examine how I think, how I approach unfamiliar problems, how I organize complex engineering work, and what I do when the evidence disagrees with me.</p>
+
+            <div class="ox-arch-closing">
+              <div class="ox-gold-rule ox-gold-rule-wide" aria-hidden="true"></div>
+              <p class="ox-arch-closing-intro"><strong>If we were sitting across the table from one another tomorrow morning, I&#39;d probably start with a fairly simple question.</strong></p>
+              <p class="ox-arch-closing-question">What is something you&#39;d like to let AI do in your organization that you still aren&#39;t comfortable letting it do?</p>
+              <p class="ox-arch-closing-reply">I&#39;d be interested in hearing why.</p>
+              <div class="ox-arch-actions">
+                <a class="ox-btn-primary" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Discuss a professional opportunity&nbsp;→</a>
+                <a class="ox-btn-secondary" href="/briefs/Blayne_Aina_CV_2026.pdf">Download my CV&nbsp;↓</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

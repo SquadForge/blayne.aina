@@ -295,9 +295,10 @@ if (standingForm) {
   const sectionDefs = [
     { id: 'home-hero', label: 'Overview', navHref: '' },
     { id: 'account-484-history', label: 'Experiment', navHref: '#account-484-history' },
+    { id: 'why-i-built-this', label: 'Why I Built This', navHref: '' },
     { id: 'series-index', label: 'Architecture', navHref: '#series-index' },
     { id: 'refusal-cases', label: 'Evidence', navHref: '#refusal-cases' },
-    { id: 'about-blayne', label: 'Architect', navHref: '#about-blayne' },
+    { id: 'about-blayne', label: 'About Blayne', navHref: '#about-blayne' },
     { id: 'bring-one-boundary', label: 'Engagement', navHref: '#bring-one-boundary' }
   ];
 
@@ -389,6 +390,11 @@ if (standingForm) {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('hashchange', () => {
+    const hashId = window.location.hash.replace(/^#/, '');
+    if (hashId && sectionDefs.some(s => s.id === hashId)) applyActiveSection(hashId);
+    window.requestAnimationFrame(updateScrollUI);
+  });
 
   // IntersectionObserver complements scroll checks on smooth anchor jumps
   if ('IntersectionObserver' in window) {

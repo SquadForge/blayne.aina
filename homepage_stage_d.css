@@ -238,24 +238,101 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
 .stage-d .ox-ceiling-bar a:hover,
 .stage-d .ox-defect-callout a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Research Judgment — "What the experiments taught me." */
+.stage-d .ox-judgment-section {
+  padding-top: 2.5rem !important;
+  padding-bottom: 5.5rem !important;
+  border-top: 1px solid var(--ox-border-subtle);
+}
+.ox-judgment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2.75rem;
+  margin: 0.5rem 0 2.5rem;
+}
+.ox-judgment-item {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.35rem;
+  border-top: 2px solid var(--ox-border-hairline);
+}
+.ox-judgment-date {
+  font-family: var(--ox-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lab-accent) !important;
+  margin-bottom: 0.5rem !important;
+}
+.ox-judgment-item h3 {
+  font-family: var(--ox-display) !important;
+  font-size: 1.24rem !important;
+  font-weight: 720;
+  line-height: 1.28;
+  margin: 0 0 0.7rem 0 !important;
+}
+.ox-judgment-summary {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ox-ink-soft);
+  margin-bottom: 0.75rem !important;
+}
+.ox-judgment-outcome {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--lab-ink) !important;
+  margin-bottom: 1rem !important;
+}
+body.home-oxide .stage-d a.ox-judgment-link {
+  margin-top: auto;
+  font-family: var(--ox-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lab-link) !important;
+  text-decoration: none !important;
+}
+body.home-oxide .stage-d a.ox-judgment-link:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.ox-judgment-conclusion {
+  max-width: 62ch;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--ox-border-subtle);
+  font-family: var(--ox-serif);
+  font-size: clamp(1.24rem, 1.75vw, 1.48rem);
+  line-height: 1.42;
+  color: var(--lab-ink) !important;
+}
+
 /* ==========================================================================
    Beat 5: Distinct Editorial Monograph Band — The Architect (Human Profile)
-   Warm charcoal tone, Newsreader/Instrument Serif, understated champagne rule
+   Companion piece to "Why I built this." · Sticky identity rail + essay
    ========================================================================== */
 .ox-band-architect {
   background: var(--ox-band-architect);
   border-bottom: 1px solid var(--ox-border-subtle);
 }
+.ox-band-architect .architect-section {
+  padding-top: 6.25rem !important;
+  padding-bottom: 6.25rem !important;
+}
 .ox-architect-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
-  gap: 4.5rem;
+  grid-template-columns: minmax(260px, 0.31fr) minmax(0, 0.69fr);
+  gap: 3.5rem 5.5rem;
   align-items: start;
 }
 .ox-architect-identity {
-  position: sticky;
-  top: 5.5rem;
   padding-top: 0.25rem;
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  .ox-architect-identity {
+    position: sticky;
+    top: 5.75rem;
+  }
 }
 .ox-monogram {
   width: 68px;
@@ -273,32 +350,44 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
   font-weight: 500;
   letter-spacing: 0.04em;
 }
+html[data-theme="light"] .ox-monogram {
+  background: rgba(138, 90, 24, 0.06);
+}
 .ox-architect-kicker {
   font-family: var(--ox-sans);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ox-architect-accent) !important;
   margin-bottom: 0.65rem !important;
 }
 .ox-architect-name {
   font-family: var(--ox-serif);
-  font-size: 2.35rem;
-  line-height: 1.1;
+  font-size: clamp(2.15rem, 2.8vw, 2.65rem);
+  line-height: 1.08;
   color: var(--lab-ink) !important;
-  margin-bottom: 0.35rem !important;
+  margin-bottom: 0.5rem !important;
 }
-.ox-architect-role {
-  font-size: 0.94rem;
-  color: var(--ox-ink-meta) !important;
-  margin-bottom: 1.25rem !important;
-}
-.ox-architect-bio {
+.ox-architect-title {
+  font-family: var(--ox-sans);
   font-size: 1rem;
-  line-height: 1.68;
+  font-weight: 650;
+  color: var(--lab-ink) !important;
+  margin-bottom: 0.55rem !important;
+}
+.ox-architect-specs {
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--ox-ink-soft) !important;
-  margin-bottom: 1.75rem !important;
+  margin-bottom: 0.65rem !important;
+  max-width: 30ch;
+}
+.ox-architect-meta {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ox-ink-meta) !important;
+  margin-bottom: 1.85rem !important;
 }
 .stage-d .brief-links {
   display: flex;
@@ -311,114 +400,254 @@ body.home-oxide .stage-d a.ox-brief-link {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.72rem 0;
+  padding: 0.78rem 0;
   border-bottom: 1px solid var(--ox-border-subtle);
-  font-size: 0.9rem;
-  font-weight: 550;
-  color: var(--lab-ink) !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ox-ink-soft) !important;
   text-decoration: none !important;
   transition: color 0.14s ease;
 }
+body.home-oxide .stage-d a.ox-brief-link.is-primary-row {
+  color: var(--lab-ink) !important;
+  font-weight: 650;
+}
 body.home-oxide .stage-d a.ox-brief-link span {
   font-family: var(--ox-mono);
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   color: var(--ox-architect-accent);
   white-space: nowrap;
 }
-body.home-oxide .stage-d a.ox-brief-link:hover { color: var(--ox-architect-accent) !important; }
+body.home-oxide .stage-d a.ox-brief-link:hover {
+  color: var(--ox-architect-accent) !important;
+}
 body.home-oxide .stage-d a.ox-brief-mail {
   display: inline-block;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
   font-family: var(--ox-mono);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--ox-architect-accent) !important;
   text-decoration: none !important;
 }
+body.home-oxide .stage-d a.ox-brief-mail:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
 
-.ox-architect-content h2 {
+/* Right Column — Personal Reading Flow */
+.ox-architect-content {
+  max-width: 66ch;
+}
+.ox-arch-opening h2 {
   font-family: var(--ox-serif) !important;
-  font-size: clamp(2rem, 2.9vw, 2.65rem) !important;
+  font-size: clamp(2.15rem, 3.2vw, 2.95rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 0 1.9rem 0 !important;
+  color: var(--lab-ink) !important;
+}
+.ox-arch-opening p,
+.ox-arch-ch-body p,
+.ox-arch-bring > p {
+  font-family: var(--ox-sans);
+  font-size: clamp(1.06rem, 1.24vw, 1.16rem);
+  line-height: 1.72;
+  color: var(--ox-ink-soft);
+  margin: 0 0 1.35rem 0 !important;
+}
+.ox-arch-beat {
+  color: var(--lab-ink) !important;
+  font-weight: 600;
+  margin: 1.65rem 0 !important;
+}
+
+/* Three Numbered Chapters */
+.ox-arch-chapters {
+  margin: 3.75rem 0 4rem;
+  display: grid;
+  gap: 3.25rem;
+}
+.ox-arch-chapter {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ox-border-hairline);
+  align-items: start;
+}
+.ox-arch-ch-num {
+  font-family: var(--ox-serif);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--ox-architect-accent);
+}
+.ox-arch-ch-body h3 {
+  font-family: var(--ox-display) !important;
+  font-size: clamp(1.28rem, 1.7vw, 1.48rem) !important;
+  font-weight: 720;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  color: var(--lab-ink) !important;
+  margin: 0 0 1.25rem 0 !important;
+}
+.ox-arch-pull-q {
+  margin: 1.9rem 0 !important;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--ox-architect-accent);
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(1.32rem, 1.9vw, 1.62rem) !important;
+  line-height: 1.35 !important;
+  color: var(--lab-ink) !important;
+}
+.ox-arch-disagree {
+  margin: 2rem 0 1.75rem;
+  padding: 0.25rem 0 0.25rem 1.35rem;
+  border-left: 2px solid var(--ox-architect-accent);
+}
+.ox-arch-disagree p {
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(1.22rem, 1.65vw, 1.46rem) !important;
+  line-height: 1.4 !important;
+  color: var(--lab-ink) !important;
+  margin: 0 0 0.85rem 0 !important;
+}
+.ox-arch-disagree p:last-child {
+  margin-bottom: 0 !important;
+}
+.ox-arch-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin-top: 1.5rem !important;
+}
+body.home-oxide .stage-d .ox-arch-inline-links a,
+body.home-oxide .stage-d .ox-arch-cv-link a {
+  font-family: var(--ox-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--lab-link) !important;
+  text-decoration: none !important;
+}
+body.home-oxide .stage-d .ox-arch-inline-links a:hover,
+body.home-oxide .stage-d .ox-arch-cv-link a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+/* Selected Professional Experience — Vertical Timeline */
+.ox-arch-experience {
+  margin: 4.5rem 0 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--ox-border-hairline);
+}
+.ox-arch-subhead {
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(1.85rem, 2.5vw, 2.3rem) !important;
   font-weight: 400 !important;
   line-height: 1.18 !important;
   letter-spacing: -0.015em !important;
-  margin-bottom: 2.25rem !important;
+  color: var(--lab-ink) !important;
+  margin: 0 0 2rem 0 !important;
 }
-.stage-d .architect-principles {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0 0 2rem 0;
-}
-.ox-pillar-item {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ox-border-subtle);
-  align-items: baseline;
-}
-.ox-pillar-num {
-  font-family: var(--ox-serif);
-  font-size: 1.45rem;
-  color: var(--ox-architect-accent);
-}
-.ox-pillar-item h3 {
-  font-family: var(--ox-display) !important;
-  font-size: 1.15rem !important;
-  font-weight: 700;
-  margin: 0 0 0.35rem 0 !important;
-}
-.ox-pillar-item p {
-  font-size: 0.98rem;
-  line-height: 1.62;
-  color: var(--ox-ink-soft);
-}
-.stage-d .ox-defect-callout {
-  padding: 1.1rem 1.3rem;
-  margin: 0 0 2.5rem 0 !important;
-  border-left: 2px solid var(--ox-architect-accent);
-  background: rgba(217, 182, 122, 0.05);
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--ox-ink-soft);
-}
-.ox-career-heading {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ox-ink-meta);
-  margin-bottom: 0.75rem;
-}
-/* Museum-grade Hairline Career Ledger (preserves 4 direct <article> children!) */
-.stage-d .delivery-grid {
+.stage-d .ox-arch-timeline {
+  position: relative;
   display: grid;
   gap: 0;
-  border-top: 1px solid var(--ox-border-hairline);
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--ox-border-hairline);
 }
 .stage-d .ox-career-row {
-  display: grid;
-  grid-template-columns: 12.5rem minmax(0, 1fr);
-  gap: 1.75rem;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--ox-border-subtle);
-  align-items: baseline;
+  position: relative;
+  display: block;
+  padding: 0 0 2.15rem 0.45rem;
+}
+.stage-d .ox-career-row::before {
+  content: "";
+  position: absolute;
+  left: -1.8rem;
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ox-architect-accent);
+  border: 2px solid var(--ox-band-architect);
+}
+.stage-d .ox-career-row.ox-career-earlier {
+  padding-bottom: 0.4rem;
 }
 .ox-career-period {
   font-family: var(--ox-mono);
-  font-size: 0.83rem;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--ox-architect-accent) !important;
-  line-height: 1.48;
+  line-height: 1.45;
+  margin-bottom: 0.35rem !important;
 }
 .ox-career-detail h3 {
   font-family: var(--ox-display) !important;
-  font-size: 1.12rem !important;
-  font-weight: 700;
-  margin: 0 0 0.4rem 0 !important;
+  font-size: 1.16rem !important;
+  font-weight: 720;
+  margin: 0 0 0.5rem 0 !important;
+  color: var(--lab-ink) !important;
 }
 .ox-career-detail p {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.64;
   color: var(--ox-ink-soft);
+  margin: 0 0 0.65rem 0 !important;
+}
+.ox-career-detail p:last-child { margin-bottom: 0 !important; }
+.ox-arch-cv-link {
+  margin: 1.5rem 0 0 !important;
+}
+
+/* What I Would Bring + Closing Question + Employment CTAs */
+.ox-arch-bring {
+  margin: 4.5rem 0 0;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--ox-architect-accent);
+}
+.ox-arch-bring > p strong {
+  color: var(--lab-ink);
+  font-weight: 650;
+}
+.ox-arch-closing {
+  margin-top: 3rem;
+  padding-top: 0.25rem;
+}
+.ox-arch-closing-intro {
+  font-family: var(--ox-sans);
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--lab-ink) !important;
+  margin: 0 0 1.45rem 0 !important;
+}
+.ox-arch-closing-intro strong {
+  font-weight: 650;
+  color: inherit;
+}
+.ox-arch-closing-question {
+  font-family: var(--ox-serif) !important;
+  font-size: clamp(1.85rem, 2.85vw, 2.55rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--lab-ink) !important;
+  margin: 0 0 1.35rem 0 !important;
+  max-width: 28ch;
+}
+.ox-arch-closing-reply {
+  font-family: var(--ox-sans);
+  font-size: 1.12rem;
+  color: var(--ox-ink-soft) !important;
+  margin: 0 0 2.1rem 0 !important;
+}
+.ox-arch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.1rem;
 }
 
 /* ==========================================================================
@@ -596,17 +825,46 @@ body.home-oxide .ox-closing-statement blockquote {
   .stage-d .ox-verifier-body,
   .ox-architect-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
   }
   .ox-architect-identity { position: static; }
+  .ox-judgment-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .stage-d .pathways-grid { grid-template-columns: minmax(0, 1fr); }
   .ox-dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
+  .ox-band-architect .architect-section {
+    padding-top: 3.75rem !important;
+    padding-bottom: 4rem !important;
+  }
+  .ox-arch-opening h2 {
+    font-size: clamp(1.82rem, 7vw, 2.25rem) !important;
+  }
+  .ox-arch-chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .ox-arch-opening p,
+  .ox-arch-ch-body p,
+  .ox-arch-bring > p {
+    font-size: 1.05rem;
+    line-height: 1.68;
+  }
+  .ox-arch-closing-question {
+    font-size: clamp(1.62rem, 6.2vw, 2.05rem) !important;
+  }
+  .ox-arch-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.home-oxide .ox-arch-actions a {
+    white-space: nowrap;
+    padding-inline: 1rem;
+    font-size: 0.92rem;
+  }
   .stage-d .evidence-grid,
   .ox-dir-groups { grid-template-columns: minmax(0, 1fr); }
-  .stage-d .ox-career-row,
   .stage-d .evidence-card dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;

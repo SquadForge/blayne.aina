@@ -131,6 +131,13 @@ const zoneNavHtml = `<nav class="ox-zone-nav" aria-label="Architecture zones">
   ${zones.map(z => `<a href="#zone-sec-${esc(z.zoneId)}" data-zone-target="${esc(z.zoneId)}">${esc(zoneShortLabel(z))}</a>`).join('')}
 </nav>`;
 
+const evidenceEpistemicCallout = `<aside class="ox-epistemic-callout" aria-labelledby="epistemic-callout-title">
+  <p class="ox-zone-kicker">Epistemic Boundary · Omissions, Formulas &amp; Origin Lineage</p>
+  <h4 id="epistemic-callout-title">What does the machine know it has not seen?</h4>
+  <p>An unreadable contract page is part of the evidence problem. So is a spreadsheet formula hidden behind a cached number, or a conclusion repeated by three agents who inherited it from one original observation — three prints from the same negative.</p>
+  <p>A trustworthy system needs a way to preserve the limits of its knowledge, particularly when an answer will be used to justify an action.</p>
+</aside>`;
+
 const renderZone = zone => `<section id="zone-sec-${esc(zone.zoneId)}" class="architecture-zone${zone.isCrossCutting ? ' zone-cross-cutting' : ''}${zone.isEvaluationTrack ? ' zone-evaluation' : ''}" aria-labelledby="zone-${esc(zone.zoneId)}">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
@@ -139,6 +146,7 @@ const renderZone = zone => `<section id="zone-sec-${esc(zone.zoneId)}" class="ar
     </div>
     <p class="ox-zone-desc">${esc(zone.zoneSummary)}</p>
   </div>
+  ${zone.zoneId === 'evidence' ? evidenceEpistemicCallout : ''}
   <div class="zone-nodes zone-count-${zone.articles.length}">${zone.articles.map(renderQuestion).join('')}</div>
 </section>`;
 
@@ -160,15 +168,20 @@ const home = `<div class="editorial-home architecture-home">
     <span id="architecture" class="ox-anchor-alias" aria-hidden="true"></span>
     <div class="ox-sec-head ox-sec-head-stacked">
       <p class="lab-eyebrow">03 / Explore the Architecture</p>
-      <h2 id="series-index-title">Ten human questions across two concurrent layers.</h2>
-      <p class="ox-sec-lead">${esc(lifecycle.summary)}</p>
+      <h2 id="series-index-title">Ten questions every autonomous system must answer.</h2>
+      <p class="ox-sec-lead">A database can truthfully report that a change occurred. An AI worker can truthfully report that it received an error. The organization can still owe someone a verified answer. These are different operational facts. A trustworthy system must preserve all of them.</p>
+      <p class="ox-sec-sublead">${esc(lifecycle.summary)}</p>
     </div>
 
     ${zoneNavHtml}
 
     <div id="lawful-act-argument" class="architecture-intro">
       <h3 id="argument-title" class="ox-subhead">${esc(lifecycle.heading)}</h3>
-      ${dualLayerArchitectureSvg}
+      <div class="ox-desktop-svg">${dualLayerArchitectureSvg}</div>
+      <details class="ox-mobile-svg-toggle">
+        <summary>View full dual-layer architecture diagram</summary>
+        ${dualLayerArchitectureSvg}
+      </details>
       <div class="lifecycle-layers" role="region" aria-label="Two-layer operation and responsibility model">
         ${orderedStages(lifecycle.operationLayer)}
         ${orderedStages(lifecycle.responsibilityLayer)}
