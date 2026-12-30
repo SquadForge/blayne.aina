@@ -191,7 +191,7 @@ function renderAuthorFooterCard({ currentSlug = '', canonicalUrl = '' } = {}) {
         <a href="/#why-i-built-this">Why I built this</a>
         <a href="/#about-blayne">About Blayne</a>
         <a href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV (PDF) ↓</a>
-        <a href="/#employment-invitation">Discuss a professional opportunity →</a>
+        <a href="/#employment-invitation">Start a conversation →</a>
         <a href="mailto:me@blayneaina.com">me@blayneaina.com</a>
       </nav>
       <p class="pub-feedback-line">Noticed a missing reference, edge case, or questionable assumption in this article? <a href="mailto:me@blayneaina.com?subject=${feedbackSubject}&amp;body=${feedbackBody}">Send a one-sentence critique</a> — no formal intake required.</p>

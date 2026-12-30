@@ -9,8 +9,8 @@
       "name": "All internal links and HTML #fragment anchors resolve",
       "status": "PASS",
       "detail": {
-        "checked_links": 6722,
-        "checked_anchors": 315
+        "checked_links": 6721,
+        "checked_anchors": 314
       }
     },
     {

@@ -464,7 +464,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
     { href: '/10-the-write-landed-the-call-failed/#claim-card', title: '§10 Claim Card — What this case establishes', sub: 'Recorded execution · author-controlled · limits & JSON extract' },
     { href: '/#why-i-built-this', title: 'Why I built this — From photojournalism to AI governance', sub: 'Author essay · evidence, exception queues & authority' },
     { href: '/#research-judgment', title: 'What the experiments taught me', sub: 'October 8 P04, October 13 broker defect & Semantic Switch limits' },
-    { href: '/#employment-invitation', title: 'Work with Blayne — Principal Systems Architect roles', sub: 'What I would bring to your organization · Direct employment invitation & CV' },
+    { href: '/#employment-invitation', title: 'Conversations, Peer Review & Collaboration', sub: 'Research critique, engineering leadership & CV' },
     { href: '/01-an-ai-output-is-not-an-act/#record-p04', title: 'P04 — October 8 impossible acceptance rule (§01)', sub: 'Direct record anchor · Duplicate, replayed & displaced execution' },
     { href: '/07-defeating-approval-laundering-act-pinning-and-successor-grants/', title: 'Approval Laundering & Act Pinning (§07)', sub: 'RequestedAct pinning · original-session return contract' },
     { href: '/#career-snapshot', title: 'Enterprise delivery snapshot', sub: '2015–2026 · CRM · migrations · production cutovers' },
@@ -490,9 +490,14 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta property="og:image" content="https://blayneaina.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI can decide what to do. What gives it the right to do it? — Blayne Aina">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
+  <meta name="twitter:image" content="https://blayneaina.com/og-image.png">
   ${jsonLdHtml ? jsonLdHtml.trim() + '\n' : ''}
   <link rel="stylesheet" href="/style.css?v=${ASSET_VERSION}">
 </head>
@@ -543,9 +548,14 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:site_name" content="Blayne Aina — The Route to Trusting AI">
+  <meta property="og:image" content="https://blayneaina.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI can decide what to do. What gives it the right to do it? — Blayne Aina">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
+  <meta name="twitter:image" content="https://blayneaina.com/og-image.png">
   ${jsonLdHtml ? jsonLdHtml.trim() + '\n' : ''}
   <link rel="stylesheet" href="/style.css?v=${ASSET_VERSION}">
 </head>
@@ -1381,7 +1391,7 @@ const homeJsonLdHtml = `<script type="application/ld+json">
 </script>`;
 
 const homeHtml = generateHtml({
-  title: "The Route to Trusting AI — Architecture, Grounding, and Operational Invariants",
+  title: "AI can decide what to do. What gives it the right to do it?",
   subtitle: "AINA execution governance through two recorded SQLite cases: a substituted value refused and an authorized change completed by a confined agent.",
   contentHtml: indexHtmlContent,
   currentSlug: '',
@@ -7576,6 +7586,10 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" 
 </svg>
 `;
 fs.writeFileSync(path.join(DIST_DIR, 'favicon.svg'), faviconSvg, 'utf8');
+const ogImageSrc = path.join(ROOT_DIR, 'assets', 'og-image.png');
+if (fs.existsSync(ogImageSrc)) {
+  fs.copyFileSync(ogImageSrc, path.join(DIST_DIR, 'og-image.png'));
+}
 
 function generateFaviconIco() {
   const w = 32, h = 32;

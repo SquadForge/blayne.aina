@@ -144,9 +144,9 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
 }
 .stage-d .evidence-card dd {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   color: var(--ox-ink-soft);
-  line-height: 1.56;
+  line-height: 1.58;
   overflow-wrap: break-word;
 }
 .stage-d .digest-line {

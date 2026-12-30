@@ -243,7 +243,7 @@ function render(articles) {
           <div class="brief-links">
             <a class="ox-brief-link is-primary-row" href="/briefs/Blayne_Aina_CV_2026.pdf">Professional CV <span aria-hidden="true">↓</span></a>
             <a class="ox-brief-link" href="/briefs/AINA_Technical_Overview_2026.pdf">Technical Overview <span aria-hidden="true">↓</span></a>
-            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="ox-brief-link is-primary-row" href="mailto:me@blayneaina.com?subject=Technical%20Conversation">Get in touch <span aria-hidden="true">→</span></a>
             <a class="ox-brief-mail" href="mailto:me@blayneaina.com">me@blayneaina.com</a>
           </div>
         </aside>
@@ -290,11 +290,8 @@ function render(articles) {
               <span class="ox-arch-ch-num">03</span>
               <div class="ox-arch-ch-body">
                 <h3 id="arch-ch-03">Knowing when the architect is wrong</h3>
-                <p>On October 8, I wrote an acceptance test that was impossible to satisfy.</p>
-                <p>I had authorized two successive changes to a database record and then asked the system to establish that both values were still present in the same field at the same time.</p>
-                <p>It refused to certify completion.</p>
-                <p>Five days later, a different experiment satisfied its acceptance criteria while exposing a genuine defect in my own broker.</p>
-                <p>I published both results.</p>
+                <p>When an acceptance criterion I wrote proved impossible to satisfy, the system refused to certify completion.</p>
+                <p>When a later experiment satisfied strict acceptance while exposing a defect in my own broker, I published both findings.</p>
                 <div class="ox-arch-disagree">
                   <p>One of the more useful characteristics of a well-designed engineering environment is its ability to disagree with the person who designed it.</p>
                   <p>I want that characteristic in the people I work with, too.</p>
@@ -350,13 +347,12 @@ function render(articles) {
           </div>
 
           <div class="ox-arch-bring" id="employment-invitation">
-            <h2 class="ox-arch-subhead">What I would bring to your organization</h2>
-            <p>If you already have an experienced engineering department, an established technology stack, and several years invested in your existing infrastructure, the first thing I would want to do is understand what you&#39;ve built.</p>
-            <p>You may already have many of the mechanisms I&#39;ve spent the last year investigating. You may have solved some of these problems considerably better than I have.</p>
-            <p class="ox-arch-beat">I&#39;d like to find out.</p>
-            <p>I&#39;m particularly interested in working with organizations that are moving AI into consequential enterprise operations and are prepared to think seriously about the engineering responsibilities that accompany that decision.</p>
-            <p>I welcome conversations about principal-level architecture, engineering leadership, enterprise AI integration, and applied AI governance roles.</p>
-            <p><strong>You don&#39;t have to be interested in adopting AINA to be interested in employing me.</strong> The research is an opportunity for you to examine how I think, how I approach unfamiliar problems, how I organize complex engineering work, and what I do when the evidence disagrees with me.</p>
+            <h2 class="ox-arch-subhead">Working with engineering teams, researchers, and reviewers</h2>
+            <p>If you already have an experienced engineering department, a research group investigating autonomous control, or several years invested in production infrastructure, the first thing I want to understand is what you&#39;ve already built or found.</p>
+            <p>You may already have mechanisms stronger than mine—or counterexamples that expose assumptions I missed.</p>
+            <p class="ox-arch-beat">I&#39;d like to hear about them.</p>
+            <p>I welcome technical conversations with researchers, independent peer reviewers, and engineering leaders working on consequential autonomous systems—whether to critique an invariant, collaborate on an evaluation track, or discuss principal-level architecture work.</p>
+            <p>The research here is an open record of how I reason through unfamiliar boundaries, decompose complex systems, and respond when the evidence disagrees with me.</p>
 
             <div class="ox-arch-closing">
               <div class="ox-gold-rule ox-gold-rule-wide" aria-hidden="true"></div>
@@ -364,8 +360,8 @@ function render(articles) {
               <p class="ox-arch-closing-question">What is something you&#39;d like to let AI do in your organization that you still aren&#39;t comfortable letting it do?</p>
               <p class="ox-arch-closing-reply">I&#39;d be interested in hearing why.</p>
               <div class="ox-arch-actions">
-                <a class="ox-btn-primary" href="mailto:me@blayneaina.com?subject=Professional%20Opportunity">Discuss a professional opportunity&nbsp;→</a>
-                <a class="ox-btn-secondary" href="/briefs/Blayne_Aina_CV_2026.pdf">Download my CV&nbsp;↓</a>
+                <a class="ox-btn-primary" href="mailto:me@blayneaina.com?subject=Technical%20Conversation">Start a technical conversation&nbsp;→</a>
+                <a class="ox-btn-secondary" href="/briefs/Blayne_Aina_CV_2026.pdf">View CV&nbsp;↓</a>
               </div>
             </div>
           </div>

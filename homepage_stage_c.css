@@ -234,7 +234,7 @@ body.home-oxide .ox-zone-nav a.is-active {
   gap: 2rem 2.25rem;
 }
 .architecture-home .zone-count-3 .node-short-answer {
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 
 /* Unboxed Hairline-Ruled Question Entries */
@@ -304,7 +304,7 @@ body.home-oxide .architecture-home .node-question a:hover {
 }
 .architecture-home .node-short-answer {
   font-size: 1rem;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--ox-ink-soft);
   margin-bottom: 1rem !important;
 }
@@ -337,8 +337,8 @@ body.home-oxide .architecture-home .node-question a:hover {
 .architecture-home .node-disclosure dt:first-child { margin-top: 0; }
 .architecture-home .node-disclosure dd {
   margin: 0.25rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.56;
+  font-size: 0.95rem;
+  line-height: 1.58;
   color: var(--ox-ink-soft);
   overflow-wrap: break-word;
 }
@@ -413,7 +413,7 @@ body.home-oxide .architecture-home a.node-primary-link:hover {
   font-weight: 700;
   margin-bottom: 0.55rem;
 }
-.architecture-home .ox-tier-blade p { font-size: 0.92rem !important; }
+.architecture-home .ox-tier-blade p { font-size: 1rem !important; line-height: 1.58 !important; }
 .architecture-home .assurance-tier-grid article.ox-tier-blade.is-built {
   background: linear-gradient(180deg, #0c2136 0%, #091524 100%);
   border-top: 3px solid #34d399;

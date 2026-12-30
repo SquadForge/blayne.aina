@@ -19,7 +19,7 @@ const dualLayerArchitectureSvg = `<div class="ox-schematic-frame ox-dual-bus-fra
     <text x="30" y="126" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Free cognitive latitude</text>
     <text x="30" y="152" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Emits typed proposals</text>
     <text x="30" y="184" fill="#fca5a5" font-size="12" font-family="JetBrains Mono, Consolas, monospace">0 write credentials</text>
-    <text x="30" y="209" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace">srv_ / ev_ refs required</text>
+    <text x="30" y="209" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace">Server-cut citations only</text>
 
     <!-- Connector into Reference Monitor Gate -->
     <line x1="224" y1="129" x2="270" y2="129" stroke="#5eead4" stroke-width="2.2"/>
@@ -31,11 +31,11 @@ const dualLayerArchitectureSvg = `<div class="ox-schematic-frame ox-dual-bus-fra
     <circle cx="298" cy="50" r="4.5" fill="#34d399"/>
     <text x="312" y="54" fill="#6ee7b7" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.1">REFERENCE MONITOR</text>
     <text x="296" y="86" fill="#f8fafc" font-size="16.5" font-weight="700" font-family="Inter, Segoe UI, sans-serif">Machine Standing Gate</text>
-    <text x="296" y="118" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">1. Closed 7-opcode EISA</text>
-    <text x="296" y="143" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">2. Pinned RequestedAct</text>
-    <text x="296" y="168" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">3. CREATE_SUSPENDED</text>
-    <text x="296" y="193" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">4. Gen + SQLite v-lock</text>
-    <text x="296" y="218" fill="#5eead4" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">model_calls: 0 at gate</text>
+    <text x="296" y="118" fill="#e2e8f0" font-size="11.8" font-family="JetBrains Mono, Consolas, monospace">1. 4-gate rule check</text>
+    <text x="296" y="143" fill="#e2e8f0" font-size="11.8" font-family="JetBrains Mono, Consolas, monospace">2. Exact approved action</text>
+    <text x="296" y="168" fill="#e2e8f0" font-size="11.8" font-family="JetBrains Mono, Consolas, monospace">3. Pre-exec OS boundary</text>
+    <text x="296" y="193" fill="#e2e8f0" font-size="11.8" font-family="JetBrains Mono, Consolas, monospace">4. Lease &amp; version lock</text>
+    <text x="296" y="218" fill="#5eead4" font-size="11.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Zero model calls at gate</text>
 
     <!-- Branching Buses out of Gate -->
     <path d="M 514 78 L 552 78" stroke="#34d399" stroke-width="2.2"/>
@@ -78,7 +78,7 @@ const dualLayerArchitectureSvg = `<div class="ox-schematic-frame ox-dual-bus-fra
     <rect x="12" y="258" width="1156" height="50" rx="8" fill="#17140b" stroke="#f59e0b" stroke-opacity="0.54" stroke-width="1.3"/>
     <circle cx="34" cy="283" r="4.5" fill="#f59e0b"/>
     <text x="50" y="287" fill="#fcd34d" font-size="11.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CROSS-CUTTING //</text>
-    <text x="200" y="287" fill="#f1f5f9" font-size="13" font-family="Inter, Segoe UI, sans-serif">LPAC Parser Jails &amp; 35-Reason Omissions (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
+    <text x="200" y="287" fill="#f1f5f9" font-size="13" font-family="Inter, Segoe UI, sans-serif">Confined Parsers &amp; Omission Ledger (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
   </svg>
 </div>`;
 
@@ -189,7 +189,7 @@ const home = `<div class="editorial-home architecture-home">
           <ul>${lifecycle.crossCuttingControls.map(control => `<li>${esc(control)}</li>`).join('')}</ul>
         </section>
       </div>
-      <p class="lifecycle-caption"><strong>Oct 13 @ 17:56:01 MT · Coexisting states:</strong> Admission <code>admitted</code> · Destination effect <code>committed (v15)</code> · Result delivery <code>failed (lock contention)</code> · Task obligation <code>open</code> · Reconciliation <code>required</code>.</p>
+      <p class="lifecycle-caption"><strong>Coexisting states when commit and response diverge:</strong> Admission <code>admitted</code> · Destination effect <code>committed</code> · Result delivery <code>failed</code> · Task obligation <code>open</code> · Reconciliation <code>required</code>.</p>
     </div>
 
     <div id="architecture-map" class="architecture-map">${zones.map(renderZone).join('')}</div>

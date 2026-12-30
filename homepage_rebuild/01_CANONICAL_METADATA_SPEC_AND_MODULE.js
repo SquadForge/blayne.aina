@@ -24,8 +24,8 @@ const SITE_IDENTITY = Object.freeze({
   headlineLead: 'AI can decide what to do.',
   headlineQuestion: 'What gives it the right to do it?',
   supportingParagraphs: [
-    'As artificial intelligence moves from answering questions to operating financial systems, customer databases, clinical records, and physical infrastructure, intelligence alone is not enough.',
-    'I’m Blayne Aina, a systems architect with a background in enterprise data integration and operational systems. I built AINA (Autonomous Intelligent Networked Architecture) to investigate what must be established before an AI can make a consequential change, and what an organization must be able to account for afterward.'
+    'As artificial intelligence moves from answering questions to operating financial systems, customer databases, and enterprise infrastructure, intelligence alone is not enough.',
+    'I’m Blayne Aina, a Principal Systems Architect with a background in enterprise data integration. I built AINA (Autonomous Intelligent Networked Architecture) to test what must be established before an AI makes a consequential change, and what an organization must be able to account for afterward.'
   ],
   professionalByline: 'Blayne Aina · Principal Systems Architect · Enterprise AI & Governance',
   humanContextNote:
@@ -249,7 +249,7 @@ const ACCOUNT_484_HISTORY_CONTRACT = Object.freeze({
           step: '2. Successor retrieves durable outcome',
           destinationState: 'Unchanged at version 13 (zero duplicate mutation).',
           workerKnowledge: 'Authorized replacement reads committed result via controlled read-only grant.',
-          taskObligations: '`satisfies_original_return: false` and `resolves_original_obligation: false` preserved.'
+          taskObligations: 'Preserved honestly: neither the original return nor the original obligation was credited to the replacement.'
         },
         {
           step: '3. Separately authorized restoration (v13 → v14)',
@@ -299,7 +299,7 @@ const ACCOUNT_484_HISTORY_CONTRACT = Object.freeze({
   fiveFiftyEightCallout: {
     heading: 'What would your organization have known at 5:58 PM?',
     recordedParagraph:
-      'By 5:58 PM (MDT) on October 13, the original worker had recovered the committed result (5:56:22 PM), returned its correlated reply (5:57:19 PM), and resolved the addressed obligation (5:57:23 PM). The changed billing address (“42 Aspen Row, Testville” at v15) was still the last confirmed destination state. Separately authorized restoration to v16 would not be confirmed until 5:59:33 PM.',
+      'By 5:58 PM (MDT) on October 13, the original worker had already recovered the committed result, returned its correlated reply, and resolved the addressed obligation. The changed billing address (“42 Aspen Row, Testville” at v15) remained the last confirmed destination state — separately authorized restoration to v16 would not be confirmed until 5:59:33 PM.',
     hypotheticalParagraph:
       'Hypothetical downstream exposure: Imagine a billing process consuming that address during this interval. No actual invoice was mailed in the experiment — but in production, who would be responsible for identifying and reconciling the downstream consequence after a green restoration screen?'
   },
@@ -317,7 +317,7 @@ const ACCOUNT_484_HISTORY_CONTRACT = Object.freeze({
 const LIFECYCLE_LAYERS_MODEL = Object.freeze({
   heading: 'Two concurrent layers separate database execution from assignment completion',
   summary:
-    'A committed write does not automatically close the obligation that requested it. On October 13 at 5:56:01 PM, authorization was admitted and the destination effect was committed while result delivery had failed, the assignment remained open, and reconciliation was required.',
+    'A committed write does not automatically close the obligation that requested it. Authorization can be admitted and a destination change committed while result delivery has failed, the assignment remains open, and reconciliation is still required.',
   operationLayer: {
     name: 'Operation Layer',
     subtitle: 'What happens at the enforcement gate and destination',
@@ -402,7 +402,7 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
         humanQuestion: 'Can an AI conceal evidence against its own conclusion?',
         technicalTitle: 'EISA Four-Gate Verdict Machine & Entity Resolution',
         shortAnswer:
-          'Checks structured proposals deterministically without asking a second LLM whether the prose sounds convincing. If a submission records a shared phone number alongside conflicting email domains and recommends a merge while omitting the conflict, the recognizer faults it (`counterevidence_suppressed`) regardless of confidence score.',
+          'Checks structured proposals deterministically without asking a second LLM whether the prose sounds convincing. If a submission records a shared phone number alongside conflicting email domains and recommends a merge while omitting the conflict, the recognizer faults it for suppressing contradictory evidence regardless of confidence score.',
         mechanism:
           'Pre-parse byte/duplicate-key/float stream gate, 12 closed Draft-07 schemas, 7-opcode EISA grammar, integer basis-point confidence (ignored by admission gates), 47 typed fault codes, and Union-Find partition verification.',
         evidenceAndLimits:
@@ -430,7 +430,7 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
         humanQuestion: 'How do nine AI workers collaborate without losing control?',
         technicalTitle: 'The Room: Why Git and Chat Are Not Coordination Planes',
         shortAnswer:
-          'Four coding agents can invalidate one another’s assumptions and still merge cleanly in Git without a single conflict. The Room tracks assignment obligations independently of chat transcripts, deducts queue wait time from task budgets, and refuses completion when acceptance rules fail — including on October 8, when it honestly failed an impossible acceptance rule written by the author.',
+          'Four coding agents can invalidate one another’s assumptions and still merge cleanly in Git without a single conflict. The Room tracks assignment obligations independently of chat transcripts, deducts queue wait time from task budgets, and refuses completion whenever configured acceptance predicates fail.',
         mechanism:
           'Persisted Room obligation graph, fail-closed tool verb policy, procedural ACK receipts separated from judgment, recursive causal-parent Work Gate checks, and deadline-consuming wake permits.',
         evidenceAndLimits:
@@ -495,7 +495,7 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
         humanQuestion: 'What happens when an operation succeeds but the AI receives an error?',
         technicalTitle: 'The Write Landed. The Call Failed.',
         shortAnswer:
-          'Traces the October 13, 2026 Account 484 run where SQLite committed version 15 at 5:56:01 PM, lock contention in the broker’s post-commit check failed the response, and Claude Code queried its durable proposal ID at 5:56:22 PM to recover the applied result and reply without double-submitting.',
+          'Follows the Account 484 incident introduced above to its engineering conclusion: how a durable proposal identity let the original worker recover a committed SQLite outcome after a response-side broker failure, without issuing a duplicate write.',
         mechanism:
           'Durable pre-write proposal/operation identifiers across distinct worker and controller task scopes, readback grants on existing submissions, and version-and-value-conditioned restoration (`generation 3388`).',
         evidenceAndLimits:
@@ -524,7 +524,7 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
         humanQuestion: 'Can we undo a mistake without erasing its history?',
         technicalTitle: 'Rollback Is Not Erasure: Dual-Tier Vaults and Ungated Quarantine',
         shortAnswer:
-          'Restoring a database row cannot recall an invoice envelope already in the mail, and an ordinary single-slot rollback can destroy your only copy of an unexpected out-of-band edit. AINA separates a hash-verified checkout baseline (Primary) from an investigative archive of intermediate and divergent states (Amber), while holding missing-receipt writes in `effect_unconfirmed` rather than inviting blind retries.',
+          'Restoring a database row cannot recall an invoice envelope already in the mail, and an ordinary single-slot rollback can destroy your only copy of an unexpected out-of-band edit. AINA separates a hash-verified checkout baseline (Primary) from an investigative archive of intermediate and divergent states (Amber), while holding missing-receipt writes in an unconfirmed-effect hold state rather than inviting blind retries.',
         mechanism:
           'Verified state-0 checkout baselines, `quarantine_ungated` divergent-byte capture on release, `causal_execution_proven = false` reconciliation semantics, and 3-phase crash-journaled console rescue.',
         evidenceAndLimits:
@@ -603,7 +603,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     {
       id: 'case-c',
       claimIds: ['AINA-CLAIM-ACTPIN-007'],
-      label: 'Exhibit C · Approval-Parameter Substitution (`wrong_value`)',
+      label: 'Exhibit C · Approval-Parameter Substitution',
       faultCode: 'requested_act_mismatch',
       claim: 'A schema-valid SQLite value substituted after approval is refused with zero destination mutations.',
       mechanism: 'Controller-fixed `RequestedAct` checked deterministically inside `BEGIN IMMEDIATE` (`model_calls: 0`).',
@@ -614,10 +614,10 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     {
       id: 'case-a',
       claimIds: ['AINA-CLAIM-EPIST-002'],
-      label: 'Exhibit A · Citation Selector Fabrication (`evidence_bad_selector_refused`)',
+      label: 'Exhibit A · Out-of-Bounds Citation Selector',
       faultCode: 'selector_out_of_bounds',
       claim: 'Out-of-bounds Unicode-scalar citation selector coordinates are refused before evidence serving without mutating source material.',
-      mechanism: 'Controller-cut `srv_`/`ev_` evidence and Unicode-scalar selector bounds validation against the committed view.',
+      mechanism: 'Server-cut evidence handles and Unicode-scalar selector bounds validation against the committed view.',
       observation: 'Requested span `0..9999` on a 26-character node in `er-repeat.txt` refused; all 65 source bytes unchanged (`bf15f863…caa2f8c`).',
       artifact: { label: 'proof/refusal/evidence-selector.json', href: '/proof/refusal/evidence-selector.json', fixtureNote: 'Paired with `refusal/fixtures/er-repeat.txt` (65 B)' },
       boundary: 'Verifies recorded span refusal and 65-byte fixture invariance offline; does not re-execute the private LPAC document extractor.'
@@ -625,7 +625,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     {
       id: 'case-b',
       claimIds: ['AINA-CLAIM-LEASE-005'],
-      label: 'Exhibit B · Write After Lease Release (`native_write_without_lease_refused`)',
+      label: 'Exhibit B · Write After Lease Release',
       faultCode: 'exact_file_lease_required',
       claim: 'A worker without an active file lease is refused before altering protected file bytes.',
       mechanism: 'Typed file-lease tenancy verification at the governed mutation boundary.',
@@ -636,7 +636,7 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     {
       id: 'case-d',
       claimIds: ['AINA-CLAIM-LEASE-005'],
-      label: 'Exhibit D · Stale Lease Generation (`stale_generation_refused`)',
+      label: 'Exhibit D · Stale Lease Generation',
       faultCode: 'stale_lease_generation',
       claim: 'A caller presenting an obsolete lease generation is fenced out prior to target creation.',
       mechanism: 'Monotonic generation comparison (`expected 8` vs. `current 1`) before target allocation.',
@@ -651,8 +651,8 @@ const EVIDENCE_EXHIBITS = Object.freeze({
     { status: 'Author-Tested', meaning: 'Executed by Blayne Aina on controlled Windows fixtures, preserving failed and defective runs.', currentScope: '45 passed qualification cases (25 governance + 20 evidence in 118.75s; not a generalized safety score), Case 01, P01–P06.' },
     { status: 'Offline-Verifiable', meaning: 'Checkable locally in <10s via Python 3 stdlib without API keys or private binaries.', currentScope: '39/39 `SHA256SUMS.txt` files, 4 refusal receipts, 12 schemas (18+26 vectors), published manifests.' },
     { status: 'Independently Reproduced', meaning: 'Complete private runtime built and exercised by an unaffiliated third party.', currentScope: 'Not yet established (`false` across all `/claims/` entries).' },
-    { status: 'Formally Verified', meaning: 'Machine-checked mathematical proof of termination and invariants.', currentScope: 'Not yet established (Lean 4 mechanization scoped under `PRJ-TAIF-01`).' },
-    { status: 'Proposed Research', meaning: 'Scoped foreground engineering explicitly excluded from built baseline claims.', currentScope: 'Linux `clone3`/Landlock parity (`PRJ-NAVY-01`), Ed25519/TPM `PCNA v2` (`PRJ-LC-01`), 250-case study (`PRJ-CG-02`), Tier 4 FPGA latch (`AINA-CLAIM-RD-010`).' }
+    { status: 'Formally Verified', meaning: 'Machine-checked mathematical proof of termination and invariants.', currentScope: 'Not yet established (formal mechanization is proposed future work).' },
+    { status: 'Proposed Research', meaning: 'Scoped foreground engineering explicitly excluded from built baseline claims.', currentScope: 'Linux enforcement parity, hardware-signed receipts, a 250-case empirical study, and a hardware execution latch (see Research & Assurance).' }
   ],
   researchJudgment: {
     eyebrow: 'Research Judgment · Recorded Limits',
@@ -746,7 +746,7 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
   intro:
     'Start with one consequential operation your team actually has to stand behind — changing a billing destination, acting on a contract, or handing work across autonomous sessions — and trace where, on the exact route to the destination, your system can still say no.',
   ClosingAphorism:
-    'Intelligence determines what AI can imagine doing. Governance determines what civilization can safely allow it to do.',
+    'Intelligence determines what a system can propose. Architecture determines what an organization can safely authorize — and account for afterward.',
   pathways: [
     {
       id: 'evaluate',
@@ -765,7 +765,7 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
       audience: 'For Research Organizations, Assurance Programs & Technical Partners',
       title: 'Collaborate on the research',
       description:
-        'Examine the implemented Windows NT baseline alongside the five scoped foreground research tracks — open Rust crates & hardware-signed PCNA v2 (`PRJ-LC-01`), Linux pre-execution parity (`PRJ-NAVY-01`), Lean 4 mechanization (`PRJ-TAIF-01`), and the 250-case empirical control benchmark (`PRJ-CG-02`).',
+        'Examine the implemented Windows NT baseline alongside the five scoped foreground research tracks — open Rust crates and hardware-signed receipts, Linux pre-execution parity, formal verification, and a 250-case empirical control benchmark.',
       links: [
         { label: 'Research & Assurance Binder', href: '/research-assurance/' },
         { label: '2-Page Technical Overview (PDF)', href: '/briefs/AINA_Technical_Overview_2026.pdf' },
@@ -780,7 +780,7 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
       description:
         'Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture.',
       links: [
-        { label: 'Full-time Principal Architect roles', href: '#employment-invitation' },
+        { label: 'Conversations & collaboration', href: '#employment-invitation' },
         { label: 'Advisory & Engagement Scope (§09)', href: '/09-bring-one-real-boundary-work-with-blayne/' },
         { label: 'Principal Systems Architect CV (PDF)', href: '/briefs/Blayne_Aina_CV_2026.pdf' },
         { label: 'Email me@blayneaina.com', href: 'mailto:me@blayneaina.com?subject=%5BENGAGEMENT%5D%20Architectural%20Boundary%20Inquiry' }

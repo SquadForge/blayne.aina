@@ -165,7 +165,7 @@ const account484MobileTimeline = `<ol class="ox-mobile-timeline" aria-label="Acc
   <li class="is-snap"><span class="ox-mt-tag">OCT 06 · START</span><strong>v12 · 9 Canal Walk, Testville</strong><p>Baseline billing address observed before the October 6 experiment.</p></li>
   <li class="is-warn"><span class="ox-mt-tag">OCT 06 · HIDDEN</span><strong>v13 · 31 Quay Street (authorized)</strong><p>Commit landed; original worker ended before receiving confirmation. Successor read outcome under read-only grant. Partial credit.</p></li>
   <li class="is-snap"><span class="ox-mt-tag">OCT 06 · RESTORED</span><strong>v14 · 9 Canal Walk, Testville</strong><p>Separately authorized restore returned the visible address to baseline.</p></li>
-  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:56:01 PM MDT</span><strong>v15 · 42 Aspen Row · Broker error</strong><p>Commit succeeded at generation 3384; response hit broker lock defect. Claude Code queried its durable proposal ID at 5:56:22 PM (zero retries).</p></li>
+  <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:56:01 PM MDT</span><strong>v15 · 42 Aspen Row · Broker error</strong><p>Commit succeeded at generation 3384; response hit broker lock defect. Claude Code queried its durable proposal ID (zero retries).</p></li>
   <li class="is-ok"><span class="ox-mt-tag">OCT 13 · 5:57:19–5:57:23 PM</span><strong>Correlated reply &amp; obligation resolved</strong><p>Original session replied and resolved the addressed obligation while v15 remained the last confirmed destination state.</p></li>
   <li class="is-hyp"><span class="ox-mt-tag">HYPOTHETICAL CONSEQUENCE</span><strong>5:58 PM exposure window</strong><p>No invoice was mailed in the experiment. If a billing batch had consumed v15 here, restoration could not recall it.</p></li>
   <li class="is-snap"><span class="ox-mt-tag">OCT 13 · 5:59:33 PM → 6:02:01 PM</span><strong>v16 · 9 Canal Walk, Testville</strong><p>Conditional restore confirmed (requiring v15 and “42 Aspen Row”). Strict acceptance passed at 6:02:01 PM.</p></li>
@@ -211,19 +211,13 @@ const hero = `<div class="editorial-home">
         <a href="#standing-simulation" class="ox-mobile-sim-jump">Try the interactive example ↓</a>
 
         <div class="ox-hero-byline">
-          <p class="ox-byline-id">${esc(id.professionalByline)}</p>
-          <p class="ox-byline-links"><a href="#why-i-built-this">Why I built this</a> <span aria-hidden="true">·</span> <a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="${esc(id.tertiaryCta.href)}">Evidence</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
+          <p class="ox-byline-links"><a href="#why-i-built-this">Why I built this</a> <span aria-hidden="true">·</span> <a href="#about-blayne">About Blayne</a> <span aria-hidden="true">·</span> <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↓</a></p>
         </div>
 
         <aside class="maturity" aria-label="Current research maturity">
           <strong>${esc(id.maturityLabel)}</strong>
           <p>${esc(id.maturityStatement)}</p>
         </aside>
-
-        <details class="ox-hero-story">
-          <summary>Why 94% confidence still breaks Tuesday’s billing queue</summary>
-          <p>${esc(id.humanContextNote)}</p>
-        </details>
       </section>
 
       <section id="standing-simulation" class="ox-console-shell" aria-labelledby="sim-console-heading">

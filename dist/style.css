@@ -5617,24 +5617,25 @@ body.home-oxide .editorial-home code {
   margin-bottom: 0.2rem !important;
 }
 .maturity {
-  padding: 0.85rem 0 0 0;
+  padding: 0.72rem 0 0 0;
   border-top: 1px solid var(--ox-border-subtle);
-  max-width: 54ch;
+  background: transparent;
+  max-width: 56ch;
 }
 .maturity strong {
   display: block;
-  font-family: var(--ox-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--ox-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ox-ink-meta);
 }
 .maturity p {
-  margin-top: 0.3rem !important;
-  font-size: 0.88rem;
-  line-height: 1.52;
-  color: var(--ox-ink-soft);
+  margin-top: 0.25rem !important;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ox-ink-meta);
 }
 .ox-hero-story {
   margin-top: 1rem;
@@ -5847,6 +5848,15 @@ html[data-theme="light"] .lab-option:has(input:focus-visible) { outline-color: #
   background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
   color: #03150e;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px -4px rgba(16, 185, 129, 0.35);
+}
+[data-theme="light"] .editorial-home .evaluate-group button {
+  background: #065f46;
+  color: #ffffff;
+  border: 1px solid #047857;
+  box-shadow: 0 4px 12px -4px rgba(6, 95, 70, 0.35);
+}
+[data-theme="light"] .editorial-home .evaluate-group button:hover {
+  background: #047857;
 }
 .evaluate-group button:hover { filter: brightness(1.06); }
 
@@ -6111,7 +6121,7 @@ html[data-theme="light"] .ox-invariants-band { background: rgba(255, 255, 255, 0
 .history-step h4 {
   margin: 0 0 0.65rem 0 !important;
   font-family: var(--ox-sans) !important;
-  font-size: 0.98rem !important;
+  font-size: 1.05rem !important;
   font-weight: 700;
   color: var(--lab-ink) !important;
 }
@@ -6124,14 +6134,14 @@ html[data-theme="light"] .ox-invariants-band { background: rgba(255, 255, 255, 0
 }
 .history-step dt {
   font-family: var(--ox-sans);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 650;
   color: var(--lab-accent);
 }
 .history-step dd {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ox-ink-soft);
   overflow-wrap: break-word;
 }
@@ -6139,7 +6149,7 @@ html[data-theme="light"] .ox-invariants-band { background: rgba(255, 255, 255, 0
   margin-top: 2rem !important;
   padding-top: 1.25rem;
   border-top: 1px solid var(--ox-border-subtle);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   line-height: 1.6;
   color: var(--ox-ink-meta);
   max-width: 78ch;
@@ -7036,7 +7046,7 @@ body.home-oxide .ox-zone-nav a.is-active {
   gap: 2rem 2.25rem;
 }
 .architecture-home .zone-count-3 .node-short-answer {
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 
 /* Unboxed Hairline-Ruled Question Entries */
@@ -7106,7 +7116,7 @@ body.home-oxide .architecture-home .node-question a:hover {
 }
 .architecture-home .node-short-answer {
   font-size: 1rem;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--ox-ink-soft);
   margin-bottom: 1rem !important;
 }
@@ -7139,8 +7149,8 @@ body.home-oxide .architecture-home .node-question a:hover {
 .architecture-home .node-disclosure dt:first-child { margin-top: 0; }
 .architecture-home .node-disclosure dd {
   margin: 0.25rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.56;
+  font-size: 0.95rem;
+  line-height: 1.58;
   color: var(--ox-ink-soft);
   overflow-wrap: break-word;
 }
@@ -7215,7 +7225,7 @@ body.home-oxide .architecture-home a.node-primary-link:hover {
   font-weight: 700;
   margin-bottom: 0.55rem;
 }
-.architecture-home .ox-tier-blade p { font-size: 0.92rem !important; }
+.architecture-home .ox-tier-blade p { font-size: 1rem !important; line-height: 1.58 !important; }
 .architecture-home .assurance-tier-grid article.ox-tier-blade.is-built {
   background: linear-gradient(180deg, #0c2136 0%, #091524 100%);
   border-top: 3px solid #34d399;
@@ -7406,9 +7416,9 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
 }
 .stage-d .evidence-card dd {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   color: var(--ox-ink-soft);
-  line-height: 1.56;
+  line-height: 1.58;
   overflow-wrap: break-word;
 }
 .stage-d .digest-line {
