@@ -2,10 +2,10 @@ AINA CORPUS v1.1
 Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
 Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
 Chunk: 4 of 9
-Document Source SHA-256: eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a
-Payload SHA-256: b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885
-Payload UTF-8 bytes: 10086
-Payload Unicode chars: 10036
+Document Source SHA-256: c28b315ea9a8cbee86b36f3d816d174b28215753af82e02cee1f55f9a739b958
+Payload SHA-256: 31984e110c367cfb07956a3195205b853452484dbc2e76712f07fc29f3ed7a0b
+Payload UTF-8 bytes: 10113
+Payload Unicode chars: 10063
 Previous: /09/part-3.txt
 Next: /09/part-5.txt
 
@@ -109,7 +109,7 @@ The architectural differentiator is the common transition grammar—the layer th
 
 ## Why an Enterprise Integrator Built AINA: 11+ Years in the Data Trenches Before AI
 
-AINA was not designed in an academic vacuum. Before spending 14 months architecting AINA, I spent 11+ years embedded inside enterprise operations—building inbound and outbound HubSpot and Salesforce data pipelines and deduplication workflows at Agile Education Marketing (2022–2025), migrating six years of operational data across seven operating companies and **800+ intermodal transportation, logistics, and supply chain carriers** for DrayMaster's intermodal drayage rate-management and carrier-onboarding platform (2019–2022), designing deterministic stage-gate state machines for photographic evidence capture at Photector, and migrating six retail/distribution locations and 15,000+ SKUs from legacy ecommerce infrastructure at Jacuzzi Colorado (2015–2018).
+AINA was not designed in an academic vacuum. Before spending 14 months architecting AINA, I spent 11+ years embedded inside enterprise operations—building inbound and outbound HubSpot and Salesforce data pipelines and deduplication workflows as an enterprise education-data Integrations Specialist (2022–2025), migrating six years of operational data across seven operating companies and **800+ intermodal transportation, logistics, and supply chain carriers** for DrayMaster's intermodal drayage rate-management and carrier-onboarding platform (2019–2022), designing deterministic stage-gate state machines for photographic evidence capture at Photector, and migrating six retail/distribution locations and 15,000+ SKUs from legacy ecommerce infrastructure at Jacuzzi Colorado (2015–2018).
 
 At Photector, I facilitated daily architectural whiteboarding sessions with a distributed team to define edge-case scenario criteria and deterministic state-machine workflows for a patent-pending blockchain photographic evidence application. That work was workflow and scenario architecture, not a claim of authorship over Photector's patent.
 

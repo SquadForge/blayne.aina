@@ -2,10 +2,10 @@ AINA CORPUS v1.1
 Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
 Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
 Chunk: 1 of 9
-Document Source SHA-256: eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a
-Payload SHA-256: 39ccd32e49cf69f0494eb27207f5258ddba06f870d1a52f40c354176b4985719
-Payload UTF-8 bytes: 5880
-Payload Unicode chars: 5861
+Document Source SHA-256: c28b315ea9a8cbee86b36f3d816d174b28215753af82e02cee1f55f9a739b958
+Payload SHA-256: b4f4590d1f13115f00112782fc783c48c1bc05b365ddfe1a89a5e2942c5401f4
+Payload UTF-8 bytes: 5897
+Payload Unicode chars: 5878
 Previous: /08/part-5.txt
 Next: /09/part-2.txt
 
@@ -41,7 +41,7 @@ Every invariant in AINA was shaped by real operational failure modes encountered
 | Era & environment | The messy operational problem | The deterministic system delivered |
 | :--- | :--- | :--- |
 | **2025–2026: AINA & SquadForge** ([BlayneAina.com](https://blayneaina.com/) · [GitHub](https://github.com/SquadForge/blayne.aina)) | Parallel AI coding agents overwriting shared files, fabricating document citations, and executing unapproved mutations. | Directed a 9-IDE agent fleet to build a deterministic governance runtime (`squad.exe`), Four-Gate EISA state machine, kernel file fencing, and 45-case conformance gate ([refusal proof](/refusal-proof/)). |
-| **2022–2025: Agile Education Marketing** (enterprise EdTech data & CRM) | High-volume multi-source education datasets with duplicate records, schema drift, and synchronization failures between HubSpot and Salesforce. | Architected automated ETL/ELT validation pipelines, Insycle deduplication recipes, and bi-directional HubSpot/Salesforce lifecycle workflows. |
+| **2022–2025: Enterprise Education Data & CRM** (Integrations Specialist / Data Engineer) | High-volume multi-source education datasets with duplicate records, schema drift, and synchronization failures between HubSpot and Salesforce. | Architected automated ETL/ELT validation pipelines, Insycle deduplication recipes, and bi-directional HubSpot/Salesforce lifecycle workflows. |
 | **2019–2022: TCompanies—DrayMaster & Photector** (intermodal logistics & evidence) | Six years of fragmented data across seven companies and **800+ intermodal logistics carriers** at DrayMaster (acquired by Envase), plus unverified carrier photo workflows at Photector (integrated with Hirschbach TMS). | Migrated six years of carrier data into a custom CRM with conditional onboarding forms and facilitated daily whiteboarding to define deterministic stage-gate state machines for Photector. |
 | **2015–2018: Jacuzzi Colorado / Spa Palace** (multi-location retail & ERP) | Six locations operating legacy point-of-sale and fragmented infrastructure with 15,000+ disconnected product SKUs. | Executed the six-location infrastructure cutover, migrated 15,000+ SKUs, built a centralized Drupal intranet, and integrated custom mobile apps with Vonage, HubSpot, and QuickBooks POS. |
 

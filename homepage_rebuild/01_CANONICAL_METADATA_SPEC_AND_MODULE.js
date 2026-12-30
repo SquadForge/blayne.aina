@@ -716,14 +716,14 @@ const ARCHITECT_PROFILE = Object.freeze({
       summary: 'Unfunded solo architecture & reference implementation: 55-module Windows NT Rust runtime (`squad.exe`), confined document ingestion, EISA recognizer, The Room coordination plane, 45-case qualification gate, MIT offline verifier, and three solo U.S. provisional patent applications (filed Apr 12, May 2, and May 15, 2026).'
     },
     {
-      period: '2022–2025 · Agile Education Marketing',
+      period: '2022–2025 · Enterprise Education Data & CRM',
       role: 'Integrations Specialist / Data Engineer',
       summary: 'Enterprise entity resolution, hierarchy mapping, deduplication, and inbound/outbound pipeline governance across roughly 300 education-technology organizations (~5M personnel records) spanning HubSpot, Salesforce, NetSuite, Microsoft Dynamics, and SQL.'
     },
     {
       period: '2019–2022 · TCompanies / DrayMaster',
       role: 'Director, Marketing Automation Systems',
-      summary: 'Consolidated six years of operating history across seven logistics businesses into CRM and carrier-onboarding state machines supporting 8,000+ freight-carrier records.'
+      summary: 'Consolidated six years of operating history across seven logistics businesses into CRM and carrier-onboarding state machines supporting 800+ intermodal freight carriers.'
     },
     {
       period: '1989–2018 · Retail ERP Modernization & USMC Service',
@@ -775,10 +775,10 @@ const CONVERSION_AND_DIRECTORY = Object.freeze({
     },
     {
       id: 'engage',
-      audience: 'For CTOs, Engineering Leaders & Hiring Decision-Makers',
-      title: 'Work with the architect',
+      audience: 'For CTOs, Engineering Leaders & Enterprise Teams',
+      title: 'Scope an architectural engagement',
       description:
-        'Engage Blayne Aina for paid architectural boundary reviews, autonomous-write governance design, high-consequence enterprise CRM/ERP integration architecture, or Principal Systems Architect leadership.',
+        'Bring Blayne Aina in for a focused architectural boundary review, autonomous-write governance design, or high-consequence enterprise CRM/ERP integration architecture. For full-time Principal Systems Architect roles, use the direct invitation in the section above.',
       links: [
         { label: 'Advisory & Engagement Scope (§09)', href: '/09-bring-one-real-boundary-work-with-blayne/' },
         { label: 'Principal Systems Architect CV (PDF)', href: '/briefs/Blayne_Aina_CV_2026.pdf' },

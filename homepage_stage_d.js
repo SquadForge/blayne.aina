@@ -262,7 +262,7 @@ function render(articles) {
               <span class="ox-arch-ch-num">01</span>
               <div class="ox-arch-ch-body">
                 <h3 id="arch-ch-01">Understanding the business the software is supposed to serve</h3>
-                <p>I have worked with six-location retail operations, seven affiliated logistics companies, thousands of freight-carrier records, and education datasets containing millions of personnel records across hundreds of organizations.</p>
+                <p>I have worked with six-location retail operations, seven affiliated logistics companies, more than 800 intermodal freight carriers, and education datasets containing millions of personnel records across hundreds of organizations.</p>
                 <p>These environments have very different definitions of identity, ownership, completion, and acceptable risk.</p>
                 <p>Before I design an integration, I want to know who owns the information, who depends on it, what decisions are being made with it, what happens when it arrives late, and who gets the phone call when it&#39;s wrong.</p>
                 <p>The answers have a considerable influence on the architecture.</p>
@@ -318,7 +318,7 @@ function render(articles) {
                 </div>
               </article>
               <article class="ox-career-row">
-                <p class="ox-career-period">2022–2025 · Agile Education Marketing</p>
+                <p class="ox-career-period">2022–2025 · Enterprise Education Data &amp; CRM</p>
                 <div class="ox-career-detail">
                   <h3>Integrations Specialist / Data Engineer</h3>
                   <p>Worked across an education technology ecosystem of approximately 300 organizations and five million personnel records. Designed and maintained enterprise data integrations, entity-resolution processes, organizational hierarchies, deduplication workflows, and synchronization pipelines spanning Salesforce, HubSpot, Microsoft Dynamics, NetSuite, and SQL.</p>
@@ -328,7 +328,7 @@ function render(articles) {
                 <p class="ox-career-period">2019–2022 · TCompanies / DrayMaster</p>
                 <div class="ox-career-detail">
                   <h3>Director, Marketing Automation Systems</h3>
-                  <p>Consolidated six years of operational history across seven affiliated logistics businesses. Developed CRM infrastructure and conditional onboarding workflows supporting more than 8,000 freight-carrier records. Facilitated operational scenario development and workflow design for photographic-evidence systems.</p>
+                  <p>Consolidated six years of operational history across seven affiliated logistics businesses. Developed CRM infrastructure and conditional onboarding workflows supporting 800+ intermodal freight carriers. Facilitated operational scenario development and workflow design for photographic-evidence systems.</p>
                 </div>
               </article>
               <article class="ox-career-row">

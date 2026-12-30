@@ -53,7 +53,7 @@ Every installment (`§01`–`§10`) is published as both a **Full Monograph Page
 | Period | Organization / Engagement | Role & Core Enterprise Scope | Verifiable Production Outcome |
 | :--- | :--- | :--- | :--- |
 | 2025–2026 (14 Mos) | **AINA Architecture** — Independent R&D | Principal Systems Architect — Unfunded Solo · 9-IDE AI Fleet | Built deterministic AI execution-governance runtime (`squad.exe`), 45/45 binary conformance gate, and public SHA-256 refusal verifier. |
-| 2022–2025 | **Agile Education Marketing** | Enterprise CRM & Integration Architect | Re-architected HubSpot/Salesforce integration boundaries, automated identity deduplication, and hardened lifecycle ETL pipelines. |
+| 2022–2025 | **Enterprise Education Data & CRM** | Integrations Specialist / Enterprise CRM & Integration Architect | Re-architected HubSpot/Salesforce integration boundaries, automated identity deduplication, and hardened lifecycle ETL pipelines. |
 | 2019–2022 | **DrayMaster Enterprise** | Lead Systems & Data Migration Architect | Directed production data migration and rate-engine cutovers across 7 business entities and 800+ freight carriers. |
 | Selected Advisory | **Photector** | Workflow & State-Machine Systems Advisor | Designed deterministic workflow state transitions and automated intake validation boundaries. |
 | 2015–2018 | **Jacuzzi Colorado** | Multi-Location Systems & Operations Lead | Led 6-location infrastructure cutover, POS/ERP inventory synchronization across 15,000+ SKUs, and operator launch readiness. |

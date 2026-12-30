@@ -973,13 +973,13 @@
       "title": "Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation",
       "canonical_url": "https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/",
       "raw_md_url": "https://blayneaina.com/09.md",
-      "raw_md_utf8_bytes": 76861,
-      "raw_md_sha256": "f109948aa8600e555ea9eeb9b46becb704a1324066b3c5119deffeddaac61d07",
+      "raw_md_utf8_bytes": 76937,
+      "raw_md_sha256": "68e899547949c6ed3dcfe51ed0b206a5a4ccdce3dd2a1807c96e1eceb415c3e9",
       "brief_txt_url": "https://blayneaina.com/09/brief.txt",
-      "brief_utf8_bytes": 13714,
-      "source_utf8_bytes": 76628,
-      "source_unicode_chars": 76289,
-      "source_sha256": "eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a",
+      "brief_utf8_bytes": 13717,
+      "source_utf8_bytes": 76704,
+      "source_unicode_chars": 76365,
+      "source_sha256": "c28b315ea9a8cbee86b36f3d816d174b28215753af82e02cee1f55f9a739b958",
       "source_note": "source_sha256 hashes the canonical article body (exact byte-for-byte concatenation of chunk payloads); raw_md_sha256 hashes /NN.md, which prepends a 2-line title/canonical-URL header and trailing newline.",
       "chunk_count": 9,
       "chunks": [
@@ -993,11 +993,11 @@
             "How to Peer-Review & Evaluate AINA: The 5-Step Architecture & Runtime Verification Protocol",
             "Why AINA Is Grounded in 11+ Years of Production Systems Engineering"
           ],
-          "payload_utf8_bytes": 5880,
-          "payload_unicode_chars": 5861,
-          "payload_sha256": "39ccd32e49cf69f0494eb27207f5258ddba06f870d1a52f40c354176b4985719",
-          "file_utf8_bytes": 6419,
-          "file_sha256": "0fe42b6fd77f8429b4abcd53582c3fd3e4200607a8c6d1675d9abbed3b92c149"
+          "payload_utf8_bytes": 5897,
+          "payload_unicode_chars": 5878,
+          "payload_sha256": "b4f4590d1f13115f00112782fc783c48c1bc05b365ddfe1a89a5e2942c5401f4",
+          "file_utf8_bytes": 6436,
+          "file_sha256": "bdea0eb5a33af5b3be495efa15360abd0f2ee025f87d2ecd5e923e5b0ec00eb1"
         },
         {
           "chunk": 2,
@@ -1011,7 +1011,7 @@
           "payload_unicode_chars": 6552,
           "payload_sha256": "5e8bb2be53035665b441a34f67c069940d76986eeeb6299df4b14075e234c2b0",
           "file_utf8_bytes": 7144,
-          "file_sha256": "b646d2365de96cc25fafc8d4b1dcf45ed6ca4a2b603638a5f0e2b578c0ee2a90"
+          "file_sha256": "dabad20b2e77af87fc54f7d90d975019ef9e0aefdad226b5848a144c1c78c22c"
         },
         {
           "chunk": 3,
@@ -1026,7 +1026,7 @@
           "payload_unicode_chars": 8666,
           "payload_sha256": "53762428ccfd0a4556967ee0daf06065b2be8e6684d3ac8074a5249e33bf090e",
           "file_utf8_bytes": 9223,
-          "file_sha256": "b2bcec58c2fc38d338d341625adf28b695c3bd66f64258636169a2e05a807fe3"
+          "file_sha256": "ef0feb7026530596d5e8102cb286d0f35025be592fe384285633db0639326d17"
         },
         {
           "chunk": 4,
@@ -1039,11 +1039,11 @@
             "6. The Commercial Wedge: Duplicates to Defensible Relationships",
             "Why an Enterprise Integrator Built AINA: 11+ Years in the Data Trenches Before AI"
           ],
-          "payload_utf8_bytes": 10086,
-          "payload_unicode_chars": 10036,
-          "payload_sha256": "b230adaf8acbf414f2170a767a54e0d2c1a52b5e423d828c6c266747bb577885",
-          "file_utf8_bytes": 10627,
-          "file_sha256": "10cfd8899e7a3ae7d934aaf18d327e9cb4aa08d6fc56445f4f0127f06a41649b"
+          "payload_utf8_bytes": 10113,
+          "payload_unicode_chars": 10063,
+          "payload_sha256": "31984e110c367cfb07956a3195205b853452484dbc2e76712f07fc29f3ed7a0b",
+          "file_utf8_bytes": 10654,
+          "file_sha256": "485e75cb12c70acb43fd99e118eaa145862440ee52a7e6bb8a1bd4fdf3c3af0e"
         },
         {
           "chunk": 5,
@@ -1057,7 +1057,7 @@
           "payload_unicode_chars": 6836,
           "payload_sha256": "c99e90af6e3afd750444143e456b2c9dcdbde5dd29658ce3a90f2b240ec7f39e",
           "file_utf8_bytes": 7384,
-          "file_sha256": "91e6b6a9d6808df0e20f40e60c39c5bfe62954e56ad3aacd327d8c24675a6f12"
+          "file_sha256": "f237c522f5927382af59e7492264c49eab5c7a3a133f973a206c5f9354b6b8ac"
         },
         {
           "chunk": 6,
@@ -1072,7 +1072,7 @@
           "payload_unicode_chars": 8637,
           "payload_sha256": "8208a1dfdfd5811a07ce7e7b2c1cff9668616500e1cdabca6eef509d9c572ee6",
           "file_utf8_bytes": 9244,
-          "file_sha256": "e5c10a51a2a42a1bcbc1cce35f98a9bf70794abd3f72acd4188ee147483e8bda"
+          "file_sha256": "44db98827798c648ef57555ab8068f15aaa284e14bea1cb52f7a7b9dadc9c462"
         },
         {
           "chunk": 7,
@@ -1087,7 +1087,7 @@
           "payload_unicode_chars": 7922,
           "payload_sha256": "ba52ceae4dc6d1e471117963ddd14f2359a74f6ad35883cadbd4877d4eb2c31a",
           "file_utf8_bytes": 8491,
-          "file_sha256": "6dc90b89611a94018164cfa75d18038396148f38c2e5d273e21f8865bbe1ce4c"
+          "file_sha256": "a86c26e132fd6ca10faf8330e3dc0ceaaa3bd84aa0314a5c952fa0f040c0597a"
         },
         {
           "chunk": 8,
@@ -1101,7 +1101,7 @@
           "payload_unicode_chars": 10953,
           "payload_sha256": "c777d1ae0d70e730a96c42e5644b33484ec696ad8eed0b70885b5b8d6434e5ee",
           "file_utf8_bytes": 11532,
-          "file_sha256": "67b3acca7c49658dba944e422056f80a8b840815efc4910590a6c35f93d77189"
+          "file_sha256": "033ac133c3cec80d9108de2575c68fdbc52ffe3d51d9bf5daa94857d98197b2a"
         },
         {
           "chunk": 9,
@@ -1115,11 +1115,11 @@
             "Primary Framework and Regulatory References",
             "Publication Metadata"
           ],
-          "payload_utf8_bytes": 10880,
-          "payload_unicode_chars": 10826,
-          "payload_sha256": "c7dc56e0b6a5c2e7652422f61e45dd0bb4db41b75ba13ccc8b1147af67509339",
-          "file_utf8_bytes": 11421,
-          "file_sha256": "4481b48730293baf0ffc8b0bcc49486d99ee8d1c52fdac89d8a89dc1431916fa"
+          "payload_utf8_bytes": 10912,
+          "payload_unicode_chars": 10858,
+          "payload_sha256": "0920165c46ed4cdb74d6de87843226998adb519ae7a283a471d653b00c37e0da",
+          "file_utf8_bytes": 11453,
+          "file_sha256": "5aa7a7e72203ba132854e0682a0dec45e51eb2a2e2b1f7eaf55631eafde10d5a"
         }
       ]
     },

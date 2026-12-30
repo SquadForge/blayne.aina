@@ -2,10 +2,10 @@ AINA CORPUS v1.1
 Document: Article §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
 Canonical URL: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/
 Chunk: 9 of 9
-Document Source SHA-256: eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a
-Payload SHA-256: c7dc56e0b6a5c2e7652422f61e45dd0bb4db41b75ba13ccc8b1147af67509339
-Payload UTF-8 bytes: 10880
-Payload Unicode chars: 10826
+Document Source SHA-256: c28b315ea9a8cbee86b36f3d816d174b28215753af82e02cee1f55f9a739b958
+Payload SHA-256: 0920165c46ed4cdb74d6de87843226998adb519ae7a283a471d653b00c37e0da
+Payload UTF-8 bytes: 10912
+Payload Unicode chars: 10858
 Previous: /09/part-8.txt
 Next: /10/part-1.txt
 
@@ -35,7 +35,7 @@ Next: /10/part-1.txt
   <summary><strong>13. Which components come from real customer production environments vs. independent R&amp;D?</strong></summary>
   <p>AINA keeps enterprise delivery history separate from the unified reference runtime:</p>
   <ul>
-    <li><strong>Enterprise production delivery (11+ years):</strong> managing rate and operational data for 800+ intermodal carriers at DrayMaster (acquired by Envase); facilitating deterministic workflow and scenario whiteboarding for Photector's patent-pending photographic-evidence application (integrated with Hirschbach TMS); building deduplication workflows across HubSpot, Salesforce, APIs, and SFTP at Agile Education Marketing; and migrating 15,000+ SKUs across six retail locations at Jacuzzi Colorado.</li>
+    <li><strong>Enterprise production delivery (11+ years):</strong> managing rate and operational data for 800+ intermodal carriers at DrayMaster (acquired by Envase); facilitating deterministic workflow and scenario whiteboarding for Photector's patent-pending photographic-evidence application (integrated with Hirschbach TMS); building deduplication workflows across HubSpot, Salesforce, APIs, and SFTP in an enterprise education-data Integrations Specialist role; and migrating 15,000+ SKUs across six retail locations at Jacuzzi Colorado.</li>
     <li><strong>Independent R&amp;D reference runtime:</strong> the 56.2 MB <code>squad.exe</code> Windows NT supervisor, the 45-case conformance battery, and the refusal receipts were engineered during 14 months of independent work on a single workstation. They are not represented as a unified external customer production deployment.</li>
   </ul>
   <p><strong>Proof:</strong> <a href="/09-bring-one-real-boundary-work-with-blayne/#exhibit-9-6">this production boundary</a> · <a href="/refusal-proof/">offline verification bundle</a></p>

@@ -92,12 +92,12 @@ AINA is a deterministic authority-enforcement architecture that treats probabili
 - Lossless Verifiable Chunks (5 Chunks, <=12 KiB payload each): https://blayneaina.com/08/part-1.txt (10960B) | https://blayneaina.com/08/part-2.txt (7047B) | https://blayneaina.com/08/part-3.txt (9141B) | https://blayneaina.com/08/part-4.txt (11463B) | https://blayneaina.com/08/part-5.txt (3972B)
 
 ### §09 — Bring One Real Boundary: Technical Peer Review, Challenge Tracks & R&D Evaluation
-- Source SHA-256: `eb6d4428b5674eeb3383d89341f633b24575c980c103cb108e186d5bc529866a` (76628 UTF-8 bytes / 76289 chars)
+- Source SHA-256: `c28b315ea9a8cbee86b36f3d816d174b28215753af82e02cee1f55f9a739b958` (76704 UTF-8 bytes / 76365 chars)
 - Technical Brief (~14 KB): https://blayneaina.com/09/brief.txt (HTML: https://blayneaina.com/09/brief/)
 - Canonical Full Page: https://blayneaina.com/09-bring-one-real-boundary-work-with-blayne/ (Raw MD: https://blayneaina.com/09.md)
 - Problem: Writing code by hand is no longer the bottleneck. The bottleneck is formalizing the trust boundary, decomposing work across parallel AI agents without context collapse, catching plausible-but-wrong outputs, and proving that invalid transitions fail closed.
 - What It Proves: AINA is both a deterministic execution-governance runtime (squad.exe) and Exhibit A of a repeatable 9-IDE multi-agent engineering methodology grounded in 11+ years of production systems delivery.
-- Lossless Verifiable Chunks (9 Chunks, <=12 KiB payload each): https://blayneaina.com/09/part-1.txt (5880B) | https://blayneaina.com/09/part-2.txt (6605B) | https://blayneaina.com/09/part-3.txt (8684B) | https://blayneaina.com/09/part-4.txt (10086B) | https://blayneaina.com/09/part-5.txt (6845B) | https://blayneaina.com/09/part-6.txt (8705B) | https://blayneaina.com/09/part-7.txt (7952B) | https://blayneaina.com/09/part-8.txt (10991B) | https://blayneaina.com/09/part-9.txt (10880B)
+- Lossless Verifiable Chunks (9 Chunks, <=12 KiB payload each): https://blayneaina.com/09/part-1.txt (5897B) | https://blayneaina.com/09/part-2.txt (6605B) | https://blayneaina.com/09/part-3.txt (8684B) | https://blayneaina.com/09/part-4.txt (10113B) | https://blayneaina.com/09/part-5.txt (6845B) | https://blayneaina.com/09/part-6.txt (8705B) | https://blayneaina.com/09/part-7.txt (7952B) | https://blayneaina.com/09/part-8.txt (10991B) | https://blayneaina.com/09/part-9.txt (10912B)
 
 ### §10 — The Write Landed. The Call Failed.
 - Source SHA-256: `9c48327a829afec81b025c3dcecd9e9d5e5d8654045af84fd81b2f9234501a6e` (20679 UTF-8 bytes / 20660 chars)
