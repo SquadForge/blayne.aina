@@ -170,6 +170,7 @@ function render(articles) {
   return `<div class="editorial-home stage-d">
   <div class="ox-band-forensic">
     <section class="lab-section evidence-section" id="refusal-cases" aria-labelledby="refusal-exhibit-title">
+      <span id="evidence" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">${esc(evidence.sectionEyebrow)}</p>
         <h2 id="refusal-exhibit-title">${esc(evidence.heading)}</h2>
@@ -225,6 +226,7 @@ function render(articles) {
 
   <div class="ox-band-architect">
     <section id="about-blayne" class="lab-section architect-section" aria-labelledby="about-blayne-title">
+      <span id="architect" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-architect-layout">
         <aside class="ox-architect-identity">
           <div class="ox-monogram" aria-hidden="true">BA</div>
@@ -251,6 +253,7 @@ function render(articles) {
 
   <div class="ox-band-horizon">
     <section id="bring-one-boundary" class="lab-section pathways-section" aria-labelledby="pathways-title">
+      <span id="engagement" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">${esc(next.sectionEyebrow)}</p>
         <h2 id="pathways-title">${esc(next.heading)}</h2>

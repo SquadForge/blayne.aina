@@ -20,12 +20,13 @@ const compactNavLabel = label => ({
 
 const navLinksHtml = id.navItems.map(x => `<a href="${esc(x.href)}" class="ox-nav-link">${esc(compactNavLabel(x.label))}</a>`).join('');
 
-const header = `<header class="site-header lab-header">
+const header = `<header class="site-header lab-header" id="oxSiteHeader">
   <div class="lab-header-inner">
     <a class="lab-brand" href="/">
       <span class="ox-brand-row"><span class="ox-led" aria-hidden="true"></span><strong>${esc(id.brandTitle)}</strong></span>
       <span class="ox-brand-sub">${esc(id.brandSubtitle)}</span>
     </a>
+    <span id="oxMobileSection" class="ox-mobile-section" aria-live="polite">Overview</span>
     <nav class="lab-desktop-nav" aria-label="Primary navigation">
       ${navLinksHtml}
       <button type="button" id="quickSearchBtn" class="lab-search" aria-label="Search architecture and evidence">
@@ -43,7 +44,20 @@ const header = `<header class="site-header lab-header">
       </nav>
     </details>
   </div>
-</header>`;
+  <div class="ox-scroll-progress" aria-hidden="true"><span id="oxProgressFill"></span></div>
+</header>
+<aside id="oxTocRail" class="ox-toc-rail" aria-label="On this page" hidden>
+  <p class="ox-toc-title">On this page</p>
+  <nav>
+    <a href="#home-hero" data-toc-target="home-hero"><span>01</span> Overview</a>
+    <a href="#account-484-history" data-toc-target="account-484-history"><span>02</span> Experiment</a>
+    <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
+    <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
+    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> Architect</a>
+    <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
+  </nav>
+  <a href="#home-hero" class="ox-toc-top">↑ Back to overview</a>
+</aside>`;
 
 const shortChoiceBadge = (controlId, optValue) => {
   const map = {
@@ -253,7 +267,8 @@ const hero = `<div class="editorial-home">
 
   <div class="ox-band-midnight">
     <section id="account-484-history" class="lab-section ox-flight-section">
-      <span id="recorded-cases"></span>
+      <span id="recorded-cases" class="ox-anchor-alias" aria-hidden="true"></span>
+      <span id="experiment" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">${esc(hist.sectionEyebrow)}</p>
         <h2>${esc(hist.heading)}</h2>

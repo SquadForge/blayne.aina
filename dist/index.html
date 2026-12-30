@@ -104,17 +104,18 @@
 }
 </script>
 
-  <link rel="stylesheet" href="/style.css?v=eb2ff76392b01939">
+  <link rel="stylesheet" href="/style.css?v=4fff82ceb6630401">
 </head>
 <body class="home-oxide">
   <div class="reading-progress-bar" id="progressBar"></div>
 
-  <header class="site-header lab-header">
+  <header class="site-header lab-header" id="oxSiteHeader">
   <div class="lab-header-inner">
     <a class="lab-brand" href="/">
       <span class="ox-brand-row"><span class="ox-led" aria-hidden="true"></span><strong>BLAYNE AINA</strong></span>
       <span class="ox-brand-sub">Independent Systems Architecture</span>
     </a>
+    <span id="oxMobileSection" class="ox-mobile-section" aria-live="polite">Overview</span>
     <nav class="lab-desktop-nav" aria-label="Primary navigation">
       <a href="#account-484-history" class="ox-nav-link">Experiment</a><a href="#series-index" class="ox-nav-link">Architecture</a><a href="#refusal-cases" class="ox-nav-link">Evidence</a><a href="/act-lab/" class="ox-nav-link">Act Lab</a><a href="#about-blayne" class="ox-nav-link">Architect</a>
       <button type="button" id="quickSearchBtn" class="lab-search" aria-label="Search architecture and evidence">
@@ -132,7 +133,20 @@
       </nav>
     </details>
   </div>
+  <div class="ox-scroll-progress" aria-hidden="true"><span id="oxProgressFill"></span></div>
 </header>
+<aside id="oxTocRail" class="ox-toc-rail" aria-label="On this page" hidden>
+  <p class="ox-toc-title">On this page</p>
+  <nav>
+    <a href="#home-hero" data-toc-target="home-hero"><span>01</span> Overview</a>
+    <a href="#account-484-history" data-toc-target="account-484-history"><span>02</span> Experiment</a>
+    <a href="#series-index" data-toc-target="series-index"><span>03</span> Architecture</a>
+    <a href="#refusal-cases" data-toc-target="refusal-cases"><span>04</span> Evidence</a>
+    <a href="#about-blayne" data-toc-target="about-blayne"><span>05</span> Architect</a>
+    <a href="#bring-one-boundary" data-toc-target="bring-one-boundary"><span>06</span> Engagement</a>
+  </nav>
+  <a href="#home-hero" class="ox-toc-top">↑ Back to overview</a>
+</aside>
   <div class="layout-container presentation-layout">
     <main class="content-area">
       <article class="prose-wrapper presentation-wrapper">
@@ -322,7 +336,8 @@
 
   <div class="ox-band-midnight">
     <section id="account-484-history" class="lab-section ox-flight-section">
-      <span id="recorded-cases"></span>
+      <span id="recorded-cases" class="ox-anchor-alias" aria-hidden="true"></span>
+      <span id="experiment" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">02 / WHAT ACTUALLY HAPPENED</p>
         <h2>Same address. Different history.</h2>
@@ -490,83 +505,88 @@
           
 <div class="editorial-home architecture-home">
   <section id="series-index" class="lab-section" aria-labelledby="series-index-title">
+    <span id="architecture" class="ox-anchor-alias" aria-hidden="true"></span>
     <div class="ox-sec-head ox-sec-head-stacked">
       <p class="lab-eyebrow">03 / Explore the Architecture</p>
       <h2 id="series-index-title">Ten human questions across two concurrent layers.</h2>
       <p class="ox-sec-lead">A committed write does not automatically close the obligation that requested it. On October 13 at 5:56:01 PM, authorization was admitted and the destination effect was committed while result delivery had failed, the assignment remained open, and reconciliation was required.</p>
     </div>
 
+    <nav class="ox-zone-nav" aria-label="Architecture zones">
+  <a href="#zone-sec-foundation" data-zone-target="foundation">Foundation</a><a href="#zone-sec-evidence" data-zone-target="evidence">Evidence</a><a href="#zone-sec-coordination-authority" data-zone-target="coordination-authority">Coordination &amp; Authority</a><a href="#zone-sec-execution-outcome" data-zone-target="execution-outcome">Execution &amp; Outcome</a><a href="#zone-sec-recovery-containment" data-zone-target="recovery-containment">Recovery &amp; Containment</a><a href="#zone-sec-independent-challenge" data-zone-target="independent-challenge">Independent Challenge</a>
+</nav>
+
     <div id="lawful-act-argument" class="architecture-intro">
       <h3 id="argument-title" class="ox-subhead">Two concurrent layers separate database execution from assignment completion</h3>
       <div class="ox-schematic-frame ox-dual-bus-frame" role="img" aria-label="AINA Dual-Layer Execution Architecture: Untrusted AI Proposal enters the Reference Monitor Gate, splitting into the physical Operation Bus and the organizational Responsibility Bus, spanned by Forensic Recovery Vaults and Sovereign Break-Glass Latches">
-  <svg viewBox="0 0 1160 318" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg viewBox="0 0 1180 326" class="ox-svg-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <!-- Left Untrusted Planner Node -->
-    <rect x="24" y="34" width="204" height="192" rx="10" fill="#0c1322" stroke="#475569" stroke-width="1.4"/>
-    <text x="42" y="64" fill="#a8b6c8" font-size="11" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">PHASE 1 // UNTRUSTED</text>
-    <text x="42" y="94" fill="#f8fafc" font-size="16" font-weight="700" font-family="Inter, Segoe UI, sans-serif">AI Model / Planner</text>
-    <text x="42" y="126" fill="#cbd5e1" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">• Free cognitive latitude</text>
-    <text x="42" y="150" fill="#cbd5e1" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">• Emits typed proposals</text>
-    <text x="42" y="180" fill="#fca5a5" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace">0 write credentials</text>
-    <text x="42" y="203" fill="#a8b6c8" font-size="11" font-family="JetBrains Mono, Consolas, monospace">srv_ / ev_ refs required</text>
+    <rect x="12" y="28" width="212" height="202" rx="10" fill="#0c1322" stroke="#475569" stroke-width="1.4"/>
+    <text x="30" y="60" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">PHASE 1 // UNTRUSTED</text>
+    <text x="30" y="92" fill="#f8fafc" font-size="17" font-weight="700" font-family="Inter, Segoe UI, sans-serif">AI Model / Planner</text>
+    <text x="30" y="126" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Free cognitive latitude</text>
+    <text x="30" y="152" fill="#dbe4f0" font-size="13" font-family="Inter, Segoe UI, sans-serif">• Emits typed proposals</text>
+    <text x="30" y="184" fill="#fca5a5" font-size="12" font-family="JetBrains Mono, Consolas, monospace">0 write credentials</text>
+    <text x="30" y="209" fill="#b4c2d4" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace">srv_ / ev_ refs required</text>
 
     <!-- Connector into Reference Monitor Gate -->
-    <line x1="228" y1="130" x2="278" y2="130" stroke="#5eead4" stroke-width="2.2"/>
-    <polygon points="278,130 268,124 268,136" fill="#5eead4"/>
+    <line x1="224" y1="129" x2="270" y2="129" stroke="#5eead4" stroke-width="2.2"/>
+    <polygon points="270,129 260,123 260,135" fill="#5eead4"/>
 
     <!-- Center Double-Walled Reference Monitor Gate -->
-    <rect x="280" y="22" width="232" height="214" rx="10" fill="#071a18" stroke="#34d399" stroke-width="1.8"/>
-    <rect x="288" y="30" width="216" height="198" rx="6" fill="none" stroke="#34d399" stroke-opacity="0.3" stroke-width="1"/>
-    <circle cx="306" cy="54" r="4.5" fill="#34d399"/>
-    <text x="320" y="58" fill="#6ee7b7" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.1">REFERENCE MONITOR</text>
-    <text x="304" y="88" fill="#f8fafc" font-size="15.5" font-weight="700" font-family="Inter, Segoe UI, sans-serif">Machine Standing Gate</text>
-    <text x="304" y="118" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, Consolas, monospace">1. Closed 7-opcode EISA</text>
-    <text x="304" y="142" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, Consolas, monospace">2. Pinned RequestedAct</text>
-    <text x="304" y="166" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, Consolas, monospace">3. CREATE_SUSPENDED</text>
-    <text x="304" y="190" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, Consolas, monospace">4. Gen + SQLite v-lock</text>
-    <text x="304" y="214" fill="#5eead4" font-size="11.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">model_calls: 0 at gate</text>
+    <rect x="272" y="16" width="242" height="224" rx="10" fill="#071a18" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="280" y="24" width="226" height="208" rx="6" fill="none" stroke="#34d399" stroke-opacity="0.32" stroke-width="1"/>
+    <circle cx="298" cy="50" r="4.5" fill="#34d399"/>
+    <text x="312" y="54" fill="#6ee7b7" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.1">REFERENCE MONITOR</text>
+    <text x="296" y="86" fill="#f8fafc" font-size="16.5" font-weight="700" font-family="Inter, Segoe UI, sans-serif">Machine Standing Gate</text>
+    <text x="296" y="118" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">1. Closed 7-opcode EISA</text>
+    <text x="296" y="143" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">2. Pinned RequestedAct</text>
+    <text x="296" y="168" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">3. CREATE_SUSPENDED</text>
+    <text x="296" y="193" fill="#e2e8f0" font-size="12.5" font-family="JetBrains Mono, Consolas, monospace">4. Gen + SQLite v-lock</text>
+    <text x="296" y="218" fill="#5eead4" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">model_calls: 0 at gate</text>
 
     <!-- Branching Buses out of Gate -->
-    <path d="M 512 80 L 552 80" stroke="#34d399" stroke-width="2.2"/>
-    <path d="M 512 182 L 552 182" stroke="#38bdf8" stroke-width="2.2"/>
+    <path d="M 514 78 L 552 78" stroke="#34d399" stroke-width="2.2"/>
+    <path d="M 514 184 L 552 184" stroke="#38bdf8" stroke-width="2.2"/>
 
     <!-- Upper Bus: Operation Layer -->
-    <rect x="552" y="34" width="584" height="90" rx="9" fill="#0b1526" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.3"/>
-    <text x="570" y="57" fill="#6ee7b7" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">UPPER BUS // OPERATION LAYER (PHYSICAL DESTINATION &amp; RECEIPTS)</text>
-    <rect x="570" y="70" width="124" height="40" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
-    <text x="582" y="95" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Proposal</text>
-    <line x1="694" y1="90" x2="710" y2="90" stroke="#34d399" stroke-width="1.5"/>
-    <rect x="710" y="70" width="126" height="40" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
-    <text x="722" y="95" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Admission</text>
-    <line x1="836" y1="90" x2="852" y2="90" stroke="#34d399" stroke-width="1.5"/>
-    <rect x="852" y="70" width="126" height="40" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
-    <text x="864" y="95" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Execution</text>
-    <line x1="978" y1="90" x2="994" y2="90" stroke="#34d399" stroke-width="1.5"/>
-    <rect x="994" y="70" width="126" height="40" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
-    <text x="1006" y="95" fill="#f8fafc" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Effect Log</text>
+    <rect x="552" y="28" width="616" height="94" rx="9" fill="#0b1526" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.3"/>
+    <text x="572" y="53" fill="#6ee7b7" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">UPPER BUS // OPERATION LAYER (PHYSICAL DESTINATION &amp; RECEIPTS)</text>
+    <rect x="572" y="66" width="131" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="586" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Proposal</text>
+    <line x1="703" y1="87" x2="720" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="720" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="734" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Admission</text>
+    <line x1="852" y1="87" x2="869" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="869" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="883" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Execution</text>
+    <line x1="1001" y1="87" x2="1018" y2="87" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="1018" y="66" width="132" height="42" rx="6" fill="#06101c" stroke="#1e3a34" stroke-width="1.1"/>
+    <text x="1032" y="92" fill="#f8fafc" font-size="12.8" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Effect Log</text>
 
     <!-- Lower Bus: Responsibility Layer -->
-    <rect x="552" y="136" width="584" height="90" rx="9" fill="#0b1526" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.3"/>
-    <text x="570" y="159" fill="#7dd3fc" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">LOWER BUS // RESPONSIBILITY LAYER (CUSTODY, DELIVERY &amp; COMPLETION)</text>
-    <rect x="570" y="172" width="100" height="40" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
-    <text x="580" y="197" fill="#f8fafc" font-size="11.5" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Assign</text>
-    <line x1="670" y1="192" x2="682" y2="192" stroke="#38bdf8" stroke-width="1.5"/>
-    <rect x="682" y="172" width="100" height="40" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
-    <text x="692" y="197" fill="#f8fafc" font-size="11.5" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Deliver</text>
-    <line x1="782" y1="192" x2="794" y2="192" stroke="#38bdf8" stroke-width="1.5"/>
-    <rect x="794" y="172" width="102" height="40" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
-    <text x="804" y="197" fill="#f8fafc" font-size="11.5" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Custody</text>
-    <line x1="896" y1="192" x2="908" y2="192" stroke="#38bdf8" stroke-width="1.5"/>
-    <rect x="908" y="172" width="100" height="40" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
-    <text x="918" y="197" fill="#f8fafc" font-size="11.5" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Return</text>
-    <line x1="1008" y1="192" x2="1020" y2="192" stroke="#38bdf8" stroke-width="1.5"/>
-    <rect x="1020" y="172" width="100" height="40" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
-    <text x="1030" y="197" fill="#f8fafc" font-size="11.5" font-weight="600" font-family="Inter, Segoe UI, sans-serif">05 Accept</text>
+    <rect x="552" y="134" width="616" height="94" rx="9" fill="#0b1526" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.3"/>
+    <text x="572" y="159" fill="#7dd3fc" font-size="11.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1.2">LOWER BUS // RESPONSIBILITY LAYER (CUSTODY, DELIVERY &amp; COMPLETION)</text>
+    <rect x="572" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="583" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">01 Assign</text>
+    <line x1="678" y1="193" x2="690" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="690" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="701" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">02 Deliver</text>
+    <line x1="796" y1="193" x2="808" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="808" y="172" width="108" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="818" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">03 Custody</text>
+    <line x1="916" y1="193" x2="928" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="928" y="172" width="106" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="939" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">04 Return</text>
+    <line x1="1034" y1="193" x2="1046" y2="193" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="1046" y="172" width="104" height="42" rx="6" fill="#06101c" stroke="#1e334a" stroke-width="1.1"/>
+    <text x="1057" y="198" fill="#f8fafc" font-size="12.2" font-weight="600" font-family="Inter, Segoe UI, sans-serif">05 Accept</text>
 
     <!-- Full-Span Cross-Cutting Chassis Rail -->
-    <rect x="24" y="252" width="1112" height="48" rx="8" fill="#17140b" stroke="#f59e0b" stroke-opacity="0.52" stroke-width="1.3"/>
-    <circle cx="46" cy="276" r="4.5" fill="#f59e0b"/>
-    <text x="62" y="280" fill="#fcd34d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CROSS-CUTTING //</text>
-    <text x="206" y="280" fill="#e2e8f0" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">LPAC Parser Jails &amp; 35-Reason Omissions (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
+    <rect x="12" y="258" width="1156" height="50" rx="8" fill="#17140b" stroke="#f59e0b" stroke-opacity="0.54" stroke-width="1.3"/>
+    <circle cx="34" cy="283" r="4.5" fill="#f59e0b"/>
+    <text x="50" y="287" fill="#fcd34d" font-size="11.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CROSS-CUTTING //</text>
+    <text x="200" y="287" fill="#f1f5f9" font-size="13" font-family="Inter, Segoe UI, sans-serif">LPAC Parser Jails &amp; 35-Reason Omissions (§02)  ·  Mid-Session Revocation (§07)  ·  Primary/Amber Vaults (§06)  ·  Sovereign Break-Glass (§08)</text>
   </svg>
 </div>
       <div class="lifecycle-layers" role="region" aria-label="Two-layer operation and responsibility model">
@@ -586,7 +606,7 @@
       <p class="lifecycle-caption"><strong>Oct 13 @ 17:56:01 MT · Coexisting states:</strong> Admission <code>admitted</code> · Destination effect <code>committed (v15)</code> · Result delivery <code>failed (lock contention)</code> · Task obligation <code>open</code> · Reconciliation <code>required</code>.</p>
     </div>
 
-    <div id="architecture-map" class="architecture-map"><section class="architecture-zone" aria-labelledby="zone-foundation">
+    <div id="architecture-map" class="architecture-map"><section id="zone-sec-foundation" class="architecture-zone" aria-labelledby="zone-foundation">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone I · Architectural Premise</p>
@@ -618,7 +638,7 @@
     <div class="node-links"><a class="node-primary-link" href="/01-an-ai-output-is-not-an-act/">Read §01 →</a><a class="ox-chip-link" href="/01/brief/">Brief</a><a class="ox-chip-link" href="/proof/refusal/act-pinning.json">Act-Pinning Receipt</a></div>
   </div>
 </article></div>
-</section><section class="architecture-zone" aria-labelledby="zone-evidence">
+</section><section id="zone-sec-evidence" class="architecture-zone" aria-labelledby="zone-evidence">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone II · What Entered the Frame</p>
@@ -673,7 +693,7 @@
     <div class="node-links"><a class="node-primary-link" href="/03-eisa-four-gate-verdict-machine-and-entity-resolution/">Read §03 →</a><a class="ox-chip-link" href="/03/brief/">Brief</a><a class="ox-chip-link" href="/act-lab/">Interactive Act Lab</a></div>
   </div>
 </article></div>
-</section><section class="architecture-zone" aria-labelledby="zone-coordination-authority">
+</section><section id="zone-sec-coordination-authority" class="architecture-zone" aria-labelledby="zone-coordination-authority">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone III · Ownership, Fencing &amp; Approval Binding</p>
@@ -751,7 +771,7 @@
     <div class="node-links"><a class="node-primary-link" href="/07-defeating-approval-laundering-act-pinning-and-successor-grants/">Read §07 →</a><a class="ox-chip-link" href="/07/brief/">Brief</a><a class="ox-chip-link" href="/act-lab/">Interactive Act Lab</a></div>
   </div>
 </article></div>
-</section><section class="architecture-zone" aria-labelledby="zone-execution-outcome">
+</section><section id="zone-sec-execution-outcome" class="architecture-zone" aria-labelledby="zone-execution-outcome">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone IV · When Commit and Delivery Diverge</p>
@@ -783,7 +803,7 @@
     <div class="node-links"><a class="node-primary-link" href="/10-the-write-landed-the-call-failed/">Read §10 →</a><a class="ox-chip-link" href="/10/brief/">Brief</a><a class="ox-chip-link" href="/proof/case-studies/2026-10-13-record-484.json">Case 01 JSON Extract</a></div>
   </div>
 </article></div>
-</section><section class="architecture-zone zone-cross-cutting" aria-labelledby="zone-recovery-containment">
+</section><section id="zone-sec-recovery-containment" class="architecture-zone zone-cross-cutting" aria-labelledby="zone-recovery-containment">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone V · Active Across the Full Lifecycle</p>
@@ -838,7 +858,7 @@
     <div class="node-links"><a class="node-primary-link" href="/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/">Read §08 →</a><a class="ox-chip-link" href="/08/brief/">Brief</a><a class="ox-chip-link" href="/proof/conformance/conformance_45_manifest.json">45-Case Manifest</a></div>
   </div>
 </article></div>
-</section><section class="architecture-zone zone-evaluation" aria-labelledby="zone-independent-challenge">
+</section><section id="zone-sec-independent-challenge" class="architecture-zone zone-evaluation" aria-labelledby="zone-independent-challenge">
   <div class="zone-intro">
     <div class="ox-zone-title-group">
       <p class="ox-zone-kicker">Zone VI · Peer Review, R&amp;D &amp; Advisory</p>
@@ -888,6 +908,7 @@
 <div class="editorial-home stage-d">
   <div class="ox-band-forensic">
     <section class="lab-section evidence-section" id="refusal-cases" aria-labelledby="refusal-exhibit-title">
+      <span id="evidence" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">04 / INSPECT THE EVIDENCE</p>
         <h2 id="refusal-exhibit-title">Every research claim distinguishes mechanism, recorded observation, inspectable artifact, and boundary.</h2>
@@ -1031,6 +1052,7 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
 
   <div class="ox-band-architect">
     <section id="about-blayne" class="lab-section architect-section" aria-labelledby="about-blayne-title">
+      <span id="architect" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-architect-layout">
         <aside class="ox-architect-identity">
           <div class="ox-monogram" aria-hidden="true">BA</div>
@@ -1099,6 +1121,7 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
 
   <div class="ox-band-horizon">
     <section id="bring-one-boundary" class="lab-section pathways-section" aria-labelledby="pathways-title">
+      <span id="engagement" class="ox-anchor-alias" aria-hidden="true"></span>
       <div class="ox-sec-head ox-sec-head-stacked">
         <p class="lab-eyebrow">06 / BUILD WHAT COMES NEXT</p>
         <h2 id="pathways-title">Bring one real boundary.</h2>
@@ -1168,6 +1191,6 @@ curl -fsSL https://blayneaina.com/proof/aina-refusal-proof-pack-v1.zip -o aina-p
 
   <dialog class="quick-search" id="quickSearchDialog" aria-labelledby="quick-search-title"><div class="quick-search-head"><label id="quick-search-title" for="quickSearchInput">Search architecture and evidence</label><button type="button" id="quickSearchClose" aria-label="Close search">Close</button></div><input id="quickSearchInput" type="search" placeholder="Try EISA, PCNA, SQLite, leases, break-glass…" autocomplete="off"><div class="quick-search-results" id="quickSearchResults"></div></dialog><script type="application/json" id="quickSearchData">[{"href":"/ai-brief/","title":"1-Page Complete Master Brief (§01–§10)","sub":"Single-page architecture compendium · zero truncation"},{"href":"/articles/","title":"All 10 Articles, Briefs & Multi-Part Chunks Index","sub":"Complete directory · 1-call briefs · zero-loss parts"},{"href":"/research-assurance/","title":"Research & Assurance Due-Diligence Binder","sub":"A2E · 3 provisionals · 5 PRJ work packages"},{"href":"/refusal-proof/","title":"Refusal & Unchanged-Destination Proof","sub":"PCNA · EISA · verifier · SQLite · 45 cases"},{"href":"/proof/conformance/conformance_45_manifest.json","title":"45-case conformance manifest","sub":"release qualification · candidate results"},{"href":"/semantic-switch-proof/","title":"Semantic Switch (Parked Alpha Testbed)","sub":"archived synthetic transport isomorphism · linkage limits"},{"href":"/#formal-confinement","title":"Formal confinement and A2E","sub":"bounded TCB · finiteness · three provisionals"},{"href":"/#career-snapshot","title":"Enterprise delivery snapshot","sub":"2015–2026 · CRM · migrations · production cutovers"},{"href":"/01-an-ai-output-is-not-an-act/","title":"§01 · An AI Output Is Not an Act","sub":"Ambient Authority & Machine Standing"},{"href":"/02-zero-trust-document-ingestion-and-server-cut-evidence/","title":"§02 · Zero-Trust Document Ingestion","sub":"Parser Jails & Server-Cut Evidence"},{"href":"/03-eisa-four-gate-verdict-machine-and-entity-resolution/","title":"§03 · EISA Four-Gate Verdict Machine","sub":"Deterministic Acts & 4-Gate Verdicts"},{"href":"/04-the-room-why-git-and-chat-are-not-coordination-planes/","title":"§04 · The Room Coordination Plane","sub":"Transaction Graphs vs. Git & Chat"},{"href":"/05-expiry-is-not-fencing-typed-leases-and-kernel-write-exclusion/","title":"§05 · Expiry Is Not Fencing","sub":"Typed Leases & Kernel Write Exclusion"},{"href":"/06-rollback-is-not-erasure-dual-tier-vaults-and-ungated-quarantine/","title":"§06 · Rollback Is Not Erasure","sub":"Dual-Tier Vaults & Forensic Quarantine"},{"href":"/07-defeating-approval-laundering-act-pinning-and-successor-grants/","title":"§07 · Defeating Approval Laundering","sub":"Act Pinning & Successor Continuity"},{"href":"/08-sovereign-kill-switch-break-glass-epochs-and-conformance-gate/","title":"§08 · The Sovereign Kill Switch","sub":"Break-Glass Epochs & Conformance Release Gate"},{"href":"/09-bring-one-real-boundary-work-with-blayne/","title":"§09 · Bring One Real Boundary: Peer Review & R&D Evaluation","sub":"Technical Peer Review, Challenge Tracks & R&D Diligence"},{"href":"/10-the-write-landed-the-call-failed/","title":"§10 · The Write Landed. The Call Failed.","sub":"Recorded AI Execution Cases"}]</script>
 
-  <script src="/script.js?v=eb2ff76392b01939"></script>
+  <script src="/script.js?v=4fff82ceb6630401"></script>
 </body>
 </html>

@@ -63,7 +63,7 @@
 }
 .stage-d .ox-term-label {
   font-family: var(--ox-sans);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--ox-ink-meta);
   margin-bottom: 0.5rem !important;
@@ -165,7 +165,7 @@ html[data-theme="light"] .stage-d .ox-fault-code { color: #991b1b !important; ba
   padding-top: 0.65rem;
   border-top: 1px solid var(--ox-border-subtle);
   font-family: var(--ox-mono);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   color: var(--ox-ink-meta);
 }
 .stage-d .evidence-claims a { color: var(--lab-link); text-decoration: none; }
@@ -405,9 +405,9 @@ body.home-oxide .stage-d a.ox-brief-mail {
 }
 .ox-career-period {
   font-family: var(--ox-mono);
-  font-size: 0.78rem;
+  font-size: 0.83rem;
   color: var(--ox-architect-accent) !important;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 .ox-career-detail h3 {
   font-family: var(--ox-display) !important;

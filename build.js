@@ -3520,10 +3520,10 @@ body {
   text-decoration: underline;
 }
 
-/* Responsive */
+/* Responsive — use clip so position:sticky works across headers and rails */
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .content-area, .prose-wrapper {

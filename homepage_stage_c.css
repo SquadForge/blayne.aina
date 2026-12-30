@@ -18,7 +18,48 @@
   letter-spacing: -0.02em;
   color: var(--lab-ink) !important;
 }
-.architecture-home .ox-dual-bus-frame { margin: 1.25rem 0 1.75rem; }
+.architecture-home .ox-dual-bus-frame {
+  margin: 1.25rem 0 2rem;
+  padding: 1.2rem 1.25rem;
+}
+
+/* Nested Architecture Zone Jump Navigation */
+.ox-zone-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 0 2.5rem 0;
+  padding: 0 0 0.9rem 0;
+  border-bottom: 1px solid var(--ox-border-subtle);
+}
+.ox-zone-nav::-webkit-scrollbar { display: none; }
+body.home-oxide .ox-zone-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.82rem;
+  border-radius: 6px;
+  border: 1px solid var(--ox-border-subtle);
+  background: transparent;
+  color: var(--ox-ink-meta) !important;
+  font-family: var(--ox-sans);
+  font-size: 0.84rem;
+  font-weight: 560;
+  text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+body.home-oxide .ox-zone-nav a:hover {
+  color: var(--lab-ink) !important;
+  border-color: var(--ox-border-hairline);
+}
+body.home-oxide .ox-zone-nav a.is-active {
+  color: var(--lab-accent) !important;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.1);
+}
 
 /* Borderless 2-Layer Operation + Responsibility Flow Strip */
 .architecture-home .lifecycle-layers {
@@ -141,14 +182,21 @@
   color: var(--ox-ink-soft);
 }
 
-/* UNIFORM 2-COLUMN READING WIDTH ACROSS ALL ZONES (no erratic 1->2->3 hopping!) */
+/* Balanced reading grid — Zone III triad sits symmetrically in 3 columns (zero orphan card!) */
 .architecture-home .zone-nodes {
   display: grid;
-  gap: 2.25rem 3.5rem;
+  gap: 2.25rem 3rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .architecture-home .zone-count-1 {
   grid-template-columns: minmax(0, 1fr);
+}
+.architecture-home .zone-count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.25rem;
+}
+.architecture-home .zone-count-3 .node-short-answer {
+  font-size: 0.96rem;
 }
 
 /* Unboxed Hairline-Ruled Question Entries */
@@ -185,7 +233,7 @@
 }
 .architecture-home .node-maturity {
   font-family: var(--ox-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--ox-ink-meta);
 }
@@ -206,7 +254,7 @@ body.home-oxide .architecture-home .node-question a:hover {
 }
 .architecture-home .node-canonical-title {
   font-family: var(--ox-sans);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ox-ink-meta) !important;
   margin-bottom: 0.85rem !important;
@@ -222,7 +270,15 @@ body.home-oxide .architecture-home .node-question a:hover {
   color: var(--ox-ink-soft);
   margin-bottom: 1rem !important;
 }
-.architecture-home .node-disclosure { margin: 0 0 1rem 0; }
+.architecture-home .zone-count-3 .node-links {
+  gap: 0.4rem;
+}
+.architecture-home .zone-count-3 .node-primary-link,
+.architecture-home .zone-count-3 a.ox-chip-link {
+  padding: 0.36rem 0.62rem;
+  font-size: 0.78rem;
+}
+.architecture-home .node-disclosure { margin: auto 0 0.85rem 0; }
 .architecture-home .node-disclosure summary { font-size: 0.86rem; color: var(--ox-ink-soft); padding: 0.55rem 0; }
 .architecture-home .node-disclosure dl {
   margin: 0.75rem 0 0.5rem;
@@ -262,8 +318,8 @@ body.home-oxide .architecture-home .node-question a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
+  margin-top: 0;
+  padding-top: 0.5rem;
 }
 body.home-oxide .architecture-home a.node-primary-link {
   display: inline-flex;
@@ -342,10 +398,11 @@ body.home-oxide .architecture-home a.node-primary-link:hover {
 .assurance-system-map .zone-evaluation { grid-column:1/-1; }
 [data-theme="dark"] .assurance-system-map a { color:#5eead4; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1120px) {
   .architecture-home .lifecycle-layers,
   .architecture-home .zone-intro,
   .architecture-home .zone-nodes,
+  .architecture-home .zone-count-3,
   .architecture-home .zone-count-1 .question-node {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
