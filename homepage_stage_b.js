@@ -363,7 +363,7 @@ const hero = `<div class="editorial-home">
           <p class="ox-essay-role"><em>Principal Systems Architect · Creator of AINA</em></p>
         </footer>
         <div class="ox-essay-links">
-          <a href="#about-blayne">Professional experience →</a>
+          <a href="#about-blayne">Meet the architect →</a>
           <a href="/briefs/Blayne_Aina_CV_2026.pdf">View CV ↗</a>
         </div>
       </div>

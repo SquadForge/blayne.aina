@@ -125,6 +125,40 @@ body.home-oxide #bring-one-boundary,
 body.home-oxide #ai-reading-tiers {
   scroll-margin-top: 88px;
 }
+/* Zero-layout-shift destination indicator positioned inside existing left gutter */
+body.home-oxide .editorial-home section[id]:target,
+body.home-oxide .editorial-home #employment-invitation:target {
+  position: relative;
+}
+body.home-oxide .editorial-home section[id]:target::before,
+body.home-oxide .editorial-home #employment-invitation:target::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 4.5rem;
+  bottom: 4.5rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ox-accent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+body.home-oxide .editorial-home #why-i-built-this:target::before,
+body.home-oxide .editorial-home #about-blayne:target::before {
+  background: var(--ox-architect-accent);
+}
+body.home-oxide .editorial-home #employment-invitation:target::before {
+  left: -1.35rem;
+  top: 2.25rem;
+  bottom: 0.5rem;
+  background: var(--ox-architect-accent);
+}
+@media (max-width: 767px) {
+  body.home-oxide .editorial-home section[id]:target::before,
+  body.home-oxide .editorial-home #employment-invitation:target::before {
+    display: none;
+  }
+}
 .lab-header {
   position: sticky;
   top: 0;

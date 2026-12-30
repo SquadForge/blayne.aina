@@ -383,7 +383,7 @@ const ARCHITECTURE_QUESTIONS_MAP = Object.freeze([
         humanQuestion: 'What did the AI actually read?',
         technicalTitle: 'Zero-Trust Document Ingestion and Server-Cut Evidence',
         shortAnswer:
-          'If page twelve of a renewal contract is an unreadable scan containing a change-of-control clause, a smarter model will still faithfully report no clause in the eleven pages it received — and three agents citing one another can look like consensus when only one read the source (“three prints from the same negative”). AINA gives omissions addressable records, counts firsthand origins, separates Excel formulas from cached display numbers, and computes citation spans on the server.',
+          'If page twelve of a renewal contract is an unreadable scan containing a change-of-control clause, a smarter model will still faithfully report no clause in the eleven pages it received. AINA gives omissions addressable records, traces citations back to firsthand origins so echoed summaries cannot pose as independent corroboration, separates Excel formulas from cached display numbers, and computes citation spans on the server.',
         mechanism:
           'Single-open registration inside zero-network LPAC + Job Object parser jails, 14 pre-expansion budgets, 35-reason omission ledger blocking unqualified absence claims, firsthand origin lineage, and server-cut `srv_`/`ev_` byte-span receipts.',
         evidenceAndLimits:
