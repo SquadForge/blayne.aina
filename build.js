@@ -448,7 +448,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   <div class="candidate-ribbon" role="region" aria-label="Peer review and structured brief navigation"><span class="candidate-identity"><strong>TECHNICAL REVIEW &amp; BRIEF INDEX:</strong></span> <nav class="candidate-links" aria-label="Evaluation paths"><a href="/ai-brief/">Master Brief</a> · <a href="/ai-brief.txt">Plain Text</a> · <a href="/claims/">Claim Registry</a> · <a href="/act-lab/">Interactive Act Lab</a> · <a href="/research-assurance/">Assurance</a> · <a href="/#about-blayne">About &amp; CV</a> · <a href="mailto:me@blayneaina.com" class="candidate-email">me@blayneaina.com</a></nav></div>`;
 
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${isHome ? ' data-theme="dark" class="home-root"' : ''}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -472,7 +472,7 @@ function generateHtml({ title, subtitle, contentHtml, currentSlug, prevArticle, 
   ${jsonLdHtml ? jsonLdHtml.trim() + '\n' : ''}
   <link rel="stylesheet" href="/style.css?v=${ASSET_VERSION}">
 </head>
-<body>
+<body${isHome ? ' class="home-oxide"' : ''}>
   <div class="reading-progress-bar" id="progressBar"></div>
 
   ${headerChromeHtml}
@@ -5097,7 +5097,8 @@ const jsContent = `
 const themeToggle = document.getElementById('themeToggle');
 const htmlEl = document.documentElement;
 
-const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const isHomeRoot = htmlEl.classList.contains('home-root');
+const savedTheme = localStorage.getItem('theme') || (isHomeRoot ? 'dark' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 htmlEl.setAttribute('data-theme', savedTheme);
 
 if (themeToggle) {

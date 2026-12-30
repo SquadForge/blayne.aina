@@ -1,42 +1,482 @@
-/* Evidence, architect, pathways and ingestion directory: editorial surfaces in both themes. */
-.stage-d .lab-section h3,.stage-d .lab-section strong,.stage-d .lab-section th,.stage-d .lab-section dt { color:var(--lab-ink); }
-.stage-d .lab-section { overflow-wrap:anywhere; }
-.stage-d .evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
-.stage-d .evidence-card,.stage-d .verifier-panel,.stage-d .architect-principles>div,.stage-d .delivery-grid>article,.stage-d .pathway-card { min-width:0; padding:1.35rem; border:1px solid var(--lab-line); background:var(--lab-card); }
-.stage-d .evidence-card h3 { font-size:1.15rem; line-height:1.35; margin:.5rem 0 1.2rem; }
-.stage-d .evidence-card dl>div { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:.8rem; border-top:1px solid var(--lab-line); padding:.8rem 0; }
-.stage-d .evidence-card dt { color:var(--lab-accent)!important; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-.stage-d .evidence-card dd { margin:0; color:var(--lab-muted); line-height:1.6; }
-.stage-d .evidence-card dd p { margin:.6rem 0 0; }
-.stage-d .evidence-claims { font-size:.75rem; }
-.stage-d .evidence-copy { min-height:44px; border:1px solid var(--lab-accent); padding:.55rem .8rem; color:var(--lab-ink); background:var(--lab-card); cursor:pointer; font:inherit; font-size:.8rem; font-weight:700; }
-.stage-d .verifier-panel { margin-top:2rem; }
-.stage-d .verifier-panel h3 { margin:0 0 1rem; }
-.stage-d .verifier-panel pre { max-width:100%; overflow-x:auto; padding:1rem; background:#0b2545; color:#f8fafc; white-space:pre-wrap; overflow-wrap:anywhere; }
-.stage-d .verifier-panel pre code { color:#f8fafc; background:transparent; }
-.stage-d .maturity-table-scroll { overflow-x:auto; margin:1.5rem 0; }
-.stage-d table { width:100%; border-collapse:collapse; background:var(--lab-card); }
-.stage-d table th,.stage-d table td { text-align:left; vertical-align:top; border:1px solid var(--lab-line); padding:.8rem; line-height:1.55; }
-.stage-d table td { color:var(--lab-muted); }
-.stage-d .architect-principles,.stage-d .pathways-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
-.stage-d .architect-principles h3,.stage-d .delivery-grid h3,.stage-d .pathway-card h3 { margin:.2rem 0 .7rem; font-size:1.08rem; line-height:1.35; }
-.stage-d .delivery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:2rem 0; }
-.stage-d .brief-links,.stage-d .pathway-links { display:flex; flex-wrap:wrap; gap:.8rem 1.2rem; }
-.stage-d .brief-links a,.stage-d .pathway-links a { font-weight:650; }
-.stage-d .pathway-card { display:flex; flex-direction:column; }
-.stage-d .pathway-links { margin-top:auto; padding-top:1rem; border-top:1px solid var(--lab-line); }
-.stage-d .pathways-section blockquote { border-left:4px solid var(--lab-accent); padding:0 0 0 1.3rem; max-width:32ch; }
-.stage-d .machine-directory-stage-d h2 { font-size:clamp(1.5rem,2.4vw,2.2rem); }
-.stage-d .machine-directory-stage-d ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 2rem; margin:1.5rem 0; padding-left:1.2rem; }
-.stage-d .machine-directory-stage-d li { overflow-wrap:anywhere; }
-@media(max-width:900px) { .stage-d .architect-principles,.stage-d .pathways-grid { grid-template-columns:1fr; } }
-@media(max-width:767px) {
- .stage-d .evidence-grid,.stage-d .delivery-grid,.stage-d .machine-directory-stage-d ul { grid-template-columns:1fr; }
- .stage-d .evidence-card dl>div { grid-template-columns:1fr; gap:.25rem; }
- .stage-d .maturity-table-scroll { overflow:visible; }
- .stage-d table,.stage-d table tbody,.stage-d table tr,.stage-d table th,.stage-d table td { display:block; width:100%; }
- .stage-d table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
- .stage-d table tr { margin-bottom:1rem; border:1px solid var(--lab-line); }
- .stage-d table th,.stage-d table td { border:0; border-bottom:1px solid var(--lab-line); }
- .stage-d table td::before { content:attr(data-label); display:block; color:var(--lab-accent); font-size:.7rem; font-weight:700; text-transform:uppercase; }
+/* ==========================================================================
+   AINA Homepage — Beats 4, 5, 6: Forensic Receipts, CLI Verifier, Maturity
+   Matrix, Architect Ownership & Developer Ingestion Directory
+   ========================================================================== */
+
+.stage-d .lab-section h3,
+.stage-d .lab-section strong,
+.stage-d .lab-section th,
+.stage-d .lab-section dt {
+  color: var(--lab-ink);
+}
+
+/* Beat 4: 2x2 Forensic Refusal Receipt Cards */
+.stage-d .evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.stage-d .evidence-card,
+.stage-d .architect-principles > div,
+.stage-d .delivery-grid > article,
+.stage-d .pathway-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--lab-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.stage-d .ox-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.stage-d .ox-fault-code {
+  font-family: var(--ox-mono);
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  padding: 0.16rem 0.5rem !important;
+  border-radius: 5px;
+}
+html[data-theme="light"] .stage-d .ox-fault-code {
+  color: #991b1b !important;
+  background: #fef2f2 !important;
+}
+.stage-d .evidence-card h3 {
+  font-size: 1.05rem !important;
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 0 0 0.9rem 0 !important;
+}
+.stage-d .evidence-card dl {
+  margin: 0;
+}
+.stage-d .evidence-card dl > div {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  padding: 0.62rem 0;
+  align-items: baseline;
+}
+.stage-d .evidence-card dt {
+  color: var(--lab-accent) !important;
+  font-family: var(--ox-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stage-d .evidence-card dd {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--lab-muted);
+  line-height: 1.52;
+  overflow-wrap: break-word;
+}
+.stage-d .digest-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  font-family: var(--ox-mono);
+  font-size: 0.74rem;
+}
+.stage-d .ox-artifact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.stage-d .ox-absent-note {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.stage-d .evidence-claims {
+  margin-top: 0.65rem !important;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ox-border-subtle);
+  font-family: var(--ox-mono);
+  font-size: 0.71rem;
+  color: #94a3b8;
+}
+.stage-d .evidence-claims a {
+  color: var(--lab-link);
+  text-decoration: none;
+}
+.stage-d .evidence-claims a:hover {
+  text-decoration: underline;
+}
+.stage-d .evidence-copy {
+  padding: 0.3rem 0.65rem;
+  border-radius: 5px;
+  border: 1px solid var(--ox-border-strong);
+  background: var(--ox-surface-recess);
+  color: var(--lab-ink);
+  font-family: var(--ox-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+.stage-d .evidence-copy:hover {
+  border-color: var(--lab-accent);
+}
+
+/* Stripe-Style 2-Column Offline CLI Verifier Console (retains PUB-17 pre rule) */
+.stage-d .verifier-panel {
+  margin-top: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--ox-border-strong);
+  background: var(--lab-card);
+  box-shadow: var(--ox-shadow);
+  overflow: hidden;
+}
+.stage-d .ox-verifier-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.5rem;
+  padding: 1.35rem;
+  align-items: start;
+}
+.stage-d .ox-verifier-copy h3 {
+  margin: 0 0 0.6rem 0 !important;
+  font-size: 1.18rem !important;
+  font-weight: 720;
+}
+.stage-d .ox-verifier-copy p {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--lab-muted);
+}
+.stage-d .ox-metrics-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.stage-d .ox-metric-badge {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--ox-surface-recess);
+  font-size: 0.79rem;
+  color: var(--lab-muted);
+}
+.stage-d .ox-term-label {
+  font-family: var(--ox-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 0.45rem !important;
+}
+.stage-d .verifier-panel pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 0.8rem 0 !important;
+  padding: 0.95rem 1.05rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background:#0b2545; color:#f8fafc;
+  font-family: var(--ox-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.stage-d .verifier-panel pre code {
+  color: #f8fafc !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.stage-d .ox-term-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Maturity Matrix Table — crisp non-wrapping status pills (ZERO mid-word breaks!) */
+.stage-d .maturity-table-scroll {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--lab-card);
+}
+.stage-d .ox-maturity-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+  font-size: 0.85rem;
+}
+.stage-d .ox-maturity-table th,
+.stage-d .ox-maturity-table td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ox-border-subtle);
+  padding: 0.8rem 1rem;
+  line-height: 1.52;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.stage-d .ox-maturity-table thead th {
+  background: var(--ox-surface-recess);
+  font-family: var(--ox-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lab-ink);
+}
+.stage-d .ox-maturity-table tbody th[scope="row"] {
+  white-space: nowrap;
+  width: 1%;
+}
+.stage-d .ox-maturity-table tbody tr:last-child th,
+.stage-d .ox-maturity-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.stage-d .ox-maturity-table td {
+  color: var(--lab-muted);
+}
+.stage-d .ox-maturity-table td code {
+  overflow-wrap: break-word;
+}
+.stage-d .ox-ceiling-bar {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ox-border-subtle);
+  border-left: 3px solid #f59e0b;
+  background: var(--lab-card);
+  font-size: 0.83rem;
+  color: var(--lab-muted);
+}
+.stage-d .ox-ceiling-bar a,
+.stage-d .ox-defect-callout a {
+  color: var(--lab-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+.stage-d .ox-ceiling-bar a:hover,
+.stage-d .ox-defect-callout a:hover {
+  text-decoration: underline;
+}
+
+/* Beat 5: Meet the Architect — 3 Pillars + 2x2 Enterprise Delivery Grid */
+.stage-d .architect-principles,
+.stage-d .pathways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+}
+.stage-d .ox-pillar-card h3,
+.stage-d .ox-career-card h3,
+.stage-d .pathway-card h3 {
+  margin: 0.45rem 0 0.5rem 0 !important;
+  font-size: 1.04rem !important;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.stage-d .ox-pillar-card p,
+.stage-d .ox-career-card p,
+.stage-d .pathway-card p {
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--lab-muted);
+}
+.stage-d .ox-defect-callout {
+  padding: 0.85rem 1.05rem;
+  border-radius: 8px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--ox-surface-recess);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--lab-muted);
+}
+.stage-d .delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.15rem 0 1.35rem;
+}
+.stage-d .brief-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Beat 6: Pathways + CAD Closing Quote + Compact Machine-Readable SDK Endpoints */
+.stage-d .pathway-card {
+  display: flex;
+  flex-direction: column;
+}
+.stage-d .pathway-card.pathway-evaluate {
+  border-top: 3px solid #38bdf8;
+}
+.stage-d .pathway-card.pathway-collaborate {
+  border-top: 3px solid #34d399;
+}
+.stage-d .pathway-card.pathway-engage {
+  border-top: 3px solid #f59e0b;
+}
+.stage-d .pathway-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ox-border-subtle);
+}
+body.home-oxide .stage-d blockquote.ox-closing-quote {
+  margin: 1.5rem 0 0 0;
+  padding: 1.15rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--ox-border-strong);
+  border-left: 4px solid var(--lab-accent);
+  background: var(--lab-card);
+  font-style: normal;
+  font-size: 1.2rem;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--lab-ink);
+  max-width: none;
+}
+
+/* Compact 5x2 Developer / Automated Ingestion Footer Directory */
+.stage-d .machine-directory-stage-d {
+  padding-top: 2.25rem;
+  padding-bottom: 2.5rem;
+}
+.stage-d .ox-dir-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.stage-d .machine-directory-stage-d h2 {
+  font-size: 1.25rem !important;
+}
+.stage-d .ox-dir-head > p {
+  font-size: 0.82rem;
+  color: var(--lab-muted);
+  max-width: 58ch;
+}
+.stage-d ul.ox-sdk-endpoints {
+  list-style: none;
+  padding: 0;
+  margin: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.stage-d ul.ox-sdk-endpoints li a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 0.65rem 0.78rem;
+  border-radius: 7px;
+  border: 1px solid var(--ox-border-subtle);
+  background: var(--lab-card);
+  text-decoration: none !important;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.stage-d ul.ox-sdk-endpoints li a:hover {
+  border-color: var(--lab-link);
+  background: var(--ox-surface-elev);
+}
+.stage-d .ox-dir-label {
+  font-size: 0.77rem;
+  font-weight: 640;
+  color: var(--lab-ink);
+  line-height: 1.3;
+}
+.stage-d ul.ox-sdk-endpoints li code {
+  font-size: 0.69rem;
+  color: var(--lab-link) !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 1100px) {
+  .stage-d .ox-verifier-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-d ul.ox-sdk-endpoints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .stage-d .architect-principles,
+  .stage-d .pathways-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .stage-d .evidence-grid,
+  .stage-d .delivery-grid,
+  .stage-d ul.ox-sdk-endpoints {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-d .evidence-card dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .stage-d .maturity-table-scroll {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .stage-d .ox-maturity-table,
+  .stage-d .ox-maturity-table tbody,
+  .stage-d .ox-maturity-table tr,
+  .stage-d .ox-maturity-table th,
+  .stage-d .ox-maturity-table td {
+    display: block;
+    width: 100%;
+  }
+  .stage-d .ox-maturity-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stage-d .ox-maturity-table tr {
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--ox-border-subtle);
+    background: var(--lab-card);
+  }
+  .stage-d .ox-maturity-table tbody th[scope="row"] {
+    width: 100%;
+  }
+  .stage-d .ox-maturity-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--lab-accent);
+    font-family: var(--ox-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
 }
